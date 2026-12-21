@@ -180,6 +180,105 @@ PDF_EDIT_FONT_SIZE_OPTION: Option = {
     "step": "1",
 }
 
+PDF_PAGE_ORDER_OPTION: Option = {
+    "name": "page_order",
+    "label": "Nova ordem das paginas",
+    "type": "text",
+    "default": "",
+    "placeholder": "Ex: 3,1,2. Paginas fora da lista vem depois, na ordem original.",
+}
+PDF_PAGES_TO_DELETE_OPTION: Option = {
+    "name": "pages_to_delete",
+    "label": "Paginas para excluir",
+    "type": "text",
+    "default": "",
+    "placeholder": "Ex: 4-5,8. Vazio nao exclui nenhuma pagina.",
+}
+WATERMARK_TEXT_OPTION: Option = {
+    "name": "watermark_text",
+    "label": "Texto da marca d'agua",
+    "type": "text",
+    "default": "",
+    "placeholder": "Ex: CONFIDENCIAL",
+}
+WATERMARK_OPACITY_OPTION = select_option(
+    "watermark_opacity",
+    "Opacidade",
+    "0.3",
+    [
+        choice("0.15", "Suave"),
+        choice("0.3", "Media"),
+        choice("0.5", "Forte"),
+    ],
+)
+WATERMARK_POSITION_OPTION = select_option(
+    "watermark_position",
+    "Posicao",
+    "diagonal",
+    [
+        choice("diagonal", "Diagonal"),
+        choice("center", "Centro"),
+        choice("top", "Topo"),
+        choice("bottom", "Rodape"),
+    ],
+)
+IMAGE_COMPRESSION_OPTION = select_option(
+    "compression_level",
+    "Nivel de compressao",
+    "balanced",
+    [
+        choice("light", "Leve (mais qualidade)"),
+        choice("balanced", "Equilibrada"),
+        choice("strong", "Forte (menor arquivo)"),
+    ],
+)
+IMAGE_RESIZE_MODE_OPTION = select_option(
+    "resize_mode",
+    "Redimensionar por",
+    "percent",
+    [
+        choice("percent", "Porcentagem"),
+        choice("dimensions", "Largura e altura"),
+    ],
+)
+IMAGE_RESIZE_PERCENT_OPTION: Option = {
+    "name": "resize_percent",
+    "label": "Porcentagem do tamanho original",
+    "type": "number",
+    "default": "50",
+    "min": "1",
+    "max": "400",
+    "step": "1",
+}
+IMAGE_RESIZE_WIDTH_OPTION: Option = {
+    "name": "resize_width",
+    "label": "Largura em px (0 = automatica)",
+    "type": "number",
+    "default": "0",
+    "min": "0",
+    "max": "10000",
+    "step": "1",
+}
+IMAGE_RESIZE_HEIGHT_OPTION: Option = {
+    "name": "resize_height",
+    "label": "Altura em px (0 = automatica)",
+    "type": "number",
+    "default": "0",
+    "min": "0",
+    "max": "10000",
+    "step": "1",
+}
+OCR_LANGUAGE_OPTION = select_option(
+    "ocr_language",
+    "Idioma do texto",
+    "por+eng",
+    [
+        choice("por+eng", "Portugues e ingles"),
+        choice("por", "Portugues"),
+        choice("eng", "Ingles"),
+    ],
+)
+
 MP3_ROUTES = {
     "/convert/aac-to-mp3",
     "/convert/flac-to-mp3",
@@ -210,6 +309,12 @@ VIDEO_ROUTES = {
     "/convert/webm-to-mp4",
 }
 
+OCR_ROUTES = {
+    "/convert/pdf-ocr",
+    "/convert/pdf-ocr-docx",
+    "/convert/pdf-ocr-txt",
+}
+
 CONVERSION_OPTIONS_BY_ROUTE = {
     **{route: (AUDIO_BITRATE_OPTION,) for route in MP3_ROUTES},
     **{route: (AUDIO_SAMPLE_RATE_OPTION,) for route in WAV_ROUTES},
@@ -233,6 +338,20 @@ CONVERSION_OPTIONS_BY_ROUTE = {
         GIF_DURATION_OPTION,
     ),
     "/convert/mp4-to-webm": (WEBM_QUALITY_OPTION,),
+    "/convert/pdf-organize": (PDF_PAGE_ORDER_OPTION, PDF_PAGES_TO_DELETE_OPTION),
+    "/convert/pdf-watermark": (
+        WATERMARK_TEXT_OPTION,
+        WATERMARK_OPACITY_OPTION,
+        WATERMARK_POSITION_OPTION,
+    ),
+    "/convert/image-compress": (IMAGE_COMPRESSION_OPTION,),
+    "/convert/image-resize": (
+        IMAGE_RESIZE_MODE_OPTION,
+        IMAGE_RESIZE_PERCENT_OPTION,
+        IMAGE_RESIZE_WIDTH_OPTION,
+        IMAGE_RESIZE_HEIGHT_OPTION,
+    ),
+    **{route: (OCR_LANGUAGE_OPTION,) for route in OCR_ROUTES},
 }
 
 
@@ -242,6 +361,7 @@ def get_conversion_options(route: str) -> list[Option]:
 
 def sanitize_conversion_options(route: str, form) -> dict[str, object]:
     sanitized = {}
+
     for option in get_conversion_options(route):
         name = str(option["name"])
         value = form.get(name, option["default"])
@@ -249,6 +369,7 @@ def sanitize_conversion_options(route: str, form) -> dict[str, object]:
         if option["type"] == "select":
             choices = option["choices"]
             allowed_values = {choice["value"] for choice in choices}
+
             if value not in allowed_values:
                 value = option["default"]
         elif option["type"] == "number":
@@ -257,6 +378,7 @@ def sanitize_conversion_options(route: str, form) -> dict[str, object]:
             value = str(value).strip()[:500]
 
         sanitized[name] = value
+
     return sanitized
 
 
@@ -268,6 +390,8 @@ def sanitize_number_option(value, option: Option) -> str:
 
     if option.get("min") is not None:
         number = max(number, int(option["min"]))
+
     if option.get("max") is not None:
         number = min(number, int(option["max"]))
+
     return str(number)

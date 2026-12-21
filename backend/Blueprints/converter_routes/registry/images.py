@@ -11,11 +11,15 @@ from Blueprints.services.convertions_services.images.svg_to_png_service import c
 from Blueprints.services.convertions_services.images.webp_to_jpg_service import convert_webp_jpg
 from Blueprints.services.convertions_services.images.webp_to_png_service import convert_webp_png
 
-from Blueprints.converter_routes.registry.models import SimpleConverterRoute
+from Blueprints.services.convertions_services.images.image_compress_service import convert_image_compress
+from Blueprints.services.convertions_services.images.image_resize_service import convert_image_resize
 
+from Blueprints.converter_routes.registry.models import SAME_AS_INPUT_EXTENSION, SimpleConverterRoute
+
+
+EDITABLE_IMAGE_EXTENSIONS = ("jpg", "jpeg", "png", "webp")
 
 IMAGE_CONVERTER_ROUTES = (
-    # Images
     SimpleConverterRoute("heic_jpg", "/convert/heic-to-jpg", ("heic",), convert_heic_jpg, "jpg", "heic_to_jpg"),
     SimpleConverterRoute("heic_png", "/convert/heic-to-png", ("heic",), convert_heic_png, "png", "heic_to_png"),
     SimpleConverterRoute("jpg_png", "/convert/jpg-to-png", ("jpg", "jpeg"), convert_jpg_png, "png", "jpg_to_png"),
@@ -28,4 +32,6 @@ IMAGE_CONVERTER_ROUTES = (
     SimpleConverterRoute("svg_png", "/convert/svg-to-png", ("svg",), convert_svg_png, "png", "svg_to_png"),
     SimpleConverterRoute("webp_jpg", "/convert/webp-to-jpg", ("webp",), convert_webp_jpg, "jpg", "webp_to_jpg"),
     SimpleConverterRoute("webp_png", "/convert/webp-to-png", ("webp",), convert_webp_png, "png", "webp_to_png"),
+    SimpleConverterRoute("image_compress", "/convert/image-compress", EDITABLE_IMAGE_EXTENSIONS, convert_image_compress, SAME_AS_INPUT_EXTENSION, "image_compress"),
+    SimpleConverterRoute("image_resize", "/convert/image-resize", EDITABLE_IMAGE_EXTENSIONS, convert_image_resize, SAME_AS_INPUT_EXTENSION, "image_resize"),
 )

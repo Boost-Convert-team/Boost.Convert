@@ -34,7 +34,7 @@ def save_jpeg_preserving_visual(image: Image.Image, output_path: ImagePath, qual
 
     Example: save_jpeg_preserving_visual(image, "photo.jpg", 95)
     """
-    rgb_image = _flatten_transparency_on_white(image) if _image_has_alpha(image) else image.convert("RGB")
+    rgb_image = flatten_transparency_on_white(image) if image_has_alpha(image) else image.convert("RGB")
     save_options: dict[str, object] = {"quality": quality, "optimize": True, "subsampling": 0}
 
     if image.info.get("icc_profile"):
@@ -48,7 +48,7 @@ def save_webp_lossless(image: Image.Image, output_path: ImagePath) -> None:
 
     Example: save_webp_lossless(image, "image.webp")
     """
-    webp_image = image.convert("RGBA") if _image_has_alpha(image) else image.copy()
+    webp_image = image.convert("RGBA") if image_has_alpha(image) else image.copy()
     save_options: dict[str, object] = {"lossless": True, "method": 6, "exact": True}
 
     if image.info.get("icc_profile"):
@@ -63,15 +63,15 @@ def copy_pdf_compatible_image(image: Image.Image) -> Image.Image:
     Example: pdf_image = copy_pdf_compatible_image(image)
     """
 
-    if _image_has_alpha(image):
-        return _flatten_transparency_on_white(image)
+    if image_has_alpha(image):
+        return flatten_transparency_on_white(image)
 
     copied_image = image.convert("RGB")
 
     return copied_image.copy()
 
 
-def _image_has_alpha(image: Image.Image) -> bool:
+def image_has_alpha(image: Image.Image) -> bool:
     if image.mode in {"RGBA", "LA"}:
         return True
 
@@ -80,7 +80,7 @@ def _image_has_alpha(image: Image.Image) -> bool:
     return has_palette_transparency
 
 
-def _flatten_transparency_on_white(image: Image.Image) -> Image.Image:
+def flatten_transparency_on_white(image: Image.Image) -> Image.Image:
     rgba_image = image.convert("RGBA")
     background = Image.new("RGBA", rgba_image.size, (255, 255, 255, 255))
     background.alpha_composite(rgba_image)

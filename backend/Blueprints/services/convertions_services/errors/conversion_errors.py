@@ -278,6 +278,9 @@ def dependency_error(message: str) -> FriendlyConversionError | None:
     if message.startswith("FFmpeg nao encontrado."):
         return FriendlyConversionError("Convers\u00e3o de m\u00eddia indispon\u00edvel", "O Boost n\u00e3o encontrou o processador de \u00e1udio e v\u00eddeo.", "Tente novamente mais tarde ou use outra ferramenta enquanto isso.")
 
+    if message.startswith("OCR nao disponivel"):
+        return FriendlyConversionError("OCR indispon\u00edvel", "O reconhecimento de texto n\u00e3o est\u00e1 dispon\u00edvel no momento.", "Tente novamente mais tarde ou fale com o suporte.")
+
     if message.startswith("LibreOffice nao encontrado."):
         return FriendlyConversionError("Convers\u00e3o Office indispon\u00edvel", "O Boost n\u00e3o encontrou o processador de arquivos Office.", "Tente novamente mais tarde ou use outro formato de entrada.")
 

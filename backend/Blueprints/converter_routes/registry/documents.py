@@ -20,6 +20,10 @@ from Blueprints.services.convertions_services.documents.odt_to_pdf_service impor
 from Blueprints.services.convertions_services.documents.pdf_compress_service import convert_pdf_compress
 from Blueprints.services.convertions_services.documents.pdf_edit_service import convert_pdf_edit
 from Blueprints.services.convertions_services.documents.pdf_extract_images_service import convert_pdf_extract_images
+from Blueprints.services.convertions_services.documents.pdf_ocr_docx_service import convert_pdf_ocr_docx
+from Blueprints.services.convertions_services.documents.pdf_ocr_service import convert_pdf_ocr
+from Blueprints.services.convertions_services.documents.pdf_ocr_txt_service import convert_pdf_ocr_txt
+from Blueprints.services.convertions_services.documents.pdf_organize_service import convert_pdf_organize
 from Blueprints.services.convertions_services.documents.pdf_protect_service import convert_pdf_protect
 from Blueprints.services.convertions_services.documents.pdf_rotate_service import convert_pdf_rotate
 from Blueprints.services.convertions_services.documents.pdf_split_service import convert_pdf_split
@@ -32,6 +36,7 @@ from Blueprints.services.convertions_services.documents.pdf_to_pptx_service impo
 from Blueprints.services.convertions_services.documents.pdf_to_text_service import convert_pdf_txt
 from Blueprints.services.convertions_services.documents.pdf_to_xlsx_service import convert_pdf_xlsx
 from Blueprints.services.convertions_services.documents.pdf_unlock_service import convert_pdf_unlock
+from Blueprints.services.convertions_services.documents.pdf_watermark_service import convert_pdf_watermark
 from Blueprints.services.convertions_services.documents.ppt_to_pdf_service import convert_ppt_pdf
 from Blueprints.services.convertions_services.documents.ppt_to_pptx_service import convert_ppt_pptx
 from Blueprints.services.convertions_services.documents.pptx_to_pdf_service import convert_pptx_pdf
@@ -48,7 +53,6 @@ from Blueprints.converter_routes.registry.models import SimpleConverterRoute
 
 
 DOCUMENT_CONVERTER_ROUTES = (
-    # Documents
     SimpleConverterRoute("csv_xlsx", "/convert/csv-to-xlsx", ("csv",), convert_csv_xlsx, "xlsx", "csv_to_xlsx"),
     SimpleConverterRoute("doc_docx", "/convert/doc-to-docx", ("doc",), convert_doc_docx, "docx", "doc_to_docx"),
     SimpleConverterRoute("doc_pdf", "/convert/doc-to-pdf", ("doc",), convert_doc_pdf, "pdf", "doc_to_pdf"),
@@ -71,6 +75,10 @@ DOCUMENT_CONVERTER_ROUTES = (
     SimpleConverterRoute("pdf_compress", "/convert/pdf-compress", ("pdf",), convert_pdf_compress, "pdf", "pdf_compress"),
     SimpleConverterRoute("pdf_edit", "/convert/pdf-edit", ("pdf",), convert_pdf_edit, "pdf", "pdf_edit"),
     SimpleConverterRoute("pdf_extract_images", "/convert/pdf-extract-images", ("pdf",), convert_pdf_extract_images, "zip", "pdf_extract_images"),
+    SimpleConverterRoute("pdf_ocr", "/convert/pdf-ocr", ("pdf",), convert_pdf_ocr, "pdf", "pdf_ocr", pro_only=True),
+    SimpleConverterRoute("pdf_ocr_docx", "/convert/pdf-ocr-docx", ("pdf",), convert_pdf_ocr_docx, "docx", "pdf_ocr_docx", pro_only=True),
+    SimpleConverterRoute("pdf_ocr_txt", "/convert/pdf-ocr-txt", ("pdf",), convert_pdf_ocr_txt, "txt", "pdf_ocr_txt", pro_only=True),
+    SimpleConverterRoute("pdf_organize", "/convert/pdf-organize", ("pdf",), convert_pdf_organize, "pdf", "pdf_organize"),
     SimpleConverterRoute("pdf_protect", "/convert/pdf-protect", ("pdf",), convert_pdf_protect, "pdf", "pdf_protect"),
     SimpleConverterRoute("pdf_rotate", "/convert/pdf-rotate", ("pdf",), convert_pdf_rotate, "pdf", "pdf_rotate"),
     SimpleConverterRoute("pdf_split", "/convert/pdf-split", ("pdf",), convert_pdf_split, "zip", "pdf_split"),
@@ -83,6 +91,7 @@ DOCUMENT_CONVERTER_ROUTES = (
     SimpleConverterRoute("pdf_txt", "/convert/pdf-to-txt", ("pdf",), convert_pdf_txt, "txt", "pdf_to_txt"),
     SimpleConverterRoute("pdf_xlsx", "/convert/pdf-to-xlsx", ("pdf",), convert_pdf_xlsx, "xlsx", "pdf_to_xlsx"),
     SimpleConverterRoute("pdf_unlock", "/convert/pdf-unlock", ("pdf",), convert_pdf_unlock, "pdf", "pdf_unlock"),
+    SimpleConverterRoute("pdf_watermark", "/convert/pdf-watermark", ("pdf",), convert_pdf_watermark, "pdf", "pdf_watermark"),
     SimpleConverterRoute("ppt_pdf", "/convert/ppt-to-pdf", ("ppt",), convert_ppt_pdf, "pdf", "ppt_to_pdf"),
     SimpleConverterRoute("ppt_pptx", "/convert/ppt-to-pptx", ("ppt",), convert_ppt_pptx, "pptx", "ppt_to_pptx"),
     SimpleConverterRoute("pptx_pdf", "/convert/pptx-to-pdf", ("pptx",), convert_pptx_pdf, "pdf", "pptx_to_pdf"),

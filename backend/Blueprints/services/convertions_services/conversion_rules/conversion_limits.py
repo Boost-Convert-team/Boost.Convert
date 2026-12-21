@@ -63,6 +63,13 @@ SPECIAL_ROUTE_EXTENSIONS = {
     "/convert/pdf-extract-images": ("pdf", "zip"),
     "/convert/files-to-zip": ("zip", "zip"),
     "/convert/images-to-pdf": ("jpg", "pdf"),
+    "/convert/pdf-organize": ("pdf", "pdf"),
+    "/convert/pdf-watermark": ("pdf", "pdf"),
+    "/convert/pdf-ocr": ("pdf", "pdf"),
+    "/convert/pdf-ocr-docx": ("pdf", "docx"),
+    "/convert/pdf-ocr-txt": ("pdf", "txt"),
+    "/convert/image-compress": ("jpg", "jpg"),
+    "/convert/image-resize": ("jpg", "jpg"),
 }
 
 CATEGORY_LABELS = {
@@ -83,25 +90,32 @@ def get_conversion_category(input_extension: str, output_extension: str) -> str:
 
     if input_extension in CONVERSION_CATEGORIES["videos"]:
         return "videos"
+
     if input_extension in CONVERSION_CATEGORIES["audios"]:
         return "audios"
+
     if input_extension in CONVERSION_CATEGORIES["documents"]:
         return "documents"
+
     if input_extension in CONVERSION_CATEGORIES["images"]:
         if output_extension in CONVERSION_CATEGORIES["documents"]:
             return "documents"
+
         return "images"
+
     return "documents"
 
 
 def get_upload_limit_mb(usuario, input_extension: str, output_extension: str):
     plan_name = get_plan_name(usuario)
     category = get_conversion_category(input_extension, output_extension)
+
     return UPLOAD_LIMITS_MB[plan_name][category], category, plan_name
 
 
 def get_file_size(file) -> int:
     current_position = file.stream.tell()
+
     try:
         file.stream.seek(0, os.SEEK_END)
         return file.stream.tell()
@@ -115,6 +129,7 @@ def validate_upload_size(file, usuario, input_extension: str, output_extension: 
         input_extension,
         output_extension,
     )
+
     if get_file_size(file) <= limit_mb * BYTES_PER_MB:
         return True, None
 
@@ -132,6 +147,7 @@ def get_file_count_limits(tool_name: str | None) -> dict[str, int]:
 def validate_multi_file_count(files, usuario, tool_name: str | None = None):
     plan_name = get_plan_name(usuario)
     limit = get_file_count_limits(tool_name)[plan_name]
+
     if len(files) <= limit:
         return True, None
 
@@ -147,19 +163,23 @@ def get_tool_extensions(route: str) -> tuple[str, str]:
         return SPECIAL_ROUTE_EXTENSIONS[route]
 
     slug = route.replace("/convert/", "", 1)
+
     if "-to-" not in slug:
         return "pdf", "pdf"
+
     return tuple(slug.split("-to-", 1))
 
 
 def format_limit_mb(limit_mb: int) -> str:
     if limit_mb >= 1024 and limit_mb % 1024 == 0:
         return f"{limit_mb // 1024} GB"
+
     return f"{limit_mb} MB"
 
 
 def get_tool_name(route: str) -> str:
     """`/convert/pdf-merge` is handled by the tool named `pdf_merge`."""
+
     return route.replace("/convert/", "", 1).replace("-", "_")
 
 
@@ -170,6 +190,7 @@ def get_tool_limit_info(tool: dict[str, object]) -> dict[str, object]:
     free_limit = UPLOAD_LIMITS_MB[FREE_PLAN][category]
     pro_limit = UPLOAD_LIMITS_MB[PRO_PLAN][category]
     file_count_limits = get_file_count_limits(get_tool_name(route))
+
     return {
         "category": category,
         "category_label": CATEGORY_LABELS.get(category, category),
@@ -185,6 +206,7 @@ def get_tool_limit_info(tool: dict[str, object]) -> dict[str, object]:
 
 def get_plan_limits() -> dict[str, dict[str, object]]:
     """Limits shown on the pricing and account pages, from the same constants the uploads enforce."""
+
     return {
         plan: {
             "daily_conversions": FREE_DAILY_LIMIT if plan == FREE_PLAN else None,

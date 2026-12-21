@@ -24,6 +24,11 @@ TOOLS: ToolRegistry = {
         {"name": "Desbloquear PDF", "route": "/convert/pdf-unlock", "accept": ".pdf", "aliases": "remover senha pdf destravar pdf unlock pdf"},
         {"name": "Extrair imagens do PDF", "route": "/convert/pdf-extract-images", "accept": ".pdf", "aliases": "extrair fotos imagens de pdf exportar imagens"},
         {"name": "Editar PDF", "route": "/convert/pdf-edit", "accept": ".pdf"},
+        {"name": "Organizar PDF", "route": "/convert/pdf-organize", "accept": ".pdf", "icon": "list-ordered", "aliases": "organizar paginas reordenar pdf excluir paginas apagar paginas mudar ordem"},
+        {"name": "Marca d'agua no PDF", "route": "/convert/pdf-watermark", "accept": ".pdf", "icon": "stamp", "aliases": "marca dagua watermark carimbo confidencial pdf"},
+        {"name": "OCR: PDF pesquisavel", "route": "/convert/pdf-ocr", "accept": ".pdf", "icon": "scan-text", "pro_only": True, "aliases": "ocr pdf escaneado digitalizado reconhecer texto pesquisavel scanner"},
+        {"name": "OCR: PDF escaneado -> DOCX", "route": "/convert/pdf-ocr-docx", "accept": ".pdf", "icon": "scan-text", "pro_only": True, "aliases": "ocr pdf escaneado para word digitalizado editar texto"},
+        {"name": "OCR: PDF escaneado -> TXT", "route": "/convert/pdf-ocr-txt", "accept": ".pdf", "icon": "scan-text", "pro_only": True, "aliases": "ocr pdf escaneado para texto extrair texto de imagem"},
         {"name": "CSV -> XLSX", "route": "/convert/csv-to-xlsx", "accept": ".csv"},
         {"name": "DOC -> DOCX", "route": "/convert/doc-to-docx", "accept": ".doc"},
         {"name": "DOC -> PDF", "route": "/convert/doc-to-pdf", "accept": ".doc"},
@@ -78,6 +83,8 @@ TOOLS: ToolRegistry = {
         {"name": "SVG -> PNG", "route": "/convert/svg-to-png", "accept": ".svg"},
         {"name": "WEBP -> JPG", "route": "/convert/webp-to-jpg", "accept": ".webp"},
         {"name": "WEBP -> PNG", "route": "/convert/webp-to-png", "accept": ".webp"},
+        {"name": "Comprimir imagem", "route": "/convert/image-compress", "accept": ".jpg,.jpeg,.png,.webp", "icon": "minimize-2", "aliases": "comprimir imagem reduzir foto diminuir tamanho otimizar jpg png webp"},
+        {"name": "Redimensionar imagem", "route": "/convert/image-resize", "accept": ".jpg,.jpeg,.png,.webp", "icon": "scaling", "aliases": "redimensionar imagem mudar tamanho foto largura altura porcentagem resize"},
     ],
     "Videos": [
         {"name": "AVI -> MP4", "route": "/convert/avi-to-mp4", "accept": ".avi"},
@@ -112,6 +119,11 @@ TOOL_DESCRIPTIONS: dict[str, str] = {
     "/convert/pdf-unlock": "Remova a senha de um PDF que voce ja tem permissao para acessar.",
     "/convert/pdf-extract-images": "Salve as imagens dentro do PDF como arquivos separados para baixar.",
     "/convert/pdf-edit": "Abra o PDF para fazer ajustes simples antes de salvar uma nova versao.",
+    "/convert/pdf-organize": "Reordene e exclua paginas do PDF e baixe o arquivo na ordem certa.",
+    "/convert/pdf-watermark": "Carimbe um texto como CONFIDENCIAL em todas as paginas do PDF.",
+    "/convert/pdf-ocr": "Reconheca o texto de PDFs escaneados e torne o arquivo pesquisavel.",
+    "/convert/pdf-ocr-docx": "Transforme um PDF escaneado em Word com o texto reconhecido por OCR.",
+    "/convert/pdf-ocr-txt": "Extraia por OCR o texto de um PDF escaneado em um arquivo TXT.",
     "/convert/csv-to-xlsx": "Leve uma tabela CSV para Excel, com linhas e colunas organizadas.",
     "/convert/doc-to-docx": "Atualize arquivos Word antigos .doc para DOCX, melhor para edicao atual.",
     "/convert/doc-to-pdf": "Transforme um Word antigo em PDF para compartilhar sem mudar a aparencia.",
@@ -164,6 +176,8 @@ TOOL_DESCRIPTIONS: dict[str, str] = {
     "/convert/svg-to-png": "Converta SVG para PNG mantendo boa definicao em telas e redes.",
     "/convert/webp-to-jpg": "Transforme WEBP em JPG para abrir em programas que nao aceitam WEBP.",
     "/convert/webp-to-png": "Converta WEBP em PNG para usar a imagem com melhor compatibilidade.",
+    "/convert/image-compress": "Reduza o peso de fotos JPG, PNG e WEBP mantendo o mesmo formato.",
+    "/convert/image-resize": "Mude a largura e a altura da imagem sem distorcer a proporcao.",
     "/convert/avi-to-mp4": "Converta AVI para MP4, formato mais aceito em celulares, TVs e redes.",
     "/convert/mkv-to-mp4": "Transforme MKV em MP4 para tocar com mais facilidade em aparelhos comuns.",
     "/convert/mov-to-mp4": "Passe videos MOV, comuns no iPhone, para MP4 mais compativel.",
@@ -185,13 +199,16 @@ def attach_tool_descriptions(
 
     Example: attach_tool_descriptions({"Teste": [{"route": "/x"}]}, {"/x": "Descricao"})
     """
+
     for category_tools in tools.values():
         for tool in category_tools:
             route = str(tool.get("route", ""))
+
             if route not in descriptions:
                 raise KeyError(
                     f"Missing description for route '{route}'; expected TOOL_DESCRIPTIONS route key."
                 )
+
             tool["description"] = descriptions[route]
 
 

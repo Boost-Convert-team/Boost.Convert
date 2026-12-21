@@ -10,6 +10,9 @@ from Blueprints.services.convertions_services.upload_flow.request_context import
 from Blueprints.services.privacy.audit import create_conversion_audit
 from Blueprints.services.access.access_service import UpgradeRequiredError, is_pro_user, reserve_tool_usage
 
+
+PRO_ONLY_TOOL_MESSAGE = "Esta ferramenta e exclusiva do plano PRO. Assine o PRO para liberar o OCR de PDFs escaneados."
+
 def handle_conversion(allowed_extension, convert_function, output_extension, tool_name):
     try:
         context = get_conversion_request_context()
@@ -19,13 +22,13 @@ def handle_conversion(allowed_extension, convert_function, output_extension, too
         
         jobs = [
             create_single_conversion_job(
-                 file=file
-                ,usuario=context.usuario
-                ,session_id=context.session_id
-                ,allowed_extensions=allowed_extension
-                ,output_extension=output_extension
-                ,tool_name=tool_name
-                ,options=context.options
+                file=file,
+                usuario=context.usuario,
+                session_id=context.session_id,
+                allowed_extensions=allowed_extension,
+                output_extension=output_extension,
+                tool_name=tool_name,
+                options=context.options,
             )
             for file in files
         ]
@@ -46,12 +49,12 @@ def handle_pdf_collection_conversion(convert_function, output_extension, tool_na
         reserve_usage(context, amount=1)
 
         job = create_pdf_collection_job(
-             files=files
-            ,usuario=context.usuario
-            ,session_id=context.session_id
-            ,output_extension=output_extension
-            ,tool_name=tool_name
-            ,options=context.options
+            files=files,
+            usuario=context.usuario,
+            session_id=context.session_id,
+            output_extension=output_extension,
+            tool_name=tool_name,
+            options=context.options,
         )
         save_and_submit_jobs([job], convert_function)
         return redirect(url_for("home.conversion_status", job_id=job.id))
@@ -72,15 +75,15 @@ def handle_file_collection_conversion(allowed_extensions, convert_function, outp
         reserve_usage(context, amount=1)
 
         job = create_file_collection_job(
-             files=files
-            ,usuario=context.usuario
-            ,session_id=context.session_id
-            ,allowed_extensions=allowed_extensions
-            ,output_extension=output_extension
-            ,tool_name=tool_name
-            ,output_filename=output_filename
-            ,original_label=original_label
-            ,options=context.options
+            files=files,
+            usuario=context.usuario,
+            session_id=context.session_id,
+            allowed_extensions=allowed_extensions,
+            output_extension=output_extension,
+            tool_name=tool_name,
+            output_filename=output_filename,
+            original_label=original_label,
+            options=context.options,
         )
         save_and_submit_jobs([job], convert_function)
         return redirect(url_for("home.conversion_status", job_id=job.id))
@@ -88,10 +91,18 @@ def handle_file_collection_conversion(allowed_extensions, convert_function, outp
     except Exception as exc:
         return handle_conversion_error(exc, "Colecao de arquivos recusada: %s", "Erro ao criar job de colecao de arquivos")
 
+def handle_pro_only_refusal(tool_name):
+    return handle_conversion_error(
+        UpgradeRequiredError(PRO_ONLY_TOOL_MESSAGE),
+        f"Ferramenta PRO recusada ({tool_name}): %s",
+        "Erro ao recusar ferramenta PRO",
+    )
+
 def get_valid_upload_files():
     files = get_uploaded_files()
 
     if not files: raise ValueError("Nenhum arquivo enviado")
+
     return files
 
 def validate_uploaded_file_count(files, usuario, tool_name):
@@ -99,18 +110,21 @@ def validate_uploaded_file_count(files, usuario, tool_name):
 
     if count_valid: return
     if not is_pro_user(usuario): raise UpgradeRequiredError(count_message)
+
     raise ValueError(count_message)
 
 def reserve_usage(context, amount): reserve_tool_usage(usuario=context.usuario, session_id=context.session_id, amount=amount)
 
 def save_submit_and_redirect(jobs, convert_function):
     job_ids = save_and_submit_jobs(jobs, convert_function)
+
     return redirect_to_job_status(job_ids)
 
 def save_and_submit_jobs(jobs, convert_function):
     runtime_options_by_job_id = {job.id: getattr(job, "runtime_options", job.options or {}) for job in jobs}
     job_ids = save_jobs(jobs)
     submit_jobs(job_ids, convert_function, runtime_options_by_job_id)
+
     return job_ids
 
 def save_jobs(jobs):
@@ -119,10 +133,12 @@ def save_jobs(jobs):
         create_conversion_audit(job)
 
     db.session.commit()
+
     return [job.id for job in jobs]
 
 def redirect_to_job_status(job_ids):
     if len(job_ids) == 1: return redirect(url_for("home.conversion_status", job_id=job_ids[0]))
+
     return redirect(url_for("home.conversion_batch_status", job_ids=",".join(job_ids)))
 
 def handle_conversion_error(exc, refused_log_message, internal_log_message):
@@ -142,4 +158,5 @@ def handle_conversion_error(exc, refused_log_message, internal_log_message):
         return render_conversion_error_response(exc, 400)
     
     current_app.logger.exception("%s: %s", internal_log_message, type(exc).__name__)
+
     return render_conversion_error_response(RuntimeError("Erro ao processar os arquivos."), 500)

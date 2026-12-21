@@ -1351,6 +1351,13 @@ _SPECIAL_ACTIONS = MappingProxyType(
         "pdf-unlock": ("Desbloquear PDF", "Remova a senha de um PDF quando você tem autorização e conhece a credencial necessária."),
         "pdf-extract-images": ("Extrair Imagens do PDF", "Extraia imagens incorporadas em um PDF e baixe os arquivos resultantes."),
         "pdf-edit": ("Editar PDF", "Faça os ajustes simples oferecidos pela ferramenta e gere uma nova versão do PDF."),
+        "pdf-organize": ("Organizar Páginas do PDF", "Reordene e exclua páginas de um PDF e gere uma nova versão na ordem escolhida."),
+        "pdf-watermark": ("Marca d'Água em PDF", "Adicione um texto como marca d'água em todas as páginas de um PDF."),
+        "pdf-ocr": ("OCR de PDF Escaneado", "Reconheça o texto de um PDF escaneado e gere um PDF pesquisável, exclusivo do plano PRO."),
+        "pdf-ocr-docx": ("OCR de PDF Escaneado para Word", "Reconheça o texto de um PDF escaneado e gere um documento Word, exclusivo do plano PRO."),
+        "pdf-ocr-txt": ("OCR de PDF Escaneado para TXT", "Reconheça o texto de um PDF escaneado e gere um arquivo de texto, exclusivo do plano PRO."),
+        "image-compress": ("Comprimir Imagem", "Reduza o tamanho de imagens JPG, PNG e WEBP mantendo o formato original."),
+        "image-resize": ("Redimensionar Imagem", "Mude a largura e a altura de imagens JPG, PNG e WEBP mantendo a proporção."),
     }
 )
 
@@ -1359,33 +1366,47 @@ def normalize_slug(value: str) -> str:
     """Return a validated converter slug from a slug or public/processing path."""
 
     slug = str(value or "").strip().lower().split("?", 1)[0].split("#", 1)[0]
+
     for prefix in ("/tools/", "/convert/"):
         if slug.startswith(prefix):
             slug = slug[len(prefix) :]
             break
+
     slug = slug.strip("/")
+
     if not slug or re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) is None:
         raise ValueError(f"Invalid SEO tool slug: {value!r}")
+
     return slug
 
 
 def _format_label(value: str) -> str:
     key = value.strip().lower()
+
     return _FORMAT_LABELS.get(key, key.replace("-", " ").upper())
 
 
 def _infer_category(slug: str, source: str | None, target: str | None) -> str:
     formats = {item for item in (source, target) if item}
+
+    if slug.startswith("image-"):
+        return "images"
+
     if slug.startswith("pdf-") or "pdf" in formats:
         return "pdf"
+
     if formats & _IMAGE_FORMATS:
         return "images"
+
     if source in _VIDEO_FORMATS:
         return "video"
+
     if formats & _AUDIO_FORMATS:
         return "audio"
+
     if formats & _VIDEO_FORMATS:
         return "video"
+
     return "documents"
 
 
@@ -1398,8 +1419,10 @@ def _parse_accept(accept: str | None, source: str | None) -> tuple[str, ...]:
                 if part.strip().lstrip(".")
             )
         )
+
         if formats:
             return formats
+
     return (_format_label(source),) if source else ("Consulte a ferramenta",)
 
 
@@ -1422,6 +1445,7 @@ def build_fallback_tool_seo(
     normalized = normalize_slug(slug)
     source: str | None = None
     target: str | None = None
+
     if "-to-" in normalized:
         source, target = normalized.split("-to-", 1)
 
@@ -1532,6 +1556,7 @@ def get_tool_seo(
     """Return explicit priority content or a restrained functional-tool fallback."""
 
     normalized = normalize_slug(slug)
+
     return TOOL_SEO.get(normalized) or build_fallback_tool_seo(
         normalized,
         name=name,
@@ -1560,18 +1585,23 @@ def as_serializable_dict(record: Any) -> dict[str, Any]:
     def serialize(value: Any) -> Any:
         if isinstance(value, date):
             return value.isoformat()
+
         if isinstance(value, dict):
             return {key: serialize(item) for key, item in value.items()}
+
         if isinstance(value, (list, tuple)):
             return [serialize(item) for item in value]
+
         return value
 
     data = serialize(asdict(record))
+
     if isinstance(record, (ToolSeo, GuideSeo)):
         data["path"] = record.path
         data["url"] = public_url(record.path)
     elif hasattr(record, "path"):
         data["url"] = public_url(record.path)
+
     return data
 
 

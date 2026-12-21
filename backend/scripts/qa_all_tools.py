@@ -33,9 +33,9 @@ def main():
         Config.SQLALCHEMY_ENGINE_OPTIONS = {}
         app = create_app()
         app.config.update(
-            TESTING=True
-            ,CSRF_ENABLED=False
-            ,RATE_LIMIT_ENABLED=False
+            TESTING=True,
+            CSRF_ENABLED=False,
+            RATE_LIMIT_ENABLED=False,
         )
         app.instance_path = str(test_dir / "instance")
         Path(app.instance_path).mkdir(parents=True, exist_ok=True)
@@ -46,10 +46,10 @@ def main():
             db.drop_all()
             db.create_all()
             user = Usuario(
-                 email="qa@boostconverter.local"
-                ,senha=None
-                ,nome="QA"
-                ,plano="pro"
+                email="qa@boostconverter.local",
+                senha=None,
+                nome="QA",
+                plano="pro",
             )
             db.session.add(user)
             db.session.commit()
@@ -91,6 +91,7 @@ def create_samples(test_dir):
     create_pdf(samples_dir / "sample.pdf")
     create_pdf_with_image(samples_dir / "sample_image.pdf", samples_dir)
     create_protected_pdf(samples_dir / "protected.pdf")
+    create_scanned_pdf(samples_dir / "scanned.pdf")
     create_pptx(samples_dir / "sample.pdf", samples_dir / "sample.pptx")
     create_docx(samples_dir / "sample.docx")
     create_xlsx(samples_dir / "sample.xlsx")
@@ -112,6 +113,7 @@ def create_samples(test_dir):
         "pdf": samples_dir / "sample.pdf",
         "pdf_image": samples_dir / "sample_image.pdf",
         "pdf_protected": samples_dir / "protected.pdf",
+        "pdf_scanned": samples_dir / "scanned.pdf",
         "pptx": samples_dir / "sample.pptx",
         "docx": samples_dir / "sample.docx",
         "xlsx": samples_dir / "sample.xlsx",
@@ -159,6 +161,19 @@ def create_pdf_with_image(path, samples_dir):
     page.insert_image(pymupdf.Rect(72, 72, 272, 272), filename=str(image_path))
     document.save(path)
     document.close()
+
+def create_scanned_pdf(path):
+    import pymupdf
+
+    with pymupdf.open() as source:
+        page = source.new_page()
+        page.insert_text((72, 120), "Boost Converter OCR", fontsize=22)
+        pixmap = page.get_pixmap(dpi=200)
+
+    with pymupdf.open() as document:
+        scanned_page = document.new_page()
+        scanned_page.insert_image(scanned_page.rect, stream=pixmap.tobytes("png"))
+        document.save(path)
 
 def create_protected_pdf(path):
     import pymupdf
@@ -314,6 +329,11 @@ def test_single_tool_conversions(client, samples):
         "/convert/pdf-edit": (samples["pdf"], {"edit_text": "QA"}),
         "/convert/pdf-merge": [samples["pdf"], samples["pdf"]],
         "/convert/pdf-split": samples["pdf"],
+        "/convert/pdf-organize": (samples["pdf"], {"page_order": "1", "pages_to_delete": ""}),
+        "/convert/pdf-watermark": (samples["pdf"], {"watermark_text": "QA", "watermark_position": "diagonal"}),
+        "/convert/pdf-ocr": samples["pdf_scanned"],
+        "/convert/pdf-ocr-docx": samples["pdf_scanned"],
+        "/convert/pdf-ocr-txt": samples["pdf_scanned"],
         "/convert/pdf-to-csv": samples["pdf"],
         "/convert/pdf-to-docx": samples["pdf"],
         "/convert/pdf-to-html": samples["pdf"],
@@ -348,6 +368,8 @@ def test_single_tool_conversions(client, samples):
         "/convert/svg-to-png": samples["svg"],
         "/convert/webp-to-jpg": samples["webp"],
         "/convert/webp-to-png": samples["webp"],
+        "/convert/image-compress": [samples["jpg"], samples["jpg"]],
+        "/convert/image-resize": (samples["png"], {"resize_mode": "percent", "resize_percent": "50"}),
         "/convert/wav-to-flac": samples["wav"],
         "/convert/wav-to-mp3": samples["wav"],
         "/convert/wma-to-mp3": samples["wma"],
@@ -409,6 +431,14 @@ def test_free_file_count_limit(client, samples):
         "free_three_files_requires_upgrade",
         is_redirect_to_plans(upgrade_response),
         f"status={upgrade_response.status_code}, location={upgrade_response.headers.get('Location', '')}",
+    )
+
+    ocr_response = post_files(client, "/convert/pdf-ocr", [samples["pdf_scanned"]])
+    record(
+        "/convert/pdf-ocr",
+        "free_user_requires_pro",
+        is_redirect_to_plans(ocr_response),
+        f"status={ocr_response.status_code}, location={ocr_response.headers.get('Location', '')}",
     )
 
     merge_ok = post_files(client, "/convert/pdf-merge", [samples["pdf"]] * 32)
