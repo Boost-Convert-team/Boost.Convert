@@ -340,15 +340,18 @@ class SeoContractTests(unittest.TestCase):
                 nodes = schema_nodes(parsed.json_ld)
                 types = schema_types(nodes)
                 self.assertTrue(
-                    {"SoftwareApplication", "BreadcrumbList", "FAQPage"}.issubset(types),
+                    {"Organization", "WebApplication", "BreadcrumbList", "FAQPage"}.issubset(types),
                     f"{path}: missing schemas "
-                    f"{{'SoftwareApplication', 'BreadcrumbList', 'FAQPage'}} - {types}",
+                    f"{{'Organization', 'WebApplication', 'BreadcrumbList', 'FAQPage'}} - {types}",
                 )
 
-                application = next(node for node in nodes if node.get("@type") == "SoftwareApplication")
+                application = next(node for node in nodes if node.get("@type") == "WebApplication")
                 self.assertEqual(f"{PUBLIC_ORIGIN}{path}", application.get("url"))
                 self.assertEqual("Web", application.get("operatingSystem"))
                 self.assertTrue(application.get("isAccessibleForFree"))
+                offer_prices = {offer["price"] for offer in application["offers"]}
+                self.assertIn("0", offer_prices)
+                self.assertGreaterEqual(len(offer_prices), 3)
 
                 faq_page = next(node for node in nodes if node.get("@type") == "FAQPage")
                 self.assertTrue(faq_page.get("mainEntity"), f"{path}: empty FAQ schema")
@@ -367,8 +370,36 @@ class SeoContractTests(unittest.TestCase):
             with self.subTest(path=path):
                 response, parsed = self.assert_indexable_page(path)
                 self.assertIn(path, sitemap_paths)
-                self.assertIn("BreadcrumbList", schema_types(schema_nodes(parsed.json_ld)))
+                nodes = schema_nodes(parsed.json_ld)
+                self.assertTrue({"BreadcrumbList", "CollectionPage"}.issubset(schema_types(nodes)))
+                collection = next(node for node in nodes if node.get("@type") == "CollectionPage")
+                self.assertTrue(collection["mainEntity"]["itemListElement"])
                 self.assertRegex(response.get_data(as_text=True), r'href=["\']/tools/[^"\']+')
+
+    def test_planos_publishes_free_and_pro_offers(self) -> None:
+        _response, parsed = self.assert_indexable_page("/planos")
+        nodes = schema_nodes(parsed.json_ld)
+        application = next(node for node in nodes if node.get("@type") == "WebApplication")
+        offer_names = [offer["name"] for offer in application["offers"]]
+
+        self.assertIn("Organization", schema_types(nodes))
+        self.assertEqual("Free", offer_names[0])
+        self.assertEqual(3, len(offer_names))
+        self.assertLessEqual(len(parsed.meta["description"]), 160)
+
+    def test_pro_only_tool_is_not_marked_as_free(self) -> None:
+        _response, parsed = self.assert_indexable_page("/tools/pdf-ocr")
+        nodes = schema_nodes(parsed.json_ld)
+        application = next(node for node in nodes if node.get("@type") == "WebApplication")
+
+        self.assertFalse(application["isAccessibleForFree"])
+        self.assertNotIn("0", {offer["price"] for offer in application["offers"]})
+
+    def test_missing_page_answers_html_to_generic_clients(self) -> None:
+        response = self.client.get("/rota-inexistente", headers={"Accept": "*/*"})
+
+        self.assertEqual(404, response.status_code)
+        self.assertEqual("text/html", response.mimetype)
 
     def test_guides_are_indexable_and_publish_article_schema(self) -> None:
         self.assert_indexable_page("/guides")

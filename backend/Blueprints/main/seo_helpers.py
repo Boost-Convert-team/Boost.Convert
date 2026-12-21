@@ -2,11 +2,16 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from datetime import date, datetime
+from decimal import Decimal
 from typing import Any
 
 
 PUBLIC_ORIGIN = "https://boostconvert.com.br"
 SITE_NAME = "BoostConvert"
+ORGANIZATION_ID = f"{PUBLIC_ORIGIN}/#organization"
+WEBSITE_ID = f"{PUBLIC_ORIGIN}/#website"
+SUPPORT_EMAIL = "boostconvertsuporte@gmail.com"
+LOGO_PATH = "/static/img/boost-convert-logo-clean.png"
 DEFAULT_DESCRIPTION = (
     "Converta PDF, documentos, imagens, vídeos e áudios online no BoostConvert. "
     "Use ferramentas no navegador, sem instalar programas."
@@ -78,7 +83,7 @@ def build_seo(
         "meta_description": meta_description,
         "canonical_url": public_url(path),
         "robots": robots,
-        "og_image": og_image or public_url("/static/img/boost-convert-logo-clean.png"),
+        "og_image": og_image or public_url(LOGO_PATH),
         "schemas": list(schemas),
         **content,
     }
@@ -88,14 +93,33 @@ def organization_schema() -> dict[str, Any]:
     return {
         "@context": "https://schema.org",
         "@type": "Organization",
-        "@id": f"{public_url('/')}#organization",
+        "@id": ORGANIZATION_ID,
         "name": SITE_NAME,
         "url": public_url("/"),
         "logo": {
             "@type": "ImageObject",
-            "url": public_url("/static/img/boost-convert-logo-clean.png"),
+            "url": public_url(LOGO_PATH),
+            "width": 1280,
+            "height": 256,
+        },
+        "email": SUPPORT_EMAIL,
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": SUPPORT_EMAIL,
+            "availableLanguage": "pt-BR",
+            "url": public_url("/contact"),
         },
         "sameAs": ["https://www.instagram.com/boost.convert/"],
+    }
+
+
+def organization_reference() -> dict[str, str]:
+    return {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        "name": SITE_NAME,
+        "url": public_url("/"),
     }
 
 
@@ -103,32 +127,92 @@ def website_schema() -> dict[str, Any]:
     return {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "@id": f"{public_url('/')}#website",
+        "@id": WEBSITE_ID,
         "name": SITE_NAME,
         "url": public_url("/"),
         "inLanguage": "pt-BR",
-        "publisher": {"@id": f"{public_url('/')}#organization"},
+        "publisher": organization_reference(),
     }
 
 
-def software_application_schema(seo: Mapping[str, Any]) -> dict[str, Any]:
+def free_offer_schema() -> dict[str, Any]:
+    return {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "BRL",
+        "availability": "https://schema.org/InStock",
+    }
+
+
+def pro_offer_schema(
+    *,
+    name: str,
+    price: Decimal,
+    months: int,
+) -> dict[str, Any]:
+    return {
+        "@type": "Offer",
+        "name": name,
+        "price": f"{price:.2f}",
+        "priceCurrency": "BRL",
+        "availability": "https://schema.org/InStock",
+        "url": public_url("/planos"),
+        "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": f"{price:.2f}",
+            "priceCurrency": "BRL",
+            "billingDuration": f"P{months}M",
+        },
+    }
+
+
+def web_application_schema(
+    seo: Mapping[str, Any],
+    *,
+    offers: Iterable[dict[str, Any]],
+    is_free: bool = True,
+) -> dict[str, Any]:
     return {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
+        "@type": "WebApplication",
         "name": seo.get("h1") or seo.get("title") or SITE_NAME,
         "description": seo.get("meta_description") or DEFAULT_DESCRIPTION,
         "url": seo.get("canonical_url") or public_url("/tools"),
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
+        "browserRequirements": "Requer um navegador moderno com JavaScript.",
         "inLanguage": "pt-BR",
-        "isAccessibleForFree": True,
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "BRL",
-            "availability": "https://schema.org/InStock",
+        "isAccessibleForFree": is_free,
+        "offers": list(offers),
+        "publisher": organization_reference(),
+    }
+
+
+def collection_page_schema(
+    seo: Mapping[str, Any],
+    items: Iterable[Mapping[str, Any]],
+) -> dict[str, Any]:
+    return {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": seo.get("h1") or seo.get("title"),
+        "description": seo.get("meta_description"),
+        "url": seo.get("canonical_url"),
+        "inLanguage": "pt-BR",
+        "isPartOf": {"@id": WEBSITE_ID},
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": position,
+                    "name": item.get("name", ""),
+                    "url": item.get("url", ""),
+                }
+                for position, item in enumerate(items, start=1)
+            ],
         },
-        "publisher": {"@id": f"{public_url('/')}#organization"},
     }
 
 
@@ -182,6 +266,7 @@ def article_schema(guide: Mapping[str, Any], canonical_url: str) -> dict[str, An
         "inLanguage": "pt-BR",
         "datePublished": published_at,
         "dateModified": updated_at,
-        "author": {"@type": "Organization", "name": SITE_NAME},
-        "publisher": {"@id": f"{public_url('/')}#organization"},
+        "image": public_url(LOGO_PATH),
+        "author": organization_reference(),
+        "publisher": organization_reference(),
     }

@@ -10,7 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 load_dotenv()
 
 import pip_system_certs.wrapt_requests  # noqa: F401
-from Blueprints.main.seo_helpers import public_url, robots_for_path
+from Blueprints.main.seo_helpers import LOGO_PATH, organization_schema, public_url, robots_for_path
 from Blueprints.main.tool_search import build_tool_search_index
 from Blueprints.main.tools_registry import build_tool_counts
 from Blueprints.services.convertions_services.runtime.file_cleanup import (
@@ -98,8 +98,9 @@ def create_app() -> Flask:
             "tool_search_index": get_cached_tool_search_index(),
             "tool_counts": build_tool_counts(),
             "default_canonical_url": public_url(request.path),
-            "default_og_image_url": public_url("/static/img/boost-convert-logo-clean.png"),
+            "default_og_image_url": public_url(LOGO_PATH),
             "default_robots": robots_for_path(request.path),
+            "site_schemas": [organization_schema()],
         }
 
     @app.before_request

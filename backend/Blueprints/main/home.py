@@ -15,7 +15,7 @@ from Blueprints.main.job_access import (
     is_job_downloadable,
     parse_batch_job_ids,
 )
-from Blueprints.main.planos import build_pricing_context
+from Blueprints.main.planos import build_plan_offer_schemas, build_pricing_context
 from Blueprints.main.seo_catalog import (
     CATEGORIES,
     GUIDES,
@@ -29,10 +29,10 @@ from Blueprints.main.seo_helpers import (
     article_schema,
     breadcrumb_schema,
     build_seo,
+    collection_page_schema,
     faq_schema,
-    organization_schema,
     public_url,
-    software_application_schema,
+    web_application_schema,
     website_schema,
 )
 from Blueprints.main.smart_drop import format_conversion_label, get_tools_for_extension
@@ -218,12 +218,26 @@ def build_tool_page_seo(tool, slug):
         status=record.status,
     )
     seo["schemas"] = [
-        software_application_schema(seo),
+        build_tool_application_schema(seo, tool),
         breadcrumb_schema(breadcrumbs),
         faq_schema(seo["faqs"]),
     ]
 
     return seo
+
+
+def build_tool_application_schema(seo, tool):
+    offers = build_plan_offer_schemas()
+    is_pro_only = bool(tool.get("pro_only"))
+
+    if is_pro_only:
+        offers = offers[1:]
+
+    return web_application_schema(
+        seo,
+        offers=offers,
+        is_free=not is_pro_only,
+    )
 
 
 def build_page_seo(page_key, *, robots=None, schemas=()):
@@ -304,8 +318,11 @@ def build_hub_page(hub_key):
         h1=hub.h1,
         intro=hub.intro,
         breadcrumbs=breadcrumbs,
-        schemas=[breadcrumb_schema(breadcrumbs)],
     )
+    seo["schemas"] = [
+        collection_page_schema(seo, cards),
+        breadcrumb_schema(breadcrumbs),
+    ]
 
     return hub_data, seo
 
@@ -314,7 +331,7 @@ def build_hub_page(hub_key):
 def home():
     page, seo = build_page_seo(
         "home",
-        schemas=(organization_schema(), website_schema()),
+        schemas=(website_schema(),),
     )
 
     return render_template("home.html", page=page, seo=seo, **build_pricing_context())
