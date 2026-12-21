@@ -14,6 +14,7 @@ from Blueprints.services.access.access_service import (
     is_pro_user,
     utc_now,
 )
+from Blueprints.services.access.session_service import ANONYMOUS_SESSION_KEY
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_plan_limits
 from models import ConversionJob
 
@@ -61,7 +62,7 @@ def authenticated_workspace():
 
 
 def anonymous_workspace():
-    session_id = session.get("anon_id")
+    session_id = session.get(ANONYMOUS_SESSION_KEY)
     usage_status = get_usage_status(session_id=session_id) if session_id else get_usage_status()
     jobs_query = (
         ConversionJob.query.filter_by(session_id=session_id)

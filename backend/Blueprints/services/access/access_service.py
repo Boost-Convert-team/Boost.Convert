@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import text
 
 from extensions import db
-from models import DailyUsage
+from models import DailyUsage, Usuario
 
 
 FREE_PLAN = "free"
@@ -16,7 +16,7 @@ FREE_USAGE_WINDOW = timedelta(hours=24)
 
 
 class UpgradeRequiredError(PermissionError):
-    """Raised when a Free user hits a limit that only the PRO plan lifts."""
+    pass
 
 
 @dataclass(frozen=True)
@@ -36,12 +36,14 @@ def utc_now() -> datetime:
 def as_utc(value: datetime | None) -> datetime | None:
     if value is None:
         return None
+
     if value.tzinfo is None:
         return value.replace(tzinfo=timezone.utc)
+
     return value.astimezone(timezone.utc)
 
 
-def is_pro_user(usuario, now: datetime | None = None) -> bool:
+def is_pro_user(usuario: Usuario | None, now: datetime | None = None) -> bool:
     if usuario is None or getattr(usuario, "plano", None) != PRO_PLAN:
         return False
 
@@ -50,24 +52,27 @@ def is_pro_user(usuario, now: datetime | None = None) -> bool:
     return pro_until is None or pro_until > (now or utc_now())
 
 
-def has_unlimited_pro(usuario) -> bool:
+def has_unlimited_pro(usuario: Usuario | None) -> bool:
     return is_pro_user(usuario) and getattr(usuario, "pro_until", None) is None
 
 
-def get_usage_identity(usuario=None, session_id=None):
+def get_usage_identity(usuario: Usuario | None = None, session_id: str | None = None) -> tuple[str, object]:
     if usuario is not None:
         return "user", usuario.id
+
     if session_id is None:
         raise ValueError("session_id is required for anonymous users")
+
     return "session", session_id
 
 
-def lock_usage_identity(usuario=None, session_id=None) -> None:
+def lock_usage_identity(usuario: Usuario | None = None, session_id: str | None = None) -> None:
     identity_type, identity_value = get_usage_identity(
         usuario=usuario,
         session_id=session_id,
     )
     bind = db.session.get_bind()
+
     if bind is None or bind.dialect.name != "postgresql":
         return
 
@@ -77,21 +82,34 @@ def lock_usage_identity(usuario=None, session_id=None) -> None:
     )
 
 
-def get_usage_record(usuario=None, session_id=None, for_update=False):
+def get_usage_record(
+    usuario: Usuario | None = None,
+    session_id: str | None = None,
+    for_update: bool = False,
+) -> DailyUsage | None:
+
     query = DailyUsage.query
+
     if usuario is not None:
         query = query.filter(DailyUsage.user_id == usuario.id)
     else:
         if session_id is None:
             raise ValueError("session_id is required for anonymous users")
+
         query = query.filter(DailyUsage.session_id == session_id)
 
     if for_update:
         query = query.with_for_update()
+
     return query.order_by(DailyUsage.id.desc()).first()
 
 
-def create_usage_record(usuario=None, session_id=None, now=None):
+def create_usage_record(
+    usuario: Usuario | None = None,
+    session_id: str | None = None,
+    now: datetime | None = None,
+) -> DailyUsage:
+
     now = now or utc_now()
     usage = DailyUsage(
         user_id=usuario.id if usuario is not None else None,
@@ -102,43 +120,51 @@ def create_usage_record(usuario=None, session_id=None, now=None):
     )
     db.session.add(usage)
     db.session.flush()
+
     return usage
 
 
 def get_or_create_usage_record(
-    usuario=None,
-    session_id=None,
-    now=None,
-    for_update=False,
-):
+    usuario: Usuario | None = None,
+    session_id: str | None = None,
+    now: datetime | None = None,
+    for_update: bool = False,
+) -> DailyUsage:
+
     usage = get_usage_record(
         usuario=usuario,
         session_id=session_id,
         for_update=for_update,
     )
+
     if usage is not None:
         return usage
+
     return create_usage_record(usuario=usuario, session_id=session_id, now=now)
 
 
-def reset_usage_window(usage, now: datetime) -> None:
+def reset_usage_window(usage: DailyUsage, now: datetime) -> None:
     usage.window_started_at = now
     usage.usage_date = now.date()
     usage.usage_count = 0
 
 
-def ensure_active_window(usage, now: datetime) -> None:
+def ensure_active_window(usage: DailyUsage, now: datetime) -> None:
     window_started_at = as_utc(usage.window_started_at)
+
     if window_started_at is None or now >= window_started_at + FREE_USAGE_WINDOW:
         reset_usage_window(usage, now)
         return
+
     usage.window_started_at = window_started_at
 
 
-def get_reset_at(usage) -> datetime | None:
+def get_reset_at(usage: DailyUsage) -> datetime | None:
     window_started_at = as_utc(usage.window_started_at)
+
     if window_started_at is None:
         return None
+
     return window_started_at + FREE_USAGE_WINDOW
 
 
@@ -150,18 +176,23 @@ def format_reset_in(reset_at: datetime | None, now: datetime | None = None) -> s
     total_seconds = max(0, int((reset_at - now).total_seconds()))
     hours, remainder = divmod(total_seconds, 3600)
     minutes = (remainder + 59) // 60
+
     if hours <= 0:
         return f"{minutes} min"
+
     if minutes >= 60:
         hours += 1
         minutes = 0
+
     if minutes == 0:
         return f"{hours}h"
+
     return f"{hours}h {minutes}min"
 
 
-def build_usage_status(usage, now: datetime | None = None) -> UsageStatus:
+def build_usage_status(usage: DailyUsage | None, now: datetime | None = None) -> UsageStatus:
     now = now or utc_now()
+
     if usage is None:
         return UsageStatus(
             used=0,
@@ -176,6 +207,7 @@ def build_usage_status(usage, now: datetime | None = None) -> UsageStatus:
     used = usage.usage_count
     remaining = max(FREE_DAILY_LIMIT - used, 0)
     reset_at = get_reset_at(usage) if used else None
+
     return UsageStatus(
         used=used,
         limit=FREE_DAILY_LIMIT,
@@ -186,35 +218,45 @@ def build_usage_status(usage, now: datetime | None = None) -> UsageStatus:
     )
 
 
-def get_usage_status(usuario=None, session_id=None) -> UsageStatus:
+def get_usage_status(usuario: Usuario | None = None, session_id: str | None = None) -> UsageStatus:
     if is_pro_user(usuario):
         return UsageStatus(0, None, "Ilimitado", 100, None, None)
+
     if usuario is None and session_id is None:
         return build_usage_status(None)
+
     return build_usage_status(
         get_usage_record(usuario=usuario, session_id=session_id)
     )
 
 
-def get_limit_message(usage, requested_amount: int, now: datetime | None = None) -> str:
+def get_limit_message(usage: DailyUsage, requested_amount: int, now: datetime | None = None) -> str:
     now = now or utc_now()
     status = build_usage_status(usage, now)
     remaining = status.remaining if isinstance(status.remaining, int) else 0
     reset_text = status.reset_in or "em breve"
+
     if requested_amount == 1:
         return (
-            "Voce atingiu o limite de 10 conversoes nesta janela de 24 horas. "
+            f"Você atingiu o limite de {FREE_DAILY_LIMIT} conversões nesta janela de 24 horas. "
             f"Tente novamente em {reset_text}."
         )
+
     return (
-        f"Voce tem {remaining} conversoes disponiveis nesta janela de 24 horas, "
+        f"Você tem {remaining} conversões disponíveis nesta janela de 24 horas, "
         f"mas este envio precisa de {requested_amount}. Tente novamente em {reset_text}."
     )
 
 
-def reserve_tool_usage(usuario=None, session_id=None, amount: int = 1):
+def reserve_tool_usage(
+    usuario: Usuario | None = None,
+    session_id: str | None = None,
+    amount: int = 1,
+) -> DailyUsage | None:
+
     if amount < 1:
         raise ValueError("amount must be greater than zero")
+
     if is_pro_user(usuario):
         return None
 
@@ -227,9 +269,11 @@ def reserve_tool_usage(usuario=None, session_id=None, amount: int = 1):
         for_update=True,
     )
     ensure_active_window(usage, now)
+
     if usage.usage_count + amount > FREE_DAILY_LIMIT:
         raise UpgradeRequiredError(get_limit_message(usage, amount, now))
 
     usage.usage_count += amount
     db.session.flush()
+
     return usage

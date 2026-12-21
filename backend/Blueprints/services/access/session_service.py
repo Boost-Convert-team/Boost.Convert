@@ -1,6 +1,12 @@
-from flask import session
 import uuid
 
-def get_anonymous_session_id():
-    if "anon_id" not in session: session["anon_id"] = str(uuid.uuid4())
-    return session["anon_id"]
+from flask import session
+
+ANONYMOUS_SESSION_KEY = "anon_id"
+
+
+def get_anonymous_session_id() -> str:
+    if ANONYMOUS_SESSION_KEY not in session:
+        session[ANONYMOUS_SESSION_KEY] = str(uuid.uuid4())
+
+    return session[ANONYMOUS_SESSION_KEY]

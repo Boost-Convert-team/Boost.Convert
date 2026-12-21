@@ -13,29 +13,34 @@ DEFAULT_DATABASE_URI = (
 )
 
 
-def normalize_database_uri(uri):
+def normalize_database_uri(uri: str) -> str:
     uri = uri.strip()
+
     if uri.startswith("postgres://"):
         return f"postgresql+psycopg://{uri.removeprefix('postgres://')}"
+
     if uri.startswith("postgresql://"):
         return f"postgresql+psycopg://{uri.removeprefix('postgresql://')}"
 
     sqlite_prefix = "sqlite:///"
+
     if uri == "sqlite:///:memory:" or not uri.startswith(sqlite_prefix):
         return uri
 
     path_text = uri.removeprefix(sqlite_prefix)
+
     if Path(path_text).is_absolute() or path_text.startswith(("/", "\\")):
         return uri
 
     db_path = Path(path_text)
+
     if len(db_path.parts) == 1:
         db_path = Path("instance") / db_path
 
     return f"sqlite:///{(BASE_DIR / db_path).as_posix()}"
 
 
-def build_postgres_uri_from_env():
+def build_postgres_uri_from_env() -> str | None:
     host = os.getenv("POSTGRES_HOST") or os.getenv("PGHOST")
     database = os.getenv("POSTGRES_DB") or os.getenv("PGDATABASE")
     username = os.getenv("POSTGRES_USER") or os.getenv("PGUSER")
@@ -46,6 +51,7 @@ def build_postgres_uri_from_env():
 
     query = {}
     sslmode = os.getenv("POSTGRES_SSLMODE") or os.getenv("PGSSLMODE")
+
     if sslmode:
         query["sslmode"] = sslmode
 
@@ -58,15 +64,17 @@ def build_postgres_uri_from_env():
         database=database,
         query=query,
     )
+
     return url.render_as_string(hide_password=False)
 
 
-def get_database_uri():
+def get_database_uri() -> str:
     configured_uri = (
         os.getenv("DATABASE_URL")
         or os.getenv("SQLALCHEMY_DATABASE_URI")
         or build_postgres_uri_from_env()
     )
+
     return (
         normalize_database_uri(configured_uri)
         if configured_uri
@@ -74,50 +82,58 @@ def get_database_uri():
     )
 
 
-def get_sqlalchemy_engine_options(database_uri):
+def get_sqlalchemy_engine_options(database_uri: str) -> dict[str, object]:
     if database_uri.startswith("postgresql"):
         return {"pool_pre_ping": True}
+
     return {}
 
 
-def get_bool_env(name, default=False):
+def get_bool_env(name: str, default: bool = False) -> bool:
     value = os.getenv(name)
+
     if value is None:
         return default
+
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
-def get_int_env(name, default):
+def get_int_env(name: str, default: int) -> int:
     try:
         return int(os.getenv(name, str(default)))
     except ValueError:
         return default
 
 
-def get_secret_key():
+def get_secret_key() -> str:
     secret_key = os.getenv("SECRET_KEY")
     environment = get_app_environment()
+
     if secret_key:
         if is_weak_secret_key(secret_key):
             raise RuntimeError(
                 "SECRET_KEY insegura: valor fraco; esperado segredo aleatorio com pelo menos 32 caracteres."
             )
+
         return secret_key
+
     if environment in {"production", "prod"}:
         raise RuntimeError("SECRET_KEY precisa ser configurado em producao.")
+
     return secrets.token_urlsafe(32)
 
 
-def get_app_environment():
+def get_app_environment() -> str:
     return (os.getenv("APP_ENV") or os.getenv("FLASK_ENV") or "development").lower()
 
 
-def is_production_environment():
+def is_production_environment() -> bool:
     return get_app_environment() in {"production", "prod"}
 
 
-def is_weak_secret_key(secret_key):
+def is_weak_secret_key(secret_key: str) -> bool:
     weak_values = {"dev", "development", "secret", "change-me", "changeme", "boost"}
+
     return len(secret_key.strip()) < 32 or secret_key.strip().lower() in weak_values
 
 
@@ -159,5 +175,5 @@ class Config:
     MERCADOPAGO = MercadoPagoSettings.from_env()
 
 
-def should_auto_create_db():
+def should_auto_create_db() -> bool:
     return os.getenv("AUTO_CREATE_DB") == "1"
