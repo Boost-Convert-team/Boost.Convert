@@ -40,7 +40,7 @@ def _handle_http_error(error: HTTPException) -> ResponseReturnValue:
 
 
 def _wants_json_error() -> bool:
-    best_match = request.accept_mimetypes.best_match(["application/json", "text/html"])
+    best_match = request.accept_mimetypes.best_match(["text/html", "application/json"])
     is_api_request = request.path.startswith("/api/")
     accepts_json_first = best_match == "application/json"
 

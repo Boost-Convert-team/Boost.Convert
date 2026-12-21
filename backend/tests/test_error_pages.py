@@ -21,7 +21,7 @@ class ErrorPagesTests(unittest.TestCase):
         html = response.get_data(as_text=True)
 
         self.assertEqual(response.status_code, 404)
-        self.assertIn("Boost.Convert", html)
+        self.assertIn("BoostConvert", html)
         self.assertIn("P\u00e1gina n\u00e3o encontrada", html)
 
     def test_api_missing_route_keeps_json_error(self) -> None:

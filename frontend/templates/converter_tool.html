@@ -2,7 +2,7 @@
 
 {% set seo_data = seo|default({}, true) %}
 
-{% block title %}{{ seo_data.title|default(tool.name|replace(" -> ", " para ") ~ " online - Boost.Convert", true) }}{% endblock %}
+{% block title %}{{ seo_data.title|default(tool.name|replace(" -> ", " para ") ~ " online - BoostConvert", true) }}{% endblock %}
 {% block meta_description %}{{ seo_data.meta_description|default("Converta " ~ (tool.name|replace(" -> ", " para ")) ~ " online pelo navegador, sem instalacao. Envie seu arquivo e baixe o resultado convertido.", true) }}{% endblock %}
 
 {% block content %}

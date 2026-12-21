@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}Entrar no Boost.Convert{% endblock %}
-{% block meta_description %}Entre na sua conta Boost.Convert para acompanhar conversoes, acessar seu historico e continuar convertendo arquivos online com praticidade e seguranca.{% endblock %}
+{% block title %}Entrar no BoostConvert{% endblock %}
+{% block meta_description %}Entre na sua conta BoostConvert para acompanhar conversoes, acessar seu historico e continuar convertendo arquivos online com praticidade e seguranca.{% endblock %}
 
 {% block content %}
 <main class="auth-page">
@@ -19,7 +19,7 @@
         <div class="form-container sign-up">
             <form class="auth-form" action="{{ url_for('auth.registrar') }}" method="post" data-loading-form>
                 {% include "partials/csrf_field.html" %}
-                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.png') }}" alt="Boost.Convert">
+                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.png') }}" alt="BoostConvert">
                 <h2>Criar conta</h2>
                 <a class="google-button" href="{{ url_for('auth.google_login') }}">
                     <img class="google-mark" src="{{ url_for('static', filename='img/google-logo.jpg') }}" alt="" aria-hidden="true">
@@ -35,7 +35,7 @@
         <div class="form-container sign-in">
             <form class="auth-form" action="{{ url_for('auth.login') }}" method="post" data-loading-form>
                 {% include "partials/csrf_field.html" %}
-                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.png') }}" alt="Boost.Convert">
+                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.png') }}" alt="BoostConvert">
                 <h1>Entrar</h1>
                 <a class="google-button" href="{{ url_for('auth.google_login') }}">
                     <img class="google-mark" src="{{ url_for('static', filename='img/google-logo.jpg') }}" alt="" aria-hidden="true">
