@@ -230,11 +230,12 @@ def should_noindex_response(response: Response) -> bool:
 def build_content_security_policy() -> str:
     directives = [
         "default-src 'self'",
-        "script-src 'self' 'unsafe-inline' https://unpkg.com",
+        "script-src 'self' 'unsafe-inline'",
         "style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com",
         "img-src 'self' data: https://lh3.googleusercontent.com",
         "font-src 'self' data: https://api.fontshare.com https://cdn.fontshare.com https://fonts.gstatic.com",
         "connect-src 'self'",
+        "object-src 'none'",
         "frame-src 'none'",
         "frame-ancestors 'none'",
         "base-uri 'self'",

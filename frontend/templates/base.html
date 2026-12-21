@@ -19,6 +19,9 @@
     <meta name="twitter:title" content="{% block twitter_title %}{{ self.title()|striptags|trim }}{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}{{ self.meta_description()|striptags|trim }}{% endblock %}">
     <meta name="twitter:image" content="{% block twitter_image %}{{ default_og_image }}{% endblock %}">
+    {% for schema in site_schemas|default([]) %}
+        <script type="application/ld+json">{{ schema|tojson }}</script>
+    {% endfor %}
     {% if seo is defined and seo.schemas %}
         {% for schema in seo.schemas %}
             <script type="application/ld+json">{{ schema|tojson }}</script>
@@ -50,7 +53,7 @@
         {% include "partials/footer.html" %}
     </div>
 
-    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="{{ url_for('static', filename='js/vendor/lucide-1.94.0.min.js') }}"></script>
     <script id="tool-search-data" type="application/json">{{ tool_search_index|default([], true)|tojson }}</script>
     <script src="{{ url_for('static', filename='js/utils.js') }}?v={{ js_version }}"></script>
     <script src="{{ url_for('static', filename='js/navigation.js') }}?v={{ js_version }}"></script>
