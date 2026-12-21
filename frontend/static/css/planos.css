@@ -420,3 +420,44 @@
     border-color: #f2b8a8;
     background: #fff1ec;
 }
+
+.plan-trust {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    color: #5f676d;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.plan-trust li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+}
+
+.plan-trust svg {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    color: var(--orange-deep);
+}
+
+.plan-trust a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+    .plan-trust {
+        grid-template-columns: 1fr;
+    }
+}
+

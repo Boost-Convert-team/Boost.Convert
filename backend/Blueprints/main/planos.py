@@ -8,6 +8,9 @@ from Blueprints.services.convertions_services.conversion_rules.conversion_limits
 planos_bp = Blueprint("main", __name__)
 
 
+CDC_WITHDRAWAL_DAYS = 7
+
+
 def build_pricing_context() -> dict[str, object]:
     limits = get_plan_limits()
     settings = current_app.config["MERCADOPAGO"]
@@ -21,6 +24,7 @@ def build_pricing_context() -> dict[str, object]:
         "checkout_enabled": settings.enabled,
         "is_pro": is_pro_user(current_user),
         "has_unlimited_pro": has_unlimited_pro(current_user),
+        "refund_days": CDC_WITHDRAWAL_DAYS,
     }
 
 
