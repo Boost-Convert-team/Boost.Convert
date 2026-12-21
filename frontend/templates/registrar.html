@@ -22,7 +22,7 @@
                 {% include "partials/csrf_field.html" %}
                 <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.png') }}" alt="BoostConvert">
                 <h1>Criar conta</h1>
-                <a class="google-button" href="{{ url_for('auth.google_login') }}">
+                <a class="google-button" href="{{ url_for('auth.google_login') }}" rel="nofollow">
                     <span class="google-mark" aria-hidden="true">G</span>
                     Continuar com Google
                 </a>
@@ -38,7 +38,7 @@
                 {% include "partials/csrf_field.html" %}
                 <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.png') }}" alt="BoostConvert">
                 <h2>Entrar</h2>
-                <a class="google-button" href="{{ url_for('auth.google_login') }}">
+                <a class="google-button" href="{{ url_for('auth.google_login') }}" rel="nofollow">
                     <span class="google-mark" aria-hidden="true">G</span>
                     Entrar com Google
                 </a>

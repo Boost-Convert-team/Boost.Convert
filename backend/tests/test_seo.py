@@ -398,6 +398,24 @@ class SeoContractTests(unittest.TestCase):
         self.assertFalse(application["isAccessibleForFree"])
         self.assertNotIn("0", {offer["price"] for offer in application["offers"]})
 
+    def test_llms_txt_lists_guides_and_current_prices(self) -> None:
+        response = self.client.get("/llms.txt")
+        body = response.get_data(as_text=True)
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual("text/plain", response.mimetype)
+        self.assertTrue(body.startswith("# BoostConvert"))
+        self.assertIn(f"{PUBLIC_ORIGIN}/guides/como-juntar-pdf", body)
+        self.assertIn(f"{PUBLIC_ORIGIN}/tools/pdf-to-docx", body)
+        self.assertIn("R$", body)
+
+    def test_trailing_slash_redirects_to_canonical_path(self) -> None:
+        response = self.client.get("/tools/?q=pdf")
+
+        self.assertEqual(301, response.status_code)
+        self.assertTrue(response.headers["Location"].endswith("/tools?q=pdf"))
+        self.assertEqual(404, self.client.get("/rota-inexistente/").status_code)
+
     def test_missing_page_answers_html_to_generic_clients(self) -> None:
         response = self.client.get("/rota-inexistente", headers={"Accept": "*/*"})
 

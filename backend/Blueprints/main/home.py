@@ -15,6 +15,7 @@ from Blueprints.main.job_access import (
     is_job_downloadable,
     parse_batch_job_ids,
 )
+from Blueprints.main.llms_txt import build_llms_txt
 from Blueprints.main.planos import build_plan_offer_schemas, build_pricing_context
 from Blueprints.main.seo_catalog import (
     CATEGORIES,
@@ -346,6 +347,18 @@ def robots_txt():
             f"Sitemap: {public_url('/sitemap.xml')}",
             "",
         ]
+    )
+    response = Response(content, mimetype="text/plain")
+    response.headers["Cache-Control"] = "public, max-age=3600"
+
+    return response
+
+
+@home_bp.route("/llms.txt")
+def llms_txt():
+    content = build_llms_txt(
+        offers=current_app.config["MERCADOPAGO"].offers().values(),
+        retention_minutes=current_app.config.get("CONVERSION_FILE_RETENTION_MINUTES", 15),
     )
     response = Response(content, mimetype="text/plain")
     response.headers["Cache-Control"] = "public, max-age=3600"

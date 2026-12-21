@@ -28,6 +28,7 @@ from flask_migrate import Migrate
 from models import Usuario, utc_now
 from register_blueprints import register_blueprints
 from security import init_security
+from trailing_slash import init_trailing_slash_redirect
 
 migrate = Migrate()
 
@@ -49,6 +50,7 @@ def create_app() -> Flask:
     lm.init_app(app)
     init_security(app)
     init_assets(app)
+    init_trailing_slash_redirect(app)
 
     oauth.init_app(app)
     oauth.register(
