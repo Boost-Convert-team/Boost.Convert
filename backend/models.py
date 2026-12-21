@@ -17,6 +17,7 @@ class Usuario(UserMixin, db.Model):
     senha = db.Column(db.String(255), nullable=True)
     nome = db.Column(db.String(200), nullable=True)
     google_id = db.Column(db.String(255), unique=True, nullable=True)
+    picture_url = db.Column(db.String(500), nullable=True)
     plano = db.Column(db.String(20), nullable=False, default="free")
     pro_until = db.Column(db.DateTime(timezone=True), nullable=True)
 

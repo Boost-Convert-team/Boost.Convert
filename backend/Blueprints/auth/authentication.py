@@ -17,6 +17,8 @@ INVALID_LOGIN_MESSAGE = "Usuario ou senha invalidos."
 MAX_EMAIL_LENGTH = 200
 MIN_PASSWORD_LENGTH = 6
 EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+GOOGLE_PICTURE_PREFIX = "https://lh3.googleusercontent.com/"
+PICTURE_URL_MAX_LENGTH = 500
 
 
 def normalize_email(email: str | None) -> str:
@@ -86,27 +88,30 @@ def get_or_create_google_user(user_info: dict) -> Usuario | None:
     if not google_id or not email or user_info.get("email_verified") is not True:
         return None
 
-    user = Usuario.query.filter_by(google_id=google_id).first()
+    user = (
+        Usuario.query.filter_by(google_id=google_id).first()
+        or Usuario.query.filter_by(email=email).first()
+    )
 
-    if user:
-        return user
-
-    user = Usuario.query.filter_by(email=email).first()
-
-    if user:
-        user.google_id = google_id
-        user.nome = user.nome or user_info.get("name")
-    else:
-        user = Usuario(
-            email=email,
-            nome=user_info.get("name"),
-            google_id=google_id,
-        )
+    if user is None:
+        user = Usuario(email=email, google_id=google_id)
         db.session.add(user)
 
+    user.google_id = google_id
+    user.nome = user.nome or user_info.get("name")
+    user.picture_url = google_picture_url(user_info) or user.picture_url
     db.session.commit()
 
     return user
+
+
+def google_picture_url(user_info: dict) -> str | None:
+    picture = user_info.get("picture")
+
+    if not isinstance(picture, str) or len(picture) > PICTURE_URL_MAX_LENGTH:
+        return None
+
+    return picture if picture.startswith(GOOGLE_PICTURE_PREFIX) else None
 
 
 def get_google_user_info(token: dict) -> dict:

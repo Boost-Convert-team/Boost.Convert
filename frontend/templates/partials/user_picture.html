@@ -1,0 +1,5 @@
+{% macro user_picture(user) -%}
+{%- if user.is_authenticated and user.picture_url -%}
+<img class="user-picture" src="{{ user.picture_url }}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">
+{%- endif -%}
+{%- endmacro %}

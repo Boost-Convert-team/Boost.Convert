@@ -1,3 +1,4 @@
+{% from "partials/user_picture.html" import user_picture %}
 <header class="topbar">
     <a class="brand" href="{{ url_for('home.home') }}" aria-label="Boost.Convert">
         <img class="brand-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.webp') }}" width="1280" height="256" alt="BoostConvert" decoding="async">
@@ -143,6 +144,7 @@
                     <summary class="profile-trigger" aria-label="Abrir menu da conta">
                         <span class="profile-avatar" aria-hidden="true">
                             <i data-lucide="user-round"></i>
+                            {{ user_picture(current_user) }}
                         </span>
                         <i class="profile-caret" data-lucide="chevron-down" aria-hidden="true"></i>
                     </summary>
@@ -150,6 +152,7 @@
                         <div class="profile-summary">
                             <span class="profile-summary-avatar" aria-hidden="true">
                                 <i data-lucide="user-round"></i>
+                                {{ user_picture(current_user) }}
                             </span>
                             <span>
                                 <strong>{{ current_user.nome or current_user.email.split("@")[0] }}</strong>

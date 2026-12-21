@@ -908,3 +908,27 @@
     white-space: nowrap;
     border: 0;
 }
+
+
+.profile-avatar,
+.profile-summary-avatar,
+.account-avatar {
+    position: relative;
+    overflow: hidden;
+}
+
+.user-picture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.account-google-note {
+    display: block;
+    margin-top: 4px;
+    color: #747474;
+    font-size: 13px;
+    font-weight: 600;
+}

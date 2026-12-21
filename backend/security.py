@@ -232,7 +232,7 @@ def build_content_security_policy() -> str:
         "default-src 'self'",
         "script-src 'self' 'unsafe-inline' https://unpkg.com",
         "style-src 'self' 'unsafe-inline' https://api.fontshare.com https://fonts.googleapis.com",
-        "img-src 'self' data:",
+        "img-src 'self' data: https://lh3.googleusercontent.com",
         "font-src 'self' data: https://api.fontshare.com https://cdn.fontshare.com https://fonts.gstatic.com",
         "connect-src 'self'",
         "frame-src 'none'",
