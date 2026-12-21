@@ -378,35 +378,68 @@
             optionsList.innerHTML = "";
         };
 
-        const renderOptions = (tools) => {
+        const setUnknownFormatMessage = (extension, toolsUrl) => {
+            if (!message) return;
+            const link = document.createElement("a");
+            link.href = toolsUrl || "/tools";
+            link.textContent = "Ver todas as ferramentas";
+            message.replaceChildren(`Ainda não convertemos .${extension}. `, link);
+        };
+
+        const createSubmitOption = (tool) => {
+            const button = document.createElement("button");
+            button.type = "submit";
+            button.addEventListener("click", () => {
+                selectedRoute = tool.route;
+                form.action = tool.route;
+            });
+            return button;
+        };
+
+        const createPageOption = (tool) => {
+            const link = document.createElement("a");
+            link.href = tool.page_url;
+            link.classList.add("is-page-link");
+            return link;
+        };
+
+        const getOptionHint = (tool) => {
+            if (tool.submit_directly) return tool.output === tool.name ? "Converter agora" : tool.name;
+            if (tool.pro_only && !tool.needs_options) return "Exclusivo PRO: ver na página";
+            return "Ajustar opções na página";
+        };
+
+        const createOption = (tool) => {
+            const option = tool.submit_directly ? createSubmitOption(tool) : createPageOption(tool);
+            option.classList.add("hero-upload-output-option");
+            option.dataset.route = tool.route;
+
+            const output = document.createElement("span");
+            output.textContent = tool.output || tool.name;
+            if (tool.pro_only) {
+                const badge = document.createElement("em");
+                badge.className = "hero-upload-pro-badge";
+                badge.textContent = "PRO";
+                output.append(" ", badge);
+            }
+
+            const hint = document.createElement("small");
+            hint.textContent = getOptionHint(tool);
+            option.append(output, hint);
+            return option;
+        };
+
+        const renderOptions = (tools, extension, toolsUrl) => {
             resetOptions();
 
             if (!tools.length) {
-                setMessage("Nenhuma conversao disponivel para este formato.");
+                setUnknownFormatMessage(extension, toolsUrl);
                 return;
             }
 
             form.classList.add("has-conversions");
             panel.hidden = false;
-            optionsList.innerHTML = "";
-
-            tools.forEach((tool) => {
-                const button = document.createElement("button");
-                button.className = "hero-upload-output-option";
-                button.type = "submit";
-                button.dataset.route = tool.route;
-                const output = document.createElement("span");
-                output.textContent = tool.output || tool.name;
-                const name = document.createElement("small");
-                name.textContent = tool.name;
-                button.append(output, name);
-                button.addEventListener("click", () => {
-                    selectedRoute = tool.route;
-                    form.action = tool.route;
-                });
-                optionsList.appendChild(button);
-            });
-
+            optionsList.replaceChildren(...tools.map(createOption));
             setMessage("Escolha uma saida para converter agora.");
         };
 
@@ -432,7 +465,7 @@
                 const response = await fetch(`/api/conversion-options?extension=${encodeURIComponent(extension)}`);
                 if (!response.ok) throw new Error("Erro ao buscar conversoes.");
                 const data = await response.json();
-                renderOptions(data.tools || []);
+                renderOptions(data.tools || [], extension, data.tools_url);
                 if (validationMessage) setMessage(validationMessage);
             } catch {
                 resetOptions();

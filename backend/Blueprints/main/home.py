@@ -3,6 +3,7 @@ from datetime import date
 from xml.sax.saxutils import escape
 
 from flask import Blueprint, Response, abort, current_app, jsonify, redirect, render_template, request, url_for
+from flask_login import current_user
 
 from Blueprints.handlers.conversion_error_pages import render_conversion_error_response
 from Blueprints.main.account_workspace import get_account_workspace
@@ -34,7 +35,9 @@ from Blueprints.main.seo_helpers import (
     software_application_schema,
     website_schema,
 )
+from Blueprints.main.smart_drop import format_conversion_label, get_tools_for_extension
 from Blueprints.main.tools_registry import TOOLS
+from Blueprints.services.access.access_service import is_pro_user
 from Blueprints.services.convertions_services.conversion_rules.conversion_options import (
     get_conversion_options,
 )
@@ -42,7 +45,6 @@ from Blueprints.services.convertions_services.conversion_rules.conversion_limits
 
 home_bp = Blueprint("home", __name__)
 
-SINGLE_FILE_UNSUPPORTED_ROUTES = {"/convert/pdf-merge"}
 HUB_ICONS = {
     "pdf": "file-text",
     "documents": "files",
@@ -61,11 +63,14 @@ HUB_CARD_CLASSES = {
 
 def iter_functional_tools():
     """Yield the existing converter registry without changing its records."""
+
     for source_category, category_tools in TOOLS.items():
         for tool in category_tools:
             route = str(tool.get("route", ""))
+
             if not route.startswith("/convert/"):
                 continue
+
             yield source_category, route.removeprefix("/convert/"), tool
 
 
@@ -75,10 +80,12 @@ def get_functional_tool_index():
 
 def find_tool_by_slug(slug):
     tool_route = f"/convert/{slug}"
+
     for category_tools in TOOLS.values():
         for tool in category_tools:
             if tool["route"] == tool_route:
                 return tool
+
     return None
 
 
@@ -93,13 +100,18 @@ def related_tools_for_job(job):
         ),
         None,
     )
+
     if not slug:
         return []
+
     tool = find_tool_by_slug(slug)
+
     if tool is None:
         return []
+
     record = get_tool_seo(slug, name=str(tool.get("name", "")), accept=str(tool.get("accept", "")))
     functional_index = get_functional_tool_index()
+
     return [
         card
         for related_slug in record.related_tools
@@ -108,54 +120,11 @@ def related_tools_for_job(job):
     ]
 
 
-def get_tools_for_extension(extension):
-    tools = []
-    seen_routes = set()
+def get_logged_user():
+    if current_user.is_authenticated:
+        return current_user
 
-    for category, category_tools in TOOLS.items():
-        for tool in category_tools:
-            route = tool.get("route", "")
-            if route in seen_routes or not route.startswith("/convert/"):
-                continue
-            if route in SINGLE_FILE_UNSUPPORTED_ROUTES:
-                continue
-            if extension not in parse_accept_extensions(tool.get("accept", "")):
-                continue
-
-            slug = route.removeprefix("/convert/")
-            seen_routes.add(route)
-            tools.append(
-                {
-                    "name": format_conversion_label(tool["name"]),
-                    "output": get_conversion_output_label(tool["name"], slug),
-                    "category": category,
-                    "route": route,
-                    "page_url": url_for("home.converter_tool", slug=slug),
-                }
-            )
-
-    return tools
-
-
-def parse_accept_extensions(accept):
-    extensions = set()
-    for value in str(accept).split(","):
-        value = value.strip().lower()
-        if value.startswith("."):
-            extensions.add(value.lstrip("."))
-    return extensions
-
-
-def format_conversion_label(name):
-    return name.replace(" -> ", " para ")
-
-
-def get_conversion_output_label(name, slug):
-    if " -> " in name:
-        return name.split(" -> ", 1)[1].strip().upper()
-    if "-to-" in slug:
-        return slug.split("-to-", 1)[1].replace("-", " ").upper()
-    return format_conversion_label(name)
+    return None
 
 
 def breadcrumb_items(*items):
@@ -172,9 +141,12 @@ def breadcrumb_items(*items):
 def resolve_tool_card(slug, functional_index=None):
     functional_index = functional_index or get_functional_tool_index()
     tool = functional_index.get(slug)
+
     if tool is None:
         return None
+
     record = get_tool_seo(slug, name=str(tool.get("name", "")), accept=str(tool.get("accept", "")))
+
     return {
         "slug": slug,
         "name": format_conversion_label(str(tool.get("name") or record.h1)),
@@ -189,8 +161,10 @@ def resolve_tool_card(slug, functional_index=None):
 
 def resolve_guide_card(slug):
     guide = GUIDES.get(slug)
+
     if guide is None or guide.status != "indexable":
         return None
+
     data = as_serializable_dict(guide)
     data.update(
         {
@@ -199,6 +173,7 @@ def resolve_guide_card(slug):
             "read_time": "6 min de leitura",
         }
     )
+
     return data
 
 
@@ -247,6 +222,7 @@ def build_tool_page_seo(tool, slug):
         breadcrumb_schema(breadcrumbs),
         faq_schema(seo["faqs"]),
     ]
+
     return seo
 
 
@@ -274,8 +250,10 @@ def build_page_seo(page_key, *, robots=None, schemas=()):
         updated_at=page.updated_at.isoformat(),
         status=page.status,
     )
+
     if not schemas and page.path != "/":
         seo["schemas"] = [breadcrumb_schema(breadcrumbs)]
+
     return page_data, seo
 
 
@@ -283,10 +261,13 @@ def build_hub_page(hub_key):
     hub = get_hub_seo(hub_key)
     functional_index = get_functional_tool_index()
     cards = []
+
     for _, slug, tool in iter_functional_tools():
         record = get_tool_seo(slug, name=str(tool.get("name", "")), accept=str(tool.get("accept", "")))
+
         if record.category == hub_key:
             card = resolve_tool_card(slug, functional_index)
+
             if card:
                 cards.append(card)
 
@@ -325,6 +306,7 @@ def build_hub_page(hub_key):
         breadcrumbs=breadcrumbs,
         schemas=[breadcrumb_schema(breadcrumbs)],
     )
+
     return hub_data, seo
 
 
@@ -334,6 +316,7 @@ def home():
         "home",
         schemas=(organization_schema(), website_schema()),
     )
+
     return render_template("home.html", page=page, seo=seo, **build_pricing_context())
 
 
@@ -349,6 +332,7 @@ def robots_txt():
     )
     response = Response(content, mimetype="text/plain")
     response.headers["Cache-Control"] = "public, max-age=3600"
+
     return response
 
 
@@ -365,18 +349,23 @@ def sitemap_xml():
         get_page_seo("terms").path: get_page_seo("terms").updated_at,
         get_page_seo("guides").path: get_page_seo("guides").updated_at,
     }
+
     for hub in CATEGORIES.values():
         if hub.status == "indexable":
             entries[hub.path] = hub.updated_at
+
     for _, slug, tool in iter_functional_tools():
         record = get_tool_seo(slug, name=str(tool.get("name", "")), accept=str(tool.get("accept", "")))
+
         if record.status == "indexable":
             entries[record.path] = record.updated_at
+
     for guide in GUIDES.values():
         if guide.status == "indexable":
             entries[guide.path] = guide.updated_at
 
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+
     for path, updated_at in entries.items():
         lastmod = updated_at.isoformat() if isinstance(updated_at, date) else str(updated_at)
         sitemap.append(
@@ -385,24 +374,30 @@ def sitemap_xml():
             f"<lastmod>{escape(lastmod)}</lastmod>"
             "</url>"
         )
+
     sitemap.append("</urlset>")
     response = Response("\n".join(sitemap), mimetype="application/xml")
     response.headers["Cache-Control"] = "public, max-age=3600"
+
     return response
 
 
 @home_bp.route("/api/conversion-options")
 def conversion_options_for_extension():
     extension = (request.args.get("extension") or "").lower().lstrip(".").strip()
+
     if not extension:
         return jsonify({"extension": "", "tools": []})
 
-    return jsonify({"extension": extension, "tools": get_tools_for_extension(extension)})
+    tools = get_tools_for_extension(extension, is_pro_user(get_logged_user()))
+
+    return jsonify({"extension": extension, "tools": tools, "tools_url": url_for("home.tools")})
 
 
 @home_bp.route("/sobre-nos")
 def sobre():
     _, seo = build_page_seo("about")
+
     return render_template("sobre.html", seo=seo)
 
 
@@ -416,12 +411,14 @@ def sobre_legacy():
 def security_page():
     page, seo = build_page_seo("security")
     page["retention_minutes"] = current_app.config.get("CONVERSION_FILE_RETENTION_MINUTES", 15)
+
     return render_template("security.html", page=page, seo=seo)
 
 
 @home_bp.route("/privacy")
 def privacy_page():
     page, seo = build_page_seo("privacy")
+
     return render_template("privacy.html", page=page, seo=seo)
 
 
@@ -438,12 +435,14 @@ def contact_page():
             "external": True,
         }
     ]
+
     return render_template("contact.html", page=page, seo=seo)
 
 
 @home_bp.route("/terms")
 def terms_page():
     page, seo = build_page_seo("terms")
+
     return render_template("terms.html", page=page, seo=seo)
 
 
@@ -456,11 +455,13 @@ def conta():
 @home_bp.route("/tools")
 def tools():
     _, seo = build_page_seo("tools")
+
     return render_template("tools.html", tools=TOOLS, seo=seo)
 
 
 def render_category_hub(hub_key):
     hub, seo = build_hub_page(hub_key)
+
     return render_template("category_hub.html", hub=hub, seo=seo)
 
 
@@ -495,6 +496,7 @@ def guides_index():
     guides = [card for slug in GUIDES for card in [resolve_guide_card(slug)] if card]
     page["guides"] = guides
     page["featured_guide"] = guides[0] if guides else None
+
     return render_template(
         "guides_index.html",
         page=page,
@@ -508,6 +510,7 @@ def guides_index():
 def guide_detail(slug):
     guide = GUIDES.get(slug)
     sections = GUIDE_CONTENT.get(slug)
+
     if guide is None or sections is None or guide.status != "indexable":
         abort(404)
 
@@ -550,6 +553,7 @@ def guide_detail(slug):
         article_schema(guide_data, seo["canonical_url"]),
         breadcrumb_schema(breadcrumbs),
     ]
+
     return render_template(
         "guide.html",
         guide=guide_data,
@@ -565,14 +569,17 @@ def guide_detail(slug):
 def blog_index():
     page, seo = build_page_seo("blog", robots="noindex, follow")
     seo["status"] = "noindex"
+
     return render_template("blog_index.html", page=page, posts=[], seo=seo)
 
 
 @home_bp.route("/tools/<slug>")
 def converter_tool(slug):
     tool = find_tool_by_slug(slug)
+
     if tool is None:
         abort(404)
+
     return render_template(
         "converter_tool.html",
         tool=tool,
@@ -584,6 +591,7 @@ def converter_tool(slug):
 @home_bp.route("/conversions/<job_id>")
 def conversion_status(job_id):
     job = get_accessible_job_or_404(job_id)
+
     return render_template(
         "conversion_status.html",
         job=job,
@@ -597,6 +605,7 @@ def conversion_batch_status(job_ids):
     requested_ids = parse_batch_job_ids(job_ids)
     jobs = get_accessible_jobs_from_ids(requested_ids)
     downloadable_job_ids = {job.id for job in jobs if is_job_downloadable(job)}
+
     return render_template(
         "conversion_batch_status.html",
         jobs=jobs,
@@ -611,6 +620,7 @@ def conversion_batch_status(job_ids):
 @home_bp.route("/conversions/<job_id>/status")
 def conversion_status_json(job_id):
     job = get_accessible_job_or_404(job_id)
+
     return jsonify(
         {
             "id": job.id,
@@ -628,10 +638,13 @@ def conversion_status_json(job_id):
 @home_bp.route("/conversions/<job_id>/download")
 def conversion_download(job_id):
     job = get_accessible_job_or_404(job_id)
+
     if job.status != "done":
         return render_conversion_error_response(ValueError("Conversao ainda nao finalizada."), 409)
+
     if not os.path.exists(job.output_path):
         return render_conversion_error_response(ValueError("Arquivo final nao encontrado."), 404)
+
     return send_conversion_file(job)
 
 
@@ -639,4 +652,5 @@ def conversion_download(job_id):
 def conversion_batch_download(job_ids):
     requested_ids = parse_batch_job_ids(job_ids)
     jobs = get_accessible_jobs_from_ids(requested_ids)
+
     return send_conversion_batch_zip(jobs)
