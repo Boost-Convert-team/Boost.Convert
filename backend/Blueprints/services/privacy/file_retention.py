@@ -11,7 +11,7 @@ from Blueprints.services.privacy.audit import update_conversion_audit_status
 REMOVED_INPUT_FILENAME = "arquivo_removido"
 REMOVED_OUTPUT_FILENAME = "arquivo_convertido_removido"
 PENDING_JOB_STATUSES = ("queued", "processing")
-STALE_JOB_ERROR_MESSAGE = "O servidor reiniciou durante a conversao. Envie o arquivo novamente."
+STALE_JOB_ERROR_MESSAGE = "O servidor reiniciou durante a conversão. Envie o arquivo novamente."
 
 
 def get_config_int(app, name, default):

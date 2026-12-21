@@ -38,7 +38,7 @@ frontend/
 
 ## Decisões
 
-- **Fila no próprio processo.** As conversões rodam num `ThreadPoolExecutor` dentro do app. Por isso o gunicorn roda com **1 worker e várias threads**: com mais workers, cada um teria a sua fila e o status de um job sumiria no outro.
+- **Fila no próprio processo.** As conversões rodam num `ThreadPoolExecutor` dentro do app. Por isso o gunicorn roda com **1 worker e várias threads**: com mais workers, cada um teria a sua fila e o status de um job sumiria no outro. Um reinício perde a fila; os jobs que estavam nela viram falha com aviso para enviar de novo.
 - **Arquivos apagados sozinhos.** Uploads e resultados saem do servidor depois de `CONVERSION_FILE_RETENTION_MINUTES`; só fica o registro de auditoria (LGPD).
 - **Pagamento avulso, sem renovação automática.** Cada pagamento aprovado soma 1 mês ou 1 ano a `Usuario.pro_until`. O PRO dado à mão (`flask set-plan`) não tem prazo (`pro_until` vazio). O aviso do Mercado Pago (webhook) é só um sinal: o pagamento é lido de novo na API e precisa bater valor, moeda, ambiente e checkout do próprio usuário. Estorno retira só o período daquele pagamento. Pagamento repetido conta uma vez (`provider_payment_id` único + lock na linha do usuário).
 - **Limite Free contado com lock.** A janela de 24 horas usa `pg_advisory_xact_lock` por usuário/sessão, para dois envios ao mesmo tempo não passarem do limite.
@@ -73,6 +73,7 @@ Veja `.env.production.example`. As principais:
 | `MERCADOPAGO_ENABLED`, `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_SITE_URL`, `MERCADOPAGO_LIVE_MODE` | checkout do PRO |
 | `MERCADOPAGO_MONTHLY_PRICE`, `MERCADOPAGO_ANNUAL_PRICE` | preços (padrão 25.90 e 199.90) |
 | `CONVERSION_WORKERS` | threads da fila de conversão |
+| `CONVERSION_STALE_JOB_MINUTES` | depois de quanto tempo um job parado vira falha (padrão 60) |
 
 ## Deploy
 
