@@ -9,13 +9,14 @@
 <main class="page-section tool-page">
     {% include "partials/breadcrumbs.html" %}
 
-    <div class="section-heading reveal">
-        <div class="eyebrow"><i data-lucide="file" aria-hidden="true"></i> Conversor</div>
+    {% set intro_lead, intro_rest = split_intro(seo_data.intro|default(tool.description|default("Envie seus arquivos e baixe o resultado convertido.", true), true)) %}
+
+    <div class="section-heading tool-heading">
         <h1 id="converter-title">{{ seo_data.h1|default(tool.name, true) }}</h1>
-        <p>{{ seo_data.intro|default(tool.description|default("Envie seus arquivos e baixe o resultado convertido.", true), true) }}</p>
+        <p>{{ intro_lead }}</p>
     </div>
 
-    <div class="converter-grid reveal">
+    <div class="converter-grid">
         <section class="upload-card" aria-labelledby="converter-title">
             {% if tool.pro_only %}
                 <p class="tool-pro-notice">
@@ -81,6 +82,16 @@
     {% set security_text = seo_data.security_text|default('', true) %}
 
     <div class="tool-seo-content">
+        {% if intro_rest %}
+            <section class="tool-content-section tool-about reveal" aria-labelledby="tool-about-title">
+                <div class="tool-content-heading">
+                    <span class="tool-content-kicker">Sobre</span>
+                    <h2 id="tool-about-title">Como funciona esta conversão</h2>
+                </div>
+                <p>{{ intro_rest }}</p>
+            </section>
+        {% endif %}
+
         <section class="tool-content-section tool-how-to reveal" aria-labelledby="tool-how-to-title">
             <div class="tool-content-heading">
                 <span class="tool-content-kicker">Passo a passo</span>

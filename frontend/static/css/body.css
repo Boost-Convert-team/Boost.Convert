@@ -255,7 +255,7 @@ label,
     animation: spin 1.15s var(--ease-soft) infinite;
 }
 
-.reveal {
+.reveal-ready .reveal {
     opacity: 0;
     filter: blur(3px);
     transform: translateY(18px);
@@ -267,13 +267,13 @@ label,
     will-change: opacity, transform, filter;
 }
 
-.reveal.is-visible {
+.reveal-ready .reveal.is-visible {
     opacity: 1;
     filter: blur(0);
     transform: translateY(0);
 }
 
-.reveal > * {
+.reveal-ready .reveal > * {
     transition:
         opacity 1200ms var(--ease-air),
         transform 1200ms var(--ease-air);
@@ -286,7 +286,7 @@ label,
             transform 360ms ease;
     }
 
-    .reveal {
+    .reveal-ready .reveal {
         filter: none;
         transform: translateY(10px);
         transition:
@@ -295,11 +295,11 @@ label,
         will-change: opacity, transform;
     }
 
-    .reveal.is-visible {
+    .reveal-ready .reveal.is-visible {
         filter: none;
     }
 
-    .reveal > * {
+    .reveal-ready .reveal > * {
         transition:
             opacity 360ms ease,
             transform 360ms ease;

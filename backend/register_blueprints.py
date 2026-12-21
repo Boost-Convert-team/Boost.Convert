@@ -1,5 +1,6 @@
 from Blueprints.auth.authentication import auth_bp
 from Blueprints.billing.routes import init_billing
+from Blueprints.main.tool_intro import register_tool_intro_helpers
 from Blueprints.services.access.upload_limits import register_upload_limit_helpers
 from Blueprints.converter_routes import CONVERTER_BLUEPRINTS
 from Blueprints.main.home import home_bp
@@ -23,3 +24,4 @@ def register_blueprints(app):
 
     init_billing(app)
     register_upload_limit_helpers(app)
+    register_tool_intro_helpers(app)

@@ -2,6 +2,8 @@
     function initRevealAnimations() {
         const revealElements = document.querySelectorAll(".reveal");
         if ("IntersectionObserver" in window) {
+            document.documentElement.classList.add("reveal-ready");
+
             const revealObserver = new IntersectionObserver((entries, observer) => {
                 entries.forEach((entry) => {
                     if (!entry.isIntersecting) return;

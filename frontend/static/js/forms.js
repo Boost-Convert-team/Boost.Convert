@@ -9,6 +9,7 @@
         const note = zone.querySelector(".upload-note");
         const addButton = zone.querySelector("[data-upload-add-button]");
         const upgradeHint = zone.querySelector("[data-upload-upgrade]");
+        const submitButton = zone.closest("form")?.querySelector('button[type="submit"]');
 
         if (!input || !list) return;
 
@@ -28,6 +29,7 @@
             restoreInputAccept(input, defaultAccept);
             renderUploadFiles(zone, list, note, state, actions);
             if (upgradeHint) upgradeHint.hidden = !state.showUpgrade;
+            if (submitButton) submitButton.disabled = state.files.length === 0;
         };
 
         const actions = {
@@ -64,6 +66,7 @@
         });
         input.addEventListener("cancel", () => restoreInputAccept(input, defaultAccept));
         renderUploadFiles(zone, list, note, state, actions);
+        if (submitButton) submitButton.disabled = state.files.length === 0;
     }
 
     function readUploadLimits(zone) {
