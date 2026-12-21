@@ -15,9 +15,17 @@ for _blueprint_name, _blueprint in _SIMPLE_BLUEPRINTS_BY_NAME.items():
 
 del _blueprint_name, _blueprint
 
+CONVERTER_BLUEPRINTS = (
+    *_SIMPLE_BLUEPRINTS_BY_NAME.values(),
+    pdf_merge_bp,
+    files_zip_bp,
+    images_pdf_bp,
+)
+
 __all__ = [
     *(f"{route.blueprint_name}_bp" for route in SIMPLE_CONVERTER_ROUTES),
     "pdf_merge_bp",
     "files_zip_bp",
     "images_pdf_bp",
+    "CONVERTER_BLUEPRINTS",
 ]

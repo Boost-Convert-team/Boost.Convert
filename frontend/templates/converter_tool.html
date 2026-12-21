@@ -17,6 +17,12 @@
 
     <div class="converter-grid reveal">
         <section class="upload-card" aria-labelledby="converter-title">
+            {% if tool.pro_only %}
+                <p class="tool-pro-notice">
+                    <i data-lucide="crown" aria-hidden="true"></i>
+                    <span>Ferramenta exclusiva do plano PRO. <a href="{{ url_for('main.planos') }}">Conhe&ccedil;a o PRO</a></span>
+                </p>
+            {% endif %}
             <form class="converter-form" action="{{ tool.route }}" method="POST" enctype="multipart/form-data" data-loading-form>
                 {% include "partials/csrf_field.html" %}
                 <div class="upload-zone">

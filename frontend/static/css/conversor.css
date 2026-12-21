@@ -759,3 +759,22 @@
         transition: none;
     }
 }
+
+.tool-pro-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border: 1px solid #f3c96b;
+    border-radius: 10px;
+    background: #fff8e6;
+    color: #6b4a00;
+    font-size: 0.95rem;
+}
+
+.tool-pro-notice a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+}
