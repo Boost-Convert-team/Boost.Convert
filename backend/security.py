@@ -7,6 +7,7 @@ from math import ceil
 from time import monotonic
 
 from flask import Flask, Response, abort, current_app, redirect, request, session
+from flask.sessions import SecureCookieSessionInterface, SessionMixin
 from werkzeug.exceptions import TooManyRequests
 from werkzeug.middleware.proxy_fix import ProxyFix
 
@@ -41,10 +42,20 @@ ENDPOINT_RATE_LIMITS = {
     "billing.mercado_pago_webhook": RateLimitRule(120, 60),
 }
 CONVERSION_RATE_LIMIT = RateLimitRule(30, 60)
+SESSIONLESS_ENDPOINTS = frozenset({"static", "stylesheet"})
+
+
+class AssetAwareSessionInterface(SecureCookieSessionInterface):
+    def should_set_cookie(self, app: Flask, session: SessionMixin) -> bool:
+        if request.endpoint in SESSIONLESS_ENDPOINTS:
+            return False
+
+        return super().should_set_cookie(app, session)
 
 
 def init_security(app: Flask) -> None:
     configure_proxy_fix(app)
+    app.session_interface = AssetAwareSessionInterface()
     app.context_processor(inject_csrf_helpers)
     app.before_request(enforce_canonical_origin)
     app.before_request(mark_session_permanent)
@@ -94,7 +105,7 @@ def get_csrf_token() -> str:
 
 
 def mark_session_permanent() -> None:
-    if request.endpoint == "static" or request.path in {"/favicon.ico"}:
+    if request.endpoint in SESSIONLESS_ENDPOINTS or request.path in {"/favicon.ico"}:
         return
 
     if current_app.config.get("SESSION_PERMANENT", True):

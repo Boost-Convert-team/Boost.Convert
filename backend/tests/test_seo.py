@@ -416,6 +416,14 @@ class SeoContractTests(unittest.TestCase):
         self.assertTrue(response.headers["Location"].endswith("/tools?q=pdf"))
         self.assertEqual(404, self.client.get("/rota-inexistente/").status_code)
 
+    def test_static_assets_do_not_set_session_cookie(self) -> None:
+        for path in ("/assets/app.css", "/static/js/app.js"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+
+                self.assertEqual(200, response.status_code)
+                self.assertNotIn("Set-Cookie", response.headers)
+
     def test_missing_page_answers_html_to_generic_clients(self) -> None:
         response = self.client.get("/rota-inexistente", headers={"Accept": "*/*"})
 
