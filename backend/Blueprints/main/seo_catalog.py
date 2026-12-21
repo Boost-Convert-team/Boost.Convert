@@ -19,11 +19,12 @@ import re
 from types import MappingProxyType
 from typing import Any, Literal, Mapping
 
+from Blueprints.main.format_profiles import get_format_profile
 from Blueprints.main.seo_helpers import public_url
 
 
 SeoStatus = Literal["draft", "indexable", "noindex", "retired"]
-UPDATED_AT = date(2026, 7, 11)
+UPDATED_AT = date(2026, 12, 21)
 
 
 @dataclass(frozen=True, slots=True)
@@ -316,7 +317,7 @@ _PAGES = {
         ),
         h1="Sobre o BoostConvert",
         intro="Conheça a história, as pessoas e os princípios que orientam o BoostConvert.",
-        updated_at=UPDATED_AT,
+        updated_at=date(2026, 7, 20),
         status="indexable",
     ),
     "security": PageSeo(
@@ -332,7 +333,7 @@ _PAGES = {
             "Conheça o fluxo de armazenamento temporário, acesso ao download e remoção dos "
             "arquivos usados nas conversões."
         ),
-        updated_at=UPDATED_AT,
+        updated_at=date(2026, 7, 10),
         status="indexable",
     ),
     "privacy": PageSeo(
@@ -345,7 +346,7 @@ _PAGES = {
         ),
         h1="Política de Privacidade",
         intro="Informações sobre tratamento de dados, retenção, finalidades e direitos do usuário.",
-        updated_at=UPDATED_AT,
+        updated_at=date(2026, 12, 20),
         status="indexable",
     ),
     "contact": PageSeo(
@@ -355,7 +356,7 @@ _PAGES = {
         description="Entre em contato com o BoostConvert para suporte, dúvidas ou solicitações.",
         h1="Entre em contato",
         intro="Use os canais oficiais informados nesta página para falar com a equipe.",
-        updated_at=UPDATED_AT,
+        updated_at=date(2026, 10, 9),
         status="indexable",
     ),
     "terms": PageSeo(
@@ -368,7 +369,7 @@ _PAGES = {
         ),
         h1="Termos de Uso",
         intro="Condições para uso responsável das ferramentas e dos serviços do BoostConvert.",
-        updated_at=UPDATED_AT,
+        updated_at=date(2026, 12, 20),
         status="indexable",
     ),
 }
@@ -576,7 +577,7 @@ _TOOL_SEO = {
         accepted_formats=("PDF",),
         output_formats=("DOCX",),
         limitations=(
-            "O processo não é um serviço dedicado de OCR para reconhecer texto em imagens.",
+            "Esta conversão não reconhece texto em imagens; para PDF escaneado, use o OCR de PDF para Word do plano PRO.",
             "Tabelas, colunas, fontes incorporadas e quebras de página podem mudar no DOCX.",
             "PDFs protegidos, corrompidos ou com recursos não suportados podem falhar.",
         ),
@@ -588,14 +589,14 @@ _TOOL_SEO = {
             ),
             (
                 "O conversor reconhece texto de PDF escaneado?",
-                "O fluxo atual não é um OCR dedicado. Em documentos escaneados, a página pode ser preservada visualmente sem transformar todo o texto da imagem em texto editável.",
+                "Esta conversão não faz OCR: em documentos escaneados, a página pode ser preservada como imagem. Para transformar o texto escaneado em texto editável, use a ferramenta OCR de PDF para Word, disponível no plano PRO.",
             ),
             (
                 "A formatação do PDF será idêntica no DOCX?",
                 "Não há garantia de fidelidade total. Fontes, tabelas, colunas e elementos posicionados podem se comportar de forma diferente em um editor Word.",
             ),
         ),
-        related_tools=("docx-to-pdf", "pdf-to-txt", "pdf-to-jpg", "pdf-compress", "pdf-merge"),
+        related_tools=("pdf-ocr-docx", "docx-to-pdf", "pdf-to-txt", "pdf-compress", "pdf-merge"),
         related_guides=("como-converter-pdf-para-word", "como-reduzir-pdf"),
         updated_at=UPDATED_AT,
         status="indexable",
@@ -830,8 +831,8 @@ _TOOL_SEO = {
         category="pdf",
         title="Converter PDF para JPG Online Grátis | BoostConvert",
         description=(
-            "Converta cada página de um PDF em uma imagem JPG online e baixe todas as páginas "
-            "em um arquivo ZIP."
+            "Converta cada página de um PDF em uma imagem JPG online e grátis. Baixe todas as "
+            "páginas juntas em um arquivo ZIP, prontas para enviar ou postar."
         ),
         h1="Converter PDF para JPG Online",
         intro=(
@@ -1346,18 +1347,66 @@ _CATEGORY_GUIDES = MappingProxyType(
 
 _SPECIAL_ACTIONS = MappingProxyType(
     {
-        "pdf-rotate": ("Girar PDF", "Gire as páginas de um arquivo PDF e gere uma nova versão."),
-        "pdf-protect": ("Proteger PDF com Senha", "Adicione uma senha a um PDF que você tem autorização para proteger."),
-        "pdf-unlock": ("Desbloquear PDF", "Remova a senha de um PDF quando você tem autorização e conhece a credencial necessária."),
-        "pdf-extract-images": ("Extrair Imagens do PDF", "Extraia imagens incorporadas em um PDF e baixe os arquivos resultantes."),
-        "pdf-edit": ("Editar PDF", "Faça os ajustes simples oferecidos pela ferramenta e gere uma nova versão do PDF."),
-        "pdf-organize": ("Organizar Páginas do PDF", "Reordene e exclua páginas de um PDF e gere uma nova versão na ordem escolhida."),
-        "pdf-watermark": ("Marca d'Água em PDF", "Adicione um texto como marca d'água em todas as páginas de um PDF."),
-        "pdf-ocr": ("OCR de PDF Escaneado", "Reconheça o texto de um PDF escaneado e gere um PDF pesquisável, exclusivo do plano PRO."),
-        "pdf-ocr-docx": ("OCR de PDF Escaneado para Word", "Reconheça o texto de um PDF escaneado e gere um documento Word, exclusivo do plano PRO."),
-        "pdf-ocr-txt": ("OCR de PDF Escaneado para TXT", "Reconheça o texto de um PDF escaneado e gere um arquivo de texto, exclusivo do plano PRO."),
-        "image-compress": ("Comprimir Imagem", "Reduza o tamanho de imagens JPG, PNG e WEBP mantendo o formato original."),
-        "image-resize": ("Redimensionar Imagem", "Mude a largura e a altura de imagens JPG, PNG e WEBP mantendo a proporção."),
+        "pdf-rotate": (
+            "Girar PDF",
+            "Gire páginas de um PDF que ficaram de lado ou de cabeça para baixo.",
+            "Ideal para documentos escaneados ou fotografados na posição errada.",
+        ),
+        "pdf-protect": (
+            "Proteger PDF com Senha",
+            "Adicione uma senha a um PDF que você tem autorização para proteger.",
+            "Só quem tiver a senha consegue abrir o documento enviado por e-mail.",
+        ),
+        "pdf-unlock": (
+            "Desbloquear PDF e Remover Senha",
+            "Remova a senha de um PDF quando você tem autorização e conhece a senha atual.",
+            "O PDF sem senha abre direto, sem pedir a credencial a cada vez.",
+        ),
+        "pdf-extract-images": (
+            "Extrair Imagens do PDF",
+            "Extraia as imagens incorporadas em um PDF e baixe todas de uma vez.",
+            "As imagens saem no tamanho em que foram guardadas dentro do documento.",
+        ),
+        "pdf-edit": (
+            "Editar PDF",
+            "Faça ajustes simples em um PDF e gere uma nova versão do documento.",
+            "Útil para correções rápidas sem precisar de um editor de PDF instalado.",
+        ),
+        "pdf-organize": (
+            "Organizar Páginas do PDF",
+            "Reordene e exclua páginas de um PDF e gere uma nova versão na ordem escolhida.",
+            "Ajuda a montar o documento certo antes de enviar ou imprimir.",
+        ),
+        "pdf-watermark": (
+            "Marca d'Água em PDF",
+            "Adicione um texto como marca d'água em todas as páginas de um PDF.",
+            "Bom para marcar cópias como rascunho, confidencial ou amostra.",
+        ),
+        "pdf-ocr": (
+            "OCR de PDF Escaneado",
+            "Reconheça o texto de um PDF escaneado e gere um PDF pesquisável, no plano PRO.",
+            "Depois do OCR você pode buscar e copiar o texto do documento.",
+        ),
+        "pdf-ocr-docx": (
+            "OCR de PDF Escaneado para Word",
+            "Reconheça o texto de um PDF escaneado e gere um documento Word, no plano PRO.",
+            "O texto reconhecido fica editável no Word, no Google Docs ou no LibreOffice.",
+        ),
+        "pdf-ocr-txt": (
+            "OCR de PDF Escaneado para TXT",
+            "Reconheça o texto de um PDF escaneado e gere um arquivo de texto, no plano PRO.",
+            "Prático para copiar o conteúdo de páginas digitalizadas sem redigitar.",
+        ),
+        "image-compress": (
+            "Comprimir Imagem",
+            "Reduza o tamanho de imagens JPG, PNG e WEBP mantendo o formato original.",
+            "Imagens menores carregam mais rápido em sites e passam nos limites de upload.",
+        ),
+        "image-resize": (
+            "Redimensionar Imagem",
+            "Mude a largura e a altura de imagens JPG, PNG e WEBP mantendo a proporção.",
+            "Útil para fotos de perfil, anúncios e formulários com tamanho exigido.",
+        ),
     }
 )
 
@@ -1455,45 +1504,58 @@ def build_fallback_tool_seo(
     if source and target:
         source_label = _format_label(source)
         target_label = _format_label(target)
+        source_profile = get_format_profile(source)
+        target_profile = get_format_profile(target)
         h1 = f"Converter {source_label} para {target_label} Online"
         title = f"{h1} | BoostConvert"
         description = (
-            f"Converta arquivos {source_label} para {target_label} online usando a ferramenta "
-            "do BoostConvert. Confira o resultado antes de substituir o arquivo original."
+            f"Converta {source_label} para {target_label} online e grátis, direto no navegador. "
+            f"{target_profile.use}"
         )
         intro = (
-            f"Transforme um arquivo {source_label} em {target_label} diretamente pelo navegador. "
-            "O resultado depende da estrutura, dos recursos e da integridade do arquivo enviado."
+            f"Transforme {source_label} em {target_label} pelo navegador, sem instalar programas. "
+            f"{source_profile.what} {target_profile.what}"
         )
         output_formats = (target_label,)
-        action = f"converter {source_label} para {target_label}"
+        how_to_question = f"Como converter {source_label} para {target_label} online?"
         technical_notes = (
             f"A ferramenta recebe {', '.join(accepted_formats)} e gera uma saída {target_label}.",
+            target_profile.caution,
             "A conversão cria um novo arquivo e não altera a cópia que permanece no dispositivo.",
-            "Compatibilidade, aparência e tamanho final dependem dos dados presentes na origem.",
         )
         limitations = (
+            source_profile.caution,
             "Arquivos protegidos, corrompidos ou com recursos não suportados podem falhar.",
             "A troca de formato não aumenta a qualidade ou a resolução real do conteúdo original.",
-            "Revise o resultado no aplicativo em que ele será usado.",
+        )
+        extra_faq = (
+            (
+                f"Por que converter {source_label} para {target_label}?",
+                f"{target_profile.use} {source_profile.use}",
+            ),
+            (
+                f"A conversão de {source_label} para {target_label} mantém tudo igual?",
+                f"Não há garantia de identidade entre formatos. {target_profile.caution}",
+            ),
         )
     else:
-        action_name, action_description = _SPECIAL_ACTIONS.get(
+        action_name, action_description, action_use = _SPECIAL_ACTIONS.get(
             normalized,
             (
                 str(name or normalized.replace("-", " ")).replace("->", " para ").strip().title(),
                 "Use a ferramenta online e gere um novo arquivo a partir de uma entrada compatível.",
+                "Tudo acontece no navegador, sem instalar programas.",
             ),
         )
         h1 = f"{action_name} Online"
         title = f"{h1} | BoostConvert"
-        description = f"{action_description} Confira o resultado antes de substituir o arquivo original."
+        description = f"{action_description} {action_use}"
         intro = (
             f"{action_description} O processamento cria um novo resultado e mantém separado "
-            "o arquivo que permanece no seu dispositivo."
+            f"o arquivo que permanece no seu dispositivo. {action_use}"
         )
         output_formats = ("Consulte a ferramenta",)
-        action = action_name.lower()
+        how_to_question = f"Como funciona a ferramenta {action_name}?"
         technical_notes = (
             f"Formatos aceitos: {', '.join(accepted_formats)}.",
             "As opções exibidas pela própria ferramenta definem o processamento disponível.",
@@ -1503,6 +1565,12 @@ def build_fallback_tool_seo(
             "Arquivos protegidos, corrompidos ou com recursos não suportados podem falhar.",
             "Os resultados dependem da estrutura e da integridade do arquivo enviado.",
             "A ferramenta não corrige automaticamente problemas existentes no conteúdo original.",
+        )
+        extra_faq = (
+            (
+                "O resultado será idêntico ao original?",
+                "O conteúdo é mantido, mas a ferramenta gera um arquivo novo. Confira o resultado antes de apagar o original.",
+            ),
         )
 
     return ToolSeo(
@@ -1528,16 +1596,13 @@ def build_fallback_tool_seo(
         security=_COMMON_SECURITY,
         faq=_faq(
             (
-                f"Como {action} online?",
+                how_to_question,
                 "Selecione um arquivo aceito, inicie o processamento e baixe o resultado quando a conversão terminar.",
             ),
+            *extra_faq,
             (
                 "O arquivo original é alterado?",
                 "Não. A plataforma cria um novo resultado; a cópia que está no seu dispositivo permanece separada.",
-            ),
-            (
-                "O resultado será idêntico ao original?",
-                "Não há garantia de identidade entre formatos. Estrutura, codecs, fontes, transparência ou outros recursos podem se comportar de forma diferente.",
             ),
         ),
         related_tools=_fallback_related(normalized, category),

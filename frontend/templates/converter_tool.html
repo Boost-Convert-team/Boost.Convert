@@ -32,7 +32,7 @@
                     <span class="upload-content">
                         <span class="mini-icon"><i data-lucide="cloud-upload" aria-hidden="true"></i></span>
                         <strong>Arraste arquivos ou clique para selecionar</strong>
-                        <span class="upload-note">Aceita {{ tool.accept }} &middot; at&eacute; {{ upload_limits.max_files }} arquivo(s) de {{ upload_limits.max_size_label }}</span>
+                        <span class="upload-note">Aceita {{ tool.accept }} &middot; at&eacute; {{ upload_limits.max_files }} {{ "arquivo" if upload_limits.max_files == 1 else "arquivos" }} de {{ upload_limits.max_size_label }}</span>
                     </span>
                     <button class="upload-add-button" type="button" data-upload-add-button>
                         <i data-lucide="plus" aria-hidden="true"></i>
