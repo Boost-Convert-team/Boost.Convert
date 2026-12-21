@@ -5,6 +5,7 @@ from Blueprints.billing.billing_service import BillingService, PaymentOutcome
 from Blueprints.billing.errors import BillingError, PaymentNotFoundError, PaymentUnavailableError
 from Blueprints.billing.mercado_pago_client import WEBHOOK_PATH, MercadoPagoClient
 from Blueprints.billing.plans import BillingCycle
+from Blueprints.billing.renewal_notice import renewal_notice
 from Blueprints.billing.settings import MercadoPagoSettings
 
 BILLING_FLASH = "billing"
@@ -29,6 +30,11 @@ def init_billing(app: Flask) -> None:
 
     app.config.setdefault(CLIENT_KEY, MercadoPagoClient(settings))
     app.register_blueprint(billing_bp)
+    app.context_processor(inject_renewal_notice)
+
+
+def inject_renewal_notice() -> dict[str, object]:
+    return {"renewal_notice": renewal_notice(current_user)}
 
 
 def billing_settings() -> MercadoPagoSettings:

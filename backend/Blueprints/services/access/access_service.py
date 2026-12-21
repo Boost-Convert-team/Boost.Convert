@@ -13,6 +13,7 @@ PLANS = (FREE_PLAN, PRO_PLAN)
 
 FREE_DAILY_LIMIT = 10
 FREE_USAGE_WINDOW = timedelta(hours=24)
+BRAZIL_TIME = timezone(timedelta(hours=-3), "BRT")
 
 
 class UpgradeRequiredError(PermissionError):
@@ -41,6 +42,10 @@ def as_utc(value: datetime | None) -> datetime | None:
         return value.replace(tzinfo=timezone.utc)
 
     return value.astimezone(timezone.utc)
+
+
+def brazil_date_label(moment: datetime, pattern: str = "%d/%m/%Y") -> str:
+    return as_utc(moment).astimezone(BRAZIL_TIME).strftime(pattern)
 
 
 def is_pro_user(usuario: Usuario | None, now: datetime | None = None) -> bool:

@@ -10,6 +10,7 @@ from Blueprints.services.access.access_service import (
     PRO_PLAN,
     UsageStatus,
     as_utc,
+    brazil_date_label,
     get_usage_status,
     is_pro_user,
     utc_now,
@@ -56,7 +57,7 @@ def authenticated_workspace():
         usage_status=get_usage_status(usuario=current_user),
         google_connected=bool(current_user.google_id),
     )
-    profile["pro_until_label"] = pro_until.strftime("%d/%m/%Y") if pro_until else None
+    profile["pro_until_label"] = brazil_date_label(pro_until) if pro_until else None
 
     return ConversionJob.query.filter_by(user_id=current_user.id), profile
 

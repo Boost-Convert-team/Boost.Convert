@@ -18,6 +18,7 @@ from Blueprints.billing.errors import (
 )
 from Blueprints.billing.mercado_pago_client import MercadoPagoClient, MercadoPagoPayment
 from Blueprints.billing.plans import BillingCycle, add_months
+from Blueprints.billing.renewal_notice import renewal_notice
 from Blueprints.billing.settings import MercadoPagoSettings
 from Blueprints.services.access.access_service import has_unlimited_pro, is_pro_user
 from config import Config
@@ -190,6 +191,29 @@ class AccessTests(unittest.TestCase):
         self.assertTrue(is_pro_user(manual, NOW))
         self.assertTrue(has_unlimited_pro(manual))
         self.assertFalse(has_unlimited_pro(paid))
+
+
+class RenewalNoticeTests(unittest.TestCase):
+    def user(self, pro_until):
+        return SimpleNamespace(is_authenticated=True, plano="pro", pro_until=pro_until)
+
+    def test_paid_pro_is_reminded_in_its_last_five_days(self) -> None:
+        notice = renewal_notice(self.user(NOW + timedelta(days=3, hours=2)), NOW)
+
+        self.assertEqual(notice.message, "Seu BoostConvert PRO termina em 4 dias (23/12).")
+        self.assertFalse(notice.expired)
+
+    def test_no_reminder_far_from_the_end_or_for_manual_pro(self) -> None:
+        self.assertIsNone(renewal_notice(self.user(NOW + timedelta(days=6)), NOW))
+        self.assertIsNone(renewal_notice(self.user(None), NOW))
+        self.assertIsNone(renewal_notice(SimpleNamespace(is_authenticated=False), NOW))
+
+    def test_ended_pro_is_told_for_a_week(self) -> None:
+        ended = renewal_notice(self.user(NOW - timedelta(days=2)), NOW)
+
+        self.assertTrue(ended.expired)
+        self.assertEqual(ended.message, "Seu BoostConvert PRO terminou em 18/12.")
+        self.assertIsNone(renewal_notice(self.user(NOW - timedelta(days=8)), NOW))
 
 
 class DatabaseTestCase(unittest.TestCase):
@@ -383,6 +407,17 @@ class BillingRouteTests(DatabaseTestCase):
         self.assertEqual(response.request.path, "/dashboard")
         self.assertIn("Pagamento aprovado!", response.get_data(as_text=True))
         self.assertTrue(is_pro_user(db.session.get(Usuario, self.user.id)))
+
+    def test_pages_show_the_renewal_reminder(self) -> None:
+        self.user.plano = "pro"
+        self.user.pro_until = datetime.now(timezone.utc) + timedelta(days=2)
+        db.session.commit()
+        self.login()
+
+        html = self.http.get("/").get_data(as_text=True)
+
+        self.assertIn("Seu BoostConvert PRO termina em", html)
+        self.assertIn('href="/planos">Renovar</a>', html)
 
     def test_webhook_needs_no_csrf_and_applies_the_payment(self) -> None:
         self.create_checkout(self.user)
