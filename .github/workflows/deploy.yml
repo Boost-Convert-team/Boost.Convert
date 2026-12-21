@@ -27,7 +27,7 @@ jobs:
 
             if [ ! -d "$APP_PATH/.git" ]; then
               echo "Clonando repositório..."
-              git clone --branch clean-main https://github.com/Tutzdev/Boost.Convert.git "$APP_PATH"
+              git clone --branch clean-main https://github.com/Boost-Convert-team/Boost.Convert.git "$APP_PATH"
             else
               echo "Atualizando repositório..."
               cd "$APP_PATH"
@@ -36,6 +36,17 @@ jobs:
             fi
 
             cd "$APP_PATH"
+
+            echo "Instalando dependências..."
+            venv/bin/pip install -q -r backend/requirements.txt gunicorn
+
+            echo "Aplicando migrations..."
+            cd backend
+            set -a
+            . ./.env
+            set +a
+            ../venv/bin/flask --app app:create_app db upgrade
+            cd ..
 
             echo "Reiniciando serviço..."
             if systemctl list-units --type=service --all | grep -q "boostconvert.service"; then
