@@ -41,9 +41,17 @@ def as_utc(value: datetime | None) -> datetime | None:
     return value.astimezone(timezone.utc)
 
 
-def is_pro_user(usuario) -> bool:
-    """PRO is the plan stored on the account; it is granted with `flask set-plan`."""
-    return usuario is not None and getattr(usuario, "plano", None) == PRO_PLAN
+def is_pro_user(usuario, now: datetime | None = None) -> bool:
+    if usuario is None or getattr(usuario, "plano", None) != PRO_PLAN:
+        return False
+
+    pro_until = as_utc(getattr(usuario, "pro_until", None))
+
+    return pro_until is None or pro_until > (now or utc_now())
+
+
+def has_unlimited_pro(usuario) -> bool:
+    return is_pro_user(usuario) and getattr(usuario, "pro_until", None) is None
 
 
 def get_usage_identity(usuario=None, session_id=None):

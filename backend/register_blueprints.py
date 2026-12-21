@@ -1,4 +1,5 @@
 from Blueprints.auth.authentication import auth_bp
+from Blueprints.billing.routes import init_billing
 from Blueprints.converter_routes import (
     aac_mp3_bp,
     avi_mp4_bp,
@@ -194,3 +195,5 @@ ALL_BLUEPRINTS = (
 def register_blueprints(app):
     for blueprint in ALL_BLUEPRINTS:
         app.register_blueprint(blueprint)
+
+    init_billing(app)

@@ -5,6 +5,8 @@ from pathlib import Path
 
 from sqlalchemy.engine import URL
 
+from Blueprints.billing.settings import MercadoPagoSettings
+
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_DATABASE_URI = (
     f"sqlite:///{(BASE_DIR / 'instance' / 'boost_converter_dev.sqlite').as_posix()}"
@@ -154,6 +156,7 @@ class Config:
         "GOOGLE_REDIRECT_URI",
         "http://localhost:5001/login/google/callback",
     )
+    MERCADOPAGO = MercadoPagoSettings.from_env()
 
 
 def should_auto_create_db():

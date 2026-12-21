@@ -34,7 +34,7 @@ class SecurityMiddlewareTests(unittest.TestCase):
         response = self.client.get("/")
 
         content_security_policy = response.headers["Content-Security-Policy"]
-        self.assertNotIn("mercadopago", content_security_policy)
+        self.assertIn("form-action 'self' https://www.mercadopago.com.br", content_security_policy)
         self.assertIn("frame-src 'none'", content_security_policy)
         self.assertEqual(response.headers["X-Frame-Options"], "DENY")
         self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
@@ -59,11 +59,10 @@ class SecurityMiddlewareTests(unittest.TestCase):
         self.assertTrue(is_weak_secret_key("short"))
         self.assertFalse(is_weak_secret_key("a-secure-test-secret-key-with-32-chars"))
 
-    def test_payment_routes_no_longer_exist(self) -> None:
+    def test_legacy_payment_routes_no_longer_exist(self) -> None:
         for method, path in (
             ("get", "/checkout-pro"),
             ("post", "/api/payments/checkout"),
-            ("post", "/webhooks/mercado-pago"),
         ):
             with self.subTest(path=path):
                 response = getattr(self.client, method)(path, data=self.csrf_data())

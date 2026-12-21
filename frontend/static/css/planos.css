@@ -284,6 +284,19 @@
 
 .plan-action {
     display: grid;
+    gap: 10px;
+}
+
+.plan-action form {
+    display: grid;
+}
+
+.plan-annual {
+    margin: 10px 0 0;
+    color: #5f5f5f;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .plan-action .plan-button {

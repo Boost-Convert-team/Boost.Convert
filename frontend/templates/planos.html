@@ -5,7 +5,7 @@
 
 {% block content %}
 <main class="pricing-page">
-    {% with messages = get_flashed_messages(category_filter=["plan_limit"]) %}
+    {% with messages = get_flashed_messages(category_filter=["plan_limit", "billing"]) %}
     {% for message in messages %}
     <p class="pricing-notice" role="status">{{ message }}</p>
     {% endfor %}
@@ -21,7 +21,6 @@
         </div>
 
         <div class="pricing-stage reveal" aria-label="Planos dispon&iacute;veis">
-            {# // TODO: Implementar prioridade por plano, formatos exclusivos, processamento paralelo dedicado e historico completo antes de divulgar esses beneficios nos cards. #}
             <article class="plan-free pricing-card">
                 <span class="plan-icon plan-icon-soft"><i data-lucide="send" aria-hidden="true"></i></span>
 
@@ -67,6 +66,7 @@
                         <small>/ m&ecirc;s</small>
                     </div>
                 </div>
+                <p class="plan-annual">ou R$ {{ offers.anual.price_label }} por ano (R$ {{ offers.anual.monthly_price_label }}/m&ecirc;s)</p>
 
                 <ul class="plan-list" aria-label="Recursos do BoostConvert PRO">
                     <li><i data-lucide="check" aria-hidden="true"></i> Convers&otilde;es ilimitadas</li>
@@ -80,11 +80,24 @@
                 </ul>
 
                 <div class="plan-action">
-                    <button class="button button-primary plan-button" type="button" disabled>
-                        {% if is_pro %}Seu plano atual{% else %}Em breve{% endif %}
-                    </button>
+                    {% if has_unlimited_pro %}
+                    <button class="button button-primary plan-button" type="button" disabled>Seu plano atual</button>
+                    {% elif not checkout_enabled %}
+                    <button class="button button-primary plan-button" type="button" disabled>Em breve</button>
+                    {% elif current_user.is_authenticated %}
+                    {% for offer in offers.values() %}
+                    <form method="post" action="{{ url_for('billing.start_checkout', cycle=offer.cycle.value) }}">
+                        {% include "partials/csrf_field.html" %}
+                        <button class="button {{ 'button-primary' if loop.first else 'button-secondary' }} plan-button" type="submit">
+                            {{ 'Somar' if is_pro else 'Pagar' }} {{ offer.period_label }}: R$ {{ offer.price_label }}
+                        </button>
+                    </form>
+                    {% endfor %}
+                    {% else %}
+                    <a class="button button-primary plan-button" href="{{ url_for('auth.login') }}">Entrar para assinar</a>
+                    {% endif %}
                 </div>
-                <p class="plan-note"><i data-lucide="zap" aria-hidden="true"></i> {% if is_pro %}Voc&ecirc; j&aacute; tem todos os limites do PRO.{% else %}Novas assinaturas abrem em breve.{% endif %}</p>
+                <p class="plan-note"><i data-lucide="zap" aria-hidden="true"></i> {% if has_unlimited_pro %}Voc&ecirc; j&aacute; tem todos os limites do PRO.{% elif checkout_enabled %}Pix ou cart&atilde;o pelo Mercado Pago. Sem renova&ccedil;&atilde;o autom&aacute;tica.{% else %}Novas assinaturas abrem em breve.{% endif %}</p>
             </article>
         </div>
 

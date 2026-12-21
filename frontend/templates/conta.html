@@ -5,6 +5,11 @@
 
 {% block content %}
 <main class="account-page">
+    {% with messages = get_flashed_messages(category_filter=["billing"]) %}
+    {% for message in messages %}
+    <p class="pricing-notice" role="status">{{ message }}</p>
+    {% endfor %}
+    {% endwith %}
     <section class="account-workspace" id="conta">
         <div class="account-shell reveal">
             <header class="account-hero">
@@ -62,7 +67,7 @@
                         <span><i data-lucide="badge-check" aria-hidden="true"></i></span>
                         <div>
                             <h2>Plano atual</h2>
-                            <p>{{ account_workspace.plan }}</p>
+                            <p>{{ account_workspace.plan }}{% if account_workspace.pro_until_label %} at&eacute; {{ account_workspace.pro_until_label }}{% endif %}</p>
                         </div>
                     </div>
                     <dl class="plan-mini-list">

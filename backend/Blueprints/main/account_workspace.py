@@ -1,100 +1,135 @@
+import os
 from collections import Counter
 from datetime import timedelta
-import os
 
 from flask import session
 from flask_login import current_user
 
-from models import ConversionJob
-from Blueprints.services.access.access_service import FREE_PLAN, PRO_PLAN, as_utc, get_usage_status, is_pro_user, utc_now
+from Blueprints.services.access.access_service import (
+    FREE_PLAN,
+    PRO_PLAN,
+    UsageStatus,
+    as_utc,
+    get_usage_status,
+    is_pro_user,
+    utc_now,
+)
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_plan_limits
+from models import ConversionJob
 
+RECENT_JOBS_LIMIT = 60
+RECENT_JOBS_SHOWN = 4
+FAVORITE_FORMATS_SHOWN = 3
+DEFAULT_FAVORITE_FORMATS = ["PDF", "WEBP", "DOCX"]
 
 STATUS_LABELS = {
     "queued": "Na fila",
     "processing": "Processando",
-    "done": "Concluido",
+    "done": "Concluído",
     "failed": "Falhou",
 }
 
-def get_account_workspace():
-    if current_user.is_authenticated:
-        workspace_identity = get_authenticated_workspace_identity()
-    else:
-        workspace_identity = get_anonymous_workspace_identity()
 
-    jobs = workspace_identity["jobs_query"].order_by(ConversionJob.created_at.desc()).limit(60).all()
-    stats = build_workspace_stats(jobs)
+def get_account_workspace() -> dict[str, object]:
+    if current_user.is_authenticated:
+        jobs_query, profile = authenticated_workspace()
+    else:
+        jobs_query, profile = anonymous_workspace()
+
+    jobs = jobs_query.order_by(ConversionJob.created_at.desc()).limit(RECENT_JOBS_LIMIT).all()
+
     return {
-        **workspace_identity["profile"],
-        **stats,
+        **profile,
+        **build_workspace_stats(jobs),
         "status_labels": STATUS_LABELS,
     }
 
-def get_authenticated_workspace_identity():
-    usage_status = get_usage_status(usuario=current_user)
-    is_pro = is_pro_user(current_user)
-    plan = "BoostConvert PRO" if is_pro else "FREE"
-    limits = get_plan_limits()[PRO_PLAN if is_pro else FREE_PLAN]
-    return {
-        "jobs_query": ConversionJob.query.filter_by(user_id=current_user.id),
-        "profile": {
-            "display_name": current_user.nome or current_user.email.split("@")[0],
-            "email": current_user.email,
-            "plan": plan,
-            "is_pro": is_pro,
-            "limits": limits,
-            "daily_used": usage_status.used,
-            "daily_limit": limits["daily_conversions"],
-            "daily_remaining": usage_status.remaining,
-            "daily_percent": usage_status.percent,
-            "daily_reset_in": usage_status.reset_in,
-            "google_connected": bool(current_user.google_id),
-        },
-    }
 
-def get_anonymous_workspace_identity():
+def authenticated_workspace():
+    is_pro = is_pro_user(current_user)
+    pro_until = as_utc(current_user.pro_until) if is_pro else None
+    profile = build_profile(
+        display_name=current_user.nome or current_user.email.split("@")[0],
+        email=current_user.email,
+        is_pro=is_pro,
+        usage_status=get_usage_status(usuario=current_user),
+        google_connected=bool(current_user.google_id),
+    )
+    profile["pro_until_label"] = pro_until.strftime("%d/%m/%Y") if pro_until else None
+
+    return ConversionJob.query.filter_by(user_id=current_user.id), profile
+
+
+def anonymous_workspace():
     session_id = session.get("anon_id")
     usage_status = get_usage_status(session_id=session_id) if session_id else get_usage_status()
-    jobs_query = ConversionJob.query.filter_by(session_id=session_id) if session_id else ConversionJob.query.filter(False)
-    limits = get_plan_limits()[FREE_PLAN]
+    jobs_query = (
+        ConversionJob.query.filter_by(session_id=session_id)
+        if session_id
+        else ConversionJob.query.filter(False)
+    )
+    profile = build_profile(
+        display_name="Visitante",
+        email="Entre para sincronizar seu workspace",
+        is_pro=False,
+        usage_status=usage_status,
+        google_connected=False,
+    )
+    profile["pro_until_label"] = None
+
+    return jobs_query, profile
+
+
+def build_profile(
+    display_name: str,
+    email: str,
+    is_pro: bool,
+    usage_status: UsageStatus,
+    google_connected: bool,
+) -> dict[str, object]:
+
+    limits = get_plan_limits()[PRO_PLAN if is_pro else FREE_PLAN]
+
     return {
-        "jobs_query": jobs_query,
-        "profile": {
-            "display_name": "Visitante",
-            "email": "Entre para sincronizar seu workspace",
-            "plan": "FREE",
-            "is_pro": False,
-            "limits": limits,
-            "daily_used": usage_status.used,
-            "daily_limit": limits["daily_conversions"],
-            "daily_remaining": usage_status.remaining,
-            "daily_percent": usage_status.percent,
-            "daily_reset_in": usage_status.reset_in,
-            "google_connected": False,
-        },
+        "display_name": display_name,
+        "email": email,
+        "plan": "BoostConvert PRO" if is_pro else "FREE",
+        "is_pro": is_pro,
+        "limits": limits,
+        "daily_used": usage_status.used,
+        "daily_limit": limits["daily_conversions"],
+        "daily_remaining": usage_status.remaining,
+        "daily_percent": usage_status.percent,
+        "daily_reset_in": usage_status.reset_in,
+        "google_connected": google_connected,
     }
 
-def build_workspace_stats(jobs):
+
+def build_workspace_stats(jobs: list[ConversionJob]) -> dict[str, object]:
     total_jobs = len(jobs)
-    done_jobs = [job for job in jobs if job.status == "done"]
-    last_week_jobs = get_last_week_jobs(jobs)
+    done_jobs = sum(1 for job in jobs if job.status == "done")
+
     return {
-        "recent_jobs": jobs[:4],
+        "recent_jobs": jobs[:RECENT_JOBS_SHOWN],
         "total_jobs": total_jobs,
-        "favorite_formats": get_favorite_formats(jobs),
-        "last_week_count": len(last_week_jobs),
-        "success_rate": round((len(done_jobs) / total_jobs) * 100) if total_jobs else 100,
+        "favorite_formats": favorite_formats(jobs),
+        "last_week_count": len(last_week_jobs(jobs)),
+        "success_rate": round(done_jobs / total_jobs * 100) if total_jobs else 100,
     }
 
 
-def get_last_week_jobs(jobs):
+def last_week_jobs(jobs: list[ConversionJob]) -> list[ConversionJob]:
     last_week = utc_now() - timedelta(days=7)
+
     return [job for job in jobs if job.created_at and as_utc(job.created_at) >= last_week]
 
-def get_favorite_formats(jobs):
+
+def favorite_formats(jobs: list[ConversionJob]) -> list[str]:
     output_formats = [
-        os.path.splitext(job.output_filename or "")[1].replace(".", "").upper()
+        os.path.splitext(job.output_filename or "")[1].removeprefix(".").upper()
         for job in jobs
     ]
-    return [fmt for fmt, _ in Counter([fmt for fmt in output_formats if fmt]).most_common(3)] or ["PDF", "WEBP", "DOCX"]
+    counted = Counter(output_format for output_format in output_formats if output_format)
+    favorites = [output_format for output_format, _ in counted.most_common(FAVORITE_FORMATS_SHOWN)]
+
+    return favorites or DEFAULT_FAVORITE_FORMATS

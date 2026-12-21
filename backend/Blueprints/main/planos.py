@@ -1,22 +1,26 @@
-from flask import Blueprint, render_template
+from flask import Blueprint, current_app, render_template
 from flask_login import current_user
 
-from Blueprints.services.access.access_service import FREE_PLAN, PRO_PLAN, is_pro_user
+from Blueprints.billing.plans import BillingCycle
+from Blueprints.services.access.access_service import FREE_PLAN, PRO_PLAN, has_unlimited_pro, is_pro_user
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_plan_limits
-
-PRO_MONTHLY_PRICE = "25,90"
 
 planos_bp = Blueprint("main", __name__)
 
 
 def build_pricing_context() -> dict[str, object]:
-    """Plan cards on the home and pricing pages, from the limits the uploads enforce."""
     limits = get_plan_limits()
+    settings = current_app.config["MERCADOPAGO"]
+    offers = settings.offers()
+
     return {
         "free": limits[FREE_PLAN],
         "pro": limits[PRO_PLAN],
-        "pro_price": PRO_MONTHLY_PRICE,
+        "offers": offers,
+        "pro_price": offers[BillingCycle.MONTHLY.value].price_label,
+        "checkout_enabled": settings.enabled,
         "is_pro": is_pro_user(current_user),
+        "has_unlimited_pro": has_unlimited_pro(current_user),
     }
 
 

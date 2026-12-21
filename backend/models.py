@@ -18,6 +18,7 @@ class Usuario(UserMixin, db.Model):
     nome = db.Column(db.String(200), nullable=True)
     google_id = db.Column(db.String(255), unique=True, nullable=True)
     plano = db.Column(db.String(20), nullable=False, default="free")
+    pro_until = db.Column(db.DateTime(timezone=True), nullable=True)
 
 
 class DailyUsage(db.Model):
@@ -84,3 +85,32 @@ class ConversionAuditLog(db.Model):
     user = db.relationship(
         "Usuario", backref=db.backref("conversion_audit_logs", lazy=True)
     )
+
+
+class BillingCheckout(db.Model):
+    __tablename__ = "billing_checkouts"
+
+    id = db.Column(db.String(36), primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=False, index=True)
+    billing_cycle = db.Column(db.String(20), nullable=False)
+    amount = db.Column(db.Numeric(10, 2), nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+
+    user = db.relationship("Usuario", backref=db.backref("billing_checkouts", lazy=True))
+
+
+class BillingPayment(db.Model):
+    __tablename__ = "billing_payments"
+
+    id = db.Column(db.Integer, primary_key=True)
+    provider_payment_id = db.Column(db.String(40), nullable=False, unique=True)
+    checkout_id = db.Column(db.String(36), db.ForeignKey("billing_checkouts.id"), nullable=False, index=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=False, index=True)
+    status = db.Column(db.String(30), nullable=False)
+    amount = db.Column(db.Numeric(10, 2), nullable=False)
+    approved_at = db.Column(db.DateTime(timezone=True), nullable=False)
+    period_start = db.Column(db.DateTime(timezone=True), nullable=False)
+    period_end = db.Column(db.DateTime(timezone=True), nullable=False)
+    updated_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+
+    checkout = db.relationship("BillingCheckout")

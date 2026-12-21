@@ -12,13 +12,14 @@ def register_cli(app: Flask) -> None:
     @click.argument("email")
     @click.argument("plan", type=click.Choice(PLANS))
     def set_plan(email: str, plan: str) -> None:
-        """Move an account to the Free or PRO plan.
-
-        Example: flask --app app:create_app set-plan ana@example.com pro
-        """
+        """Coloca a conta no Free ou no PRO sem prazo: flask --app app:create_app set-plan ana@example.com pro"""
         user = Usuario.query.filter_by(email=normalize_email(email)).first()
+
         if user is None:
             raise click.ClickException(f"Nenhuma conta com o e-mail {email}.")
+
         user.plano = plan
+        user.pro_until = None
         db.session.commit()
-        click.echo(f"{user.email} agora esta no plano {plan}.")
+
+        click.echo(f"{user.email} agora está no plano {plan}.")

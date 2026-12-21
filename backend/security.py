@@ -16,6 +16,8 @@ CSRF_FIELD_NAME = "_csrf_token"
 CSRF_HEADER_NAME = "X-CSRF-Token"
 CSRF_SESSION_KEY = "_boost_csrf_token"
 CSRF_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
+CSRF_EXEMPT_ENDPOINTS = {"billing.mercado_pago_webhook"}
+MERCADO_PAGO_CHECKOUT_ORIGINS = "https://www.mercadopago.com.br https://sandbox.mercadopago.com.br"
 
 
 @dataclass(frozen=True)
@@ -32,6 +34,8 @@ AUTH_RATE_LIMITS = {
 ENDPOINT_RATE_LIMITS = {
     "home.conversion_download": RateLimitRule(120, 60),
     "home.conversion_batch_download": RateLimitRule(60, 60),
+    "billing.start_checkout": RateLimitRule(10, 60),
+    "billing.mercado_pago_webhook": RateLimitRule(120, 60),
 }
 CONVERSION_RATE_LIMIT = RateLimitRule(30, 60)
 
@@ -116,6 +120,8 @@ def enforce_csrf_token() -> None:
 
 def is_csrf_required() -> bool:
     if not current_app.config.get("CSRF_ENABLED", True):
+        return False
+    if request.endpoint in CSRF_EXEMPT_ENDPOINTS:
         return False
     return request.method in CSRF_METHODS
 
@@ -230,7 +236,7 @@ def build_content_security_policy() -> str:
         "frame-src 'none'",
         "frame-ancestors 'none'",
         "base-uri 'self'",
-        "form-action 'self'",
+        f"form-action 'self' {MERCADO_PAGO_CHECKOUT_ORIGINS}",
     ]
     return "; ".join(directives)
 
