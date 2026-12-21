@@ -106,14 +106,12 @@ def create_app() -> Flask:
 
     @app.get("/favicon.ico")
     def favicon():
-        response = send_from_directory(
+        return send_from_directory(
             app.static_folder,
-            "img/favicon-192.png",
-            mimetype="image/png",
+            "img/favicon.ico",
+            mimetype="image/vnd.microsoft.icon",
             max_age=86400,
         )
-
-        return response
 
     @app.get("/health")
     def health():

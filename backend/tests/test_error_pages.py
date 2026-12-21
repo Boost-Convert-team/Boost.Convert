@@ -34,8 +34,8 @@ class ErrorPagesTests(unittest.TestCase):
         response = self.client.get("/favicon.ico", buffered=True)
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.mimetype, "image/png")
-        self.assertIn("favicon-192.png", response.headers["Content-Disposition"])
+        self.assertEqual(response.mimetype, "image/vnd.microsoft.icon")
+        self.assertIn("favicon.ico", response.headers["Content-Disposition"])
 
     def test_upload_without_file_uses_boost_error_page(self) -> None:
         response = self.client.post("/convert/pdf-to-docx", data=self.csrf_data())
