@@ -19,6 +19,7 @@ from Blueprints.services.convertions_services.runtime.file_cleanup import (
 from Blueprints.services.convertions_services.runtime.media_dependencies import (
     configure_media_dependencies,
 )
+from assets import init_assets
 from commands import register_cli
 from config import Config
 from error_pages import register_error_handlers
@@ -47,6 +48,7 @@ def create_app() -> Flask:
     migrate.init_app(app, db)
     lm.init_app(app)
     init_security(app)
+    init_assets(app)
 
     oauth.init_app(app)
     oauth.register(
