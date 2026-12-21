@@ -135,7 +135,7 @@ PDF_PAGE_RANGES_OPTION: Option = {
 PDF_PASSWORD_OPTION: Option = {
     "name": "pdf_password",
     "label": "Senha do PDF",
-    "type": "text",
+    "type": "password",
     "default": "",
     "placeholder": "Senha",
 }
@@ -253,7 +253,7 @@ def sanitize_conversion_options(route: str, form) -> dict[str, object]:
                 value = option["default"]
         elif option["type"] == "number":
             value = sanitize_number_option(value, option)
-        elif option["type"] == "text":
+        elif option["type"] in {"text", "password"}:
             value = str(value).strip()[:500]
 
         sanitized[name] = value

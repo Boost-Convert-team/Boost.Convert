@@ -1,5 +1,4 @@
 import os
-from dataclasses import asdict
 from datetime import date
 from xml.sax.saxutils import escape
 
@@ -9,7 +8,12 @@ from Blueprints.handlers.conversion_error_pages import render_conversion_error_r
 from Blueprints.main.account_workspace import get_account_workspace
 from Blueprints.main.downloads import send_conversion_batch_zip, send_conversion_file
 from Blueprints.main.guide_content import GUIDE_CONTENT
-from Blueprints.main.job_access import get_accessible_job_or_404, get_accessible_jobs_from_ids, is_job_downloadable
+from Blueprints.main.job_access import (
+    get_accessible_job_or_404,
+    get_accessible_jobs_from_ids,
+    is_job_downloadable,
+    parse_batch_job_ids,
+)
 from Blueprints.main.planos import build_pricing_context
 from Blueprints.main.seo_catalog import (
     CATEGORIES,
@@ -590,7 +594,7 @@ def conversion_status(job_id):
 
 @home_bp.route("/conversions/batch/<job_ids>")
 def conversion_batch_status(job_ids):
-    requested_ids = [job_id for job_id in job_ids.split(",") if job_id]
+    requested_ids = parse_batch_job_ids(job_ids)
     jobs = get_accessible_jobs_from_ids(requested_ids)
     downloadable_job_ids = {job.id for job in jobs if is_job_downloadable(job)}
     return render_template(
@@ -633,6 +637,6 @@ def conversion_download(job_id):
 
 @home_bp.route("/conversions/batch/<job_ids>/download")
 def conversion_batch_download(job_ids):
-    requested_ids = [job_id for job_id in job_ids.split(",") if job_id]
+    requested_ids = parse_batch_job_ids(job_ids)
     jobs = get_accessible_jobs_from_ids(requested_ids)
     return send_conversion_batch_zip(jobs)

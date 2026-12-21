@@ -1,20 +1,16 @@
-import html
+import importlib
+import io
 import os
 import re
 import textwrap
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Union
-from urllib.parse import unquote, urlsplit
 
 
 PathLike = Union[str, os.PathLike[str]]
 
 _CHARSET_RE = re.compile(br"<meta[^>]+charset=[\"']?([A-Za-z0-9._-]+)", re.IGNORECASE)
-_IMG_SRC_RE = re.compile(
-    r"(<img\b[^>]*?\bsrc\s*=\s*)([\"'])(.*?)(\2)",
-    re.IGNORECASE | re.DOTALL,
-)
 _BLOCK_TAGS = {
     "address",
     "article",
@@ -64,7 +60,8 @@ def convert_html_to_docx(input_path: PathLike, output_path: PathLike) -> None:
     from docx import Document
     from html2docx import html2docx
 
-    content = prepare_html_for_docx(read_html_document(input_path), input_path)
+    allow_only_inline_docx_images()
+    content = read_html_document(input_path)
     title = Path(input_path).stem or "documento"
 
     try:
@@ -81,66 +78,39 @@ def convert_html_to_pdf(input_path: PathLike, output_path: PathLike) -> None:
     content = read_html_document(input_path)
 
     try:
-        render_html_pdf_with_playwright(content, input_path, output_path)
+        render_html_pdf_with_playwright(content, output_path)
     except Exception:
         try:
-            render_html_pdf_with_pymupdf_story(content, input_path, output_path)
+            render_html_pdf_with_pymupdf_story(content, output_path)
         except Exception:
             render_text_pdf_fallback(content, output_path)
 
 
-def prepare_html_for_docx(content: str, input_path: PathLike) -> str:
-    return resolve_local_image_sources(content, Path(input_path).resolve().parent)
+def allow_only_inline_docx_images() -> None:
+    html2docx_module = importlib.import_module("html2docx.html2docx")
+    html2docx_module.load_image = load_inline_docx_image
 
 
-def resolve_local_image_sources(content: str, base_dir: Path) -> str:
-    def replace_src(match: re.Match[str]) -> str:
-        prefix, quote, src, suffix_quote = match.groups()
-        resolved_src = resolve_local_resource_uri(html.unescape(src), base_dir)
-        return f"{prefix}{quote}{html.escape(resolved_src, quote=True)}{suffix_quote}"
+def load_inline_docx_image(src: str | None) -> io.BytesIO:
+    from html2docx.image import load_inline_image, make_image
 
-    return _IMG_SRC_RE.sub(replace_src, content)
+    source = (src or "").strip()
+    if not source.startswith("data:"):
+        return make_image(None)
 
-
-def resolve_local_resource_uri(src: str, base_dir: Path) -> str:
-    stripped = src.strip()
-    if not stripped or stripped.startswith(("#", "data:")):
-        return src
-
-    parsed = urlsplit(stripped)
-    if parsed.scheme and not _is_windows_drive_scheme(parsed.scheme):
-        return src
-
-    path_part = unquote(parsed.path or stripped)
-    if parsed.scheme and _is_windows_drive_scheme(parsed.scheme):
-        path_part = f"{parsed.scheme}:{path_part}"
-
-    candidate = Path(path_part)
-    if not candidate.is_absolute():
-        candidate = base_dir / candidate
-
-    try:
-        resolved = candidate.resolve(strict=True)
-    except OSError:
-        return src
-
-    if not resolved.is_file():
-        return src
-
-    return resolved.as_uri()
+    return make_image(load_inline_image(source))
 
 
-def render_html_pdf_with_playwright(content: str, input_path: PathLike, output_path: PathLike) -> None:
+def render_html_pdf_with_playwright(content: str, output_path: PathLike) -> None:
     from playwright.sync_api import sync_playwright
 
-    html_content = build_printable_html(content, Path(input_path).resolve().parent)
+    html_content = build_printable_html(content)
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(args=["--no-sandbox"])
         try:
             context = browser.new_context(java_script_enabled=False)
-            context.route("http://*/*", lambda route: route.abort())
-            context.route("https://*/*", lambda route: route.abort())
+            context.route("**/*", lambda route: route.abort())
             page = context.new_page()
             page.set_content(html_content, wait_until="load", timeout=15000)
             page.emulate_media(media="print")
@@ -161,13 +131,8 @@ def render_html_pdf_with_playwright(content: str, input_path: PathLike, output_p
             browser.close()
 
 
-def build_printable_html(content: str, base_dir: Path) -> str:
-    base_uri = base_dir.as_uri()
-    if not base_uri.endswith("/"):
-        base_uri += "/"
-
+def build_printable_html(content: str) -> str:
     head_injection = (
-        f'<base href="{html.escape(base_uri, quote=True)}">'
         "<style>"
         "@page{size:A4;margin:16mm;}"
         "body{font-family:Arial,sans-serif;color:#111;line-height:1.45;}"
@@ -189,19 +154,14 @@ def build_printable_html(content: str, base_dir: Path) -> str:
     return f"<!doctype html><html><head>{head_injection}</head><body>{content}</body></html>"
 
 
-def render_html_pdf_with_pymupdf_story(content: str, input_path: PathLike, output_path: PathLike) -> None:
+def render_html_pdf_with_pymupdf_story(content: str, output_path: PathLike) -> None:
     import pymupdf
 
-    base_dir = Path(input_path).resolve().parent
-    archive = pymupdf.Archive(str(base_dir))
-    story = pymupdf.Story(
-        build_printable_html(content, base_dir),
-        archive=archive,
-    )
+    story = pymupdf.Story(build_printable_html(content))
     mediabox = pymupdf.paper_rect("a4")
     content_box = mediabox + (54, 54, -54, -54)
 
-    def rectfn(rect_num: int, filled: pymupdf.Rect) -> tuple[pymupdf.Rect, pymupdf.Rect, None]:
+    def rectfn(_rect_number: int, _filled: pymupdf.Rect) -> tuple[pymupdf.Rect, pymupdf.Rect, None]:
         return mediabox, content_box, None
 
     document = story.write_with_links(rectfn)
@@ -254,10 +214,6 @@ def _detect_html_charset(data: bytes) -> str | None:
         return match.group(1).decode("ascii", errors="ignore")
     except UnicodeDecodeError:
         return None
-
-
-def _is_windows_drive_scheme(scheme: str) -> bool:
-    return len(scheme) == 1 and scheme.isalpha()
 
 
 class _HTMLTextExtractor(HTMLParser):

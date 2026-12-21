@@ -60,6 +60,45 @@ class HtmlConversionTests(unittest.TestCase):
         self.assertIn("Boost HTML", text)
         self.assertIn("PDF gerado por fallback Python.", text)
 
+    def test_html_to_docx_never_fetches_external_or_local_images(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "pagina.html"
+            output_path = Path(temp_dir) / "pagina.docx"
+            input_path.write_text(
+                "<p>Antes</p>"
+                "<img src=http://127.0.0.1:9/interno.png>"
+                "<img src='file:///etc/passwd'>"
+                '<img src="/etc/hostname">'
+                "<p>Depois</p>",
+                encoding="utf-8",
+            )
+
+            with patch("urllib.request.urlopen") as urlopen:
+                convert_html_docx(input_path, output_path)
+
+            document = Document(output_path)
+            text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+
+        urlopen.assert_not_called()
+        self.assertIn("Antes", text)
+        self.assertIn("Depois", text)
+
+    def test_html_to_docx_keeps_inline_data_images(self) -> None:
+        image_bytes = html_conversion.load_inline_docx_image(
+            "data:image/png;base64,"
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+        ).getvalue()
+        broken_image_bytes = html_conversion.load_inline_docx_image("http://exemplo.com/a.png").getvalue()
+
+        self.assertTrue(image_bytes.startswith(b"\x89PNG"))
+        self.assertNotEqual(image_bytes, broken_image_bytes)
+
+    def test_printable_html_has_no_local_base_url(self) -> None:
+        printable = html_conversion.build_printable_html("<p>Oi</p>")
+
+        self.assertNotIn("<base", printable)
+        self.assertNotIn("file:", printable)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -49,6 +49,8 @@
                                     </select>
                                 {% elif option.type == "text" %}
                                     <input id="{{ option.name }}" type="text" name="{{ option.name }}" value="{{ option.default }}" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}>
+                                {% elif option.type == "password" %}
+                                    <input id="{{ option.name }}" type="password" name="{{ option.name }}" autocomplete="off" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}>
                                 {% elif option.type == "number" %}
                                     <input id="{{ option.name }}" type="number" name="{{ option.name }}" value="{{ option.default }}" {% if option.min %}min="{{ option.min }}"{% endif %} {% if option.max %}max="{{ option.max }}"{% endif %} {% if option.step %}step="{{ option.step }}"{% endif %}>
                                 {% endif %}
