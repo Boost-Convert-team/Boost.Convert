@@ -44,6 +44,7 @@ def process_conversion_job(app, job_id, convert_function, runtime_options=None) 
 
         mark_job_status(job, "processing")
         job.started_at = utc_now()
+        job.attempts = (job.attempts or 0) + 1
         db.session.commit()
 
         try:

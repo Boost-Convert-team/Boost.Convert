@@ -56,6 +56,7 @@ class ConversionJob(db.Model):
     output_path = db.Column(db.String(500), nullable=False)
     options = db.Column(db.JSON, nullable=False, default=dict)
     error_message = db.Column(db.Text, nullable=True)
+    attempts = db.Column(db.Integer, nullable=False, default=0, server_default="0")
 
     created_at = db.Column(db.DateTime(timezone=True), default=utc_now)
     started_at = db.Column(db.DateTime(timezone=True), nullable=True)

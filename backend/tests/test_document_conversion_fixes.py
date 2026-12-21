@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 import openpyxl
 import pymupdf
@@ -23,10 +24,9 @@ from Blueprints.services.convertions_services.documents.xlsx_to_docx_service imp
 from Blueprints.services.convertions_services.errors.conversion_errors import build_friendly_conversion_error
 from Blueprints.services.convertions_services.runtime.ffmpeg_runner import run_ffmpeg
 from Blueprints.services.convertions_services.videos.mp4_to_mp3_service import convert_mp4_mp3
-from Blueprints.services.privacy.file_retention import (
-    STALE_JOB_ERROR_MESSAGE,
-    cleanup_expired_conversion_files,
-)
+from Blueprints.services.convertions_services.runtime.job_recovery import recover_pending_jobs
+from Blueprints.services.privacy.conversion_options import REDACTED_OPTION_VALUE
+from Blueprints.services.privacy.file_retention import STALE_JOB_ERROR_MESSAGE
 from extensions import db
 from models import ConversionAuditLog, ConversionJob, utc_now
 
@@ -132,6 +132,9 @@ class PageRangeTests(unittest.TestCase):
                 self.assertNotIn("invalid literal", friendly_error.message)
 
 
+SUBMIT_JOB = "Blueprints.services.convertions_services.runtime.job_recovery.submit_conversion_job"
+
+
 class StaleJobTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp_dir = tempfile.TemporaryDirectory()
@@ -173,7 +176,7 @@ class StaleJobTests(unittest.TestCase):
             self.add_job("recent-processing", "processing", created_minutes_ago=5)
             db.session.commit()
 
-            cleanup_expired_conversion_files(self.app)
+            recover_pending_jobs(self.app)
 
             statuses = {job.id: job.status for job in ConversionJob.query.all()}
             old_job = db.session.get(ConversionJob, "old-processing")
@@ -194,12 +197,58 @@ class StaleJobTests(unittest.TestCase):
             self.add_job("after-boot", "processing", created_minutes_ago=1)
             db.session.commit()
 
-            cleanup_expired_conversion_files(self.app)
+            recover_pending_jobs(self.app)
 
             statuses = {job.id: job.status for job in ConversionJob.query.all()}
 
         self.assertEqual("failed", statuses["before-boot"])
         self.assertEqual("processing", statuses["after-boot"])
+
+    def add_job_with_input(self, job_id: str, status: str, options=None, attempts: int = 0) -> None:
+        input_path = Path(self.temp_dir.name) / f"{job_id}.docx"
+        input_path.write_bytes(b"docx")
+        self.add_job(job_id, status, created_minutes_ago=5)
+        job = db.session.get(ConversionJob, job_id)
+        job.input_path = str(input_path)
+        job.output_path = str(Path(self.temp_dir.name) / f"{job_id}.pdf")
+        job.options = options or {}
+        job.attempts = attempts
+
+    def test_jobs_interrupted_by_a_restart_go_back_to_the_queue(self) -> None:
+        self.app.config["CONVERSION_PROCESS_STARTED_AT"] = utc_now() - timedelta(minutes=2)
+
+        with self.app.app_context(), patch(SUBMIT_JOB) as submit:
+            self.add_job_with_input("queued-before-boot", "queued", options={"quality": "alta"})
+            self.add_job_with_input("processing-before-boot", "processing", attempts=1)
+            db.session.commit()
+
+            recover_pending_jobs(self.app)
+
+            statuses = {job.id: job.status for job in ConversionJob.query.all()}
+
+        self.assertEqual("queued", statuses["queued-before-boot"])
+        self.assertEqual("queued", statuses["processing-before-boot"])
+        resubmitted = {call.args[1]: call.args[3] for call in submit.call_args_list}
+        self.assertEqual({"quality": "alta"}, resubmitted["queued-before-boot"])
+        self.assertIn("processing-before-boot", resubmitted)
+
+    def test_jobs_that_cannot_be_resumed_fail_with_a_clear_message(self) -> None:
+        self.app.config["CONVERSION_PROCESS_STARTED_AT"] = utc_now() - timedelta(minutes=2)
+
+        with self.app.app_context(), patch(SUBMIT_JOB) as submit:
+            self.add_job_with_input("needs-password", "queued", options={"pdf_password": REDACTED_OPTION_VALUE})
+            self.add_job_with_input("crashed-twice", "processing", attempts=2)
+            db.session.commit()
+
+            recover_pending_jobs(self.app)
+
+            jobs = {job.id: job for job in ConversionJob.query.all()}
+
+            self.assertEqual("failed", jobs["needs-password"].status)
+            self.assertEqual("failed", jobs["crashed-twice"].status)
+            self.assertEqual(STALE_JOB_ERROR_MESSAGE, jobs["crashed-twice"].error_message)
+
+        submit.assert_not_called()
 
 
 class MediaErrorTests(unittest.TestCase):

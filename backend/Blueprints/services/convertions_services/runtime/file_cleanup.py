@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from models import utc_now
+from Blueprints.services.convertions_services.runtime.job_recovery import recover_pending_jobs
 from Blueprints.services.privacy.file_retention import (
     cleanup_expired_conversion_files,
     get_cleanup_interval_minutes,
@@ -25,6 +26,7 @@ def run_conversion_file_cleanup(app):
     _last_cleanup_at = now
 
     try:
+        recover_pending_jobs(app)
         cleanup_expired_conversion_files(app)
     except Exception:
         app.logger.error("Erro ao limpar arquivos temporarios de conversao", exc_info=False)

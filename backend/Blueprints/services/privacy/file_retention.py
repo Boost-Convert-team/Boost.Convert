@@ -43,7 +43,7 @@ def get_conversions_root(app):
 def cleanup_expired_conversion_files(app):
     cutoff = utc_now() - timedelta(minutes=get_conversion_retention_minutes(app))
     conversions_root = get_conversions_root(app)
-    changed = fail_stale_conversion_jobs(app)
+    changed = False
 
     jobs = (
         ConversionJob.query.filter(ConversionJob.status.in_(["done", "failed"]))
@@ -69,20 +69,6 @@ def get_stale_job_cutoff(app):
         return cutoff
 
     return max(cutoff, process_started_at)
-
-
-def fail_stale_conversion_jobs(app):
-    cutoff = get_stale_job_cutoff(app)
-    stale_jobs = (
-        ConversionJob.query.filter(ConversionJob.status.in_(PENDING_JOB_STATUSES))
-        .filter(ConversionJob.created_at < cutoff)
-        .all()
-    )
-
-    for job in stale_jobs:
-        mark_job_as_interrupted(job)
-
-    return bool(stale_jobs)
 
 
 def mark_job_as_interrupted(job):
