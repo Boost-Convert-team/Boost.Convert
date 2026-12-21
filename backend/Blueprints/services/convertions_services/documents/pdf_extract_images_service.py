@@ -17,8 +17,8 @@ def convert_pdf_extract_images(input_path, output_path):
                     seen_images.add(xref)
                     image = document.extract_image(xref)
                     archive.writestr(
-                         f"pagina_{page_index}_imagem_{image_index}.{image.get('ext', 'png')}"
-                        ,image["image"]
+                        f"pagina_{page_index}_imagem_{image_index}.{image.get('ext', 'png')}",
+                        image["image"],
                     )
                     found_images = True
 

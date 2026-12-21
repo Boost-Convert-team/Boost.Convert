@@ -9,8 +9,8 @@ def convert_pdf_unlock(input_path, output_path, options=None):
             if not document.authenticate(password): raise ValueError("Senha do PDF invalida.")
 
         document.save(
-             output_path
-            ,garbage=4
-            ,deflate=True
-            ,encryption=pymupdf.PDF_ENCRYPT_NONE
+            output_path,
+            garbage=4,
+            deflate=True,
+            encryption=pymupdf.PDF_ENCRYPT_NONE,
         )

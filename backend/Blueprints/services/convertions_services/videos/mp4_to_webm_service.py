@@ -11,20 +11,20 @@ VP9_CPU_USED_BY_QUALITY = {"smaller": "5", "balanced": "4", "high": "3"}
 def convert_mp4_webm(input_path, output_path, options=None):
     options = _normalize_webm_options(options or {})
     run_ffmpeg([
-        "-i", input_path
-        ,"-map", "0:v?"
-        ,"-map", "0:a?"
-        ,"-c:v", "libvpx-vp9"
-        ,"-crf", str(get_vp9_crf(options))
-        ,"-b:v", "0"
-        ,"-deadline", "good"
-        ,"-cpu-used", _get_vp9_cpu_used(options)
-        ,"-row-mt", "1"
-        ,"-threads", "0"
-        ,"-c:a", "libopus"
-        ,"-b:a", "128k"
-        ,"-map_metadata", "0"
-        ,output_path
+        "-i", input_path,
+        "-map", "0:v?",
+        "-map", "0:a?",
+        "-c:v", "libvpx-vp9",
+        "-crf", str(get_vp9_crf(options)),
+        "-b:v", "0",
+        "-deadline", "good",
+        "-cpu-used", _get_vp9_cpu_used(options),
+        "-row-mt", "1",
+        "-threads", "0",
+        "-c:a", "libopus",
+        "-b:a", "128k",
+        "-map_metadata", "0",
+        output_path,
     ])
 
 

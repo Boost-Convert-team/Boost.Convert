@@ -14,11 +14,11 @@ def convert_pdf_edit(input_path, output_path, options=None):
 
         document[page_number - 1].insert_text(
             (
-                int(options.get("x_position", "72"))
-                ,int(options.get("y_position", "72"))
-            )
-            ,edit_text
-            ,fontsize=int(options.get("font_size", "14"))
-            ,color=(0, 0, 0)
+                int(options.get("x_position", "72")),
+                int(options.get("y_position", "72")),
+            ),
+            edit_text,
+            fontsize=int(options.get("font_size", "14")),
+            color=(0, 0, 0),
         )
         document.save(output_path, garbage=4, deflate=True)

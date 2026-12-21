@@ -6,8 +6,8 @@ from Blueprints.services.convertions_services.runtime.ffmpeg_runner import run_f
 
 def convert_mp3_wav(input_path, output_path, options=None):
     args = [
-        "-i", input_path
-        ,"-vn"
+        "-i", input_path,
+        "-vn",
     ]
     sample_rate = get_sample_rate(options or {})
 
@@ -15,7 +15,7 @@ def convert_mp3_wav(input_path, output_path, options=None):
         args.extend(["-ar", str(sample_rate)])
 
     args.extend([
-        "-c:a", "pcm_s24le"
-        ,output_path
+        "-c:a", "pcm_s24le",
+        output_path,
     ])
     run_ffmpeg(args)
