@@ -11,7 +11,7 @@ from Blueprints.services.privacy.audit import update_conversion_audit_status
 REMOVED_INPUT_FILENAME = "arquivo_removido"
 REMOVED_OUTPUT_FILENAME = "arquivo_convertido_removido"
 PENDING_JOB_STATUSES = ("queued", "processing")
-STALE_JOB_ERROR_MESSAGE = "A conversao foi interrompida antes de terminar. Envie o arquivo novamente."
+STALE_JOB_ERROR_MESSAGE = "O servidor reiniciou durante a conversao. Envie o arquivo novamente."
 
 
 def get_config_int(app, name, default):
@@ -36,6 +36,7 @@ def get_stale_job_minutes(app):
 def get_conversions_root(app):
     root = os.path.abspath(os.path.join(app.instance_path, "conversions"))
     os.makedirs(root, exist_ok=True)
+
     return root
 
 
@@ -55,12 +56,23 @@ def cleanup_expired_conversion_files(app):
         changed = remove_and_anonymize_job_files(job, conversions_root) or changed
 
     changed = cleanup_orphan_conversion_directories(conversions_root, cutoff) or changed
+
     if changed:
         db.session.commit()
 
 
-def fail_stale_conversion_jobs(app):
+def get_stale_job_cutoff(app):
     cutoff = utc_now() - timedelta(minutes=get_stale_job_minutes(app))
+    process_started_at = app.config.get("CONVERSION_PROCESS_STARTED_AT")
+
+    if process_started_at is None:
+        return cutoff
+
+    return max(cutoff, process_started_at)
+
+
+def fail_stale_conversion_jobs(app):
+    cutoff = get_stale_job_cutoff(app)
     stale_jobs = (
         ConversionJob.query.filter(ConversionJob.status.in_(PENDING_JOB_STATUSES))
         .filter(ConversionJob.created_at < cutoff)
@@ -84,6 +96,7 @@ def mark_job_as_interrupted(job):
 def expire_conversion_job_files(app, job_id):
     with app.app_context():
         job = db.session.get(ConversionJob, job_id)
+
         if job is None:
             return
 
@@ -93,10 +106,12 @@ def expire_conversion_job_files(app, job_id):
 
 def remove_and_anonymize_job_files(job, conversions_root):
     removed = remove_job_files(job, conversions_root)
+
     if not removed and not has_file_metadata(job):
         return False
 
     anonymize_job_file_metadata(job)
+
     return True
 
 
@@ -118,6 +133,7 @@ def remove_job_files(job, conversions_root):
 
     if job.input_path and os.path.isdir(job.input_path):
         job_dirs.append(job.input_path)
+
     if job.output_path:
         job_dirs.append(os.path.dirname(job.output_path))
 
@@ -144,6 +160,7 @@ def anonymize_job_file_metadata(job):
 
 def cleanup_orphan_conversion_directories(conversions_root, cutoff):
     root = Path(conversions_root)
+
     if not root.exists():
         return False
 
@@ -154,9 +171,12 @@ def cleanup_orphan_conversion_directories(conversions_root, cutoff):
     for path in root.iterdir():
         if not path.is_dir():
             continue
+
         directory = os.path.abspath(path)
+
         if directory in referenced_dirs:
             continue
+
         try:
             if path.stat().st_mtime < cutoff_timestamp:
                 shutil.rmtree(path)
@@ -177,8 +197,10 @@ def get_referenced_conversion_dirs(conversions_root):
         for path in (job.input_path, job.output_path):
             if not path:
                 continue
+
             directory = path if os.path.isdir(path) else os.path.dirname(path)
             directory = os.path.abspath(directory)
+
             if is_inside_root(directory, conversions_root):
                 referenced.add(directory)
 
@@ -190,6 +212,7 @@ def remove_directory_inside_root(path, root):
         return False
 
     directory = os.path.abspath(path)
+
     if not is_inside_root(directory, root) or not os.path.isdir(directory):
         return False
 
@@ -205,6 +228,7 @@ def remove_file_inside_root(path, root):
         return False
 
     file_path = os.path.abspath(path)
+
     if not is_inside_root(file_path, root) or not os.path.isfile(file_path):
         return False
 

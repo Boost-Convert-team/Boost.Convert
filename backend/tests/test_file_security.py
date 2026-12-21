@@ -87,7 +87,7 @@ class FileSecurityTests(unittest.TestCase):
             ffmpeg_runner.run_ffmpeg(["-i", "input.mp4", "output.mp3"])
 
         call_kwargs = run.call_args.kwargs
-        self.assertEqual(run.call_args.args[0], ["ffmpeg", "-y", "-i", "input.mp4", "output.mp3"])
+        self.assertEqual(run.call_args.args[0], ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", "input.mp4", "output.mp3"])
         self.assertEqual(call_kwargs["timeout"], 300)
         self.assertNotIn("shell", call_kwargs)
 

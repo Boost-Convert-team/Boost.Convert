@@ -15,7 +15,7 @@ def convert_mp4_webm(input_path, output_path, options=None):
         ,"-map", "0:v?"
         ,"-map", "0:a?"
         ,"-c:v", "libvpx-vp9"
-        ,"-crf", str(get_vp9_crf(options or {}))
+        ,"-crf", str(get_vp9_crf(options))
         ,"-b:v", "0"
         ,"-deadline", "good"
         ,"-cpu-used", _get_vp9_cpu_used(options)
@@ -32,6 +32,7 @@ def _normalize_webm_options(options):
     normalized = dict(options or {})
     normalized.setdefault("video_quality", DEFAULT_WEBM_QUALITY)
     if normalized["video_quality"] not in VP9_CPU_USED_BY_QUALITY: normalized["video_quality"] = DEFAULT_WEBM_QUALITY
+
     return normalized
 
 

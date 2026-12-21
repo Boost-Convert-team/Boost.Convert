@@ -231,7 +231,7 @@ class LibreOfficeServiceTests(unittest.TestCase):
                     extension,
                 )
 
-    def test_converter_modules_keep_existing_helper_names(self) -> None:
+    def test_converter_modules_share_libreoffice_runner(self) -> None:
         module_names = [name for name, _function, _extension in CONVERTERS]
         module_names.append("docx_to_pdf_service")
 
@@ -241,14 +241,6 @@ class LibreOfficeServiceTests(unittest.TestCase):
                 self.assertIs(
                     module.run_libreoffice_conversion,
                     libreoffice_service.run_libreoffice_conversion,
-                )
-                self.assertIs(
-                    module.find_office_converter,
-                    libreoffice_service.find_office_converter,
-                )
-                self.assertIs(
-                    module.find_converted_file,
-                    libreoffice_service.find_converted_file,
                 )
 
     def test_docx_converter_uses_libreoffice_when_word_is_unavailable(self) -> None:

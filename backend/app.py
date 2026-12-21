@@ -24,7 +24,7 @@ from config import Config
 from error_pages import register_error_handlers
 from extensions import db, lm, oauth
 from flask_migrate import Migrate
-from models import Usuario
+from models import Usuario, utc_now
 from register_blueprints import register_blueprints
 from security import init_security
 
@@ -32,8 +32,6 @@ migrate = Migrate()
 
 def create_app() -> Flask:
     configure_media_dependencies()
-    # Python < 3.13 has no built-in .webp type; without it the hero and team
-    # images are served as application/octet-stream next to nosniff.
     mimetypes.add_type("image/webp", ".webp")
 
     app = Flask(
@@ -42,6 +40,7 @@ def create_app() -> Flask:
         static_folder="../frontend/static",
     )
     app.config.from_object(Config)
+    app.config.setdefault("CONVERSION_PROCESS_STARTED_AT", utc_now())
     app.secret_key = app.config["SECRET_KEY"]
 
     db.init_app(app)
@@ -49,15 +48,14 @@ def create_app() -> Flask:
     lm.init_app(app)
     init_security(app)
 
-    if oauth is not None:
-        oauth.init_app(app)
-        oauth.register(
-            name="google",
-            client_id=app.config["GOOGLE_CLIENT_ID"],
-            client_secret=app.config["GOOGLE_CLIENT_SECRET"],
-            server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
-            client_kwargs={"scope": "openid email profile"},
-        )
+    oauth.init_app(app)
+    oauth.register(
+        name="google",
+        client_id=app.config["GOOGLE_CLIENT_ID"],
+        client_secret=app.config["GOOGLE_CLIENT_SECRET"],
+        server_metadata_url="https://accounts.google.com/.well-known/openid-configuration",
+        client_kwargs={"scope": "openid email profile"},
+    )
 
     @lm.user_loader
     def user_loader(user_id: str):
@@ -82,6 +80,7 @@ def create_app() -> Flask:
             if js_path.exists()
             else 0
         )
+
         return {
             "favicon_version": int(favicon_path.stat().st_mtime) if favicon_path.exists() else 0,
             "css_version": css_version,
@@ -91,6 +90,7 @@ def create_app() -> Flask:
     @app.context_processor
     def inject_global_template_data():
         asset_versions = get_asset_versions()
+
         return {
             **asset_versions,
             "tool_search_index": get_cached_tool_search_index(),
@@ -112,6 +112,7 @@ def create_app() -> Flask:
             mimetype="image/png",
             max_age=86400,
         )
+
         return response
 
     @app.get("/health")
@@ -121,14 +122,17 @@ def create_app() -> Flask:
         except SQLAlchemyError:
             db.session.rollback()
             return jsonify({"status": "unavailable"}), 503
+
         return jsonify({"status": "ok"}), 200
 
     @app.get("/google8d88adeac885fa39.html")
     def google_search_console_verification():
         project_root = Path(__file__).resolve().parent.parent
+
         return send_from_directory(project_root, "google8d88adeac885fa39.html")
 
     register_blueprints(app)
     register_error_handlers(app)
     register_cli(app)
+
     return app

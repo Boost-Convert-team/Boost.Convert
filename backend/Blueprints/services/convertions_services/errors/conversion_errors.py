@@ -137,16 +137,25 @@ def build_friendly_conversion_error(error: BaseException) -> FriendlyConversionE
 
     Example: build_friendly_conversion_error(ValueError("Nenhum arquivo enviado"))
     """
+
     if isinstance(error, PermissionError):
         return build_limit_error(str(error))
+
     if isinstance(error, FileNotFoundError):
         return missing_file_error()
+
     if isinstance(error, UnicodeDecodeError):
         return text_decode_error()
+
+    if isinstance(error, subprocess.TimeoutExpired):
+        return conversion_timeout_error()
+
     if isinstance(error, subprocess.CalledProcessError):
-        return media_processing_error()
+        return media_process_error(error)
+
     if is_ffmpeg_error(error):
         return media_processing_error()
+
     return build_friendly_message_from_text(str(error))
 
 
@@ -155,51 +164,69 @@ def get_user_friendly_conversion_error(error: BaseException) -> str:
 
     Example: get_user_friendly_conversion_error(RuntimeError("Arquivo final vazio."))
     """
+
     return build_friendly_conversion_error(error).message
 
 
 def build_friendly_message_from_text(raw_message: str) -> FriendlyConversionError:
     message = (raw_message or "").strip()
+
     if not message:
         return DEFAULT_FRIENDLY_CONVERSION_ERROR
+
     mapped_message = get_mapped_message(message)
+
     if mapped_message is not None:
         return mapped_message
+
     if is_safe_runtime_message(message):
         return FriendlyConversionError("N\u00e3o foi poss\u00edvel concluir", message[:300], DEFAULT_FRIENDLY_CONVERSION_ERROR.recovery)
+
     clean_message = clean_error_message(message)
+
     if clean_message == DEFAULT_CONVERSION_ERROR:
         return DEFAULT_FRIENDLY_CONVERSION_ERROR
+
     return FriendlyConversionError("N\u00e3o foi poss\u00edvel concluir", clean_message, DEFAULT_FRIENDLY_CONVERSION_ERROR.recovery)
 
 
 def get_mapped_message(message: str) -> FriendlyConversionError | None:
     exact_message = EXACT_MESSAGE_ERRORS.get(message) or VALIDATION_MESSAGE_ERRORS.get(message)
+
     if exact_message is not None:
         return exact_message
+
     return get_prefix_message(message)
 
 
 def get_prefix_message(message: str) -> FriendlyConversionError | None:
     if message.startswith("Formato invalido. Permitidos:"):
         return allowed_formats_error(message)
+
     if message.startswith("Arquivo muito grande") or message.startswith("Arquivos muito grandes"):
         return upload_size_error(message)
+
     if message.startswith("Voce atingiu") or message.startswith("Voce tem"):
         return build_limit_error(message)
+
     if message.startswith("Pagina fora do intervalo permitido:") or message.startswith("Intervalo invalido:"):
         return page_range_error(message)
+
     if message.startswith("Imagem invalida:") or message.startswith("Imagem vazia:"):
         return image_content_error()
+
     if message.startswith("Texto invalido:"):
         return text_decode_error()
+
     if message.startswith("Arquivo invalido:"):
         return invalid_file_detail_error()
+
     return dependency_error(message)
 
 
 def allowed_formats_error(message: str) -> FriendlyConversionError:
     formats = message.split(":", 1)[1].strip()
+
     return FriendlyConversionError(
         "Formato n\u00e3o aceito",
         f"Este conversor aceita apenas estes formatos: {formats}.",
@@ -250,8 +277,10 @@ def invalid_file_detail_error() -> FriendlyConversionError:
 def dependency_error(message: str) -> FriendlyConversionError | None:
     if message.startswith("FFmpeg nao encontrado."):
         return FriendlyConversionError("Convers\u00e3o de m\u00eddia indispon\u00edvel", "O Boost n\u00e3o encontrou o processador de \u00e1udio e v\u00eddeo.", "Tente novamente mais tarde ou use outra ferramenta enquanto isso.")
+
     if message.startswith("LibreOffice nao encontrado."):
         return FriendlyConversionError("Convers\u00e3o Office indispon\u00edvel", "O Boost n\u00e3o encontrou o processador de arquivos Office.", "Tente novamente mais tarde ou use outro formato de entrada.")
+
     return None
 
 
@@ -271,6 +300,47 @@ def text_decode_error() -> FriendlyConversionError:
     )
 
 
+MISSING_AUDIO_MARKERS = (
+    "does not contain any stream",
+    "matches no streams",
+    "Output file is empty",
+)
+
+
+def media_process_error(error: subprocess.CalledProcessError) -> FriendlyConversionError:
+    stderr_text = get_process_stderr_text(error)
+
+    if any(marker in stderr_text for marker in MISSING_AUDIO_MARKERS):
+        return missing_audio_error()
+
+    return media_processing_error()
+
+
+def get_process_stderr_text(error: subprocess.CalledProcessError) -> str:
+    stderr = error.stderr or b""
+
+    if isinstance(stderr, bytes):
+        return stderr.decode("utf-8", errors="replace")
+
+    return str(stderr)
+
+
+def missing_audio_error() -> FriendlyConversionError:
+    return FriendlyConversionError(
+        "Arquivo sem \u00e1udio",
+        "O arquivo enviado n\u00e3o tem uma faixa de \u00e1udio para converter.",
+        "Confira se o v\u00eddeo tem som ou escolha uma convers\u00e3o de v\u00eddeo.",
+    )
+
+
+def conversion_timeout_error() -> FriendlyConversionError:
+    return FriendlyConversionError(
+        "Convers\u00e3o demorou demais",
+        "O arquivo levou mais tempo do que o limite para ser convertido.",
+        "Tente um arquivo menor, uma qualidade menor ou divida o envio em partes.",
+    )
+
+
 def media_processing_error() -> FriendlyConversionError:
     return FriendlyConversionError(
         "M\u00eddia n\u00e3o processada",
@@ -282,6 +352,7 @@ def media_processing_error() -> FriendlyConversionError:
 def is_ffmpeg_error(error: BaseException) -> bool:
     error_type = type(error).__name__.lower()
     error_module = type(error).__module__.lower()
+
     return "ffmpeg" in error_type or "ffmpeg" in error_module
 
 
@@ -297,22 +368,28 @@ def is_safe_runtime_message(message: str) -> bool:
         "Nao foi possivel converter este arquivo com LibreOffice. "
         "Verifique se o arquivo abre normalmente e tente novamente.",
     }
+
     return message in safe_messages
 
 
 def clean_error_message(message: str) -> str:
     message = (message or "").strip()
+
     if not message:
         return DEFAULT_CONVERSION_ERROR
+
     if looks_like_technical_message(message):
         return DEFAULT_CONVERSION_ERROR
+
     return message[:300]
 
 
 def looks_like_technical_message(message: str) -> bool:
     technical_parts = ("Traceback", "FileNotFoundError", "CalledProcessError", "ffmpeg error", "WinError", "Errno", "subprocess", "object has no attribute", "No such file or directory")
+
     if any(part.lower() in message.lower() for part in technical_parts):
         return True
+
     return has_path_like_text(message)
 
 
@@ -320,4 +397,5 @@ def has_path_like_text(message: str) -> bool:
     has_system_separator = os.sep in message
     has_url_separator = "/" in message
     has_windows_drive = ":\\" in message
+
     return has_system_separator or has_url_separator or has_windows_drive

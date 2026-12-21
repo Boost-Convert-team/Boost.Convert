@@ -4,6 +4,10 @@ import subprocess
 import tempfile
 from typing import Union
 
+from Blueprints.services.convertions_services.conversion_rules.conversion_option_values import (
+    get_conversion_timeout_seconds,
+)
+
 
 PathLike = Union[str, os.PathLike[str]]
 
@@ -18,6 +22,7 @@ def run_libreoffice_conversion(
     except Exception:
         if run_python_office_pdf_fallback(input_path, output_path, output_extension):
             return
+
         raise
 
     with tempfile.TemporaryDirectory() as temp_dir:
@@ -42,6 +47,7 @@ def run_libreoffice_conversion(
         except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             if run_python_office_pdf_fallback(input_path, output_path, output_extension):
                 return
+
             raise RuntimeError(
                 "Nao foi possivel converter este arquivo com LibreOffice. "
                 "Verifique se o arquivo abre normalmente e tente novamente."
@@ -52,25 +58,32 @@ def run_libreoffice_conversion(
         except Exception:
             if run_python_office_pdf_fallback(input_path, output_path, output_extension):
                 return
+
             raise
+
         shutil.move(converted_path, output_path)
 
 
 def find_office_converter() -> str:
     configured_converter = os.getenv("OFFICE_CONVERTER_PATH", "").strip().strip('"')
+
     if configured_converter:
         configured_converter = os.path.expandvars(os.path.expanduser(configured_converter))
         converter = shutil.which(configured_converter)
+
         if converter:
             return converter
+
         if os.path.isfile(configured_converter):
             return configured_converter
+
         raise RuntimeError(
             "LibreOffice nao encontrado. OFFICE_CONVERTER_PATH aponta para um executavel inexistente."
         )
 
     for command in ("soffice", "libreoffice"):
         converter = shutil.which(command)
+
         if converter:
             return converter
 
@@ -113,6 +126,7 @@ def run_python_office_pdf_fallback(
         return False
 
     input_extension = os.path.splitext(os.fspath(input_path))[1].lower()
+
     if input_extension == ".docx":
         from .office_pdf_fallback import convert_docx_to_pdf_fallback
 
@@ -126,14 +140,3 @@ def run_python_office_pdf_fallback(
         return True
 
     return False
-
-
-def get_conversion_timeout_seconds() -> int:
-    """Return the subprocess timeout used by LibreOffice conversions.
-
-    Example: timeout = get_conversion_timeout_seconds()
-    """
-    try:
-        return max(1, int(os.getenv("CONVERSION_TIMEOUT_SECONDS", "300")))
-    except ValueError:
-        return 300

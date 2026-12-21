@@ -16,7 +16,6 @@ from app import create_app
 from config import Config
 from extensions import db
 from models import ConversionJob, Usuario
-import Blueprints.handlers.conversion_handlers as conversion_handler
 import Blueprints.services.convertions_services.upload_flow.job_submission as job_submission
 from Blueprints.services.convertions_services.errors.conversion_errors import (
     get_user_friendly_conversion_error,
@@ -33,8 +32,6 @@ def main():
         Config.SQLALCHEMY_DATABASE_URI = f"sqlite:///{test_dir / 'qa.sqlite'}"
         Config.SQLALCHEMY_ENGINE_OPTIONS = {}
         app = create_app()
-        # The app has its own CSRF check and a per-minute rate limit; this script posts
-        # dozens of uploads in a row, so both are turned off here.
         app.config.update(
             TESTING=True
             ,CSRF_ENABLED=False
@@ -77,10 +74,9 @@ def main():
         shutil.rmtree(test_dir, ignore_errors=True)
 
 def patch_job_queue(app):
-    def submit_sync(flask_app, job_id, convert_function, runtime_options=None):
+    def submit_sync(_flask_app, job_id, convert_function, runtime_options=None):
         process_conversion_job(app, job_id, convert_function, runtime_options)
 
-    conversion_handler.submit_conversion_job = submit_sync
     job_submission.submit_conversion_job = submit_sync
 
 def login_as(client, user_id):
@@ -497,16 +493,20 @@ def validate_output(output_path, output_filename):
     """Checks that the file really is the promised format, not just that it is not empty."""
     extension = output_filename.rsplit(".", 1)[-1].lower()
     data = Path(output_path).read_bytes()
+
     if extension in BINARY_SIGNATURES:
         ok = all(data[offset:offset + len(signature)] == signature for offset, signature in BINARY_SIGNATURES[extension])
         return ok, f"{extension} signature={'ok' if ok else data[:12]!r}"
+
     if extension == "mp3":
         ok = data[:3] == b"ID3" or (data[0] == 0xFF and data[1] & 0xE0 == 0xE0)
         return ok, f"mp3 header={data[:4]!r}"
+
     try:
         text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
         return False, f"{extension} is not UTF-8 text"
+
     if extension == "json":
         import json
 
@@ -514,11 +514,15 @@ def validate_output(output_path, output_filename):
             json.loads(text)
         except ValueError as error:
             return False, f"invalid json: {error}"
+
         return True, "json parses"
+
     if extension == "svg":
         return "<svg" in text, "svg root element"
+
     if extension in {"html", "htm"}:
         return "<html" in text.lower() or "<body" in text.lower(), "html document"
+
     return bool(text.strip()), f"{extension} has text"
 
 def post_files(client, route, paths, form=None):

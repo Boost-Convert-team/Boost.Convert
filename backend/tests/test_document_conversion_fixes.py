@@ -1,3 +1,4 @@
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -20,6 +21,8 @@ from Blueprints.services.convertions_services.documents.txt_to_docx_service impo
 from Blueprints.services.convertions_services.documents.txt_to_pdf_service import convert_txt_pdf
 from Blueprints.services.convertions_services.documents.xlsx_to_docx_service import convert_excel_docx
 from Blueprints.services.convertions_services.errors.conversion_errors import build_friendly_conversion_error
+from Blueprints.services.convertions_services.runtime.ffmpeg_runner import run_ffmpeg
+from Blueprints.services.convertions_services.videos.mp4_to_mp3_service import convert_mp4_mp3
 from Blueprints.services.privacy.file_retention import (
     STALE_JOB_ERROR_MESSAGE,
     cleanup_expired_conversion_files,
@@ -182,6 +185,40 @@ class StaleJobTests(unittest.TestCase):
         self.assertEqual(STALE_JOB_ERROR_MESSAGE, old_job.error_message)
         self.assertIsNotNone(old_job.finished_at)
         self.assertEqual("failed", audit.status)
+
+    def test_jobs_created_before_process_boot_are_marked_as_failed(self) -> None:
+        self.app.config["CONVERSION_PROCESS_STARTED_AT"] = utc_now() - timedelta(minutes=2)
+
+        with self.app.app_context():
+            self.add_job("before-boot", "queued", created_minutes_ago=5)
+            self.add_job("after-boot", "processing", created_minutes_ago=1)
+            db.session.commit()
+
+            cleanup_expired_conversion_files(self.app)
+
+            statuses = {job.id: job.status for job in ConversionJob.query.all()}
+
+        self.assertEqual("failed", statuses["before-boot"])
+        self.assertEqual("processing", statuses["after-boot"])
+
+
+class MediaErrorTests(unittest.TestCase):
+    def test_video_without_audio_gets_specific_message(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            video_path = Path(temp_dir) / "mudo.mp4"
+            audio_path = Path(temp_dir) / "mudo.mp3"
+            run_ffmpeg(["-f", "lavfi", "-i", "color=c=black:s=64x64:d=1", "-c:v", "mpeg4", video_path])
+
+            with self.assertRaises(subprocess.CalledProcessError) as context:
+                convert_mp4_mp3(video_path, audio_path)
+
+        friendly_error = build_friendly_conversion_error(context.exception)
+        self.assertEqual("Arquivo sem \u00e1udio", friendly_error.title)
+
+    def test_timeout_gets_specific_message(self) -> None:
+        friendly_error = build_friendly_conversion_error(subprocess.TimeoutExpired(["ffmpeg"], 300))
+
+        self.assertEqual("Convers\u00e3o demorou demais", friendly_error.title)
 
 
 if __name__ == "__main__":

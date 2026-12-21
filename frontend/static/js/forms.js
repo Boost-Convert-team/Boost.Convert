@@ -221,24 +221,11 @@
             if (uploadButtonLabel) uploadButtonLabel.textContent = "Trocar arquivo";
         };
 
-        const syncHeroInput = (files) => {
-            if (typeof DataTransfer === "undefined") return false;
-
-            try {
-                const transfer = new DataTransfer();
-                files.forEach((file) => transfer.items.add(file));
-                input.files = transfer.files;
-                return true;
-            } catch {
-                return false;
-            }
-        };
-
         const setHeroFiles = (files, shouldAppend = false) => {
             const baseFiles = shouldAppend ? heroFiles : [];
             const result = getSameExtensionFiles(baseFiles, files, true);
             heroFiles = result.files;
-            if (!syncHeroInput(heroFiles)) heroFiles = Array.from(input.files || []);
+            if (!syncUploadInput(input, heroFiles)) heroFiles = Array.from(input.files || []);
             restoreInputAccept(input, defaultHeroAccept);
             return result.message;
         };

@@ -26,11 +26,13 @@ def normalize_email(email: str | None) -> str:
 def get_auth_form_data() -> tuple[str, str]:
     email = normalize_email(request.form.get(EMAIL_FIELD))
     password = request.form.get(PASSWORD_FIELD, "")
+
     return email, password
 
 
 def flash_and_redirect(message: str, endpoint: str) -> ResponseReturnValue:
     flash(message)
+
     return redirect(url_for(endpoint))
 
 
@@ -60,11 +62,13 @@ def create_local_user(email: str, password: str) -> Usuario:
     )
     db.session.add(user)
     db.session.commit()
+
     return user
 
 
 def authenticate_local_user(email: str, password: str) -> Usuario | None:
     user = db.session.query(Usuario).filter_by(email=email).first()
+
     if user is None or not verify_password(user.senha, password):
         return None
 
@@ -78,14 +82,17 @@ def authenticate_local_user(email: str, password: str) -> Usuario | None:
 def get_or_create_google_user(user_info: dict) -> Usuario | None:
     google_id = user_info.get("sub")
     email = normalize_email(user_info.get("email"))
+
     if not google_id or not email or user_info.get("email_verified") is not True:
         return None
 
     user = Usuario.query.filter_by(google_id=google_id).first()
+
     if user:
         return user
 
     user = Usuario.query.filter_by(email=email).first()
+
     if user:
         user.google_id = google_id
         user.nome = user.nome or user_info.get("name")
@@ -98,11 +105,13 @@ def get_or_create_google_user(user_info: dict) -> Usuario | None:
         db.session.add(user)
 
     db.session.commit()
+
     return user
 
 
 def get_google_user_info(token: dict) -> dict:
     user_info = token.get("userinfo")
+
     if user_info:
         return user_info
 
@@ -117,6 +126,7 @@ def registrar() -> ResponseReturnValue:
 
     email, password = get_auth_form_data()
     registration_error = get_registration_error(email, password)
+
     if registration_error:
         return flash_and_redirect(registration_error, "auth.registrar")
 
@@ -125,6 +135,7 @@ def registrar() -> ResponseReturnValue:
 
     user = create_local_user(email, password)
     start_authenticated_session(user)
+
     return redirect(url_for("home.conta"))
 
 
@@ -134,14 +145,17 @@ def login() -> ResponseReturnValue:
         return render_template("login.html")
 
     email, password = get_auth_form_data()
+
     if not email or not password:
         return flash_and_redirect(INVALID_LOGIN_MESSAGE, "auth.login")
 
     user = authenticate_local_user(email, password)
+
     if not user:
         return flash_and_redirect(INVALID_LOGIN_MESSAGE, "auth.login")
 
     start_authenticated_session(user)
+
     return redirect(url_for("home.conta"))
 
 
@@ -149,23 +163,19 @@ def login() -> ResponseReturnValue:
 def logout() -> ResponseReturnValue:
     logout_user()
     session.clear()
+
     return redirect(url_for("home.home"))
 
 
 @auth_bp.route("/login/google")
 def google_login() -> ResponseReturnValue:
-    if oauth is None:
-        return flash_and_redirect("Login Google indisponivel.", "auth.login")
-
     redirect_uri = current_app.config["GOOGLE_REDIRECT_URI"]
+
     return oauth.google.authorize_redirect(redirect_uri)
 
 
 @auth_bp.route("/login/google/callback")
 def google_callback() -> ResponseReturnValue:
-    if oauth is None:
-        return flash_and_redirect("Login Google indisponivel.", "auth.login")
-
     try:
         token = oauth.google.authorize_access_token()
         user = get_or_create_google_user(get_google_user_info(token))
@@ -178,4 +188,5 @@ def google_callback() -> ResponseReturnValue:
         return flash_and_redirect("Nao foi possivel entrar com Google.", "auth.login")
 
     start_authenticated_session(user)
+
     return redirect(url_for("home.conta"))
