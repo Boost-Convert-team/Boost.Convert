@@ -1359,14 +1359,16 @@
     z-index: 1;
     display: grid;
     gap: 10px;
+    max-height: 420px;
     margin: 16px 0 0;
     padding: 0;
+    overflow-y: auto;
     list-style: none;
 }
 
 .file-preview {
     display: grid;
-    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-columns: 32px minmax(0, 1fr) auto repeat(2, 30px);
     gap: 10px;
     align-items: center;
     padding: 10px 12px;
@@ -1375,6 +1377,9 @@
     background: rgba(255, 255, 255, .74);
     color: #314542;
     font-size: 13px;
+}
+
+.file-preview.is-new {
     animation: fileIn 720ms var(--ease-air) both;
 }
 
@@ -1386,6 +1391,64 @@
 
 .file-size {
     color: var(--muted);
+}
+
+.file-preview[draggable="true"] {
+    cursor: grab;
+}
+
+.file-preview.is-moving {
+    opacity: .45;
+}
+
+.file-preview.is-drop-target {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 2px rgba(240, 138, 36, .18);
+}
+
+.file-action {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: #6d6d6d;
+    cursor: pointer;
+}
+
+.file-action:hover,
+.file-action:focus-visible {
+    border-color: rgba(217, 107, 4, .32);
+    color: var(--orange-deep);
+}
+
+.file-action-spacer {
+    width: 30px;
+}
+
+.file-action svg {
+    width: 16px;
+    height: 16px;
+}
+
+.upload-limit-hint {
+    position: relative;
+    z-index: 2;
+    margin: 12px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.upload-limit-hint a {
+    color: var(--orange-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .file-preview.is-new {
+        animation: none;
+    }
 }
 
 @keyframes uploadPulse {

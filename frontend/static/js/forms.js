@@ -8,21 +8,52 @@
         const list = zone.querySelector(".file-preview-list");
         const note = zone.querySelector(".upload-note");
         const addButton = zone.querySelector("[data-upload-add-button]");
+        const upgradeHint = zone.querySelector("[data-upload-upgrade]");
 
         if (!input || !list) return;
 
         if (note) note.dataset.defaultText = note.textContent;
 
         const defaultAccept = input.getAttribute("accept") || "";
-        const state = { files: Array.from(input.files || []), validationMessage: "" };
-        const render = () => renderUploadFiles(zone, list, note, state.files, state.validationMessage);
-        const acceptFiles = (files) => {
-            const result = getSameExtensionFiles(state.files, files, input.multiple);
-            state.files = result.files;
-            state.validationMessage = result.message;
+        const limits = readUploadLimits(zone);
+        const state = {
+            files: Array.from(input.files || []),
+            shownFiles: new WeakSet(),
+            validationMessage: "",
+            showUpgrade: false
+        };
+
+        const commit = () => {
             if (!syncUploadInput(input, state.files)) state.files = Array.from(input.files || []);
             restoreInputAccept(input, defaultAccept);
-            render();
+            renderUploadFiles(zone, list, note, state, actions);
+            if (upgradeHint) upgradeHint.hidden = !state.showUpgrade;
+        };
+
+        const actions = {
+            remove(index) {
+                state.files.splice(index, 1);
+                state.validationMessage = "";
+                state.showUpgrade = false;
+                commit();
+            },
+            move(from, to) {
+                if (to < 0 || to >= state.files.length || from === to) return;
+
+                const [file] = state.files.splice(from, 1);
+                state.files.splice(to, 0, file);
+                commit();
+            }
+        };
+
+        const acceptFiles = (files) => {
+            const sameExtension = getSameExtensionFiles(state.files, files, input.multiple);
+            const withinPlan = applyPlanLimits(sameExtension.files, limits);
+
+            state.files = withinPlan.files;
+            state.validationMessage = [sameExtension.message, withinPlan.message].filter(Boolean).join(" ");
+            state.showUpgrade = withinPlan.blocked && limits?.plan === "free";
+            commit();
         };
 
         addUploadDragEvents(zone, acceptFiles);
@@ -32,14 +63,54 @@
             openUploadPicker(event, input);
         });
         input.addEventListener("cancel", () => restoreInputAccept(input, defaultAccept));
-        render();
+        renderUploadFiles(zone, list, note, state, actions);
     }
 
-    function renderUploadFiles(zone, list, note, files, validationMessage = "") {
+    function readUploadLimits(zone) {
+        const maxFiles = Number(zone.dataset.maxFiles);
+        const maxBytes = Number(zone.dataset.maxBytes);
+
+        if (!maxFiles || !maxBytes) return null;
+
+        return {
+            maxFiles,
+            maxBytes,
+            plan: zone.dataset.plan || "free",
+            planLabel: zone.dataset.plan === "pro" ? "PRO" : "Free",
+            maxSizeLabel: zone.dataset.maxSizeLabel || window.BoostUtils.formatBytes(maxBytes)
+        };
+    }
+
+    function applyPlanLimits(files, limits) {
+        if (!limits) return { files, message: "", blocked: false };
+
+        const fitting = files.filter((file) => file.size <= limits.maxBytes);
+        const kept = fitting.slice(0, limits.maxFiles);
+        const oversized = files.length - fitting.length;
+        const overflow = fitting.length - kept.length;
+        const messages = [];
+
+        if (oversized) {
+            messages.push(`${oversized} arquivo(s) passam de ${limits.maxSizeLabel}, o limite do plano ${limits.planLabel}, e ficaram de fora.`);
+        }
+
+        if (overflow) {
+            messages.push(`O plano ${limits.planLabel} aceita até ${limits.maxFiles} arquivo(s) por envio; ${overflow} ficaram de fora.`);
+        }
+
+        return { files: kept, message: messages.join(" "), blocked: messages.length > 0 };
+    }
+
+    function renderUploadFiles(zone, list, note, state, actions) {
         list.innerHTML = "";
-        zone.classList.toggle("has-files", files.length > 0);
-        files.slice(0, 6).forEach((file, index) => list.appendChild(createFilePreview(file, index)));
-        renderUploadNote(note, files.length, validationMessage);
+        zone.classList.toggle("has-files", state.files.length > 0);
+        state.files.forEach((file, index) => {
+            const preview = createFilePreview(file, index, state.files.length, actions);
+            preview.classList.toggle("is-new", !state.shownFiles.has(file));
+            state.shownFiles.add(file);
+            list.appendChild(preview);
+        });
+        renderUploadNote(note, state.files.length, state.validationMessage);
         if (window.lucide) window.lucide.createIcons();
     }
 
@@ -134,15 +205,14 @@
         input.click();
     }
 
-    function createFilePreview(file, index) {
+    function createFilePreview(file, index, total, actions) {
         const item = document.createElement("li");
         item.className = "file-preview";
-        item.style.animationDelay = `${index * 70}ms`;
+        item.style.animationDelay = `${Math.min(index, 6) * 70}ms`;
+
         const icon = document.createElement("span");
         icon.className = "file-icon";
-        const iconGlyph = document.createElement("i");
-        iconGlyph.setAttribute("data-lucide", "file");
-        icon.appendChild(iconGlyph);
+        icon.appendChild(createIcon(total > 1 ? "grip-vertical" : "file"));
 
         const name = document.createElement("span");
         name.className = "file-name file-name-safe";
@@ -153,7 +223,74 @@
         size.textContent = window.BoostUtils.formatBytes(file.size);
 
         item.append(icon, name, size);
+
+        if (total > 1) {
+            item.draggable = true;
+            addReorderEvents(item, index, actions);
+            item.appendChild(index > 0
+                ? createFileAction("chevron-up", `Subir ${file.name}`, () => actions.move(index, index - 1))
+                : createActionSpacer());
+        }
+
+        item.appendChild(createFileAction("x", `Remover ${file.name}`, () => actions.remove(index)));
         return item;
+    }
+
+    function createIcon(name) {
+        const glyph = document.createElement("i");
+        glyph.setAttribute("data-lucide", name);
+        glyph.setAttribute("aria-hidden", "true");
+        return glyph;
+    }
+
+    function createActionSpacer() {
+        const spacer = document.createElement("span");
+        spacer.className = "file-action-spacer";
+        spacer.setAttribute("aria-hidden", "true");
+        return spacer;
+    }
+
+    function createFileAction(iconName, label, onClick) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "file-action";
+        button.setAttribute("aria-label", label);
+        button.title = label;
+        button.appendChild(createIcon(iconName));
+        button.addEventListener("click", (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            onClick();
+        });
+        return button;
+    }
+
+    function addReorderEvents(item, index, actions) {
+        item.addEventListener("dragstart", (event) => {
+            event.stopPropagation();
+            event.dataTransfer.effectAllowed = "move";
+            event.dataTransfer.setData("text/x-boost-file-index", String(index));
+            item.classList.add("is-moving");
+        });
+        item.addEventListener("dragend", () => item.classList.remove("is-moving"));
+        item.addEventListener("dragover", (event) => {
+            if (!event.dataTransfer.types.includes("text/x-boost-file-index")) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            item.classList.add("is-drop-target");
+        });
+        item.addEventListener("dragleave", () => item.classList.remove("is-drop-target"));
+        item.addEventListener("drop", (event) => {
+            const from = event.dataTransfer.getData("text/x-boost-file-index");
+
+            if (from === "") return;
+
+            event.preventDefault();
+            event.stopPropagation();
+            item.classList.remove("is-drop-target");
+            actions.move(Number(from), index);
+        });
     }
 
     function initLoadingForms() {
