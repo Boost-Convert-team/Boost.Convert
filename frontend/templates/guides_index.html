@@ -50,7 +50,7 @@
                             <span class="tool-icon"><i data-lucide="{{ featured.icon|default('book-marked', true) }}" aria-hidden="true"></i></span>
                             {% if featured.category|default("", true) %}<span class="tool-badge">{{ featured.category }}</span>{% endif %}
                         </div>
-                        <h2 class="tool-title" id="featured-guide-title">{{ featured.title|default("Abrir guia", true) }}</h2>
+                        <h2 class="tool-title" id="featured-guide-title">{{ featured.h1|default(featured.title|default("Abrir guia", true), true) }}</h2>
                         <p class="tool-accept">{{ featured.excerpt|default(featured.description|default("Leia o passo a passo completo.", true), true) }}</p>
                         <span class="tool-link">Ler guia <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                     </a>
@@ -72,7 +72,7 @@
                                     <span class="tool-icon"><i data-lucide="{{ guide_item.icon|default('file-text', true) }}" aria-hidden="true"></i></span>
                                     {% if guide_item.category|default("", true) %}<span class="tool-badge">{{ guide_item.category }}</span>{% endif %}
                                 </div>
-                                <h3 class="tool-title">{{ guide_item.title|default("Abrir guia", true) }}</h3>
+                                <h3 class="tool-title">{{ guide_item.h1|default(guide_item.title|default("Abrir guia", true), true) }}</h3>
                                 <p class="tool-accept">{{ guide_item.excerpt|default(guide_item.summary|default(guide_item.description|default("Veja instruções e informações relacionadas a esta tarefa.", true), true), true) }}</p>
                                 {% if guide_item.updated_at|default("", true) or guide_item.read_time|default("", true) %}
                                     <p class="tool-accept">

@@ -521,6 +521,75 @@ _GUIDES = {
         updated_at=UPDATED_AT,
         status="indexable",
     ),
+    "como-juntar-pdf": GuideSeo(
+        slug="como-juntar-pdf",
+        title="Como Juntar PDF em um Único Arquivo | BoostConvert",
+        description=(
+            "Veja como juntar vários PDFs em um só arquivo, na ordem certa, e o que fazer com "
+            "PDFs com senha, páginas de lado ou resultado grande demais."
+        ),
+        h1="Como juntar PDF em um único arquivo",
+        summary=(
+            "Um passo a passo para unir documentos em um PDF só, escolher a ordem das partes "
+            "e resolver os problemas mais comuns antes de enviar."
+        ),
+        primary_tool="pdf-merge",
+        related_tools=("pdf-compress", "pdf-unlock", "pdf-rotate", "pdf-organize"),
+        outline=(
+            "Quando faz sentido juntar PDFs",
+            "Como juntar PDF no BoostConvert",
+            "Quantos PDFs dá para juntar de uma vez?",
+            "PDF com senha, páginas de lado e arquivo final grande",
+        ),
+        updated_at=UPDATED_AT,
+        status="indexable",
+    ),
+    "como-dividir-pdf": GuideSeo(
+        slug="como-dividir-pdf",
+        title="Como Dividir PDF e Separar Páginas | BoostConvert",
+        description=(
+            "Aprenda a dividir um PDF em vários arquivos, escolher páginas e intervalos como "
+            "1-3,5 e quando usar organizar ou extrair no lugar."
+        ),
+        h1="Como dividir PDF e separar páginas",
+        summary=(
+            "Um guia para separar só as páginas que importam, escrever intervalos de páginas "
+            "e escolher a ferramenta certa para cada caso."
+        ),
+        primary_tool="pdf-split",
+        related_tools=("pdf-organize", "pdf-extract-images", "pdf-merge", "pdf-compress"),
+        outline=(
+            "Para que serve dividir um PDF",
+            "Como dividir PDF no BoostConvert",
+            "Como escrever páginas e intervalos",
+            "Dividir, organizar ou extrair: qual ferramenta usar",
+        ),
+        updated_at=UPDATED_AT,
+        status="indexable",
+    ),
+    "como-enviar-arquivo-grande-por-email": GuideSeo(
+        slug="como-enviar-arquivo-grande-por-email",
+        title="Como Enviar Arquivo Grande por E-mail | BoostConvert",
+        description=(
+            "O Gmail aceita anexos de até 25 MB. Veja como diminuir PDF, fotos e áudios para "
+            "caber no e-mail e quando é melhor mandar um link."
+        ),
+        h1="Como enviar arquivo grande por e-mail",
+        summary=(
+            "Limites de anexo do Gmail e do Outlook e o jeito certo de diminuir cada tipo de "
+            "arquivo antes de enviar."
+        ),
+        primary_tool="pdf-compress",
+        related_tools=("image-compress", "image-resize", "wav-to-mp3", "files-to-zip", "pdf-split"),
+        outline=(
+            "Por que o e-mail recusa arquivos grandes",
+            "Como diminuir cada tipo de arquivo",
+            "Passo a passo para mandar um PDF grande por e-mail",
+            "Quando é melhor usar um link",
+        ),
+        updated_at=UPDATED_AT,
+        status="indexable",
+    ),
 }
 GUIDES: Mapping[str, GuideSeo] = MappingProxyType(_GUIDES)
 
@@ -709,7 +778,7 @@ _TOOL_SEO = {
             ),
         ),
         related_tools=("pdf-merge", "pdf-split", "pdf-to-docx", "pdf-to-jpg", "pdf-rotate"),
-        related_guides=("como-reduzir-pdf", "como-converter-pdf-para-word"),
+        related_guides=("como-reduzir-pdf", "como-enviar-arquivo-grande-por-email"),
         updated_at=UPDATED_AT,
         status="indexable",
     ),
@@ -766,7 +835,7 @@ _TOOL_SEO = {
             ),
         ),
         related_tools=("pdf-split", "pdf-compress", "pdf-rotate", "pdf-to-docx", "images-to-pdf"),
-        related_guides=("como-reduzir-pdf", "como-transformar-jpg-em-pdf"),
+        related_guides=("como-juntar-pdf", "como-reduzir-pdf"),
         updated_at=UPDATED_AT,
         status="indexable",
     ),
@@ -822,7 +891,7 @@ _TOOL_SEO = {
             ),
         ),
         related_tools=("pdf-merge", "pdf-compress", "pdf-rotate", "pdf-to-jpg", "pdf-extract-images"),
-        related_guides=("como-reduzir-pdf",),
+        related_guides=("como-dividir-pdf", "como-reduzir-pdf"),
         updated_at=UPDATED_AT,
         status="indexable",
     ),
@@ -1337,7 +1406,7 @@ _CATEGORY_RELATED = MappingProxyType(
 
 _CATEGORY_GUIDES = MappingProxyType(
     {
-        "pdf": ("como-converter-pdf-para-word", "como-reduzir-pdf", "como-transformar-jpg-em-pdf"),
+        "pdf": ("como-juntar-pdf", "como-dividir-pdf", "como-reduzir-pdf", "como-converter-pdf-para-word"),
         "documents": ("como-converter-pdf-para-word", "como-transformar-jpg-em-pdf"),
         "images": ("jpg-vs-png-vs-webp", "como-abrir-heic", "como-transformar-jpg-em-pdf"),
         "video": ("como-converter-mp4-para-mp3",),

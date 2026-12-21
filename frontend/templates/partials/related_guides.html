@@ -12,7 +12,7 @@
                     {% set guide_url = '/guides/' ~ guide %}
                     {% set guide_description = '' %}
                 {% else %}
-                    {% set guide_title = guide.title|default(guide.name|default(guide.label|default('', true), true), true) %}
+                    {% set guide_title = guide.h1|default(guide.title|default(guide.name|default(guide.label|default('', true), true), true), true) %}
                     {% set guide_slug = guide.slug|default('', true) %}
                     {% set guide_url = guide.url|default(guide.href|default('/guides/' ~ guide_slug if guide_slug else '', true), true) %}
                     {% set guide_description = guide.description|default(guide.excerpt|default('', true), true) %}

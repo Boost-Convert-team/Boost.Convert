@@ -49,6 +49,9 @@ GUIDE_SLUGS = (
     "jpg-vs-png-vs-webp",
     "como-converter-mp4-para-mp3",
     "como-abrir-heic",
+    "como-juntar-pdf",
+    "como-dividir-pdf",
+    "como-enviar-arquivo-grande-por-email",
 )
 PRIVATE_PATH_PREFIXES = (
     "/api/",

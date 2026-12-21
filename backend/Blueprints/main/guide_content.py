@@ -63,7 +63,7 @@ _GUIDE_CONTENT = {
             "PDF com texto e PDF escaneado não são a mesma coisa",
             (
                 "Em um PDF com texto real, normalmente é possível selecionar palavras e pesquisar termos no leitor de PDF. Esse tipo de arquivo oferece à conversão elementos textuais que podem ser reconstruídos no DOCX, embora a diagramação ainda possa mudar.",
-                "Já um PDF escaneado pode conter somente fotografias das páginas. A ferramenta do BoostConvert não oferece OCR nesta conversão, portanto não promete reconhecer letras dentro dessas imagens. Se você não consegue selecionar uma palavra no PDF de origem, o DOCX pode preservar páginas como conteúdo visual ou não produzir texto editável. Nesse caso, é necessário usar uma solução específica de reconhecimento óptico e revisar o resultado manualmente.",
+                "Já um PDF escaneado pode conter somente fotografias das páginas. A conversão PDF para DOCX não faz OCR, portanto não reconhece letras dentro dessas imagens. Se você não consegue selecionar uma palavra no PDF de origem, o DOCX pode preservar páginas como conteúdo visual. Nesse caso, use a ferramenta OCR de PDF para Word, do plano PRO, que reconhece o texto das páginas escaneadas e gera um DOCX editável; depois revise o resultado, porque nenhum OCR é perfeito.",
             ),
         ),
         _section(
@@ -327,6 +327,128 @@ _GUIDE_CONTENT = {
             (
                 "JPG é uma escolha prática para fotografias, compartilhamento e serviços que priorizam compatibilidade. PNG pode ser útil quando a imagem precisa de transparência ou quando o conteúdo tem texto e bordas definidas, mas fotografias em PNG podem ocupar mais espaço. O melhor formato depende das exigências do destino e dos recursos presentes no original.",
                 "Se o arquivo será apenas visualizado, tente primeiro um aplicativo compatível com HEIC para evitar uma conversão desnecessária. Se precisar de uma versão universal, gere uma cópia em JPG ou PNG e teste-a onde será usada. Preserve o HEIC como fonte, porque conversões futuras devem partir do arquivo com mais informações disponível, e não de uma cópia já recomprimida.",
+            ),
+        ),
+    ),
+    "como-juntar-pdf": (
+        _section(
+            "Quando faz sentido juntar PDFs",
+            (
+                "Juntar PDFs é útil quando um processo pede um único arquivo: inscrições, processos seletivos, prestação de contas, envio de documentos para um contador ou para um cartório. Em vez de anexar cinco arquivos soltos, você manda um PDF só, na ordem certa, e quem recebe não precisa abrir e organizar nada.",
+                "A junção não muda o conteúdo das páginas. Cada página de cada PDF entra no documento final como estava, com o mesmo texto, as mesmas imagens e o mesmo tamanho de folha.",
+            ),
+            bullets=(
+                "Reúna RG, CPF e comprovante de residência em um único envio.",
+                "Junte várias faturas ou notas em um só arquivo para arquivar.",
+                "Monte um portfólio ou trabalho escolar a partir de partes separadas.",
+            ),
+        ),
+        _section(
+            "Como juntar PDF no BoostConvert",
+            (
+                "A ferramenta Juntar PDF recebe vários arquivos PDF e gera um único documento. A ordem do arquivo final é a ordem da lista de envio, e você pode mover ou remover arquivos da lista antes de converter.",
+            ),
+            steps=(
+                "Abra a ferramenta Juntar PDF e selecione todos os PDFs de uma vez, ou adicione um por um.",
+                "Confira a lista e mova os arquivos até ficarem na ordem que você quer no documento final.",
+                "Clique em converter e aguarde o processamento sem fechar a página.",
+                "Baixe o PDF único e confira a primeira e a última página de cada parte.",
+            ),
+        ),
+        _section(
+            "Quantos PDFs dá para juntar de uma vez?",
+            (
+                "O número de arquivos por envio e o tamanho máximo de cada um dependem do plano. O plano Free atende a maioria dos envios do dia a dia, e o PRO aceita muito mais arquivos e uploads maiores. Os limites atualizados ficam na página de planos e também aparecem na própria ferramenta, antes do envio.",
+            ),
+        ),
+        _section(
+            "PDF com senha, páginas de lado e arquivo final grande",
+            (
+                "PDFs protegidos por senha precisam ser desbloqueados antes da junção, porque o conteúdo de um arquivo trancado não pode ser lido. Se você conhece a senha e tem autorização, use a ferramenta Desbloquear PDF primeiro.",
+                "Páginas de lado continuam de lado no arquivo final. Gire essas páginas com a ferramenta Girar PDF antes ou depois de juntar. Se o PDF final ficou grande demais para enviar, passe o resultado pela ferramenta Comprimir PDF.",
+            ),
+            bullets=(
+                "Desbloqueie PDFs com senha antes de juntar.",
+                "Gire páginas fora de posição para o documento ficar fácil de ler.",
+                "Comprima o resultado quando o site ou o e-mail tiver limite de tamanho.",
+            ),
+        ),
+    ),
+    "como-dividir-pdf": (
+        _section(
+            "Para que serve dividir um PDF",
+            (
+                "Dividir um PDF é o caminho mais rápido para enviar só a parte que importa: uma página de um contrato, um capítulo de uma apostila ou o comprovante que ficou no meio de um extrato. Também ajuda quando um site recusa o arquivo por ser grande demais e aceita o documento em partes.",
+                "A divisão copia as páginas escolhidas para novos PDFs. O documento original continua inteiro no seu dispositivo.",
+            ),
+        ),
+        _section(
+            "Como dividir PDF no BoostConvert",
+            (
+                "A ferramenta Dividir PDF aceita um campo de páginas ou intervalos. Cada grupo separado por vírgula vira um PDF próprio, e todos os arquivos gerados chegam juntos em um ZIP.",
+            ),
+            steps=(
+                "Abra a ferramenta Dividir PDF e selecione o arquivo.",
+                "Escreva as páginas ou intervalos, por exemplo 1-3,5,8-10, ou deixe o campo vazio para separar todas as páginas.",
+                "Clique em converter e aguarde o processamento.",
+                "Baixe o ZIP, extraia os arquivos e confira cada PDF gerado.",
+            ),
+        ),
+        _section(
+            "Como escrever páginas e intervalos",
+            (
+                "Use um hífen para um intervalo e vírgulas para separar grupos. No exemplo 1-3,5,8-10, o resultado são três PDFs: o primeiro com as páginas 1, 2 e 3, o segundo só com a página 5 e o terceiro com as páginas 8, 9 e 10.",
+            ),
+            bullets=(
+                "1-3 gera um PDF com as páginas 1 a 3.",
+                "5 gera um PDF só com a página 5.",
+                "Campo vazio gera um PDF para cada página do documento.",
+            ),
+        ),
+        _section(
+            "Dividir, organizar ou extrair: qual ferramenta usar",
+            (
+                "Dividir PDF é a melhor opção quando você precisa de vários arquivos separados. Se você quer um único PDF sem algumas páginas, ou com as páginas em outra ordem, a ferramenta Organizar Páginas do PDF resolve em um passo. E se o objetivo é aproveitar fotos que estão dentro do documento, use Extrair Imagens do PDF.",
+            ),
+        ),
+    ),
+    "como-enviar-arquivo-grande-por-email": (
+        _section(
+            "Por que o e-mail recusa arquivos grandes",
+            (
+                "Os serviços de e-mail limitam o tamanho dos anexos. No Gmail, o limite é de 25 MB por mensagem; no Outlook.com, de 20 MB. Esse limite vale para a soma de todos os anexos, e a codificação usada no envio deixa o anexo um pouco maior do que o arquivo no seu computador.",
+                "Quando o anexo passa do limite, há dois caminhos: diminuir o arquivo ou enviar um link de uma nuvem. Para documentos, fotos e áudios do dia a dia, diminuir o arquivo costuma ser mais rápido e não obriga quem recebe a criar conta em nenhum serviço.",
+            ),
+        ),
+        _section(
+            "Como diminuir cada tipo de arquivo",
+            (
+                "Cada tipo de arquivo tem um jeito próprio de ficar menor. O ganho depende do conteúdo: arquivos que já são muito comprimidos reduzem pouco.",
+            ),
+            bullets=(
+                "PDF: use Comprimir PDF, começando pela compressão equilibrada e passando para a forte se ainda estiver grande.",
+                "Fotos: use Comprimir Imagem ou Redimensionar Imagem; uma foto de celular raramente precisa da resolução original para ser vista na tela.",
+                "PNG com foto: converta para JPG ou WebP, que ficam bem menores para fotografias.",
+                "Áudio: converta WAV ou FLAC para MP3, que ocupa uma fração do espaço.",
+                "Vários arquivos: junte tudo em um ZIP para mandar um anexo só.",
+            ),
+        ),
+        _section(
+            "Passo a passo para mandar um PDF grande por e-mail",
+            (
+                "O caso mais comum é um PDF escaneado que passou do limite. A sequência abaixo resolve a maioria dos envios sem perder a legibilidade.",
+            ),
+            steps=(
+                "Abra a ferramenta Comprimir PDF e envie o arquivo com a compressão equilibrada.",
+                "Baixe o resultado e confira se o texto continua legível no zoom normal.",
+                "Se ainda passar do limite, repita a partir do original com a compressão forte.",
+                "Se continuar grande, divida o PDF em partes com a ferramenta Dividir PDF e envie em mensagens separadas.",
+            ),
+        ),
+        _section(
+            "Quando é melhor usar um link",
+            (
+                "Vídeos longos e pastas com centenas de fotos dificilmente cabem em um e-mail, mesmo depois de comprimidos. Nesses casos, envie o arquivo para uma nuvem de sua confiança e mande só o link. Para documentos, fotos e áudios, diminuir o arquivo continua sendo o caminho mais simples.",
             ),
         ),
     ),
