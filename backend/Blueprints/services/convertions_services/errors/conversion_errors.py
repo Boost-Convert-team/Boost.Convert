@@ -191,7 +191,7 @@ def get_prefix_message(message: str) -> FriendlyConversionError | None:
         return page_range_error(message)
     if message.startswith("Imagem invalida:") or message.startswith("Imagem vazia:"):
         return image_content_error()
-    if message.startswith("Texto invalido:") or message.startswith("Texto fora de Latin-1:"):
+    if message.startswith("Texto invalido:"):
         return text_decode_error()
     if message.startswith("Arquivo invalido:"):
         return invalid_file_detail_error()

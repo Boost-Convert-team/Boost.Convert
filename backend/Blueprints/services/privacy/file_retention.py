@@ -5,10 +5,13 @@ import shutil
 
 from extensions import db
 from models import ConversionJob, utc_now
+from Blueprints.services.privacy.audit import update_conversion_audit_status
 
 
 REMOVED_INPUT_FILENAME = "arquivo_removido"
 REMOVED_OUTPUT_FILENAME = "arquivo_convertido_removido"
+PENDING_JOB_STATUSES = ("queued", "processing")
+STALE_JOB_ERROR_MESSAGE = "A conversao foi interrompida antes de terminar. Envie o arquivo novamente."
 
 
 def get_config_int(app, name, default):
@@ -26,6 +29,10 @@ def get_conversion_retention_minutes(app):
     return get_config_int(app, "CONVERSION_FILE_RETENTION_MINUTES", 15)
 
 
+def get_stale_job_minutes(app):
+    return get_config_int(app, "CONVERSION_STALE_JOB_MINUTES", 60)
+
+
 def get_conversions_root(app):
     root = os.path.abspath(os.path.join(app.instance_path, "conversions"))
     os.makedirs(root, exist_ok=True)
@@ -35,6 +42,7 @@ def get_conversions_root(app):
 def cleanup_expired_conversion_files(app):
     cutoff = utc_now() - timedelta(minutes=get_conversion_retention_minutes(app))
     conversions_root = get_conversions_root(app)
+    changed = fail_stale_conversion_jobs(app)
 
     jobs = (
         ConversionJob.query.filter(ConversionJob.status.in_(["done", "failed"]))
@@ -43,13 +51,34 @@ def cleanup_expired_conversion_files(app):
         .all()
     )
 
-    changed = False
     for job in jobs:
         changed = remove_and_anonymize_job_files(job, conversions_root) or changed
 
     changed = cleanup_orphan_conversion_directories(conversions_root, cutoff) or changed
     if changed:
         db.session.commit()
+
+
+def fail_stale_conversion_jobs(app):
+    cutoff = utc_now() - timedelta(minutes=get_stale_job_minutes(app))
+    stale_jobs = (
+        ConversionJob.query.filter(ConversionJob.status.in_(PENDING_JOB_STATUSES))
+        .filter(ConversionJob.created_at < cutoff)
+        .all()
+    )
+
+    for job in stale_jobs:
+        mark_job_as_interrupted(job)
+
+    return bool(stale_jobs)
+
+
+def mark_job_as_interrupted(job):
+    job.status = "failed"
+    job.options = {}
+    job.error_message = STALE_JOB_ERROR_MESSAGE
+    job.finished_at = utc_now()
+    update_conversion_audit_status(job, "failed")
 
 
 def expire_conversion_job_files(app, job_id):

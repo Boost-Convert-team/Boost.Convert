@@ -1,17 +1,22 @@
-import pandas as pd
 from docx import Document
 
+from Blueprints.services.convertions_services.documents.tabular_data import (
+    read_excel_preserving_values,
+    to_display_text,
+)
+
+
 def convert_excel_docx(input_path, output_path):
+    data_frame = read_excel_preserving_values(input_path)
     document = Document()
-    df = pd.read_excel(input_path)
-    table = document.add_table(rows=1, cols=len(df.columns))
+    table = document.add_table(rows=1, cols=len(data_frame.columns))
 
-    for index, column in enumerate(df.columns):
-        table.rows[0].cells[index].text = str(column)
+    for index, column in enumerate(data_frame.columns):
+        table.rows[0].cells[index].text = to_display_text(column)
 
-    for _row_index, row in df.iterrows():
+    for row in data_frame.itertuples(index=False):
         cells = table.add_row().cells
         for index, value in enumerate(row):
-            cells[index].text = str(value)
+            cells[index].text = to_display_text(value)
 
     document.save(output_path)

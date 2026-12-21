@@ -1,29 +1,25 @@
 from os import PathLike
+from pathlib import Path
 from typing import Union
 
 
 TextPath = Union[str, PathLike[str]]
+TEXT_ENCODINGS = ("utf-8-sig", "cp1252")
 
 
 def read_utf8_lines_preserving_text(input_path: TextPath) -> list[str]:
-    """Read text without silently dropping undecodable bytes.
+    data = Path(input_path).read_bytes()
 
-    Example: lines = read_utf8_lines_preserving_text("notes.md")
-    """
-    try:
-        with open(input_path, "r", encoding="utf-8") as file:
-            return file.readlines()
-    except UnicodeDecodeError as exc:
-        raise ValueError(f"Texto invalido: {input_path}; esperado UTF-8 preservavel.") from exc
+    for encoding in TEXT_ENCODINGS:
+        try:
+            text = data.decode(encoding)
+        except UnicodeDecodeError:
+            continue
+
+        return normalize_line_breaks(text).splitlines(keepends=True)
+
+    raise ValueError(f"Texto invalido: {Path(input_path).name}; esperado UTF-8 ou Windows-1252.")
 
 
-def encode_latin1_pdf_line(line: str, input_path: TextPath) -> str:
-    """Prepare text for the current FPDF backend without replacement.
-
-    Example: pdf.multi_cell(0, 8, encode_latin1_pdf_line(line, path))
-    """
-    try:
-        return line.encode("latin-1").decode("latin-1")
-    except UnicodeEncodeError as exc:
-        preview = line[:40]
-        raise ValueError(f"Texto fora de Latin-1: {preview!r} em {input_path}; esperado caracteres Latin-1.") from exc
+def normalize_line_breaks(text: str) -> str:
+    return text.replace("\r\n", "\n").replace("\r", "\n")
