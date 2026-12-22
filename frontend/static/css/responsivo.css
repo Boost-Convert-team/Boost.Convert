@@ -75,7 +75,7 @@
     }
 
     .ab-hero {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         min-height: auto;
         gap: 48px;
         padding: 88px 64px 0;
@@ -586,7 +586,7 @@
     .ab-hero h1 {
         margin-top: 0;
         max-width: 100%;
-        font-size: clamp(34px, 9.4vw, 39px);
+        font-size: clamp(26px, 8.5vw, 39px);
         line-height: .97;
     }
 
@@ -595,6 +595,7 @@
     }
 
     .ab-hero h1 .headline-dynamic-phrase,
+    .ab-hero h1 .headline-dynamic-phrase::before,
     .ab-hero h1 .headline-dynamic-copy {
         max-width: 100%;
         white-space: normal;
