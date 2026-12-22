@@ -1,3 +1,4 @@
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -35,6 +36,27 @@ class StylesheetBundleTests(unittest.TestCase):
         self.assertEqual(response.mimetype, "text/css")
         self.assertIn("max-age=31536000", response.headers["Cache-Control"])
         self.assertIn('href="/assets/app.css?v=', home)
+
+    def test_every_font_in_the_bundle_is_served_by_the_site(self) -> None:
+        Config.SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+        Config.SQLALCHEMY_ENGINE_OPTIONS = {}
+        client = create_app().test_client()
+        bundle = bundle_stylesheet(STYLES_ROOT / "app.css")
+        font_urls = set(re.findall(r'url\("(/static/fonts/[^"]+)"\)', bundle))
+
+        self.assertTrue(font_urls)
+
+        for font_url in font_urls:
+            with self.subTest(font_url=font_url):
+                self.assertEqual(200, client.get(font_url).status_code)
+
+    def test_pages_do_not_load_google_fonts(self) -> None:
+        Config.SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+        Config.SQLALCHEMY_ENGINE_OPTIONS = {}
+        response = create_app().test_client().get("/")
+
+        self.assertNotIn("fonts.googleapis.com", response.get_data(as_text=True))
+        self.assertNotIn("fonts.gstatic.com", response.headers["Content-Security-Policy"])
 
 
 class UploadLimitTests(unittest.TestCase):
