@@ -452,6 +452,104 @@ _GUIDE_CONTENT = {
             ),
         ),
     ),
+    "como-enviar-video-grande-pelo-whatsapp": (
+        _section(
+            "Por que o vídeo não vai ou chega com qualidade ruim",
+            (
+                "Quando você manda um vídeo pela galeria, o WhatsApp comprime o arquivo para o envio ficar rápido. Por isso ele chega com menos definição do que o original. Se o vídeo for longo demais, o aplicativo pode pedir para cortar um trecho ou recusar o envio.",
+                "O tamanho de um vídeo depende de três coisas: a duração, a resolução e a qualidade da gravação. Um minuto em 4K ocupa várias vezes mais espaço do que o mesmo minuto em Full HD, e na tela do celular a diferença quase não aparece.",
+            ),
+        ),
+        _section(
+            "Como deixar o vídeo menor antes de enviar",
+            (
+                "O jeito que mais diminui o arquivo é cortar o que não precisa ir. O segundo é baixar a resolução. Os dois podem ser feitos no próprio celular, sem instalar nada.",
+            ),
+            steps=(
+                "Abra o vídeo na galeria e corte o começo e o fim, deixando só o trecho importante.",
+                "Se o editor do celular permitir, exporte em 720p ou 1080p em vez de 4K.",
+                "Envie de novo pelo WhatsApp e confira se o vídeo foi inteiro.",
+                "Se ainda não for, divida o vídeo em partes ou envie como documento.",
+            ),
+        ),
+        _section(
+            "Como enviar o vídeo sem perder qualidade",
+            (
+                "Para o vídeo chegar igual ao original, mande como documento. Na conversa, toque em anexar, escolha Documento e selecione o vídeo nos arquivos do aparelho. O WhatsApp aceita documentos de até 2 GB e não comprime o conteúdo.",
+                "A desvantagem é que quem recebe precisa baixar o arquivo inteiro antes de assistir, o que gasta mais internet e mais espaço no celular.",
+            ),
+            bullets=(
+                "Pela galeria: envio mais rápido e arquivo menor, com menos qualidade.",
+                "Como documento: qualidade original, com download maior para quem recebe.",
+            ),
+        ),
+        _section(
+            "Vídeo do iPhone em MOV que não abre",
+            (
+                "O iPhone costuma salvar vídeos em MOV, e alguns aparelhos e programas não abrem esse formato quando ele chega como documento. A ferramenta MOV para MP4 do BoostConvert gera um MP4, que é aceito em mais lugares. AVI e MKV também têm ferramentas próprias para virar MP4.",
+                "Trocar o formato resolve a compatibilidade, mas não é um jeito de comprimir: quando o conteúdo do vídeo já serve para MP4, ele é mantido como estava e o tamanho fica parecido. Para diminuir, corte o vídeo ou reduza a resolução.",
+            ),
+        ),
+        _section(
+            "Quando mandar só o áudio",
+            (
+                "Se o que importa é a fala, como em uma aula, uma reunião ou um recado, extraia o áudio com a ferramenta MP4 para MP3. O MP3 ocupa uma fração do espaço do vídeo e pode ser ouvido com a tela desligada.",
+            ),
+        ),
+    ),
+    "como-assinar-pdf": (
+        _section(
+            "Assinatura eletrônica e foto da assinatura são coisas diferentes",
+            (
+                "Colar a imagem de uma assinatura em um PDF muda só a aparência da página. A assinatura eletrônica do gov.br liga o documento à sua conta e permite que outra pessoa confira quem assinou.",
+                "O serviço do gov.br é gratuito. Segundo o governo federal, o documento assinado por ele tem a mesma validade de um documento com assinatura física, conforme o Decreto nº 10.543, de 2020. Alguns documentos seguem regras próprias, então confirme com quem pediu qual tipo de assinatura é aceito.",
+            ),
+        ),
+        _section(
+            "Prepare o PDF antes de assinar",
+            (
+                "Deixe o arquivo pronto antes, porque qualquer mudança depois da assinatura pode invalidá-la. O BoostConvert não assina documentos, mas ajuda nesta etapa.",
+            ),
+            bullets=(
+                "Contrato em Word: converta com DOCX para PDF e revise as páginas.",
+                "Anexos separados: reúna tudo com Juntar PDF, na ordem certa.",
+                "Páginas sobrando ou fora de ordem: ajuste com Organizar Páginas do PDF.",
+                "Arquivo pesado: reduza com Comprimir PDF, já que o gov.br aceita até 100 MB.",
+            ),
+        ),
+        _section(
+            "Como assinar o PDF pelo gov.br",
+            (
+                "Você precisa de uma conta gov.br de nível prata ou ouro. Contas de nível bronze não podem assinar, mas dá para aumentar o nível pelo aplicativo gov.br, com reconhecimento facial.",
+            ),
+            steps=(
+                "Acesse assinador.iti.br e entre com a sua conta gov.br.",
+                "Escolha o arquivo no computador ou no celular.",
+                "Clique no ponto da página onde a assinatura deve aparecer e confirme em Assinar digitalmente.",
+                "Digite o código de confirmação que você receber.",
+                "Baixe o arquivo assinado e guarde essa versão.",
+            ),
+        ),
+        _section(
+            "O que não fazer depois de assinar",
+            (
+                "A validade está no arquivo digital, e não no desenho que aparece na página. Para conferir uma assinatura, envie o PDF assinado para validar.iti.gov.br.",
+            ),
+            bullets=(
+                "Não use a opção de imprimir para salvar o PDF, porque a nova cópia perde a assinatura.",
+                "Não junte, comprima, gire ou edite o PDF depois de assinado.",
+                "Não mande uma foto ou captura de tela no lugar do arquivo.",
+                "Se precisar corrigir algo, volte ao arquivo original, corrija e assine de novo.",
+            ),
+        ),
+        _section(
+            "E se pedirem assinatura à mão?",
+            (
+                "Imprima o documento, assine com caneta e fotografe cada página com boa luz e sem cortar as bordas. Depois, transforme as fotos em um único arquivo com a ferramenta JPG para PDF e confira se tudo está legível.",
+                "Esse PDF é uma cópia do papel assinado. Guarde o original, porque quem recebeu pode pedir para ver.",
+            ),
+        ),
+    ),
 }
 
 

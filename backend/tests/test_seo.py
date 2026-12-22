@@ -52,6 +52,8 @@ GUIDE_SLUGS = (
     "como-juntar-pdf",
     "como-dividir-pdf",
     "como-enviar-arquivo-grande-por-email",
+    "como-enviar-video-grande-pelo-whatsapp",
+    "como-assinar-pdf",
 )
 PRIVATE_PATH_PREFIXES = (
     "/api/",
@@ -415,6 +417,13 @@ class SeoContractTests(unittest.TestCase):
         self.assertEqual(301, response.status_code)
         self.assertTrue(response.headers["Location"].endswith("/tools?q=pdf"))
         self.assertEqual(404, self.client.get("/rota-inexistente/").status_code)
+
+    def test_home_publishes_search_engine_verification(self) -> None:
+        home = self.client.get("/").get_data(as_text=True)
+
+        self.assertIn('name="google-site-verification"', home)
+        self.assertIn('name="msvalidate.01"', home)
+        self.assertEqual(200, self.client.get("/google8d88adeac885fa39.html").status_code)
 
     def test_static_assets_do_not_set_session_cookie(self) -> None:
         for path in ("/assets/app.css", "/static/js/app.js"):

@@ -25,6 +25,7 @@ from Blueprints.main.seo_helpers import public_url
 
 SeoStatus = Literal["draft", "indexable", "noindex", "retired"]
 UPDATED_AT = date(2026, 12, 21)
+NEW_GUIDES_UPDATED_AT = date(2026, 12, 22)
 
 
 @dataclass(frozen=True, slots=True)
@@ -590,6 +591,54 @@ _GUIDES = {
         updated_at=UPDATED_AT,
         status="indexable",
     ),
+    "como-enviar-video-grande-pelo-whatsapp": GuideSeo(
+        slug="como-enviar-video-grande-pelo-whatsapp",
+        title="Como Enviar Vídeo Grande pelo WhatsApp | BoostConvert",
+        description=(
+            "O vídeo não vai no WhatsApp? Veja como diminuir o tamanho, enviar como documento "
+            "sem perder qualidade e resolver vídeos MOV que não abrem."
+        ),
+        h1="Como enviar vídeo grande pelo WhatsApp",
+        summary=(
+            "Como deixar o vídeo menor antes de enviar, quando mandar como documento e o que "
+            "fazer quando o vídeo não abre no outro celular."
+        ),
+        primary_tool="mov-to-mp4",
+        related_tools=("mp4-to-mp3", "mkv-to-mp4", "avi-to-mp4", "mp4-to-gif"),
+        outline=(
+            "Por que o vídeo não vai ou chega com qualidade ruim",
+            "Como deixar o vídeo menor antes de enviar",
+            "Como enviar o vídeo sem perder qualidade",
+            "Vídeo do iPhone em MOV que não abre",
+            "Quando mandar só o áudio",
+        ),
+        updated_at=NEW_GUIDES_UPDATED_AT,
+        status="indexable",
+    ),
+    "como-assinar-pdf": GuideSeo(
+        slug="como-assinar-pdf",
+        title="Como Assinar PDF Online de Graça pelo gov.br | BoostConvert",
+        description=(
+            "Veja como assinar um PDF de graça pelo gov.br, como preparar o arquivo antes e o "
+            "que não fazer depois para a assinatura continuar válida."
+        ),
+        h1="Como assinar PDF online de graça",
+        summary=(
+            "O passo a passo da assinatura eletrônica do gov.br, como deixar o PDF pronto antes "
+            "e os erros que invalidam um documento assinado."
+        ),
+        primary_tool="pdf-merge",
+        related_tools=("pdf-organize", "pdf-compress", "docx-to-pdf", "jpg-to-pdf"),
+        outline=(
+            "Assinatura eletrônica e foto da assinatura são coisas diferentes",
+            "Prepare o PDF antes de assinar",
+            "Como assinar o PDF pelo gov.br",
+            "O que não fazer depois de assinar",
+            "E se pedirem assinatura à mão?",
+        ),
+        updated_at=NEW_GUIDES_UPDATED_AT,
+        status="indexable",
+    ),
 }
 GUIDES: Mapping[str, GuideSeo] = MappingProxyType(_GUIDES)
 
@@ -835,7 +884,7 @@ _TOOL_SEO = {
             ),
         ),
         related_tools=("pdf-split", "pdf-compress", "pdf-rotate", "pdf-to-docx", "images-to-pdf"),
-        related_guides=("como-juntar-pdf", "como-reduzir-pdf"),
+        related_guides=("como-juntar-pdf", "como-reduzir-pdf", "como-assinar-pdf"),
         updated_at=UPDATED_AT,
         status="indexable",
     ),
@@ -1406,10 +1455,10 @@ _CATEGORY_RELATED = MappingProxyType(
 
 _CATEGORY_GUIDES = MappingProxyType(
     {
-        "pdf": ("como-juntar-pdf", "como-dividir-pdf", "como-reduzir-pdf", "como-converter-pdf-para-word"),
+        "pdf": ("como-juntar-pdf", "como-dividir-pdf", "como-reduzir-pdf", "como-assinar-pdf", "como-converter-pdf-para-word"),
         "documents": ("como-converter-pdf-para-word", "como-transformar-jpg-em-pdf"),
         "images": ("jpg-vs-png-vs-webp", "como-abrir-heic", "como-transformar-jpg-em-pdf"),
-        "video": ("como-converter-mp4-para-mp3",),
+        "video": ("como-enviar-video-grande-pelo-whatsapp", "como-converter-mp4-para-mp3"),
         "audio": ("como-converter-mp4-para-mp3",),
     }
 )
