@@ -9,8 +9,6 @@ from types import SimpleNamespace
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_ROOT))
 
-from flask import g
-
 from app import create_app
 from Blueprints.billing.billing_service import BillingService, PaymentOutcome
 from Blueprints.billing.errors import (
@@ -18,7 +16,7 @@ from Blueprints.billing.errors import (
     PaymentNotFoundError,
     PaymentUnavailableError,
 )
-from Blueprints.billing.mercado_pago_client import MercadoPagoClient, MercadoPagoPayment, PixCode
+from Blueprints.billing.mercado_pago_client import MercadoPagoClient, MercadoPagoPayment
 from Blueprints.billing.plans import BillingCycle, add_months
 from Blueprints.billing.renewal_notice import renewal_notice
 from Blueprints.billing.settings import MercadoPagoSettings
@@ -38,13 +36,6 @@ SETTINGS = MercadoPagoSettings(
     live_mode=True,
     monthly_price=Decimal("25.90"),
     annual_price=Decimal("199.90"),
-)
-
-
-PIX = PixCode(
-    copy_paste="00020126580014br.gov.bcb.pix",
-    image_base64="iVBORw0KGgo=",
-    expires_at=NOW + timedelta(hours=1),
 )
 
 
@@ -70,19 +61,6 @@ class FakeMercadoPagoClient:
     def create_checkout(self, checkout_id, offer) -> str:
         self.created.append((checkout_id, offer))
         return CHECKOUT_URL
-
-    def create_pix(self, checkout_id, offer, payer_email, expires_at) -> MercadoPagoPayment:
-        payment = mercado_pago_payment(
-            status="pending",
-            external_reference=checkout_id,
-            approved_at=None,
-            amount=offer.price,
-            pix=PIX,
-        )
-        self.created.append((checkout_id, offer))
-        self.payments[payment.id] = payment
-
-        return payment
 
     def fetch_payment(self, payment_id: str) -> MercadoPagoPayment:
         if payment_id not in self.payments:
@@ -142,7 +120,7 @@ class SettingsTests(unittest.TestCase):
 
 
 class MercadoPagoClientTests(unittest.TestCase):
-    def test_checkout_sells_one_card_payment_without_pix_or_boleto(self) -> None:
+    def test_checkout_sells_one_pix_or_card_payment_without_boleto(self) -> None:
         http = FakeHttp(FakeResponse(201, {"init_point": CHECKOUT_URL, "sandbox_init_point": "https://sandbox"}))
         client = MercadoPagoClient(SETTINGS, http)
 
@@ -154,10 +132,7 @@ class MercadoPagoClientTests(unittest.TestCase):
         self.assertEqual(call["headers"]["X-Idempotency-Key"], "checkout-1")
         self.assertEqual(body["items"][0]["unit_price"], 25.9)
         self.assertEqual(body["external_reference"], "checkout-1")
-        self.assertEqual(
-            body["payment_methods"],
-            {"excluded_payment_types": [{"id": "ticket"}, {"id": "bank_transfer"}], "installments": 1},
-        )
+        self.assertEqual(body["payment_methods"], {"excluded_payment_types": [{"id": "ticket"}], "installments": 1})
         self.assertEqual(
             body["notification_url"],
             "https://boostconvert.com.br/webhooks/mercado-pago?source_news=webhooks",
@@ -189,60 +164,6 @@ class MercadoPagoClientTests(unittest.TestCase):
 
         self.assertEqual(payment, mercado_pago_payment())
         self.assertTrue(http.calls[0]["url"].endswith("/v1/payments/9001"))
-
-    def test_pix_is_created_for_the_plan_and_read_with_its_code(self) -> None:
-        http = FakeHttp(
-            FakeResponse(
-                201,
-                {
-                    "id": 9001,
-                    "status": "pending",
-                    "external_reference": "checkout-1",
-                    "date_of_expiration": PIX.expires_at.isoformat(),
-                    "transaction_amount": 199.9,
-                    "currency_id": "BRL",
-                    "live_mode": True,
-                    "point_of_interaction": {
-                        "transaction_data": {
-                            "qr_code": PIX.copy_paste,
-                            "qr_code_base64": PIX.image_base64,
-                        }
-                    },
-                },
-            )
-        )
-
-        payment = MercadoPagoClient(SETTINGS, http).create_pix(
-            "checkout-1",
-            SETTINGS.offer(BillingCycle.ANNUAL),
-            "ana@example.com",
-            PIX.expires_at,
-        )
-
-        call = http.calls[0]
-        body = call["json"]
-        self.assertTrue(call["url"].endswith("/v1/payments"))
-        self.assertEqual(call["headers"]["X-Idempotency-Key"], "checkout-1")
-        self.assertEqual(body["payment_method_id"], "pix")
-        self.assertEqual(body["transaction_amount"], 199.9)
-        self.assertEqual(body["external_reference"], "checkout-1")
-        self.assertEqual(body["payer"], {"email": "ana@example.com"})
-        self.assertEqual(
-            body["notification_url"],
-            "https://boostconvert.com.br/webhooks/mercado-pago?source_news=webhooks",
-        )
-        self.assertEqual(payment.pix, PIX)
-
-    def test_pix_without_a_code_is_an_outage(self) -> None:
-        http = FakeHttp(FakeResponse(201, {"id": 9001, "status": "pending"}))
-
-        with self.assertRaises(PaymentUnavailableError):
-            MercadoPagoClient(SETTINGS, http).create_pix(
-                "checkout-1",
-                SETTINGS.offer(BillingCycle.MONTHLY),
-                "ana@example.com",
-                PIX.expires_at,
-            )
 
     def test_invalid_payment_id_never_reaches_the_api(self) -> None:
         http = FakeHttp(FakeResponse(200, {}))
@@ -463,69 +384,6 @@ class BillingRouteTests(DatabaseTestCase):
 
         self.assertEqual(response.status_code, 303)
         self.assertEqual(response.headers["Location"], CHECKOUT_URL)
-
-    def start_pix(self, cycle: str = "mensal"):
-        token = self.login()
-
-        return self.http.post(f"/planos/pix/{cycle}", data={CSRF_FIELD_NAME: token})
-
-    def test_choosing_a_plan_opens_its_pix_inside_the_site(self) -> None:
-        self.app.config["MERCADOPAGO"] = replace(SETTINGS, receiver_name="Maria Souza")
-
-        for cycle, title, price in (
-            ("mensal", "BoostConvert PRO por 1 mês", "Pague R$ 25,90 com Pix"),
-            ("anual", "BoostConvert PRO por 1 ano", "Pague R$ 199,90 com Pix"),
-        ):
-            with self.subTest(cycle=cycle):
-                response = self.start_pix(cycle)
-                html = self.http.get(response.headers["Location"]).get_data(as_text=True)
-
-                self.assertEqual(response.status_code, 303)
-                self.assertEqual(response.headers["Location"], "/planos/pix/9001")
-                self.assertIn(title, html)
-                self.assertIn(price, html)
-                self.assertIn(PIX.copy_paste, html)
-                self.assertIn("Maria Souza", html)
-                self.assertIn(f'action="/planos/assinar/{cycle}"', html)
-                self.assertIn("Voltar para o BoostConvert", html)
-
-    def test_pix_page_releases_the_pro_when_the_payment_lands(self) -> None:
-        self.start_pix()
-
-        self.assertEqual(self.http.get("/planos/pix/9001/status").get_json(), {"waiting": True})
-
-        self.client_fake.payments["9001"] = replace(self.client_fake.payments["9001"], status="approved")
-
-        self.assertEqual(self.http.get("/planos/pix/9001/status").get_json(), {"waiting": False})
-        response = self.http.get("/planos/pix/9001", follow_redirects=True)
-        self.assertEqual(response.request.path, "/dashboard")
-        self.assertIn("Pagamento aprovado!", response.get_data(as_text=True))
-        self.assertTrue(is_pro_user(db.session.get(Usuario, self.user.id)))
-        self.assertEqual(BillingPayment.query.count(), 1)
-
-    def test_expired_pix_goes_back_to_the_plans(self) -> None:
-        self.start_pix()
-        self.client_fake.payments["9001"] = replace(self.client_fake.payments["9001"], status="cancelled")
-
-        response = self.http.get("/planos/pix/9001", follow_redirects=True)
-
-        self.assertEqual(response.request.path, "/planos")
-        self.assertIn("Este código Pix não vale mais.", response.get_data(as_text=True))
-
-    def test_nobody_sees_the_pix_of_another_account(self) -> None:
-        self.start_pix()
-        other = self.create_user("bia@example.com")
-
-        with self.http.session_transaction() as session:
-            session["_user_id"] = str(other.id)
-
-        g.pop("_login_user")
-
-        self.assertEqual(self.http.get("/planos/pix/9001/status").status_code, 404)
-        self.assertEqual(self.http.get("/planos/pix/9001").headers["Location"], "/planos")
-
-    def test_unknown_cycle_has_no_pix(self) -> None:
-        self.assertEqual(self.start_pix("semanal").status_code, 404)
 
     def test_checkout_needs_a_login(self) -> None:
         with self.http.session_transaction() as session:

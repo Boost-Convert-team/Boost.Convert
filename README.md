@@ -72,7 +72,6 @@ Veja `.env.production.example`. As principais:
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | login com Google |
 | `MERCADOPAGO_ENABLED`, `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_SITE_URL`, `MERCADOPAGO_LIVE_MODE` | checkout do PRO |
 | `MERCADOPAGO_MONTHLY_PRICE`, `MERCADOPAGO_ANNUAL_PRICE` | preços (padrão 25.90 e 199.90) |
-| `MERCADOPAGO_RECEIVER_NAME` | nome que o banco mostra ao pagar o Pix, avisado na página do QR code (vazio = sem aviso) |
 | `CONVERSION_WORKERS` | threads da fila de conversão |
 | `CONVERSION_STALE_JOB_MINUTES` | depois de quanto tempo um job parado vira falha (padrão 60) |
 

@@ -39,8 +39,6 @@ ENDPOINT_RATE_LIMITS = {
     "home.conversion_download": RateLimitRule(120, 60),
     "home.conversion_batch_download": RateLimitRule(60, 60),
     "billing.start_checkout": RateLimitRule(10, 60),
-    "billing.start_pix": RateLimitRule(10, 60),
-    "billing.pix_status": RateLimitRule(40, 60),
     "billing.mercado_pago_webhook": RateLimitRule(120, 60),
 }
 CONVERSION_RATE_LIMIT = RateLimitRule(30, 60)

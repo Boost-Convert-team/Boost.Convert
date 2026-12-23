@@ -1,6 +1,5 @@
 import logging
-from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime
 from enum import StrEnum
 from uuid import uuid4
 
@@ -8,13 +7,11 @@ from sqlalchemy.exc import IntegrityError
 
 from Blueprints.billing.errors import CheckoutNotAllowedError, PaymentNotFoundError
 from Blueprints.billing.mercado_pago_client import APPROVED, MercadoPagoClient, MercadoPagoPayment
-from Blueprints.billing.plans import BillingCycle, PlanOffer
+from Blueprints.billing.plans import BillingCycle
 from Blueprints.billing.settings import MercadoPagoSettings
 from Blueprints.services.access.access_service import PRO_PLAN, as_utc, has_unlimited_pro, utc_now
 from extensions import db
 from models import BillingCheckout, BillingPayment, Usuario
-
-PIX_LIFETIME = timedelta(hours=1)
 
 logger = logging.getLogger(__name__)
 
@@ -27,21 +24,23 @@ class PaymentOutcome(StrEnum):
     IGNORED = "ignored"
 
 
-@dataclass(frozen=True)
-class PixCheckout:
-    payment: MercadoPagoPayment
-    offer: PlanOffer
-    outcome: PaymentOutcome
-
-
 class BillingService:
     def __init__(self, settings: MercadoPagoSettings, client: MercadoPagoClient) -> None:
         self._settings = settings
         self._client = client
 
     def start_checkout(self, user: Usuario, cycle: BillingCycle, now: datetime | None = None) -> str:
+        if has_unlimited_pro(user):
+            raise CheckoutNotAllowedError("Sua conta já tem o BoostConvert PRO sem prazo.")
+
         offer = self._settings.offer(cycle)
-        checkout = new_checkout(user, offer, now or utc_now())
+        checkout = BillingCheckout(
+            id=str(uuid4()),
+            user_id=user.id,
+            billing_cycle=cycle.value,
+            amount=offer.price,
+            created_at=now or utc_now(),
+        )
         checkout_url = self._client.create_checkout(checkout.id, offer)
 
         db.session.add(checkout)
@@ -49,39 +48,14 @@ class BillingService:
 
         return checkout_url
 
-    def start_pix(self, user: Usuario, cycle: BillingCycle, now: datetime | None = None) -> str:
-        now = now or utc_now()
-        offer = self._settings.offer(cycle)
-        checkout = new_checkout(user, offer, now)
-        payment = self._client.create_pix(checkout.id, offer, user.email, now + PIX_LIFETIME)
-
-        db.session.add(checkout)
-        db.session.commit()
-
-        return payment.id
-
-    def pix_checkout(self, user: Usuario, payment_id: str) -> PixCheckout:
-        payment, checkout = self._own_payment(user, payment_id)
-
-        return PixCheckout(
-            payment=payment,
-            offer=self._settings.offer(BillingCycle(checkout.billing_cycle)),
-            outcome=self.apply(payment, checkout),
-        )
-
     def confirm(self, user: Usuario, payment_id: str) -> PaymentOutcome:
-        payment, checkout = self._own_payment(user, payment_id)
-
-        return self.apply(payment, checkout)
-
-    def _own_payment(self, user: Usuario, payment_id: str) -> tuple[MercadoPagoPayment, BillingCheckout]:
         payment = self._client.fetch_payment(payment_id)
         checkout = find_checkout(payment.external_reference)
 
         if checkout is None or checkout.user_id != user.id:
             raise PaymentNotFoundError()
 
-        return payment, checkout
+        return self.apply(payment, checkout)
 
     def receive_notification(self, payment_id: str) -> PaymentOutcome:
         payment = self._client.fetch_payment(payment_id)
@@ -182,19 +156,6 @@ class BillingService:
         record.updated_at = now
 
         return commit_once(PaymentOutcome.REVERSED)
-
-
-def new_checkout(user: Usuario, offer: PlanOffer, now: datetime) -> BillingCheckout:
-    if has_unlimited_pro(user):
-        raise CheckoutNotAllowedError("Sua conta já tem o BoostConvert PRO sem prazo.")
-
-    return BillingCheckout(
-        id=str(uuid4()),
-        user_id=user.id,
-        billing_cycle=offer.cycle.value,
-        amount=offer.price,
-        created_at=now,
-    )
 
 
 def find_checkout(checkout_id: str | None) -> BillingCheckout | None:
