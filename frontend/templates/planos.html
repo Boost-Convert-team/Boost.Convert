@@ -83,7 +83,7 @@
                     <button class="button button-primary plan-button" type="button" disabled>Em breve</button>
                     {% elif current_user.is_authenticated %}
                     {% for offer in offers.values() %}
-                    <form method="post" action="{{ url_for('billing.start_checkout', cycle=offer.cycle.value) }}">
+                    <form method="post" action="{{ url_for('billing.start_pix', cycle=offer.cycle.value) }}">
                         {% include "partials/csrf_field.html" %}
                         <button class="button {{ 'button-primary' if loop.first else 'button-secondary' }} plan-button" type="submit">
                             {{ 'Somar' if is_pro else 'Pagar' }} {{ offer.period_label }}: R$ {{ offer.price_label }}

@@ -1,4 +1,15 @@
-from flask import Blueprint, Flask, abort, current_app, flash, redirect, request, url_for
+from flask import (
+    Blueprint,
+    Flask,
+    abort,
+    current_app,
+    flash,
+    jsonify,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
 from flask_login import current_user, login_required
 
 from Blueprints.billing.billing_service import BillingService, PaymentOutcome
@@ -7,6 +18,7 @@ from Blueprints.billing.mercado_pago_client import WEBHOOK_PATH, MercadoPagoClie
 from Blueprints.billing.plans import BillingCycle
 from Blueprints.billing.renewal_notice import renewal_notice
 from Blueprints.billing.settings import MercadoPagoSettings
+from Blueprints.services.access.access_service import brazil_date_label
 
 BILLING_FLASH = "billing"
 SETTINGS_KEY = "MERCADOPAGO"
@@ -20,6 +32,9 @@ OUTCOME_MESSAGES = {
     PaymentOutcome.REVERSED: "Este pagamento foi estornado.",
     PaymentOutcome.IGNORED: "Não conseguimos confirmar este pagamento. Fale com o suporte.",
 }
+
+CHECKOUT_CLOSED_MESSAGE = "O pagamento online ainda não está disponível."
+PIX_EXPIRED_MESSAGE = "Este código Pix não vale mais. Escolha o plano para gerar outro."
 
 billing_bp = Blueprint("billing", __name__)
 
@@ -48,20 +63,73 @@ def billing_service() -> BillingService:
 @billing_bp.post("/planos/assinar/<cycle>")
 @login_required
 def start_checkout(cycle: str):
-    if cycle not in {option.value for option in BillingCycle}:
-        abort(404)
+    billing_cycle = requested_cycle(cycle)
 
     if not billing_settings().enabled:
-        flash("O pagamento online ainda não está disponível.", BILLING_FLASH)
-        return redirect(url_for("main.planos"))
+        return back_to_plans(CHECKOUT_CLOSED_MESSAGE)
 
     try:
-        checkout_url = billing_service().start_checkout(current_user, BillingCycle(cycle))
+        checkout_url = billing_service().start_checkout(current_user, billing_cycle)
     except BillingError as error:
-        flash(error.message, BILLING_FLASH)
-        return redirect(url_for("main.planos"))
+        return back_to_plans(error.message)
 
     return redirect(checkout_url, code=303)
+
+
+@billing_bp.post("/planos/pix/<cycle>")
+@login_required
+def start_pix(cycle: str):
+    billing_cycle = requested_cycle(cycle)
+
+    if not billing_settings().enabled:
+        return back_to_plans(CHECKOUT_CLOSED_MESSAGE)
+
+    try:
+        payment_id = billing_service().start_pix(current_user, billing_cycle)
+    except BillingError as error:
+        return back_to_plans(error.message)
+
+    return redirect(url_for("billing.pix_page", payment_id=payment_id), code=303)
+
+
+@billing_bp.get("/planos/pix/<int:payment_id>")
+@login_required
+def pix_page(payment_id: int):
+    try:
+        checkout = billing_service().pix_checkout(current_user, str(payment_id))
+    except BillingError as error:
+        return back_to_plans(error.message)
+
+    if checkout.outcome is PaymentOutcome.REJECTED:
+        return back_to_plans(PIX_EXPIRED_MESSAGE)
+
+    if checkout.outcome is not PaymentOutcome.WAITING or checkout.payment.pix is None:
+        flash(OUTCOME_MESSAGES[checkout.outcome], BILLING_FLASH)
+        return redirect(url_for("home.conta"))
+
+    pix = checkout.payment.pix
+
+    return render_template(
+        "pix.html",
+        offer=checkout.offer,
+        pix=pix,
+        payment_id=payment_id,
+        valid_until=brazil_date_label(pix.expires_at, "%H:%M") if pix.expires_at else None,
+        receiver_name=billing_settings().receiver_name,
+    )
+
+
+@billing_bp.get("/planos/pix/<int:payment_id>/status")
+@login_required
+def pix_status(payment_id: int):
+    try:
+        outcome = billing_service().confirm(current_user, str(payment_id))
+    except PaymentNotFoundError:
+        abort(404)
+    except PaymentUnavailableError:
+        outcome = PaymentOutcome.WAITING
+
+    return jsonify(waiting=outcome is PaymentOutcome.WAITING)
 
 
 @billing_bp.get("/planos/pagamento")
@@ -70,14 +138,12 @@ def payment_return():
     payment_id = request.args.get("payment_id") or request.args.get("collection_id")
 
     if not payment_id or payment_id == "null":
-        flash("Pagamento não concluído. Você pode tentar de novo quando quiser.", BILLING_FLASH)
-        return redirect(url_for("main.planos"))
+        return back_to_plans("Pagamento não concluído. Você pode tentar de novo quando quiser.")
 
     try:
         outcome = billing_service().confirm(current_user, payment_id)
     except BillingError as error:
-        flash(error.message, BILLING_FLASH)
-        return redirect(url_for("main.planos"))
+        return back_to_plans(error.message)
 
     flash(OUTCOME_MESSAGES[outcome], BILLING_FLASH)
     return redirect(url_for("home.conta"))
@@ -101,6 +167,19 @@ def mercado_pago_webhook():
         return "", 503
 
     return "", 200
+
+
+def requested_cycle(cycle: str) -> BillingCycle:
+    try:
+        return BillingCycle(cycle)
+    except ValueError:
+        abort(404)
+
+
+def back_to_plans(message: str):
+    flash(message, BILLING_FLASH)
+
+    return redirect(url_for("main.planos"))
 
 
 def notified_payment_id() -> str | None:

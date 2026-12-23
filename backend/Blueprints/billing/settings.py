@@ -17,6 +17,7 @@ class MercadoPagoSettings:
     live_mode: bool
     monthly_price: Decimal
     annual_price: Decimal
+    receiver_name: str = ""
     api_url: str = MERCADO_PAGO_API_URL
     timeout_seconds: float = 20.0
 
@@ -29,6 +30,7 @@ class MercadoPagoSettings:
             live_mode=read_bool("MERCADOPAGO_LIVE_MODE", True),
             monthly_price=read_price("MERCADOPAGO_MONTHLY_PRICE", DEFAULT_MONTHLY_PRICE),
             annual_price=read_price("MERCADOPAGO_ANNUAL_PRICE", DEFAULT_ANNUAL_PRICE),
+            receiver_name=os.getenv("MERCADOPAGO_RECEIVER_NAME", "").strip(),
         )
 
     def validate(self) -> None:
