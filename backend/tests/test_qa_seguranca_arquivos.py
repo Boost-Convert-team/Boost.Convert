@@ -257,6 +257,19 @@ class UploadAndDownloadTests(unittest.TestCase):
 
                 self.assertEqual(302, response.status_code)
 
+    def test_zip_tool_receives_readable_and_unique_names(self) -> None:
+        uploads = [(io.BytesIO(b"texto"), "Petição § 1º.txt") for _index in range(2)]
+
+        with patch(SUBMIT_JOB) as submit:
+            self.client.post(
+                "/convert/files-to-zip",
+                data=with_csrf({"file": uploads}),
+                content_type="multipart/form-data",
+            )
+
+        names = submit.call_args.args[3]["archive_filenames"].values()
+        self.assertEqual(["Petição § 1º.txt", "Petição § 1º_2.txt"], list(names))
+
     def test_files_of_a_refused_batch_do_not_stay_on_disk(self) -> None:
         response = self.upload(
             "/convert/txt-to-pdf",
