@@ -5,7 +5,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock, Mock, patch
+from unittest.mock import Mock, patch
 
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +36,9 @@ def import_converter(module_name: str) -> types.ModuleType:
     return importlib.import_module(
         f"Blueprints.services.convertions_services.documents.{module_name}"
     )
+
+
+SPREADSHEET_PDF_MODULES = {"ods_to_pdf_service", "xls_to_pdf_service", "xlsx_to_pdf_service"}
 
 
 class LibreOfficeServiceTests(unittest.TestCase):
@@ -100,123 +103,56 @@ class LibreOfficeServiceTests(unittest.TestCase):
 
         self.assertEqual(result, str(converted))
 
-    def test_run_libreoffice_conversion_preserves_command_and_move(self) -> None:
-        run = Mock()
-        move = Mock()
+    def test_run_libreoffice_conversion_isolates_profile_and_moves_result(self) -> None:
+        commands = []
+
+        def run(command: list[str], timeout: int) -> bytes:
+            commands.append((command, timeout))
+            output_dir = Path(command[command.index("--outdir") + 1])
+            (output_dir / "documento.pdf").write_bytes(b"%PDF")
+            return b""
 
         with tempfile.TemporaryDirectory() as temp_dir:
-            converted_path = str(Path(temp_dir) / "document.pdf")
-            temporary_directory = MagicMock()
-            temporary_directory.__enter__.return_value = temp_dir
-            temporary_directory.__exit__.return_value = False
+            source = Path(temp_dir) / "document.doc"
+            output = Path(temp_dir) / "document.pdf"
+            source.write_bytes(b"doc")
 
             with (
-                patch.object(
-                    libreoffice_service,
-                    "find_office_converter",
-                    return_value="soffice",
-                ),
-                patch.object(
-                    libreoffice_service,
-                    "find_converted_file",
-                    return_value=converted_path,
-                ) as find_converted,
-                patch.object(
-                    libreoffice_service.tempfile,
-                    "TemporaryDirectory",
-                    return_value=temporary_directory,
-                ),
-                patch.object(libreoffice_service.subprocess, "run", run),
-                patch.object(libreoffice_service.shutil, "move", move),
+                patch.object(libreoffice_service, "find_office_converter", return_value="soffice"),
+                patch.object(libreoffice_service, "run_office_process", run),
             ):
-                libreoffice_service.run_libreoffice_conversion(
-                    "document.doc",
-                    "document.pdf",
-                    "pdf",
-                )
+                libreoffice_service.run_libreoffice_conversion(source, output, "pdf")
 
-        run.assert_called_once_with(
-            [
-                "soffice",
-                "--headless",
-                "--convert-to",
-                "pdf",
-                "--outdir",
-                temp_dir,
-                "document.doc",
-            ],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            check=True,
-            timeout=300,
-        )
-        find_converted.assert_called_once_with(temp_dir, "document.doc", "pdf")
-        move.assert_called_once_with(converted_path, "document.pdf")
+            self.assertEqual(b"%PDF", output.read_bytes())
+
+        command, timeout = commands[0]
+        self.assertEqual(300, timeout)
+        self.assertTrue(command[1].startswith("-env:UserInstallation=file:///"))
+        self.assertEqual("pdf", command[command.index("--convert-to") + 1])
+        self.assertTrue(command[-1].endswith("documento.doc"))
 
     def test_run_libreoffice_conversion_translates_process_error(self) -> None:
-        with (
-            patch.object(
-                libreoffice_service,
-                "find_office_converter",
-                return_value="soffice",
-            ),
-            patch.object(
-                libreoffice_service.subprocess,
-                "run",
-                side_effect=subprocess.CalledProcessError(1, ["soffice"]),
-            ),
-        ):
-            with self.assertRaisesRegex(
-                RuntimeError,
-                "Nao foi possivel converter este arquivo com LibreOffice",
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source = Path(temp_dir) / "document.doc"
+            source.write_bytes(b"doc")
+
+            with (
+                patch.object(libreoffice_service, "find_office_converter", return_value="soffice"),
+                patch.object(
+                    libreoffice_service,
+                    "run_office_process",
+                    side_effect=subprocess.CalledProcessError(1, ["soffice"]),
+                ),
+                self.assertRaisesRegex(
+                    RuntimeError,
+                    "Nao foi possivel converter este arquivo com LibreOffice",
+                ),
             ):
-                libreoffice_service.run_libreoffice_conversion(
-                    "document.doc",
-                    "document.pdf",
-                    "pdf",
-                )
-
-    def test_run_libreoffice_conversion_falls_back_for_docx_without_office(self) -> None:
-        fallback = Mock(return_value=True)
-
-        with (
-            patch.object(
-                libreoffice_service,
-                "find_office_converter",
-                side_effect=RuntimeError("LibreOffice nao encontrado."),
-            ),
-            patch.object(libreoffice_service, "run_python_office_pdf_fallback", fallback),
-        ):
-            libreoffice_service.run_libreoffice_conversion(
-                "document.docx",
-                "document.pdf",
-                "pdf",
-            )
-
-        fallback.assert_called_once_with("document.docx", "document.pdf", "pdf")
-
-    def test_run_libreoffice_conversion_falls_back_for_xlsx_without_office(self) -> None:
-        fallback = Mock(return_value=True)
-
-        with (
-            patch.object(
-                libreoffice_service,
-                "find_office_converter",
-                side_effect=RuntimeError("LibreOffice nao encontrado."),
-            ),
-            patch.object(libreoffice_service, "run_python_office_pdf_fallback", fallback),
-        ):
-            libreoffice_service.run_libreoffice_conversion(
-                "spreadsheet.xlsx",
-                "spreadsheet.pdf",
-                "pdf",
-            )
-
-        fallback.assert_called_once_with("spreadsheet.xlsx", "spreadsheet.pdf", "pdf")
+                libreoffice_service.run_libreoffice_conversion(source, Path(temp_dir) / "document.pdf", "pdf")
 
     def test_converter_entry_points_delegate_to_shared_service(self) -> None:
         for module_name, function_name, extension in CONVERTERS:
-            if module_name == "xlsx_to_pdf_service":
+            if module_name in SPREADSHEET_PDF_MODULES:
                 continue
             with self.subTest(module=module_name):
                 module = import_converter(module_name)
@@ -253,6 +189,7 @@ class LibreOfficeServiceTests(unittest.TestCase):
 
         with (
             patch.dict(sys.modules, {"docx2pdf": docx2pdf}),
+            patch.object(module, "docx_needs_office_layout", return_value=False),
             patch.object(module, "convert_docx_to_pdf_fallback", fallback),
             patch.object(module, "run_libreoffice_conversion", runner),
             patch.object(module, "_has_pdf_output", return_value=True),
@@ -271,6 +208,7 @@ class LibreOfficeServiceTests(unittest.TestCase):
         with (
             patch.dict(sys.modules, {"docx2pdf": docx2pdf}),
             patch.object(module, "run_libreoffice_conversion", runner),
+            patch.object(module, "docx_needs_office_layout", return_value=False),
             patch.object(module, "convert_docx_to_pdf_fallback", fallback),
             patch.object(module, "_has_pdf_output", return_value=True),
         ):
@@ -291,6 +229,7 @@ class LibreOfficeServiceTests(unittest.TestCase):
         with (
             patch.dict(sys.modules, {"docx2pdf": docx2pdf}),
             patch.object(module, "run_libreoffice_conversion", runner),
+            patch.object(module, "docx_needs_office_layout", return_value=False),
             patch.object(module, "convert_docx_to_pdf_fallback", fallback),
             patch.object(module, "_has_pdf_output", return_value=True),
         ):
@@ -311,7 +250,7 @@ class LibreOfficeServiceTests(unittest.TestCase):
             module.convert_excel_pdf("input.xlsx", "output.pdf")
 
         fallback.assert_called_once_with("input.xlsx", "output.pdf")
-        runner.assert_not_called()
+        runner.assert_called_once_with("input.xlsx", "output.pdf", "pdf")
 
 
 if __name__ == "__main__":

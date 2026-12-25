@@ -1,12 +1,32 @@
 import importlib
 import io
+import logging
 import os
 import re
+import tempfile
 import textwrap
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Union
 
+from lxml import etree
+
+from Blueprints.services.convertions_services.documents.html_for_office import (
+    build_office_html,
+    remove_page_metadata,
+)
+from Blueprints.services.convertions_services.documents.libreoffice_service import run_libreoffice_conversion
+
+
+logger = logging.getLogger(__name__)
+
+HTML_INPUT_FILTER = "HTML (StarWriter)"
+DOCX_OUTPUT_FILTER = "MS Word 2007 XML"
+PAGE_LOAD_TIMEOUT_MS = 60_000
+MAX_PAGE_HEIGHT_PIXELS = 3_000_000
+PAGE_REFRESH_PATTERN = re.compile(r"<meta\b[^>]*http-equiv\s*=\s*[\"']?refresh[^>]*>", re.IGNORECASE)
+CUSTOM_STYLE_PATTERN = re.compile(r"<style\b|\bstyle\s*=", re.IGNORECASE)
+DEFAULT_TABLE_STYLE = "th,td{border:1px solid #d0d7de;padding:6px;vertical-align:top;}"
 
 PathLike = Union[str, os.PathLike[str]]
 
@@ -44,6 +64,10 @@ _SKIP_TAGS = {"head", "script", "style", "svg"}
 
 def read_html_document(input_path: PathLike) -> str:
     data = Path(input_path).read_bytes()
+
+    if not data.strip():
+        raise ValueError("O arquivo está vazio.")
+
     detected_charset = _detect_html_charset(data)
     encodings = [encoding for encoding in (detected_charset, "utf-8-sig", "utf-8", "cp1252", "latin-1") if encoding]
 
@@ -57,15 +81,38 @@ def read_html_document(input_path: PathLike) -> str:
 
 
 def convert_html_to_docx(input_path: PathLike, output_path: PathLike) -> None:
+    write_docx_from_html(read_html_document(input_path), output_path)
+
+
+def write_docx_from_html(content: str, output_path: PathLike) -> None:
+    try:
+        write_docx_with_office(content, output_path)
+    except (RuntimeError, etree.LxmlError):
+        logger.warning("HTML convertido sem LibreOffice.", exc_info=True)
+        write_docx_without_office(content, output_path)
+
+
+def write_docx_with_office(content: str, output_path: PathLike) -> None:
+    with tempfile.TemporaryDirectory(prefix="boost-html-") as temp_dir:
+        source_path = Path(temp_dir) / "pagina.html"
+        source_path.write_text(build_office_html(content), encoding="ascii")
+        run_libreoffice_conversion(
+            source_path,
+            output_path,
+            "docx",
+            input_filter=HTML_INPUT_FILTER,
+            output_filter=DOCX_OUTPUT_FILTER,
+        )
+
+
+def write_docx_without_office(content: str, output_path: PathLike) -> None:
     from docx import Document
     from html2docx import html2docx
 
     allow_only_inline_docx_images()
-    content = read_html_document(input_path)
-    title = Path(input_path).stem or "documento"
 
     try:
-        converted = html2docx(content, title)
+        converted = html2docx(remove_page_metadata(content), "")
         Path(output_path).write_bytes(converted.getvalue())
     except Exception:
         document = Document()
@@ -79,7 +126,10 @@ def convert_html_to_pdf(input_path: PathLike, output_path: PathLike) -> None:
 
     try:
         render_html_pdf_with_playwright(content, output_path)
+    except HtmlTooLongError:
+        raise
     except Exception:
+        logger.warning("HTML convertido em PDF sem navegador.", exc_info=True)
         try:
             render_html_pdf_with_pymupdf_story(content, output_path)
         except Exception:
@@ -101,6 +151,18 @@ def load_inline_docx_image(src: str | None) -> io.BytesIO:
     return make_image(load_inline_image(source))
 
 
+class HtmlTooLongError(ValueError):
+    def __init__(self) -> None:
+        super().__init__("Esta página é longa demais para virar PDF. Divida o arquivo em partes menores e tente novamente.")
+
+
+def ensure_printable_height(page) -> None:
+    height = page.evaluate("Math.max(document.documentElement.scrollHeight, document.documentElement.offsetHeight)")
+
+    if height > MAX_PAGE_HEIGHT_PIXELS:
+        raise HtmlTooLongError
+
+
 def render_html_pdf_with_playwright(content: str, output_path: PathLike) -> None:
     from playwright.sync_api import sync_playwright
 
@@ -112,8 +174,9 @@ def render_html_pdf_with_playwright(content: str, output_path: PathLike) -> None
             context = browser.new_context(java_script_enabled=False)
             context.route("**/*", lambda route: route.abort())
             page = context.new_page()
-            page.set_content(html_content, wait_until="load", timeout=15000)
+            page.set_content(html_content, wait_until="load", timeout=PAGE_LOAD_TIMEOUT_MS)
             page.emulate_media(media="print")
+            ensure_printable_height(page)
             page.pdf(
                 path=os.fspath(output_path),
                 format="A4",
@@ -132,13 +195,15 @@ def render_html_pdf_with_playwright(content: str, output_path: PathLike) -> None
 
 
 def build_printable_html(content: str) -> str:
+    content = PAGE_REFRESH_PATTERN.sub("", content)
+    table_style = "" if CUSTOM_STYLE_PATTERN.search(content) else DEFAULT_TABLE_STYLE
     head_injection = (
         "<style>"
         "@page{size:A4;margin:16mm;}"
         "body{font-family:Arial,sans-serif;color:#111;line-height:1.45;}"
         "img,svg,video{max-width:100%;height:auto;}"
         "table{border-collapse:collapse;width:100%;}"
-        "th,td{border:1px solid #d0d7de;padding:6px;vertical-align:top;}"
+        f"{table_style}"
         "pre{white-space:pre-wrap;word-break:break-word;}"
         "code{font-family:Consolas,monospace;}"
         "a{color:#0b57d0;text-decoration:none;}"
@@ -146,10 +211,10 @@ def build_printable_html(content: str) -> str:
     )
 
     if re.search(r"<head\b[^>]*>", content, flags=re.IGNORECASE):
-        return re.sub(r"(<head\b[^>]*>)", r"\1" + head_injection, content, count=1, flags=re.IGNORECASE)
+        return re.sub(r"(<head\b[^>]*>)", lambda match: match.group(1) + head_injection, content, count=1, flags=re.IGNORECASE)
 
     if re.search(r"<html\b[^>]*>", content, flags=re.IGNORECASE):
-        return re.sub(r"(<html\b[^>]*>)", r"\1<head>" + head_injection + "</head>", content, count=1, flags=re.IGNORECASE)
+        return re.sub(r"(<html\b[^>]*>)", lambda match: f"{match.group(1)}<head>{head_injection}</head>", content, count=1, flags=re.IGNORECASE)
 
     return f"<!doctype html><html><head>{head_injection}</head><body>{content}</body></html>"
 
