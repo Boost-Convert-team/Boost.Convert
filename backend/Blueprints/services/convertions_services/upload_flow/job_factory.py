@@ -1,9 +1,10 @@
 import os
+import shutil
 import uuid
+from typing import Callable
 
 from flask import current_app
 from werkzeug.datastructures import FileStorage
-from werkzeug.utils import secure_filename
 
 from Blueprints.services.access.access_service import UpgradeRequiredError, is_pro_user
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import (
@@ -18,6 +19,10 @@ from Blueprints.services.convertions_services.validation.file_security import (
     validate_upload_header,
     validate_upload_mime,
 )
+from Blueprints.services.convertions_services.validation.filenames import (
+    get_readable_filename,
+    get_unique_filename,
+)
 from Blueprints.services.privacy.conversion_options import (
     get_persistable_conversion_options,
     get_runtime_conversion_options,
@@ -30,6 +35,8 @@ ONLY_PDF_MESSAGE = "Todos os arquivos precisam ser PDF."
 INVALID_DIRECTORY_MESSAGE = "Diretorio de processamento invalido."
 MERGED_PDF_NAME = "pdf_merge"
 ZIP_TOOL_NAME = "files_to_zip"
+NO_DISK_SPACE_MESSAGE = "O servidor está sem espaço no momento. Tente novamente em alguns minutos."
+MIN_FREE_DISK_BYTES = 1024 * BYTES_PER_MB
 
 
 def create_single_conversion_job(
@@ -41,7 +48,7 @@ def create_single_conversion_job(
     tool_name: str,
     options: dict,
 ) -> ConversionJob:
-    filename = get_secure_filename(file)
+    filename = get_upload_filename(file)
     name, extension = split_filename(filename)
     ensure_allowed_extension(extension, allowed_extensions)
 
@@ -52,7 +59,7 @@ def create_single_conversion_job(
     input_path = os.path.join(job_dir, get_storage_filename("input", extension))
     output_path = os.path.join(job_dir, get_storage_filename("output", output_extension))
 
-    save_and_validate_file(file, input_path, extension)
+    save_job_files(job_dir, lambda: save_and_validate_file(file, input_path, extension))
 
     return build_conversion_job(
         job_id,
@@ -79,7 +86,10 @@ def create_pdf_collection_job(
 
     job_id = str(uuid.uuid4())
     job_dir = create_job_directory(job_id)
-    saved_files = save_collection_files(files, job_dir, ("pdf",), ONLY_PDF_MESSAGE)
+    saved_files = save_job_files(
+        job_dir,
+        lambda: save_collection_files(files, job_dir, ("pdf",), ONLY_PDF_MESSAGE),
+    )
     output_path = os.path.join(job_dir, get_storage_filename("output", output_extension))
 
     return build_conversion_job(
@@ -110,7 +120,10 @@ def create_file_collection_job(
 
     job_id = str(uuid.uuid4())
     job_dir = create_job_directory(job_id)
-    saved_files = save_collection_files(files, job_dir, allowed_extensions)
+    saved_files = save_job_files(
+        job_dir,
+        lambda: save_collection_files(files, job_dir, allowed_extensions),
+    )
     output_path = os.path.join(job_dir, get_storage_filename("output", output_extension))
 
     job = build_conversion_job(
@@ -126,16 +139,20 @@ def create_file_collection_job(
     )
 
     if tool_name == ZIP_TOOL_NAME:
+        used_filenames: set[str] = set()
         job.runtime_options["archive_filenames"] = {
-            saved_file["storage_filename"]: saved_file["original_filename"]
+            saved_file["storage_filename"]: get_unique_filename(
+                saved_file["original_filename"],
+                used_filenames,
+            )
             for saved_file in saved_files
         }
 
     return job
 
 
-def get_secure_filename(file: FileStorage) -> str:
-    filename = secure_filename(file.filename or "")
+def get_upload_filename(file: FileStorage) -> str:
+    filename = get_readable_filename(file.filename)
 
     if not filename:
         raise ValueError(INVALID_FILE_MESSAGE)
@@ -207,7 +224,7 @@ def validate_file_collection_size(
     total_size_by_limit: dict[tuple[str, str, int], int] = {}
 
     for file in files:
-        _name, extension = split_filename(get_secure_filename(file))
+        _name, extension = split_filename(get_upload_filename(file))
         ensure_allowed_extension(extension, allowed_extensions)
 
         limit_mb, category, plan_name = get_upload_limit_mb(usuario, extension, output_extension)
@@ -246,8 +263,28 @@ def create_job_directory(job_id: str) -> str:
         raise ValueError(INVALID_DIRECTORY_MESSAGE)
 
     os.makedirs(job_dir, exist_ok=True)
+    ensure_free_disk_space(job_dir)
 
     return job_dir
+
+
+def ensure_free_disk_space(directory: str) -> None:
+    if shutil.disk_usage(directory).free < MIN_FREE_DISK_BYTES:
+        shutil.rmtree(directory, ignore_errors=True)
+        raise ValueError(NO_DISK_SPACE_MESSAGE)
+
+
+def save_job_files[T](job_dir: str, save: Callable[[], T]) -> T:
+    try:
+        return save()
+    except BaseException:
+        shutil.rmtree(job_dir, ignore_errors=True)
+        raise
+
+
+def discard_job_files(jobs: list[ConversionJob]) -> None:
+    for job in jobs:
+        shutil.rmtree(os.path.dirname(job.output_path), ignore_errors=True)
 
 
 def get_storage_filename(prefix: str, extension: str) -> str:
@@ -284,7 +321,7 @@ def save_collection_files(
     saved_files = []
 
     for index, file in enumerate(files, start=1):
-        filename = get_secure_filename(file)
+        filename = get_upload_filename(file)
         _name, extension = split_filename(filename)
         ensure_allowed_extension(extension, allowed_extensions, extension_message)
 

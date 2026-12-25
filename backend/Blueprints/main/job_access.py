@@ -1,4 +1,5 @@
 import os
+import re
 
 from flask import abort, current_app, session
 from flask_login import current_user
@@ -10,6 +11,7 @@ from Blueprints.services.privacy.file_retention import get_conversions_root, is_
 
 
 MAX_BATCH_JOB_IDS = 20
+JOB_ID_PATTERN = re.compile(r"[0-9a-f-]{1,36}")
 
 
 def can_access_job(job: ConversionJob) -> bool:
@@ -25,6 +27,9 @@ def can_access_job(job: ConversionJob) -> bool:
 
 
 def get_accessible_job_or_404(job_id: str) -> ConversionJob:
+    if not JOB_ID_PATTERN.fullmatch(job_id):
+        abort(404)
+
     job = db.get_or_404(ConversionJob, job_id)
 
     if not can_access_job(job):
