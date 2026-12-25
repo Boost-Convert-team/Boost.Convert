@@ -24,6 +24,7 @@ HTML_INPUT_FILTER = "HTML (StarWriter)"
 DOCX_OUTPUT_FILTER = "MS Word 2007 XML"
 PAGE_LOAD_TIMEOUT_MS = 60_000
 MAX_PAGE_HEIGHT_PIXELS = 3_000_000
+PAGE_REFRESH_PATTERN = re.compile(r"<meta\b[^>]*http-equiv\s*=\s*[\"']?refresh[^>]*>", re.IGNORECASE)
 CUSTOM_STYLE_PATTERN = re.compile(r"<style\b|\bstyle\s*=", re.IGNORECASE)
 DEFAULT_TABLE_STYLE = "th,td{border:1px solid #d0d7de;padding:6px;vertical-align:top;}"
 
@@ -194,6 +195,7 @@ def render_html_pdf_with_playwright(content: str, output_path: PathLike) -> None
 
 
 def build_printable_html(content: str) -> str:
+    content = PAGE_REFRESH_PATTERN.sub("", content)
     table_style = "" if CUSTOM_STYLE_PATTERN.search(content) else DEFAULT_TABLE_STYLE
     head_injection = (
         "<style>"

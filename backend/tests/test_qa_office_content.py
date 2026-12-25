@@ -299,6 +299,14 @@ class TextAndHtmlTests(TemporaryFilesTestCase):
         self.assertNotIn("file:", content)
         self.assertIn("foto", content)
 
+    def test_page_refresh_is_removed_before_printing(self) -> None:
+        printable = html_conversion.build_printable_html(
+            '<meta http-equiv="refresh" content="0;url=http://127.0.0.1/"><p>Oi</p>'
+        )
+
+        self.assertNotIn("127.0.0.1", printable)
+        self.assertIn("<p>Oi</p>", printable)
+
     def test_endless_page_is_refused_instead_of_freezing(self) -> None:
         class EndlessPage:
             def evaluate(self, _expression: str) -> int:
