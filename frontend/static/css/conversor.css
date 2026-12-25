@@ -129,6 +129,10 @@
     gap: 8px;
 }
 
+.converter-option-field[hidden] {
+    display: none;
+}
+
 .converter-option-field label {
     color: #2d4743;
     font-size: 14px;

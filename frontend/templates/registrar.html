@@ -20,15 +20,15 @@
         <div class="form-container sign-up">
             <form class="auth-form" action="{{ url_for('auth.registrar') }}" method="post" data-loading-form>
                 {% include "partials/csrf_field.html" %}
-                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.png') }}" alt="BoostConvert">
+                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-400.webp') }}" width="400" height="80" alt="BoostConvert">
                 <h1>Criar conta</h1>
                 <a class="google-button" href="{{ url_for('auth.google_login') }}" rel="nofollow">
                     <span class="google-mark" aria-hidden="true">G</span>
                     Continuar com Google
                 </a>
                 <span>ou use seu email para cadastro</span>
-                <input type="email" name="nomeForm" autocomplete="email" placeholder="Email" required>
-                <input type="password" name="senhaForm" autocomplete="new-password" placeholder="Senha" minlength="6" required>
+                <input type="email" name="nomeForm" autocomplete="email" placeholder="Email" aria-label="Email" required>
+                <input type="password" name="senhaForm" autocomplete="new-password" placeholder="Senha" aria-label="Senha" minlength="6" required>
                 <button type="submit">Criar conta</button>
             </form>
         </div>
@@ -36,15 +36,15 @@
         <div class="form-container sign-in">
             <form class="auth-form" action="{{ url_for('auth.login') }}" method="post" data-loading-form>
                 {% include "partials/csrf_field.html" %}
-                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-clean.png') }}" alt="BoostConvert">
+                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-400.webp') }}" width="400" height="80" alt="BoostConvert">
                 <h2>Entrar</h2>
                 <a class="google-button" href="{{ url_for('auth.google_login') }}" rel="nofollow">
                     <span class="google-mark" aria-hidden="true">G</span>
                     Entrar com Google
                 </a>
                 <span>ou use seu email e senha</span>
-                <input type="email" name="nomeForm" autocomplete="email" placeholder="Email" required>
-                <input type="password" name="senhaForm" autocomplete="current-password" placeholder="Senha" required>
+                <input type="email" name="nomeForm" autocomplete="email" placeholder="Email" aria-label="Email" required>
+                <input type="password" name="senhaForm" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required>
                 <button type="submit">Entrar</button>
             </form>
         </div>

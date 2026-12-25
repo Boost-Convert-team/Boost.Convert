@@ -1,5 +1,13 @@
 body:has(.conversion-status-stage) {
     background: #f7f7fb;
+    transition: none;
+}
+
+.conversion-status-text a,
+.conversion-status-error-list a {
+    color: var(--orange-deep);
+    font-weight: 700;
+    text-decoration: underline;
 }
 
 body:has(.conversion-status-stage:not(.conversion-status-stage--download-ready)) .site-shell {

@@ -126,11 +126,7 @@
 
                 if (isModifiedClick || !isSameOrigin || isHashOnly || isDownload || skipsTransition) return;
 
-                event.preventDefault();
                 document.body.classList.add("is-leaving");
-                window.setTimeout(() => {
-                    window.location.href = url.href;
-                }, 260);
             });
         });
     }

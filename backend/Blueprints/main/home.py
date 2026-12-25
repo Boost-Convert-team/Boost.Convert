@@ -38,13 +38,23 @@ from Blueprints.main.seo_helpers import (
 )
 from Blueprints.main.smart_drop import format_conversion_label, get_tools_for_extension
 from Blueprints.main.tools_registry import TOOLS
-from Blueprints.services.access.access_service import is_pro_user
+from Blueprints.main.upload_requests import is_upload_request
+from Blueprints.services.access.access_service import PRO_PLAN, is_pro_user
+from Blueprints.services.access.upload_limits import upload_limits_for
 from Blueprints.services.convertions_services.conversion_rules.conversion_options import (
     get_conversion_options,
 )
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_tool_limit_info
 
 home_bp = Blueprint("home", __name__)
+
+REQUIRED_OPTIONS = frozenset({"pdf_password", "edit_text", "watermark_text"})
+OPTION_VISIBILITY = {
+    "resize_percent": "resize_mode=percent",
+    "resize_width": "resize_mode=dimensions",
+    "resize_height": "resize_mode=dimensions",
+}
+TOOL_NAME_ALIASES = {"excel": "xlsx", "text": "txt"}
 
 HUB_ICONS = {
     "pdf": "file-text",
@@ -92,7 +102,7 @@ def find_tool_by_slug(slug):
 
 def related_tools_for_job(job):
     """Resolve next-step links from presentation metadata only."""
-    normalized_name = str(getattr(job, "tool_name", "")).strip().lower()
+    normalized_name = normalize_tool_name(str(getattr(job, "tool_name", "")))
     slug = next(
         (
             candidate_slug
@@ -119,6 +129,12 @@ def related_tools_for_job(job):
         for card in [resolve_tool_card(related_slug, functional_index)]
         if card
     ]
+
+
+def normalize_tool_name(tool_name):
+    source, separator, target = tool_name.strip().lower().partition("_")
+
+    return f"{TOOL_NAME_ALIASES.get(source, source)}{separator}{target}"
 
 
 def get_logged_user():
@@ -422,9 +438,26 @@ def conversion_options_for_extension():
     if not extension:
         return jsonify({"extension": "", "tools": []})
 
-    tools = get_tools_for_extension(extension, is_pro_user(get_logged_user()))
+    tools = [
+        {**tool, "limits": build_upload_limits(str(tool["route"]))}
+        for tool in get_tools_for_extension(extension, is_pro_user(get_logged_user()))
+    ]
 
     return jsonify({"extension": extension, "tools": tools, "tools_url": url_for("home.tools")})
+
+
+def build_upload_limits(route):
+    limits = upload_limits_for(route)
+    tool = find_tool_by_slug(route.removeprefix("/convert/"))
+
+    return {
+        "plan": limits["plan"],
+        "planLabel": "PRO" if limits["plan"] == PRO_PLAN else "Free",
+        "maxFiles": limits["max_files"],
+        "maxBytes": limits["max_bytes"],
+        "maxSizeLabel": limits["max_size_label"],
+        "isTotal": bool(tool.get("total_size_limit")),
+    }
 
 
 @home_bp.route("/sobre-nos")
@@ -617,6 +650,8 @@ def converter_tool(slug):
         "converter_tool.html",
         tool=tool,
         conversion_options=get_conversion_options(tool["route"]),
+        required_options=REQUIRED_OPTIONS,
+        option_visibility=OPTION_VISIBILITY,
         seo=build_tool_page_seo(tool, slug),
     )
 
@@ -624,6 +659,9 @@ def converter_tool(slug):
 @home_bp.route("/conversions/<job_id>")
 def conversion_status(job_id):
     job = get_accessible_job_or_404(job_id)
+
+    if is_upload_request():
+        return "", 204
 
     return render_template(
         "conversion_status.html",
@@ -637,6 +675,10 @@ def conversion_status(job_id):
 def conversion_batch_status(job_ids):
     requested_ids = parse_batch_job_ids(job_ids)
     jobs = get_accessible_jobs_from_ids(requested_ids)
+
+    if is_upload_request():
+        return "", 204
+
     downloadable_job_ids = {job.id for job in jobs if is_job_downloadable(job)}
 
     return render_template(

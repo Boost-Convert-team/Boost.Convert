@@ -4,15 +4,15 @@
 {% block meta_description %}{{ seo.meta_description if seo is defined and seo.meta_description else "Escolha ferramentas para converter documentos, PDFs, imagens, vídeos e áudios online no BoostConvert." }}{% endblock %}
 
 {% macro tool_card(tool, category, category_id, is_featured=False, badge_text=None) -%}
-    {% set tool_page_route = tool.page_route if tool.page_route is defined else "/tools" ~ tool.route|replace("/convert", "") %}
-    {% if tool.route == "/convert/doc-to-docx" %}
-        {% set friendly_tool_name = "DOC antigo -> Word" %}
-    {% elif tool.route == "/convert/ppt-to-pptx" %}
-        {% set friendly_tool_name = "PowerPoint antigo -> PowerPoint" %}
-    {% elif tool.route == "/convert/xls-to-xlsx" %}
-        {% set friendly_tool_name = "Excel antigo -> Excel" %}
-    {% else %}
-        {% set friendly_tool_name = tool.name
+    {%- set tool_page_route = tool.page_route if tool.page_route is defined else "/tools" ~ tool.route|replace("/convert", "") %}
+    {%- if tool.route == "/convert/doc-to-docx" %}
+        {%- set friendly_tool_name = "DOC antigo -> Word" %}
+    {%- elif tool.route == "/convert/ppt-to-pptx" %}
+        {%- set friendly_tool_name = "PowerPoint antigo -> PowerPoint" %}
+    {%- elif tool.route == "/convert/xls-to-xlsx" %}
+        {%- set friendly_tool_name = "Excel antigo -> Excel" %}
+    {%- else %}
+        {%- set friendly_tool_name = tool.name
             |replace("DOCX", "Word")
             |replace("DOC", "Word")
             |replace("PPTX", "PowerPoint")
@@ -25,7 +25,7 @@
             |replace("ODS", "Planilha")
             |replace("ODP", "Apresentacao")
         %}
-    {% endif %}
+    {%- endif %}
     <a
         class="tool-card tool-card-{{ category_id }} {% if is_featured %}is-featured{% endif %}"
         href="{{ tool_page_route }}"
@@ -114,11 +114,9 @@
                     ] %}
                     {% for most_used_category, most_used_route in most_used_tools %}
                         {% set most_used_category_id = most_used_category|lower|replace(' ', '-') %}
-                        {% for tool in tools[most_used_category] %}
-                            {% if tool.route == most_used_route %}
-                                {{ tool_card(tool, most_used_category, most_used_category_id, false, "Mais usado") }}
-                            {% endif %}
-                        {% endfor %}
+                        {%- for tool in tools[most_used_category] if tool.route == most_used_route %}
+                            {{ tool_card(tool, most_used_category, most_used_category_id, false, "Mais usado") }}
+                        {%- endfor %}
                     {% endfor %}
                 </div>
             </section>
@@ -147,10 +145,10 @@
 
                     {% if category == "Documentos" %}
                         {% set document_groups = [
-                            ("documentos-pdf", "PDF", "Tudo para converter, juntar, dividir, proteger ou extrair conte&uacute;do de PDFs.", ["pdf"], ["/convert/pdf-to-docx", "/convert/pdf-to-xlsx", "/convert/pdf-to-pptx", "/convert/pdf-compress", "/convert/pdf-merge", "/convert/pdf-split", "/convert/pdf-to-jpg", "/convert/pdf-to-png"]),
-                            ("documentos-word", "Word", "Converta documentos Word para PDF, texto ou formatos edit&aacute;veis.", ["doc", "docx", "odt"], ["/convert/docx-to-pdf", "/convert/doc-to-pdf", "/convert/doc-to-docx", "/convert/odt-to-docx", "/convert/odt-to-pdf", "/convert/docx-to-txt", "/convert/docx-to-xlsx"]),
-                            ("documentos-excel", "Excel", "Planilhas para PDF, CSV, JSON ou arquivos mais f&aacute;ceis de compartilhar.", ["xls", "xlsx", "csv", "ods"], ["/convert/xlsx-to-pdf", "/convert/pdf-to-xlsx", "/convert/xlsx-to-csv", "/convert/csv-to-xlsx", "/convert/xls-to-xlsx", "/convert/xls-to-pdf", "/convert/xlsx-to-json"]),
-                            ("documentos-powerpoint", "PowerPoint", "Apresenta&ccedil;&otilde;es em PDF ou no formato atual do PowerPoint.", ["ppt", "pptx", "odp"], ["/convert/pptx-to-pdf", "/convert/pdf-to-pptx", "/convert/ppt-to-pdf", "/convert/ppt-to-pptx", "/convert/odp-to-pptx", "/convert/odp-to-pdf"]),
+                            ("documentos-pdf", "PDF", "Tudo para converter, juntar, dividir, proteger ou extrair conteúdo de PDFs.", ["pdf"], ["/convert/pdf-to-docx", "/convert/pdf-to-xlsx", "/convert/pdf-to-pptx", "/convert/pdf-compress", "/convert/pdf-merge", "/convert/pdf-split", "/convert/pdf-to-jpg", "/convert/pdf-to-png"]),
+                            ("documentos-word", "Word", "Converta documentos Word para PDF, texto ou formatos editáveis.", ["doc", "docx", "odt"], ["/convert/docx-to-pdf", "/convert/doc-to-pdf", "/convert/doc-to-docx", "/convert/odt-to-docx", "/convert/odt-to-pdf", "/convert/docx-to-txt", "/convert/docx-to-xlsx"]),
+                            ("documentos-excel", "Excel", "Planilhas para PDF, CSV, JSON ou arquivos mais fáceis de compartilhar.", ["xls", "xlsx", "csv", "ods"], ["/convert/xlsx-to-pdf", "/convert/pdf-to-xlsx", "/convert/xlsx-to-csv", "/convert/csv-to-xlsx", "/convert/xls-to-xlsx", "/convert/xls-to-pdf", "/convert/xlsx-to-json"]),
+                            ("documentos-powerpoint", "PowerPoint", "Apresentações em PDF ou no formato atual do PowerPoint.", ["ppt", "pptx", "odp"], ["/convert/pptx-to-pdf", "/convert/pdf-to-pptx", "/convert/ppt-to-pdf", "/convert/ppt-to-pptx", "/convert/odp-to-pptx", "/convert/odp-to-pdf"]),
                             ("documentos-dados", "Texto e dados", "Arquivos simples, HTML, Markdown, JSON e ZIP para organizar melhor.", ["txt", "html", "md", "json", "zip"], ["/convert/files-to-zip", "/convert/txt-to-pdf", "/convert/txt-to-docx", "/convert/html-to-pdf", "/convert/html-to-docx", "/convert/md-to-pdf", "/convert/json-to-csv", "/convert/json-to-xlsx"])
                         ] %}
                         {% for group_id, group_title, group_description, group_terms, priority_routes in document_groups %}
@@ -162,24 +160,19 @@
                                 <div class="tools-grid">
                                     {% set rendered = namespace(routes=[]) %}
                                     {% for priority_route in priority_routes %}
-                                        {% for tool in category_tools %}
-                                            {% if tool.route == priority_route %}
-                                                {{ tool_card(tool, category, category_id) }}
-                                                {% set rendered.routes = rendered.routes + [tool.route] %}
-                                            {% endif %}
-                                        {% endfor %}
+                                        {%- for tool in category_tools if tool.route == priority_route %}
+                                            {{ tool_card(tool, category, category_id) }}
+                                            {%- set rendered.routes = rendered.routes + [tool.route] %}
+                                        {%- endfor %}
                                     {% endfor %}
-                                    {% for tool in category_tools %}
-                                        {% set route_formats = tool.route|replace("/convert/", "")|replace("-", " ") %}
-                                        {% set accept_formats = tool.accept|replace(".", "")|replace(",", " ") %}
-                                        {% set match = namespace(found=false) %}
-                                        {% for term in group_terms %}
-                                            {% if not match.found and tool.route not in rendered.routes and (term in route_formats.split() or term in accept_formats.split()) %}
-                                                {{ tool_card(tool, category, category_id) }}
-                                                {% set match.found = true %}
-                                            {% endif %}
-                                        {% endfor %}
-                                    {% endfor %}
+                                    {%- for tool in category_tools if tool.route not in rendered.routes %}
+                                        {%- set route_formats = tool.route|replace("/convert/", "")|replace("-", " ") %}
+                                        {%- set accept_formats = tool.accept|replace(".", "")|replace(",", " ") %}
+                                        {%- set tool_formats = (route_formats ~ " " ~ accept_formats).split() %}
+                                        {%- if group_terms|select("in", tool_formats)|list %}
+                                            {{ tool_card(tool, category, category_id) }}
+                                        {%- endif %}
+                                    {%- endfor %}
                                 </div>
                             </div>
                         {% endfor %}
