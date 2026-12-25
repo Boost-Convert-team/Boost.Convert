@@ -1,78 +1,132 @@
 import json
 import os
+import shutil
 import zipfile
 
-MAX_ZIP_ENTRIES = 1000
+MAX_ZIP_ENTRIES = 10_000
 MAX_ZIP_UNCOMPRESSED_BYTES = 512 * 1024 * 1024
 MAX_ZIP_RATIO_ENTRY_BYTES = 10 * 1024 * 1024
 MAX_ZIP_COMPRESSION_RATIO = 100
+MAX_JSON_PRECHECK_BYTES = 10 * 1024 * 1024
+SIGNATURE_BYTES = 8192
+PDF_HEADER_SEARCH_BYTES = 1024
+OLE_SIGNATURE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+MATROSKA_SIGNATURE = b"\x1a\x45\xdf\xa3"
+HEIC_BRANDS = (b"heic", b"heix", b"heim", b"heis", b"hevc", b"hevx", b"mif1", b"msf1")
+QUICKTIME_ATOMS = (b"ftyp", b"moov", b"mdat", b"wide", b"free", b"skip")
+PROTECTED_OFFICE_MESSAGE = "O arquivo está protegido por senha. Remova a senha e envie novamente."
+
+
+def has_aac_signature(data: bytes) -> bool:
+    return data.startswith((b"ID3", b"ADIF")) or (len(data) >= 2 and data[0] == 0xFF and data[1] & 0xF6 == 0xF0)
+
+
+def has_zip_signature(data: bytes) -> bool:
+    return data.startswith(b"PK")
+
+
+def has_ole_signature(data: bytes) -> bool:
+    return data.startswith(OLE_SIGNATURE)
+
+
 SIGNATURES = {
-    "aac": lambda data: len(data) >= 2 and data[0] == 0xFF and data[1] in (0xF1, 0xF9),
+    "aac": has_aac_signature,
     "avi": lambda data: data.startswith(b"RIFF") and data[8:12] == b"AVI ",
-    "doc": lambda data: data.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"),
+    "doc": lambda data: has_ole_signature(data) or data.startswith(b"{\\rtf"),
+    "docx": lambda data: has_zip_signature(data) or has_ole_signature(data),
     "flac": lambda data: data.startswith(b"fLaC"),
-    "heic": lambda data: data[4:8] == b"ftyp" and data[8:12] in (b"heic", b"heix", b"hevc", b"mif1", b"msf1"),
+    "heic": lambda data: data[4:8] == b"ftyp" and data[8:12] in HEIC_BRANDS,
     "jpg": lambda data: data.startswith(b"\xff\xd8\xff"),
     "jpeg": lambda data: data.startswith(b"\xff\xd8\xff"),
-    "mkv": lambda data: data.startswith(b"\x1a\x45\xdf\xa3"),
-    "mov": lambda data: data[4:8] == b"ftyp",
+    "mkv": lambda data: data.startswith(MATROSKA_SIGNATURE),
+    "mov": lambda data: data[4:8] in QUICKTIME_ATOMS,
     "mp3": lambda data: data.startswith(b"ID3") or (len(data) >= 2 and data[0] == 0xFF and data[1] & 0xE0 == 0xE0),
     "mp4": lambda data: data[4:8] == b"ftyp",
-    "odp": lambda data: data.startswith(b"PK"),
-    "ods": lambda data: data.startswith(b"PK"),
-    "odt": lambda data: data.startswith(b"PK"),
+    "odp": has_zip_signature,
+    "ods": has_zip_signature,
+    "odt": has_zip_signature,
     "ogg": lambda data: data.startswith(b"OggS"),
-    "pdf": lambda data: data.startswith(b"%PDF"),
+    "pdf": lambda data: b"%PDF-" in data[:PDF_HEADER_SEARCH_BYTES],
     "png": lambda data: data.startswith(b"\x89PNG\r\n\x1a\n"),
-    "ppt": lambda data: data.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"),
-    "pptx": lambda data: data.startswith(b"PK"),
+    "ppt": has_ole_signature,
+    "pptx": lambda data: has_zip_signature(data) or has_ole_signature(data),
     "rtf": lambda data: data.lstrip().startswith(b"{\\rtf"),
     "svg": lambda data: b"<svg" in data.lower(),
     "wav": lambda data: data.startswith(b"RIFF") and data[8:12] == b"WAVE",
+    "webm": lambda data: data.startswith(MATROSKA_SIGNATURE),
     "webp": lambda data: data.startswith(b"RIFF") and data[8:12] == b"WEBP",
     "wma": lambda data: data.startswith(b"\x30\x26\xb2\x75\x8e\x66\xcf\x11"),
-    "xls": lambda data: data.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"),
-    "zip": lambda data: data.startswith(b"PK"),
+    "xls": has_ole_signature,
+    "xlsx": lambda data: has_zip_signature(data) or has_ole_signature(data),
+    "zip": has_zip_signature,
 }
 ZIP_ROOTS = {"docx": "word/", "pptx": "ppt/", "xlsx": "xl/"}
-TEXT_EXTENSIONS = {"csv", "html", "htm", "md", "rtf", "txt"}
-GENERIC_MIME_TYPES = {"", "application/octet-stream", "binary/octet-stream"}
+OPEN_DOCUMENT_EXTENSIONS = {"odp", "ods", "odt"}
+TEXT_EXTENSIONS = {"csv", "html", "htm", "json", "md", "rtf", "svg", "txt"}
+AUDIO_EXTENSIONS = {"aac", "flac", "mp3", "ogg", "wav", "wma"}
+VIDEO_EXTENSIONS = {"avi", "mkv", "mov", "mp4", "webm"}
+IMAGE_EXTENSIONS = {"heic", "jpeg", "jpg", "png", "svg", "webp"}
+MIME_FAMILIES = (
+    (TEXT_EXTENSIONS, ("text/",)),
+    (AUDIO_EXTENSIONS | VIDEO_EXTENSIONS, ("audio/", "video/")),
+    (IMAGE_EXTENSIONS, ("image/",)),
+)
+GENERIC_MIME_TYPES = {
+    "",
+    "application/download",
+    "application/force-download",
+    "application/octet-stream",
+    "application/unknown",
+    "application/x-download",
+    "binary/octet-stream",
+}
+ZIP_MIME_TYPES = {
+    "application/x-compressed",
+    "application/x-zip",
+    "application/x-zip-compressed",
+    "application/zip",
+    "multipart/x-zip",
+}
+WORD_MIME_TYPES = {"application/msword", "application/vnd.ms-word", "application/x-msword"}
+EXCEL_MIME_TYPES = {
+    "application/excel",
+    "application/msexcel",
+    "application/vnd.ms-excel",
+    "application/x-excel",
+    "application/x-msexcel",
+}
+POWERPOINT_MIME_TYPES = {
+    "application/mspowerpoint",
+    "application/powerpoint",
+    "application/vnd.ms-powerpoint",
+    "application/x-mspowerpoint",
+}
+RTF_MIME_TYPES = {"application/rtf", "application/x-rtf", "text/rtf", "text/richtext"}
+OPEN_DOCUMENT_MIME_PREFIXES = ("application/vnd.oasis.opendocument.", "application/x-vnd.oasis.opendocument.")
+OPEN_XML_MIME_PREFIX = "application/vnd.openxmlformats-officedocument."
 ALLOWED_MIME_TYPES = {
-    "aac": {"audio/aac", "audio/x-aac", "audio/vnd.dlna.adts"},
-    "avi": {"video/x-msvideo", "video/avi"},
-    "csv": {"text/csv", "application/csv", "application/vnd.ms-excel"},
-    "doc": {"application/msword", "application/octet-stream"},
-    "docx": {"application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/zip"},
-    "flac": {"audio/flac", "audio/x-flac"},
-    "heic": {"image/heic", "image/heif"},
-    "html": {"text/html"},
-    "htm": {"text/html"},
-    "jpg": {"image/jpeg"},
-    "jpeg": {"image/jpeg"},
-    "json": {"application/json", "text/json"},
-    "md": {"text/markdown", "text/plain"},
-    "mkv": {"video/x-matroska"},
-    "mov": {"video/quicktime"},
-    "mp3": {"audio/mpeg", "audio/mp3"},
-    "mp4": {"video/mp4", "audio/mp4", "application/mp4"},
-    "odp": {"application/vnd.oasis.opendocument.presentation", "application/zip"},
-    "ods": {"application/vnd.oasis.opendocument.spreadsheet", "application/zip"},
-    "odt": {"application/vnd.oasis.opendocument.text", "application/zip"},
-    "ogg": {"audio/ogg", "application/ogg"},
-    "pdf": {"application/pdf"},
-    "png": {"image/png"},
-    "ppt": {"application/vnd.ms-powerpoint", "application/octet-stream"},
-    "pptx": {"application/vnd.openxmlformats-officedocument.presentationml.presentation", "application/zip"},
-    "rtf": {"application/rtf", "application/x-rtf", "text/rtf", "text/plain"},
-    "svg": {"image/svg+xml", "text/xml", "application/xml"},
-    "txt": {"text/plain"},
-    "wav": {"audio/wav", "audio/x-wav"},
-    "webm": {"video/webm", "audio/webm"},
-    "webp": {"image/webp"},
-    "wma": {"audio/x-ms-wma"},
-    "xls": {"application/vnd.ms-excel", "application/octet-stream"},
-    "xlsx": {"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/zip"},
-    "zip": {"application/zip", "application/x-zip-compressed"},
+    "avi": {"application/x-troff-msvideo"},
+    "csv": {"application/csv", "application/x-csv", *EXCEL_MIME_TYPES},
+    "doc": {*WORD_MIME_TYPES, *RTF_MIME_TYPES},
+    "docx": {f"{OPEN_XML_MIME_PREFIX}wordprocessingml.document", *WORD_MIME_TYPES, *ZIP_MIME_TYPES},
+    "html": {"application/xhtml+xml"},
+    "htm": {"application/xhtml+xml"},
+    "json": {"application/json", "application/ld+json", "application/x-json"},
+    "md": {"application/markdown", "application/x-markdown"},
+    "mkv": {"application/x-matroska"},
+    "mp4": {"application/mp4"},
+    "odp": {f"{prefix}presentation" for prefix in OPEN_DOCUMENT_MIME_PREFIXES} | ZIP_MIME_TYPES,
+    "ods": {f"{prefix}spreadsheet" for prefix in OPEN_DOCUMENT_MIME_PREFIXES} | ZIP_MIME_TYPES,
+    "odt": {f"{prefix}text" for prefix in OPEN_DOCUMENT_MIME_PREFIXES} | ZIP_MIME_TYPES,
+    "ogg": {"application/ogg", "application/x-ogg"},
+    "pdf": {"application/acrobat", "application/pdf", "application/x-pdf"},
+    "ppt": POWERPOINT_MIME_TYPES,
+    "pptx": {f"{OPEN_XML_MIME_PREFIX}presentationml.presentation", *POWERPOINT_MIME_TYPES, *ZIP_MIME_TYPES},
+    "rtf": {*RTF_MIME_TYPES, *WORD_MIME_TYPES},
+    "svg": {"application/xml", "application/svg+xml"},
+    "xls": EXCEL_MIME_TYPES,
+    "xlsx": {f"{OPEN_XML_MIME_PREFIX}spreadsheetml.sheet", *EXCEL_MIME_TYPES, *ZIP_MIME_TYPES},
+    "zip": ZIP_MIME_TYPES,
 }
 
 def validate_upload_mime(file, extension):
@@ -82,7 +136,7 @@ def validate_upload_mime(file, extension):
     if mimetype in GENERIC_MIME_TYPES:
         return True, None
 
-    if extension in TEXT_EXTENSIONS and mimetype.startswith("text/"):
+    if any(extension in extensions and mimetype.startswith(prefixes) for extensions, prefixes in MIME_FAMILIES):
         return True, None
 
     if mimetype in ALLOWED_MIME_TYPES.get(extension, set()):
@@ -93,7 +147,7 @@ def validate_upload_mime(file, extension):
 def validate_upload_header(file, extension):
     extension = extension.lower()
     current_position = file.stream.tell()
-    header = file.stream.read(8192)
+    header = file.stream.read(SIGNATURE_BYTES)
     file.stream.seek(current_position)
     if extension in SIGNATURES and not SIGNATURES[extension](header): return False, "O conteudo do arquivo nao parece bater com a extensao enviada."
     if extension in TEXT_EXTENSIONS and b"\x00" in header: return False, "Arquivo de texto invalido."
@@ -103,6 +157,7 @@ def validate_upload_header(file, extension):
 def validate_saved_file(path, extension):
     extension = extension.lower()
     if extension in ZIP_ROOTS: return validate_office_file(path, ZIP_ROOTS[extension])
+    if extension in OPEN_DOCUMENT_EXTENSIONS: return validate_open_document_file(path)
     if extension == "json": return validate_json_file(path)
     if extension == "svg": return validate_svg_file(path)
     if extension == "zip": return validate_zip_file(path)
@@ -110,6 +165,8 @@ def validate_saved_file(path, extension):
     return True, None
 
 def validate_office_file(path, required_root):
+    if is_ole_file(path): return False, PROTECTED_OFFICE_MESSAGE
+
     try:
         with zipfile.ZipFile(path) as archive:
             archive_valid, archive_message = validate_zip_archive(archive)
@@ -124,9 +181,38 @@ def validate_office_file(path, required_root):
 
     return True, None
 
-def validate_json_file(path):
+def is_ole_file(path):
+    with open(path, "rb") as file:
+        return has_ole_signature(file.read(len(OLE_SIGNATURE)))
+
+def validate_open_document_file(path):
     try:
-        with open(path, "r", encoding="utf-8") as file: json.load(file)
+        with zipfile.ZipFile(path) as archive:
+            archive_valid, archive_message = validate_zip_archive(archive)
+            if not archive_valid: return False, archive_message
+
+            names = archive.namelist()
+            manifest = read_open_document_manifest(archive, names)
+    except zipfile.BadZipFile:
+        return False, "Arquivo Office invalido."
+
+    if "content.xml" not in names: return False, "Arquivo Office sem estrutura esperada."
+    if b"encryption-data" in manifest: return False, PROTECTED_OFFICE_MESSAGE
+
+    return True, None
+
+def read_open_document_manifest(archive, names):
+    manifest_name = "META-INF/manifest.xml"
+    if manifest_name not in names: return b""
+
+    with archive.open(manifest_name) as manifest:
+        return manifest.read(MAX_ZIP_RATIO_ENTRY_BYTES)
+
+def validate_json_file(path):
+    if os.path.getsize(path) > MAX_JSON_PRECHECK_BYTES: return True, None
+
+    try:
+        with open(path, "r", encoding="utf-8-sig") as file: json.load(file)
     except Exception:
         return False, "JSON invalido."
 
@@ -134,7 +220,7 @@ def validate_json_file(path):
 
 def validate_svg_file(path):
     try:
-        with open(path, "r", encoding="utf-8") as file: content = file.read(4096).lower()
+        with open(path, "r", encoding="utf-8") as file: content = file.read(SIGNATURE_BYTES).lower()
     except UnicodeDecodeError:
         return False, "SVG invalido."
     if "<svg" not in content: return False, "SVG sem tag principal."
@@ -200,6 +286,19 @@ def remove_file_quietly(path):
     try:
         if path and os.path.exists(path): os.remove(path)
     except OSError: pass
+
+def remove_job_files_except_output(output_path):
+    job_dir = os.path.dirname(output_path or "")
+    if not job_dir or not os.path.isdir(job_dir): return
+
+    for entry in os.scandir(job_dir):
+        if os.path.abspath(entry.path) == os.path.abspath(output_path): continue
+
+        if entry.is_dir(follow_symlinks=False):
+            shutil.rmtree(entry.path, ignore_errors=True)
+            continue
+
+        remove_file_quietly(entry.path)
 
 def remove_job_input_quietly(input_path, output_path=None):
     if not input_path: return

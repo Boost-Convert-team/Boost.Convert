@@ -112,11 +112,12 @@ def notified_payment_id() -> str | None:
     if args.get("topic") == PAYMENT_TOPIC and args.get("id"):
         return args["id"]
 
-    notification = request.get_json(silent=True) or {}
+    notification = request.get_json(silent=True)
 
-    if notification.get("type") != PAYMENT_TOPIC:
+    if not isinstance(notification, dict) or notification.get("type") != PAYMENT_TOPIC:
         return None
 
-    payment_id = (notification.get("data") or {}).get("id")
+    data = notification.get("data")
+    payment_id = data.get("id") if isinstance(data, dict) else None
 
     return str(payment_id) if payment_id else None

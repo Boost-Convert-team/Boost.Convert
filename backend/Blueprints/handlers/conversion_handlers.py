@@ -4,7 +4,7 @@ from Blueprints.handlers.conversion_error_pages import render_conversion_error_r
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import (
     validate_multi_file_count,
 )
-from Blueprints.services.convertions_services.upload_flow.job_factory import create_file_collection_job, create_pdf_collection_job, create_single_conversion_job
+from Blueprints.services.convertions_services.upload_flow.job_factory import create_file_collection_job, create_pdf_collection_job, create_single_conversion_job, discard_job_files
 from Blueprints.services.convertions_services.upload_flow.job_submission import submit_jobs
 from Blueprints.services.convertions_services.upload_flow.request_context import get_conversion_request_context, get_uploaded_files
 from Blueprints.services.privacy.audit import create_conversion_audit
@@ -20,21 +20,40 @@ def handle_conversion(allowed_extension, convert_function, output_extension, too
         validate_uploaded_file_count(files, context.usuario, tool_name)
         reserve_usage(context, amount=len(files))
         
-        jobs = [
-            create_single_conversion_job(
-                file=file,
-                usuario=context.usuario,
-                session_id=context.session_id,
-                allowed_extensions=allowed_extension,
-                output_extension=output_extension,
-                tool_name=tool_name,
-                options=context.options,
-            )
-            for file in files
-        ]
+        jobs = create_single_conversion_jobs(
+            files,
+            context,
+            allowed_extension,
+            output_extension,
+            tool_name,
+        )
+
         return save_submit_and_redirect(jobs, convert_function)
     except Exception as exc:
         return handle_conversion_error(exc, "Arquivo recusado: %s", "Erro ao criar jobs de conversao")
+
+
+def create_single_conversion_jobs(files, context, allowed_extensions, output_extension, tool_name):
+    jobs = []
+
+    try:
+        for file in files:
+            jobs.append(
+                create_single_conversion_job(
+                    file=file,
+                    usuario=context.usuario,
+                    session_id=context.session_id,
+                    allowed_extensions=allowed_extensions,
+                    output_extension=output_extension,
+                    tool_name=tool_name,
+                    options=context.options,
+                )
+            )
+    except Exception:
+        discard_job_files(jobs)
+        raise
+
+    return jobs
 
 
 def handle_pdf_collection_conversion(convert_function, output_extension, tool_name):
@@ -128,13 +147,20 @@ def save_and_submit_jobs(jobs, convert_function):
     return job_ids
 
 def save_jobs(jobs):
+    job_ids = [job.id for job in jobs]
+
     for job in jobs:
         db.session.add(job)
         create_conversion_audit(job)
 
-    db.session.commit()
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        discard_job_files(jobs)
+        raise
 
-    return [job.id for job in jobs]
+    return job_ids
 
 def redirect_to_job_status(job_ids):
     if len(job_ids) == 1: return redirect(url_for("home.conversion_status", job_id=job_ids[0]))

@@ -3,8 +3,11 @@ import os
 from pathlib import Path
 import shutil
 
+from sqlalchemy import or_
+
 from extensions import db
 from models import ConversionJob, utc_now
+from Blueprints.services.access.access_service import refund_tool_usage
 from Blueprints.services.privacy.audit import update_conversion_audit_status
 
 
@@ -22,7 +25,7 @@ def get_config_int(app, name, default):
 
 
 def get_cleanup_interval_minutes(app):
-    return get_config_int(app, "CONVERSION_CLEANUP_INTERVAL_MINUTES", 5)
+    return get_config_int(app, "CONVERSION_CLEANUP_INTERVAL_MINUTES", 1)
 
 
 def get_conversion_retention_minutes(app):
@@ -49,6 +52,13 @@ def cleanup_expired_conversion_files(app):
         ConversionJob.query.filter(ConversionJob.status.in_(["done", "failed"]))
         .filter(ConversionJob.finished_at.isnot(None))
         .filter(ConversionJob.finished_at < cutoff)
+        .filter(
+            or_(
+                ConversionJob.input_path != "",
+                ConversionJob.output_path != "",
+                ConversionJob.original_filename != REMOVED_INPUT_FILENAME,
+            )
+        )
         .all()
     )
 
@@ -77,6 +87,7 @@ def mark_job_as_interrupted(job):
     job.error_message = STALE_JOB_ERROR_MESSAGE
     job.finished_at = utc_now()
     update_conversion_audit_status(job, "failed")
+    refund_tool_usage(job.user, job.session_id, job.created_at)
 
 
 def expire_conversion_job_files(app, job_id):
@@ -93,12 +104,22 @@ def expire_conversion_job_files(app, job_id):
 def remove_and_anonymize_job_files(job, conversions_root):
     removed = remove_job_files(job, conversions_root)
 
+    if has_files_left(job, conversions_root):
+        return False
+
     if not removed and not has_file_metadata(job):
         return False
 
     anonymize_job_file_metadata(job)
 
     return True
+
+
+def has_files_left(job, conversions_root):
+    return any(
+        path and is_inside_root(path, conversions_root) and os.path.exists(path)
+        for path in (job.input_path, job.output_path)
+    )
 
 
 def has_file_metadata(job):
