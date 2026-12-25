@@ -1,20 +1,21 @@
-import zipfile
+import os
 
-import pymupdf
-
-from Blueprints.services.convertions_services.conversion_rules.conversion_option_values import (
-    get_pdf_render_zoom,
+from Blueprints.services.convertions_services.documents.pdf_to_common import (
+    MEDIUM_PDF_BYTES,
+    in_long_process,
+    save_page_images,
 )
 
 
-def convert_pdf_png(input_path, output_path):
-    zoom = get_pdf_render_zoom()
-
-    with pymupdf.open(input_path) as document:
-        with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_STORED) as archive:
-            for page_index, page in enumerate(document, start=1):
-                pixmap = page.get_pixmap(
-                    matrix=pymupdf.Matrix(zoom, zoom),
-                    alpha=True,
-                )
-                archive.writestr(f"page_{page_index}.png", pixmap.tobytes("png"))
+@in_long_process(above_bytes=MEDIUM_PDF_BYTES)
+def convert_pdf_png(
+    input_path: str | os.PathLike[str],
+    output_path: str | os.PathLike[str],
+    options: dict | None = None,
+) -> None:
+    save_page_images(
+        input_path,
+        output_path,
+        encode=lambda pixmap: pixmap.tobytes("png"),
+        extension="png",
+    )
