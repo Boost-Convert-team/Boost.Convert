@@ -5,6 +5,7 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 import pymupdf
 from docx import Document
@@ -427,6 +428,25 @@ class FilesToZipTests(PdfTestCase):
 
 
 class PdfProcessTests(PdfTestCase):
+    def test_isolated_conversion_does_not_open_a_second_process(self) -> None:
+        source = self.folder / "entrada.pdf"
+        write_text_pdf(source, ["Petição"])
+
+        with (
+            patch.object(pdf_process, "is_already_isolated", return_value=True),
+            patch.object(pdf_process.subprocess, "run") as open_process,
+        ):
+            pdf_process.run_worker(
+                convert_pdf_rotate.__wrapped__,
+                source,
+                self.folder / "saida.pdf",
+                {"rotation_angle": "90"},
+                30,
+            )
+
+        open_process.assert_not_called()
+        self.assertTrue((self.folder / "saida.pdf").exists())
+
     def test_worker_converts_and_returns_the_error_message(self) -> None:
         write_text_pdf(self.input_path, ["Um", "Dois"])
 

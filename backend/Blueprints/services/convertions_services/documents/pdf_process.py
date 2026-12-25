@@ -1,5 +1,6 @@
 import functools
 import json
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -95,6 +96,10 @@ def run_worker(
     options: dict | None,
     timeout_seconds: int,
 ) -> None:
+    if is_already_isolated():
+        convert_with_clear_errors(convert_function, input_path, output_path, options)
+        return
+
     request = {
         "module": convert_function.__module__,
         "function": convert_function.__name__,
@@ -114,6 +119,10 @@ def run_worker(
 
     if completed.returncode != 0:
         raise ValueError(read_worker_error(completed.stdout))
+
+
+def is_already_isolated() -> bool:
+    return multiprocessing.parent_process() is not None
 
 
 def read_worker_error(stdout: bytes) -> str:
