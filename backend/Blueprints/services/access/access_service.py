@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import text
+from sqlalchemy import text, update
 
 from extensions import db
 from models import DailyUsage, Usuario
@@ -282,3 +282,33 @@ def reserve_tool_usage(
     db.session.flush()
 
     return usage
+
+
+def refund_tool_usage(
+    usuario: Usuario | None,
+    session_id: str | None,
+    reserved_at: datetime | None,
+    amount: int = 1,
+) -> None:
+
+    if is_pro_user(usuario) or reserved_at is None or (usuario is None and session_id is None):
+        return
+
+    usage = get_usage_record(usuario=usuario, session_id=session_id)
+
+    if usage is None or not was_reserved_in_window(usage, reserved_at):
+        return
+
+    db.session.execute(
+        update(DailyUsage)
+        .where(DailyUsage.id == usage.id, DailyUsage.usage_count >= amount)
+        .values(usage_count=DailyUsage.usage_count - amount)
+        .execution_options(synchronize_session=False)
+    )
+    db.session.expire(usage)
+
+
+def was_reserved_in_window(usage: DailyUsage, reserved_at: datetime) -> bool:
+    window_started_at = as_utc(usage.window_started_at)
+
+    return window_started_at is not None and as_utc(reserved_at) >= window_started_at

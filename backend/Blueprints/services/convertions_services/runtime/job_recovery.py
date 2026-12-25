@@ -6,7 +6,7 @@ from flask import Flask
 
 from Blueprints.services.access.access_service import as_utc
 from Blueprints.services.convertions_services.runtime.converter_catalog import find_converter
-from Blueprints.services.convertions_services.runtime.job_queue import submit_conversion_job
+from Blueprints.services.convertions_services.runtime.job_queue import is_job_active, submit_conversion_job
 from Blueprints.services.convertions_services.validation.file_security import remove_file_quietly
 from Blueprints.services.privacy.conversion_options import REDACTED_OPTION_VALUE
 from Blueprints.services.privacy.file_retention import (
@@ -22,11 +22,13 @@ TOOLS_WITH_MEMORY_ONLY_OPTIONS = {"files_to_zip"}
 
 
 def recover_pending_jobs(app: Flask) -> bool:
-    pending_jobs = (
-        ConversionJob.query.filter(ConversionJob.status.in_(PENDING_JOB_STATUSES))
+    pending_jobs = [
+        job
+        for job in ConversionJob.query.filter(ConversionJob.status.in_(PENDING_JOB_STATUSES))
         .filter(ConversionJob.created_at < get_stale_job_cutoff(app))
         .all()
-    )
+        if not is_job_active(job.id)
+    ]
 
     if not pending_jobs:
         return False
