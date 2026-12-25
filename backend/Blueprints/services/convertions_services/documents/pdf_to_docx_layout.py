@@ -34,6 +34,8 @@ from pdf2docx.text.TextSpan import TextSpan
 from Blueprints.services.convertions_services.documents.pdf_to_common import (
     remove_illegal_xml_characters,
 )
+from Blueprints.services.convertions_services.documents.pdf_to_common import HIDDEN_TEXT_TYPE
+from Blueprints.services.convertions_services.documents.pdf_to_fonts import get_font_family
 from Blueprints.services.convertions_services.documents.pdf_to_docx_rules import (
     attach_horizontal_rules,
     insert_horizontal_rule,
@@ -43,7 +45,6 @@ from Blueprints.services.convertions_services.documents.pdf_to_docx_speedups imp
 )
 
 
-HIDDEN_TEXT_TYPE = 3
 MIN_OCR_CHARACTERS = 20
 FULL_PAGE_IMAGE_RATIO = 0.7
 SMALL_IMAGE_RATIO = 0.2
@@ -64,14 +65,6 @@ LIST_MARKER = re.compile(
     r"[IVXLCDM]{1,7}\s?[–—-]\s|\d{1,3}(?:\.\d{1,3})+\.?\s|§|Art\.\s)"
 )
 SENTENCE_ENDINGS = (".", ";", ":", "?", "!", "”", '"')
-FONT_FAMILIES = {
-    "ARIAL": "Arial",
-    "HELVETICA": "Arial",
-    "TIMES": "Times New Roman",
-    "TIMESNEWROMAN": "Times New Roman",
-    "COURIER": "Courier New",
-    "COURIERNEW": "Courier New",
-}
 
 TEXT_TAG = qn("w:t")
 PARAGRAPH_TAG = qn("w:p")
@@ -666,17 +659,6 @@ def extract_fonts(document: pymupdf.Document) -> Fonts:
             for font in fonts
         ]
     )
-
-
-def get_font_family(name: str) -> str:
-    base_name = re.split(r"[-,]", name.split("+")[-1])[0]
-    base_name = re.sub(r"(?:\s?(?:Bold|Italic|Regular|Oblique))+$", "", base_name)
-    base_name = re.sub(r"(?:PSMT|PS|MT)$", "", base_name)
-    known_family = FONT_FAMILIES.get(base_name.replace(" ", "").upper())
-    if known_family:
-        return known_family
-
-    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", base_name) or name
 
 
 def read_rotated_text(line: Line) -> RotatedText:

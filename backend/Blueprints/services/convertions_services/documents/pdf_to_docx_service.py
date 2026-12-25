@@ -1,8 +1,6 @@
 import io
 import logging
-import math
 import os
-from collections import Counter
 from dataclasses import dataclass
 from typing import Union
 
@@ -12,9 +10,11 @@ from docx.shared import Pt
 from pdf2docx.common.docx import set_columns
 
 from Blueprints.services.convertions_services.documents.pdf_to_common import (
+    has_unreadable_text,
     in_long_process,
     open_pdf_with_visible_content,
     render_page,
+    straighten_page,
 )
 from Blueprints.services.convertions_services.documents.pdf_to_docx_layout import (
     FULL_PAGE_IMAGE_RATIO,
@@ -35,7 +35,6 @@ MIN_LOST_WORDS = 3
 MAX_LOST_WORDS_RATIO = 0.1
 MAX_WORD_PAGE_POINTS = 1584
 JPEG_QUALITY = 88
-MIN_DOMINANT_TEXT_RATIO = 0.7
 COMMENT_ICON_TYPES = [pymupdf.PDF_ANNOT_TEXT, pymupdf.PDF_ANNOT_POPUP]
 WORD_JPEG_COLORS = {1, 3}
 VISUAL_MODE = "visual"
@@ -50,9 +49,10 @@ class PageProfile:
     images: int
     drawings: int
     is_scan: bool
+    has_unreadable_text: bool = False
 
 
-@in_long_process
+@in_long_process()
 def convert_pdf_docx(
     input_path: PathLike,
     output_path: PathLike,
@@ -66,6 +66,7 @@ def convert_pdf_docx(
             with library_lock:
                 straighten_page(pdf[page_index])
                 add_pdf_page(document, converter, pdf[page_index])
+                pymupdf.TOOLS.store_shrink(100)
 
         document.save(output_path)
 
@@ -86,25 +87,6 @@ def prepare_annotations(pdf: pymupdf.Document) -> None:
                 page.draw_rect(quad.rect, color=None, fill=color, width=0, overlay=False)
 
             page.delete_annot(annotation)
-
-
-def straighten_page(page: pymupdf.Page) -> None:
-    characters_by_angle: Counter[int] = Counter()
-
-    for block in page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE)["blocks"]:
-        for line in block["lines"]:
-            horizontal, vertical = line["dir"]
-            angle = round(math.degrees(math.atan2(vertical, horizontal)))
-            characters_by_angle[angle % 360] += sum(len(span["text"]) for span in line["spans"])
-
-    if not characters_by_angle:
-        return
-
-    angle, count = characters_by_angle.most_common(1)[0]
-    upright_rotation = -angle % 360
-    is_dominant = count >= MIN_DOMINANT_TEXT_RATIO * characters_by_angle.total()
-    if is_dominant and angle % 90 == 0 and upright_rotation != page.rotation:
-        page.set_rotation(upright_rotation)
 
 
 def add_pdf_page(document, converter: DocumentConverter, page: pymupdf.Page) -> None:
@@ -137,6 +119,7 @@ def inspect_page(page: pymupdf.Page) -> PageProfile:
         images=len(page.get_image_info()),
         drawings=len(page.get_cdrawings()),
         is_scan=not has_text and get_largest_image_ratio(page) >= FULL_PAGE_IMAGE_RATIO,
+        has_unreadable_text=has_unreadable_text(page),
     )
 
 
@@ -159,6 +142,7 @@ def should_keep_page_as_image(profile: PageProfile) -> bool:
 
     return (
         profile.is_scan
+        or profile.has_unreadable_text
         or profile.drawings > MAX_EDITABLE_DRAWINGS
         or profile.images > MAX_EDITABLE_IMAGES
     )
