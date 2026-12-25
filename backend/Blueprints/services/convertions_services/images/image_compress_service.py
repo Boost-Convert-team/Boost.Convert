@@ -1,11 +1,21 @@
 import os
 import shutil
 
-from PIL import Image, ImageOps
+from PIL import Image
 
+from Blueprints.services.convertions_services.images.image_animation import is_animated, save_animation
+from Blueprints.services.convertions_services.images.image_loading import (
+    MAX_IMAGE_PIXELS,
+    get_upright_image,
+    open_image,
+)
 from Blueprints.services.convertions_services.images.image_preservation import (
-    flatten_transparency_on_white,
-    image_has_alpha,
+    HIGH_DEPTH_MODES,
+    convert_to_opaque_image,
+    convert_to_webp_mode,
+    get_matching_icc_profile,
+    reduce_to_8_bits,
+    save_png_preserving_visual,
 )
 
 
@@ -14,14 +24,18 @@ DEFAULT_COMPRESSION_LEVEL = "balanced"
 JPEG_QUALITY_BY_LEVEL = {"light": 85, "balanced": 75, "strong": 60}
 WEBP_QUALITY_BY_LEVEL = {"light": 85, "balanced": 75, "strong": 60}
 PNG_COLORS_BY_LEVEL = {"light": None, "balanced": 256, "strong": 128}
+WEBP_METHOD = 4
+COMPACT_PNG_MODES = {"1", "L", "P"}
 
 
 def convert_image_compress(input_path, output_path, options=None):
     level = get_compression_level(options)
 
-    with Image.open(input_path) as image:
-        upright_image = ImageOps.exif_transpose(image)
-        save_compressed_image(upright_image, image.format, output_path, level)
+    with open_image(input_path) as image:
+        if is_animated(image):
+            save_compressed_animation(image, input_path, output_path, level)
+        else:
+            save_compressed_image(get_upright_image(image), image.format, output_path, level)
 
     keep_smaller_file(input_path, output_path)
 
@@ -35,8 +49,24 @@ def get_compression_level(options: dict | None) -> str:
     return level
 
 
+def save_compressed_animation(image: Image.Image, input_path, output_path, level: str) -> None:
+    pixels = image.width * image.height * image.n_frames
+
+    if image.format != "WEBP" or pixels > MAX_IMAGE_PIXELS:
+        shutil.copyfile(input_path, output_path)
+        return
+
+    save_animation(
+        image,
+        output_path,
+        lambda frame: frame.convert("RGBA"),
+        quality=WEBP_QUALITY_BY_LEVEL[level],
+        method=WEBP_METHOD,
+    )
+
+
 def save_compressed_image(image: Image.Image, image_format: str | None, output_path, level: str) -> None:
-    if image_format == "JPEG":
+    if image_format in {"JPEG", "MPO"}:
         save_compressed_jpeg(image, output_path, level)
         return
 
@@ -52,40 +82,47 @@ def save_compressed_image(image: Image.Image, image_format: str | None, output_p
 
 
 def save_compressed_jpeg(image: Image.Image, output_path, level: str) -> None:
-    rgb_image = flatten_transparency_on_white(image) if image_has_alpha(image) else image.convert("RGB")
-    rgb_image.save(
+    opaque_image = convert_to_opaque_image(image)
+    opaque_image.save(
         output_path,
         "JPEG",
         quality=JPEG_QUALITY_BY_LEVEL[level],
         optimize=True,
         progressive=True,
-        icc_profile=image.info.get("icc_profile"),
+        icc_profile=get_matching_icc_profile(image, opaque_image.mode),
     )
 
 
 def save_compressed_png(image: Image.Image, output_path, level: str) -> None:
     colors = PNG_COLORS_BY_LEVEL[level]
     png_image = image if colors is None else reduce_png_colors(image, colors)
-    png_image.save(output_path, "PNG", optimize=True)
+    save_png_preserving_visual(png_image, output_path, optimize=True)
 
 
 def reduce_png_colors(image: Image.Image, colors: int) -> Image.Image:
-    if image.mode == "P":
+    if image.mode in COMPACT_PNG_MODES:
         return image
 
-    source_image = image.convert("RGBA") if image_has_alpha(image) else image.convert("RGB")
+    if image.mode in HIGH_DEPTH_MODES:
+        return reduce_to_8_bits(image)
 
-    return source_image.quantize(colors=colors, method=Image.Quantize.FASTOCTREE)
+    palette_image = convert_to_webp_mode(image).quantize(colors=colors, method=Image.Quantize.FASTOCTREE)
+    icc_profile = get_matching_icc_profile(image, "RGB")
+
+    if icc_profile:
+        palette_image.info["icc_profile"] = icc_profile
+
+    return palette_image
 
 
 def save_compressed_webp(image: Image.Image, output_path, level: str) -> None:
-    webp_image = image.convert("RGBA") if image_has_alpha(image) else image.convert("RGB")
+    webp_image = convert_to_webp_mode(image)
     webp_image.save(
         output_path,
         "WEBP",
         quality=WEBP_QUALITY_BY_LEVEL[level],
-        method=6,
-        icc_profile=image.info.get("icc_profile"),
+        method=WEBP_METHOD,
+        icc_profile=get_matching_icc_profile(image, webp_image.mode),
     )
 
 

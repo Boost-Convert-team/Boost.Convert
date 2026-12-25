@@ -1,8 +1,16 @@
-from PIL import Image, ImageOps
+from PIL import Image
 
+from Blueprints.services.convertions_services.images.image_animation import is_animated, save_animation
+from Blueprints.services.convertions_services.images.image_loading import (
+    get_upright_image,
+    open_image,
+)
 from Blueprints.services.convertions_services.images.image_preservation import (
-    flatten_transparency_on_white,
+    HIGH_DEPTH_MODES,
+    convert_to_opaque_image,
+    get_matching_icc_profile,
     image_has_alpha,
+    save_png_preserving_visual,
 )
 
 
@@ -11,34 +19,75 @@ DEFAULT_RESIZE_MODE = "percent"
 MAX_OUTPUT_SIDE = 10000
 JPEG_QUALITY = 92
 WEBP_QUALITY = 90
+WEBP_METHOD = 4
 
 
 def convert_image_resize(input_path, output_path, options=None):
     options = options or {}
 
-    with Image.open(input_path) as image:
-        upright_image = ImageOps.exif_transpose(image)
+    def get_output_pixels(size: tuple[int, int]) -> int:
+        return estimate_output_pixels(size, options)
+
+    with open_image(input_path, get_output_pixels=get_output_pixels) as image:
+        upright_image = get_upright_image(image)
         target_size = get_target_size(upright_image.size, options)
-        resized_image = upright_image.resize(target_size, Image.Resampling.LANCZOS)
-        save_resized_image(resized_image, image.format, output_path, image.info.get("icc_profile"))
+
+        if is_animated(image):
+            save_resized_animation(image, target_size, output_path)
+            return
+
+        save_resized_image(resize_image(upright_image, target_size), image.format, output_path)
+
+
+def resize_image(image: Image.Image, target_size: tuple[int, int]) -> Image.Image:
+    return convert_to_resizable_mode(image).resize(target_size, Image.Resampling.LANCZOS)
+
+
+def convert_to_resizable_mode(image: Image.Image) -> Image.Image:
+    if image_has_alpha(image):
+        return image if image.mode in {"RGBA", "LA"} else image.convert("RGBA")
+
+    if image.mode in HIGH_DEPTH_MODES:
+        return image
+
+    return convert_to_opaque_image(image)
+
+
+def save_resized_animation(image: Image.Image, target_size: tuple[int, int], output_path) -> None:
+    save_options = {"quality": WEBP_QUALITY, "method": WEBP_METHOD} if image.format == "WEBP" else {}
+    save_animation(
+        image,
+        output_path,
+        lambda frame: resize_image(frame.convert("RGBA"), target_size),
+        **save_options,
+    )
+
+
+def estimate_output_pixels(size: tuple[int, int], options: dict) -> int:
+    upright_size = scale_size(size, options)
+    rotated_size = scale_size(size[::-1], options)
+
+    return max(upright_size[0] * upright_size[1], rotated_size[0] * rotated_size[1])
 
 
 def get_target_size(size: tuple[int, int], options: dict) -> tuple[int, int]:
+    return ensure_output_size(scale_size(size, options))
+
+
+def scale_size(size: tuple[int, int], options: dict) -> tuple[int, int]:
     mode = options.get("resize_mode", DEFAULT_RESIZE_MODE)
 
     if mode not in RESIZE_MODES:
         mode = DEFAULT_RESIZE_MODE
 
     if mode == "percent":
-        target_size = scale_by_percent(size, read_positive_int(options, "resize_percent"))
-    else:
-        target_size = fit_dimensions(
-            size,
-            read_positive_int(options, "resize_width"),
-            read_positive_int(options, "resize_height"),
-        )
+        return scale_by_percent(size, read_positive_int(options, "resize_percent"))
 
-    return ensure_output_size(target_size)
+    return fit_dimensions(
+        size,
+        read_positive_int(options, "resize_width"),
+        read_positive_int(options, "resize_height"),
+    )
 
 
 def read_positive_int(options: dict, name: str) -> int:
@@ -82,21 +131,20 @@ def ensure_output_size(size: tuple[int, int]) -> tuple[int, int]:
     return width, height
 
 
-def save_resized_image(image: Image.Image, image_format: str | None, output_path, icc_profile: bytes | None) -> None:
-    if image_format == "JPEG":
-        rgb_image = flatten_transparency_on_white(image) if image_has_alpha(image) else image.convert("RGB")
-        rgb_image.save(
+def save_resized_image(image: Image.Image, image_format: str | None, output_path) -> None:
+    if image_format in {"JPEG", "MPO"}:
+        image.save(
             output_path,
             "JPEG",
             quality=JPEG_QUALITY,
             subsampling=0,
             optimize=True,
-            icc_profile=icc_profile,
+            icc_profile=get_matching_icc_profile(image, image.mode),
         )
         return
 
     if image_format == "PNG":
-        image.save(output_path, "PNG", optimize=True)
+        save_png_preserving_visual(image, output_path)
         return
 
     if image_format == "WEBP":
@@ -104,8 +152,8 @@ def save_resized_image(image: Image.Image, image_format: str | None, output_path
             output_path,
             "WEBP",
             quality=WEBP_QUALITY,
-            method=6,
-            icc_profile=icc_profile,
+            method=WEBP_METHOD,
+            icc_profile=get_matching_icc_profile(image, image.mode),
         )
         return
 
