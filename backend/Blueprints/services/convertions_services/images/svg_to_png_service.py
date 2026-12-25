@@ -1,6 +1,6 @@
-import pymupdf
+from Blueprints.services.convertions_services.images.svg_rendering import render_svg_png
 
 
 def convert_svg_png(input_path, output_path):
-    with pymupdf.open(input_path) as document:
-        document[0].get_pixmap(alpha=True).save(output_path)
+    with open(output_path, "wb") as file:
+        file.write(render_svg_png(input_path))
