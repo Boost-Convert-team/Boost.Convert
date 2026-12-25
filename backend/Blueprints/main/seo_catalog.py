@@ -13,7 +13,7 @@ JSON-friendly :func:`as_serializable_dict` helper.
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, is_dataclass
+from dataclasses import asdict, dataclass, is_dataclass, replace
 from datetime import date
 import re
 from types import MappingProxyType
@@ -780,14 +780,14 @@ _TOOL_SEO = {
         category="pdf",
         title="Comprimir PDF Online Grátis | BoostConvert",
         description=(
-            "Compacte a estrutura de um PDF online para tentar reduzir seu tamanho. O ganho "
-            "varia conforme imagens, fontes e otimizações já presentes no arquivo."
+            "Reduza o tamanho de um PDF online, inclusive de documentos digitalizados. Escolha "
+            "entre compressão leve, equilibrada ou forte."
         ),
         h1="Comprimir PDF Online",
         intro=(
-            "Reorganize e compacte estruturas internas do PDF para criar uma nova versão que "
-            "pode ocupar menos espaço. PDFs já otimizados ou compostos principalmente por "
-            "imagens podem apresentar pouca redução."
+            "Crie uma versão menor do PDF, com as imagens ajustadas ao nível escolhido e a "
+            "estrutura do arquivo compactada. PDFs digitalizados costumam reduzir bastante; "
+            "PDFs só com texto ou já otimizados podem diminuir pouco."
         ),
         how_to=_steps(
             "Selecione o PDF cujo tamanho você deseja reduzir.",
@@ -800,7 +800,7 @@ _TOOL_SEO = {
             "Permite comparar o original e a nova versão antes de descartar qualquer arquivo.",
         ),
         technical_notes=(
-            "O processamento aplica limpeza de objetos e compactação deflate às estruturas compatíveis do PDF.",
+            "Imagens acima da resolução do nível escolhido são reduzidas e regravadas; o texto continua como texto.",
             "A entrada e a saída usam o formato PDF.",
             "A redução final depende de como o documento original foi produzido.",
         ),
@@ -808,7 +808,7 @@ _TOOL_SEO = {
         output_formats=("PDF",),
         limitations=(
             "Não existe uma porcentagem mínima de redução garantida.",
-            "Imagens já comprimidas podem continuar representando a maior parte do tamanho do arquivo.",
+            "No nível forte, fotos e digitalizações perdem parte dos detalhes.",
             "O resultado deve ser revisado, especialmente em PDFs com formulários, assinaturas ou recursos avançados.",
         ),
         security=_COMMON_SECURITY,
@@ -819,11 +819,11 @@ _TOOL_SEO = {
             ),
             (
                 "Comprimir PDF apaga páginas ou textos?",
-                "O objetivo é compactar a estrutura sem remover páginas. Ainda assim, confira o resultado antes de usar a nova versão como arquivo definitivo.",
+                "Não. As páginas e o texto são mantidos; só as imagens perdem resolução, conforme o nível. Ainda assim, confira o resultado antes de usar a nova versão como arquivo definitivo.",
             ),
             (
                 "Por que meu PDF quase não diminuiu?",
-                "Isso pode acontecer quando o PDF já está otimizado ou quando seu tamanho é dominado por imagens e outros dados que não ganham nova redução relevante.",
+                "Isso acontece quando o PDF já está otimizado ou tem só texto. Se ele tiver imagens, tente o nível forte.",
             ),
         ),
         related_tools=("pdf-merge", "pdf-split", "pdf-to-docx", "pdf-to-jpg", "pdf-rotate"),
@@ -1529,6 +1529,25 @@ _SPECIAL_ACTIONS = MappingProxyType(
 )
 
 
+_TOOLS_THAT_REWRITE_PDF = frozenset(
+    {
+        "pdf-compress",
+        "pdf-edit",
+        "pdf-merge",
+        "pdf-ocr",
+        "pdf-organize",
+        "pdf-protect",
+        "pdf-rotate",
+        "pdf-split",
+        "pdf-unlock",
+        "pdf-watermark",
+    }
+)
+_DIGITAL_SIGNATURE_NOTICE = (
+    "Se o PDF tem assinatura digital, ela perde a validade no arquivo novo. Guarde o original e assine depois."
+)
+
+
 def normalize_slug(value: str) -> str:
     """Return a validated converter slug from a slug or public/processing path."""
 
@@ -1730,6 +1749,13 @@ def build_fallback_tool_seo(
     )
 
 
+def warn_about_digital_signature(record: ToolSeo) -> ToolSeo:
+    if record.slug not in _TOOLS_THAT_REWRITE_PDF:
+        return record
+
+    return replace(record, limitations=(_DIGITAL_SIGNATURE_NOTICE, *record.limitations))
+
+
 def get_tool_seo(
     slug: str,
     *,
@@ -1740,11 +1766,13 @@ def get_tool_seo(
 
     normalized = normalize_slug(slug)
 
-    return TOOL_SEO.get(normalized) or build_fallback_tool_seo(
+    record = TOOL_SEO.get(normalized) or build_fallback_tool_seo(
         normalized,
         name=name,
         accept=accept,
     )
+
+    return warn_about_digital_signature(record)
 
 
 def get_hub_seo(key: str) -> CategorySeo:

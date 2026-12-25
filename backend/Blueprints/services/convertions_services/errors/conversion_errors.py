@@ -1,6 +1,14 @@
 from dataclasses import dataclass
 import os
+import re
 import subprocess
+
+
+ENGLISH_MESSAGE_PATTERN = re.compile(
+    r"\b(the|not|is|are|was|cannot|can't|could|failed|must|should|expected|unexpected|invalid|unsupported|unknown|missing|"
+    r"with|from|has|have|properly|called|found|object|argument|error)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -132,6 +140,25 @@ VALIDATION_MESSAGE_ERRORS: dict[str, FriendlyConversionError] = {
     "Arquivo ZIP invalido.": FriendlyConversionError("ZIP inv\u00e1lido", "O arquivo ZIP n\u00e3o p\u00f4de ser aberto com seguran\u00e7a.", "Crie um novo ZIP e tente enviar novamente."),
 }
 
+RUNTIME_MESSAGES: dict[str, str] = {
+    "Informe o texto da marca d'agua.": "Informe o texto da marca d'água.",
+    "Informe um texto para adicionar ao PDF.": "Informe um texto para adicionar ao PDF.",
+    "Informe a senha do PDF.": "Informe a senha do PDF.",
+    "Informe uma senha para proteger o PDF.": "Informe uma senha para proteger o PDF.",
+    "Nao encontrei imagens incorporadas neste PDF.": "Não encontrei imagens incorporadas neste PDF.",
+    "Nenhuma pagina sobraria no PDF. Exclua menos paginas.": "Nenhuma página sobraria no PDF. Exclua menos páginas.",
+    "Pagina informada nao existe no PDF.": "A página informada não existe no PDF.",
+    "PDF sem paginas para converter.": "O PDF não tem páginas para converter.",
+    "PDF sem paginas para converter em PPTX.": "O PDF não tem páginas para converter em PPTX.",
+    "Rotacao invalida.": "Rotação inválida.",
+    "Senha do PDF invalida.": "A senha do PDF está incorreta.",
+    "Nao foi possivel converter este arquivo com LibreOffice. "
+    "Verifique se o arquivo abre normalmente e tente novamente.": (
+        "Não foi possível converter este arquivo. Verifique se ele abre normalmente e tente novamente."
+    ),
+}
+
+
 def build_friendly_conversion_error(error: BaseException) -> FriendlyConversionError:
     """Builds a safe error message for Boost conversion screens.
 
@@ -179,10 +206,7 @@ def build_friendly_message_from_text(raw_message: str) -> FriendlyConversionErro
     if mapped_message is not None:
         return mapped_message
 
-    if is_safe_runtime_message(message):
-        return FriendlyConversionError("N\u00e3o foi poss\u00edvel concluir", message[:300], DEFAULT_FRIENDLY_CONVERSION_ERROR.recovery)
-
-    clean_message = clean_error_message(message)
+    clean_message = RUNTIME_MESSAGES.get(message) or clean_error_message(message)
 
     if clean_message == DEFAULT_CONVERSION_ERROR:
         return DEFAULT_FRIENDLY_CONVERSION_ERROR
@@ -359,22 +383,6 @@ def is_ffmpeg_error(error: BaseException) -> bool:
     return "ffmpeg" in error_type or "ffmpeg" in error_module
 
 
-def is_safe_runtime_message(message: str) -> bool:
-    safe_messages = {
-        "Informe um texto para adicionar ao PDF.",
-        "Pagina informada nao existe no PDF.",
-        "Informe a senha do PDF.",
-        "Informe uma senha para proteger o PDF.",
-        "Senha do PDF invalida.",
-        "Rotacao invalida.",
-        "Nao encontrei imagens incorporadas neste PDF.",
-        "Nao foi possivel converter este arquivo com LibreOffice. "
-        "Verifique se o arquivo abre normalmente e tente novamente.",
-    }
-
-    return message in safe_messages
-
-
 def clean_error_message(message: str) -> str:
     message = (message or "").strip()
 
@@ -393,7 +401,7 @@ def looks_like_technical_message(message: str) -> bool:
     if any(part.lower() in message.lower() for part in technical_parts):
         return True
 
-    return has_path_like_text(message)
+    return has_path_like_text(message) or ENGLISH_MESSAGE_PATTERN.search(message) is not None
 
 
 def has_path_like_text(message: str) -> bool:

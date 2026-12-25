@@ -10,7 +10,7 @@ from Blueprints.services.convertions_services.documents.pdf_process import in_ow
 
 @in_own_process()
 def convert_pdf_unlock(input_path, output_path, options=None):
-    password = (options or {}).get("pdf_password", "").strip()
+    password = (options or {}).get("pdf_password", "")
 
     with open_any_pdf(input_path) as document:
         if document.needs_pass:

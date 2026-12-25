@@ -9,7 +9,7 @@ MAX_PASSWORD_BYTES = 127
 
 @in_own_process()
 def convert_pdf_protect(input_path, output_path, options=None):
-    password = (options or {}).get("pdf_password", "").strip()
+    password = (options or {}).get("pdf_password", "")
 
     if not password:
         raise ValueError("Informe uma senha para proteger o PDF.")

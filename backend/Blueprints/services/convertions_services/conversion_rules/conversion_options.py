@@ -75,7 +75,7 @@ GIF_WIDTH_OPTION = select_option(
 )
 GIF_DURATION_OPTION = select_option(
     "gif_duration",
-    "Duracao do GIF",
+    "Duração do GIF",
     "10",
     [
         choice("5", "5 segundos"),
@@ -86,7 +86,7 @@ GIF_DURATION_OPTION = select_option(
 )
 VIDEO_QUALITY_OPTION = select_option(
     "video_quality",
-    "Qualidade do video",
+    "Qualidade do vídeo",
     "high",
     [
         choice("smaller", "Menor arquivo"),
@@ -96,7 +96,7 @@ VIDEO_QUALITY_OPTION = select_option(
 )
 WEBM_QUALITY_OPTION = select_option(
     "video_quality",
-    "Qualidade do video",
+    "Qualidade do vídeo",
     "balanced",
     [
         choice("smaller", "Menor arquivo"),
@@ -106,7 +106,7 @@ WEBM_QUALITY_OPTION = select_option(
 )
 PDF_COMPRESSION_OPTION = select_option(
     "compression_level",
-    "Nivel de compressao",
+    "Nível de compressão",
     "balanced",
     [
         choice("light", "Leve"),
@@ -116,7 +116,7 @@ PDF_COMPRESSION_OPTION = select_option(
 )
 PDF_ROTATION_OPTION = select_option(
     "rotation_angle",
-    "Rotacao",
+    "Rotação",
     "90",
     [
         choice("90", "90 graus"),
@@ -127,10 +127,10 @@ PDF_ROTATION_OPTION = select_option(
 
 PDF_PAGE_RANGES_OPTION: Option = {
     "name": "page_ranges",
-    "label": "Paginas ou intervalos",
+    "label": "Páginas ou intervalos",
     "type": "text",
     "default": "",
-    "placeholder": "Ex: 1-3,5,8-10. Vazio separa todas as paginas.",
+    "placeholder": "Ex: 1-3,5,8-10. Vazio vale para todas as páginas.",
 }
 PDF_PASSWORD_OPTION: Option = {
     "name": "pdf_password",
@@ -144,11 +144,11 @@ PDF_EDIT_TEXT_OPTION: Option = {
     "label": "Texto para adicionar",
     "type": "text",
     "default": "",
-    "placeholder": "Texto que sera inserido no PDF",
+    "placeholder": "Texto que será inserido no PDF",
 }
 PDF_EDIT_PAGE_OPTION: Option = {
     "name": "edit_page",
-    "label": "Pagina",
+    "label": "Página",
     "type": "number",
     "default": "1",
     "min": "1",
@@ -156,7 +156,7 @@ PDF_EDIT_PAGE_OPTION: Option = {
 }
 PDF_EDIT_X_OPTION: Option = {
     "name": "x_position",
-    "label": "Posicao X",
+    "label": "Posição X",
     "type": "number",
     "default": "72",
     "min": "0",
@@ -164,7 +164,7 @@ PDF_EDIT_X_OPTION: Option = {
 }
 PDF_EDIT_Y_OPTION: Option = {
     "name": "y_position",
-    "label": "Posicao Y",
+    "label": "Posição Y",
     "type": "number",
     "default": "72",
     "min": "0",
@@ -182,21 +182,21 @@ PDF_EDIT_FONT_SIZE_OPTION: Option = {
 
 PDF_PAGE_ORDER_OPTION: Option = {
     "name": "page_order",
-    "label": "Nova ordem das paginas",
+    "label": "Nova ordem das páginas",
     "type": "text",
     "default": "",
-    "placeholder": "Ex: 3,1,2. Paginas fora da lista vem depois, na ordem original.",
+    "placeholder": "Ex: 3,1,2. Páginas fora da lista vêm depois, na ordem original.",
 }
 PDF_PAGES_TO_DELETE_OPTION: Option = {
     "name": "pages_to_delete",
-    "label": "Paginas para excluir",
+    "label": "Páginas para excluir",
     "type": "text",
     "default": "",
-    "placeholder": "Ex: 4-5,8. Vazio nao exclui nenhuma pagina.",
+    "placeholder": "Ex: 4-5,8. Vazio não exclui nenhuma página.",
 }
 WATERMARK_TEXT_OPTION: Option = {
     "name": "watermark_text",
-    "label": "Texto da marca d'agua",
+    "label": "Texto da marca d'água",
     "type": "text",
     "default": "",
     "placeholder": "Ex: CONFIDENCIAL",
@@ -207,24 +207,24 @@ WATERMARK_OPACITY_OPTION = select_option(
     "0.3",
     [
         choice("0.15", "Suave"),
-        choice("0.3", "Media"),
+        choice("0.3", "Média"),
         choice("0.5", "Forte"),
     ],
 )
 WATERMARK_POSITION_OPTION = select_option(
     "watermark_position",
-    "Posicao",
+    "Posição",
     "diagonal",
     [
         choice("diagonal", "Diagonal"),
         choice("center", "Centro"),
         choice("top", "Topo"),
-        choice("bottom", "Rodape"),
+        choice("bottom", "Rodapé"),
     ],
 )
 IMAGE_COMPRESSION_OPTION = select_option(
     "compression_level",
-    "Nivel de compressao",
+    "Nível de compressão",
     "balanced",
     [
         choice("light", "Leve (mais qualidade)"),
@@ -252,7 +252,7 @@ IMAGE_RESIZE_PERCENT_OPTION: Option = {
 }
 IMAGE_RESIZE_WIDTH_OPTION: Option = {
     "name": "resize_width",
-    "label": "Largura em px (0 = automatica)",
+    "label": "Largura em px (0 = automática)",
     "type": "number",
     "default": "0",
     "min": "0",
@@ -261,7 +261,7 @@ IMAGE_RESIZE_WIDTH_OPTION: Option = {
 }
 IMAGE_RESIZE_HEIGHT_OPTION: Option = {
     "name": "resize_height",
-    "label": "Altura em px (0 = automatica)",
+    "label": "Altura em px (0 = automática)",
     "type": "number",
     "default": "0",
     "min": "0",
@@ -273,9 +273,9 @@ OCR_LANGUAGE_OPTION = select_option(
     "Idioma do texto",
     "por+eng",
     [
-        choice("por+eng", "Portugues e ingles"),
-        choice("por", "Portugues"),
-        choice("eng", "Ingles"),
+        choice("por+eng", "Português e inglês"),
+        choice("por", "Português"),
+        choice("eng", "Inglês"),
     ],
 )
 
@@ -374,7 +374,9 @@ def sanitize_conversion_options(route: str, form) -> dict[str, object]:
                 value = option["default"]
         elif option["type"] == "number":
             value = sanitize_number_option(value, option)
-        elif option["type"] in {"text", "password"}:
+        elif option["type"] == "password":
+            value = str(value)[:500]
+        elif option["type"] == "text":
             value = str(value).strip()[:500]
 
         sanitized[name] = value

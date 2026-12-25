@@ -157,7 +157,7 @@ FORMAT_PROFILES = MappingProxyType(
         "svg": FormatProfile(
             what="SVG é uma imagem vetorial, feita de formas e linhas, que não perde nitidez ao ampliar.",
             use="SVG é ideal para logos, ícones e ilustrações usadas em sites e impressão.",
-            caution="Fotos não viram vetores perfeitos: o SVG gerado a partir de foto traça contornos aproximados.",
+            caution="Fotos não viram vetores: o SVG gerado a partir de foto guarda a imagem original dentro dele.",
         ),
         "txt": FormatProfile(
             what="TXT é texto puro, sem formatação, que abre em qualquer editor e sistema.",
