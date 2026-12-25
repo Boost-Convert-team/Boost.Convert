@@ -1,257 +1,264 @@
 import io
+import logging
+import math
 import os
-import tempfile
+from collections import Counter
 from dataclasses import dataclass
-from multiprocessing import Pool, cpu_count
-from pathlib import Path
 from typing import Union
 
 import pymupdf
-from pdf2docx import Converter
+from docx import Document
+from docx.shared import Pt
+from pdf2docx.common.docx import set_columns
+
+from Blueprints.services.convertions_services.documents.pdf_to_common import (
+    in_long_process,
+    open_pdf_with_visible_content,
+    render_page,
+)
+from Blueprints.services.convertions_services.documents.pdf_to_docx_layout import (
+    FULL_PAGE_IMAGE_RATIO,
+    DocumentConverter,
+    PageDocument,
+    library_lock,
+)
 
 
 PathLike = Union[str, os.PathLike[str]]
-DISABLE_PARALLEL_ENV = "PDF_TO_DOCX_DISABLE_PARALLEL"
-MAX_WORKERS_ENV = "PDF_TO_DOCX_MAX_WORKERS"
 MODE_ENV = "PDF_TO_DOCX_MODE"
 VISUAL_DPI_ENV = "PDF_TO_DOCX_VISUAL_DPI"
 
-DEFAULT_VISUAL_DPI = 100
-MAX_PROFILE_SAMPLE_PAGES = 12
+DEFAULT_VISUAL_DPI = 150
+MAX_EDITABLE_DRAWINGS = 2500
+MAX_EDITABLE_IMAGES = 150
+MIN_LOST_WORDS = 3
+MAX_LOST_WORDS_RATIO = 0.1
+MAX_WORD_PAGE_POINTS = 1584
+JPEG_QUALITY = 88
+MIN_DOMINANT_TEXT_RATIO = 0.7
+COMMENT_ICON_TYPES = [pymupdf.PDF_ANNOT_TEXT, pymupdf.PDF_ANNOT_POPUP]
+WORD_JPEG_COLORS = {1, 3}
 VISUAL_MODE = "visual"
 EDITABLE_MODE = "editable"
 AUTO_MODE = "auto"
 
+logger = logging.getLogger(__name__)
+
 
 @dataclass(frozen=True)
-class PdfComplexityProfile:
-    page_count: int
-    average_images_per_page: float
-    average_drawings_per_page: float
-
-    @property
-    def estimated_images(self) -> float:
-        return self.average_images_per_page * self.page_count
-
-    @property
-    def estimated_drawings(self) -> float:
-        return self.average_drawings_per_page * self.page_count
+class PageProfile:
+    images: int
+    drawings: int
+    is_scan: bool
 
 
-class ParallelPdfToDocxConverter(Converter):
-    def _convert_with_multi_processing(self, docx_filename: str, start: int, end: int, **kwargs) -> None:
-        workers = get_worker_count_from_settings(kwargs)
-        if workers <= 1:
-            sequential_settings = dict(kwargs, multi_processing=False, cpu_count=1)
-            self.parse(start, end, None, **sequential_settings).make_docx(docx_filename, **sequential_settings)
-            return
+@in_long_process
+def convert_pdf_docx(
+    input_path: PathLike,
+    output_path: PathLike,
+    options: dict | None = None,
+) -> None:
+    with open_pdf_with_visible_content(input_path, prepare=prepare_annotations) as pdf:
+        document = Document()
+        converter = DocumentConverter(pdf)
 
-        temp_parent = get_temp_parent(docx_filename)
-        with tempfile.TemporaryDirectory(prefix="pdf2docx-", dir=temp_parent) as temp_dir:
-            temp_path = Path(temp_dir)
-            vectors = [
-                (
-                    worker_index,
-                    workers,
-                    start,
-                    end,
-                    self.filename_pdf,
-                    self.password,
-                    kwargs,
-                    str(temp_path / f"pages-{worker_index}.json"),
-                )
-                for worker_index in range(workers)
-            ]
+        for page_index in range(pdf.page_count):
+            with library_lock:
+                straighten_page(pdf[page_index])
+                add_pdf_page(document, converter, pdf[page_index])
 
-            with Pool(processes=workers) as pool:
-                pool.map(Converter._parse_pages_per_cpu, vectors, 1)
-
-            for worker_index in range(workers):
-                filename = temp_path / f"pages-{worker_index}.json"
-                if not filename.exists():
-                    continue
-                self.deserialize(str(filename))
-                filename.unlink()
-
-        self.make_docx(docx_filename, **kwargs)
+        document.save(output_path)
 
 
-def convert_pdf_docx(input_path: PathLike, output_path: PathLike) -> None:
-    input_filename = os.fspath(input_path)
-    output_filename = os.fspath(output_path)
+def prepare_annotations(pdf: pymupdf.Document) -> None:
+    for page in pdf:
+        for icon in list(page.annots(types=COMMENT_ICON_TYPES)):
+            page.delete_annot(icon)
+
+        highlights = list(page.annots(types=[pymupdf.PDF_ANNOT_HIGHLIGHT]))
+
+        for annotation in highlights:
+            color = annotation.colors.get("stroke") or (1, 1, 0)
+            points = annotation.vertices or []
+            quads = [pymupdf.Quad(points[index : index + 4]) for index in range(0, len(points), 4)]
+
+            for quad in quads:
+                page.draw_rect(quad.rect, color=None, fill=color, width=0, overlay=False)
+
+            page.delete_annot(annotation)
+
+
+def straighten_page(page: pymupdf.Page) -> None:
+    characters_by_angle: Counter[int] = Counter()
+
+    for block in page.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE)["blocks"]:
+        for line in block["lines"]:
+            horizontal, vertical = line["dir"]
+            angle = round(math.degrees(math.atan2(vertical, horizontal)))
+            characters_by_angle[angle % 360] += sum(len(span["text"]) for span in line["spans"])
+
+    if not characters_by_angle:
+        return
+
+    angle, count = characters_by_angle.most_common(1)[0]
+    upright_rotation = -angle % 360
+    is_dominant = count >= MIN_DOMINANT_TEXT_RATIO * characters_by_angle.total()
+    if is_dominant and angle % 90 == 0 and upright_rotation != page.rotation:
+        page.set_rotation(upright_rotation)
+
+
+def add_pdf_page(document, converter: DocumentConverter, page: pymupdf.Page) -> None:
+    page_document = PageDocument(document, is_first_page=page.number == 0)
+
+    if should_keep_page_as_image(inspect_page(page)):
+        add_page_image(page_document, page)
+        return
+
+    elements_before = len(page_document.body)
 
     try:
-        profile = inspect_pdf_complexity(input_filename)
-        if should_use_visual_docx_conversion(profile):
-            convert_pdf_to_visual_docx(input_filename, output_filename)
-            return
+        converter.parse_page(page.number).make_docx(page_document)
+        is_complete = has_page_words(page_document, page)
+    except Exception:
+        logger.warning("Pagina %s do PDF mantida como imagem no DOCX", page.number + 1, exc_info=True)
+        is_complete = False
 
-        converter = ParallelPdfToDocxConverter(input_filename)
-        try:
-            converter.convert(output_filename, **build_pdf_to_docx_settings(profile.page_count))
-        finally:
-            converter.close()
+    if is_complete:
+        return
 
-    except Exception as exc:
-        raise RuntimeError(
-            f"Nao foi possivel preservar o layout do PDF em DOCX: {input_path}; esperado PDF compativel com pdf2docx."
-        ) from exc
+    del page_document.body[elements_before - 1 : -1]
+    add_page_image(page_document, page)
 
 
-def inspect_pdf_complexity(input_path: PathLike) -> PdfComplexityProfile:
-    with pymupdf.open(input_path) as document:
-        page_count = len(document)
-        if page_count == 0:
-            return PdfComplexityProfile(0, 0, 0)
+def inspect_page(page: pymupdf.Page) -> PageProfile:
+    has_text = bool(page.get_text().strip())
 
-        sample_pages = get_profile_sample_pages(page_count)
-        image_count = 0
-        drawing_count = 0
-        for page_index in sample_pages:
-            page = document[page_index]
-            image_count += len(page.get_images(full=True))
-            drawing_count += len(page.get_drawings())
-
-    sample_count = len(sample_pages)
-    return PdfComplexityProfile(
-        page_count=page_count,
-        average_images_per_page=image_count / sample_count,
-        average_drawings_per_page=drawing_count / sample_count,
+    return PageProfile(
+        images=len(page.get_image_info()),
+        drawings=len(page.get_cdrawings()),
+        is_scan=not has_text and get_largest_image_ratio(page) >= FULL_PAGE_IMAGE_RATIO,
     )
 
 
-def get_profile_sample_pages(page_count: int) -> list[int]:
-    if page_count <= MAX_PROFILE_SAMPLE_PAGES:
-        return list(range(page_count))
+def get_largest_image_ratio(page: pymupdf.Page) -> float:
+    page_area = page.rect.get_area()
+    areas = [
+        (pymupdf.Rect(image["bbox"]) & page.rect).get_area()
+        for image in page.get_image_info()
+    ]
 
-    last_index = page_count - 1
-    return sorted(
-        {
-            round(index * last_index / (MAX_PROFILE_SAMPLE_PAGES - 1))
-            for index in range(MAX_PROFILE_SAMPLE_PAGES)
-        }
-    )
+    return max(areas, default=0) / page_area if page_area else 0
 
 
-def should_use_visual_docx_conversion(profile: PdfComplexityProfile) -> bool:
+def should_keep_page_as_image(profile: PageProfile) -> bool:
     mode = os.getenv(MODE_ENV, AUTO_MODE).strip().lower()
     if mode == VISUAL_MODE:
         return True
     if mode == EDITABLE_MODE:
         return False
 
-    if profile.page_count >= 80 and profile.average_images_per_page >= 25:
-        return True
-
-    if profile.page_count >= 40 and profile.estimated_drawings >= 5000:
-        return True
-
-    if profile.page_count >= 40 and profile.estimated_images >= 3000:
-        return True
-
-    return False
+    return (
+        profile.is_scan
+        or profile.drawings > MAX_EDITABLE_DRAWINGS
+        or profile.images > MAX_EDITABLE_IMAGES
+    )
 
 
-def convert_pdf_to_visual_docx(input_path: PathLike, output_path: PathLike, dpi: int | None = None) -> None:
-    from docx import Document
-    from docx.enum.text import WD_BREAK
-    from docx.shared import Pt
-
-    render_dpi = dpi or get_int_env(VISUAL_DPI_ENV, DEFAULT_VISUAL_DPI)
-    document = Document()
-    configure_visual_docx_defaults(document)
-
-    with pymupdf.open(input_path) as pdf:
-        if len(pdf) == 0:
-            raise RuntimeError("PDF sem paginas para converter.")
-
-        configure_visual_docx_section(document.sections[0], pdf[0].rect)
-        matrix = pymupdf.Matrix(render_dpi / 72, render_dpi / 72)
-
-        for page_index, page in enumerate(pdf):
-            paragraph = document.add_paragraph()
-            if page_index > 0:
-                paragraph.add_run().add_break(WD_BREAK.PAGE)
-
-            paragraph.paragraph_format.space_before = Pt(0)
-            paragraph.paragraph_format.space_after = Pt(0)
-            paragraph.paragraph_format.line_spacing = 1
-
-            pixmap = page.get_pixmap(matrix=matrix, alpha=False)
-            image_stream = io.BytesIO(pixmap.tobytes("png"))
-            paragraph.add_run().add_picture(
-                image_stream,
-                width=Pt(page.rect.width),
-                height=Pt(page.rect.height),
-            )
-
-    document.save(output_path)
-
-
-def configure_visual_docx_defaults(document) -> None:
-    from docx.shared import Pt
-
-    style = document.styles["Normal"]
-    style.font.size = Pt(1)
-    style.paragraph_format.space_before = Pt(0)
-    style.paragraph_format.space_after = Pt(0)
-    style.paragraph_format.line_spacing = 1
-
-
-def configure_visual_docx_section(section, page_rect) -> None:
-    from docx.shared import Pt
-
-    section.page_width = Pt(page_rect.width)
-    section.page_height = Pt(page_rect.height)
-    section.top_margin = Pt(0)
-    section.bottom_margin = Pt(0)
-    section.left_margin = Pt(0)
-    section.right_margin = Pt(0)
-    section.header_distance = Pt(0)
-    section.footer_distance = Pt(0)
-
-
-def build_pdf_to_docx_settings(page_count: int) -> dict[str, int | bool]:
-    workers = get_parallel_worker_count(page_count)
-    return {
-        "multi_processing": workers > 1,
-        "cpu_count": workers,
+def has_page_words(page_document: PageDocument, page: pymupdf.Page) -> bool:
+    expected_words = {
+        word
+        for word in read_straight_text(page).split()
+        if len(word) > 3 and word.isalpha()
     }
+    if not expected_words:
+        return True
+
+    text = page_document.read_text()
+    missing_words = [word for word in expected_words if word not in text]
+    return len(missing_words) <= max(MIN_LOST_WORDS, MAX_LOST_WORDS_RATIO * len(expected_words))
 
 
-def get_parallel_worker_count(page_count: int) -> int:
-    if page_count <= 1 or get_bool_env(DISABLE_PARALLEL_ENV, False):
-        return 1
+def read_straight_text(page: pymupdf.Page) -> str:
+    blocks = page.get_text(
+        "dict",
+        flags=pymupdf.TEXT_MEDIABOX_CLIP | pymupdf.TEXT_CID_FOR_UNKNOWN_UNICODE,
+    )["blocks"]
 
-    configured_limit = get_int_env(MAX_WORKERS_ENV, get_system_cpu_count())
-    return max(1, min(page_count, configured_limit, get_system_cpu_count()))
-
-
-def get_worker_count_from_settings(settings: dict) -> int:
-    try:
-        configured_workers = int(settings.get("cpu_count") or 0)
-    except (TypeError, ValueError):
-        configured_workers = 0
-    if configured_workers <= 0:
-        configured_workers = get_system_cpu_count()
-    return max(1, min(configured_workers, get_system_cpu_count()))
+    return "\n".join(
+        "".join(span["text"] for span in line["spans"])
+        for block in blocks
+        for line in block["lines"]
+        if max(abs(value) for value in line["dir"]) > 0.999
+    )
 
 
-def get_system_cpu_count() -> int:
-    try:
-        return max(1, cpu_count())
-    except NotImplementedError:
-        return 1
+def add_page_image(page_document: PageDocument, page: pymupdf.Page) -> None:
+    section = page_document.start_page_section()
+    scale = min(1.0, MAX_WORD_PAGE_POINTS / max(page.rect.width, page.rect.height))
+    width = page.rect.width * scale
+    height = page.rect.height * scale
+    set_visual_section(section, width, height)
+
+    paragraph = page_document.add_paragraph()
+    paragraph.paragraph_format.space_before = Pt(0)
+    paragraph.paragraph_format.space_after = Pt(0)
+    paragraph.paragraph_format.line_spacing = 1
+    paragraph.add_run().add_picture(
+        io.BytesIO(get_page_image(page)),
+        width=Pt(width),
+        height=Pt(height - 2),
+    )
 
 
-def get_temp_parent(docx_filename) -> str | None:
-    if not isinstance(docx_filename, (str, bytes, os.PathLike)):
+def set_visual_section(section, width: float, height: float) -> None:
+    set_columns(section, [width])
+    section.page_width = Pt(width)
+    section.page_height = Pt(height)
+
+    for margin in (
+        "top_margin",
+        "bottom_margin",
+        "left_margin",
+        "right_margin",
+        "header_distance",
+        "footer_distance",
+    ):
+        setattr(section, margin, Pt(0))
+
+
+def get_page_image(page: pymupdf.Page) -> bytes:
+    return extract_scanned_jpeg(page) or render_page_image(page)
+
+
+def extract_scanned_jpeg(page: pymupdf.Page) -> bytes | None:
+    images = page.get_image_info(xrefs=True)
+    if len(images) != 1 or page.rotation or page.get_cdrawings() or page.get_text().strip():
         return None
 
-    parent = Path(os.fsdecode(docx_filename)).resolve().parent
-    if parent.exists():
-        return str(parent)
-    return None
+    image = images[0]
+    scale_x, skew_x, skew_y, scale_y, *_ = image["transform"]
+    covers_page = all(
+        abs(edge - page_edge) <= 2
+        for edge, page_edge in zip(image["bbox"], page.rect)
+    )
+    is_upright = scale_x > 0 and scale_y > 0 and not skew_x and not skew_y
+    if not covers_page or not is_upright or image["has-mask"] or not image["xref"]:
+        return None
+
+    source = page.parent.extract_image(image["xref"])
+    if source["ext"] != "jpeg" or source["colorspace"] not in WORD_JPEG_COLORS:
+        return None
+
+    return source["image"]
+
+
+def render_page_image(page: pymupdf.Page) -> bytes:
+    zoom = get_int_env(VISUAL_DPI_ENV, DEFAULT_VISUAL_DPI) / 72
+    pixmap = render_page(page, zoom)
+    if page.get_images():
+        return pixmap.tobytes("jpeg", jpg_quality=JPEG_QUALITY)
+
+    return pixmap.tobytes("png")
 
 
 def get_int_env(name: str, default: int) -> int:
@@ -259,10 +266,3 @@ def get_int_env(name: str, default: int) -> int:
         return max(1, int(os.getenv(name, str(default))))
     except ValueError:
         return default
-
-
-def get_bool_env(name: str, default: bool) -> bool:
-    value = os.getenv(name)
-    if value is None:
-        return default
-    return value.strip().lower() in {"1", "true", "yes", "on"}
