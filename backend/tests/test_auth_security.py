@@ -108,8 +108,8 @@ class AuthSecurityTests(unittest.TestCase):
     def test_registration_rejects_invalid_email_and_short_password(self) -> None:
         self.assertIsNotNone(get_registration_error("sem-arroba", "senha-boa"))
         self.assertIsNotNone(get_registration_error(f"{'a' * 200}@example.com", "senha-boa"))
-        self.assertIsNotNone(get_registration_error("pessoa@example.com", "12345"))
-        self.assertIsNone(get_registration_error("pessoa@example.com", "123456"))
+        self.assertIsNotNone(get_registration_error("pessoa@example.com", "1234567"))
+        self.assertIsNone(get_registration_error("pessoa@example.com", "12345678"))
 
     def test_legacy_sha256_password_still_verifies(self) -> None:
         stored_hash = legacy_sha256("senha-antiga")

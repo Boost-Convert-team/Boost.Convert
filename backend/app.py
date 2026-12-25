@@ -10,11 +10,12 @@ from sqlalchemy.exc import SQLAlchemyError
 load_dotenv()
 
 import pip_system_certs.wrapt_requests  # noqa: F401
+from Blueprints.auth.session_guard import load_session_user
 from Blueprints.main.seo_helpers import LOGO_PATH, organization_schema, public_url, robots_for_path
 from Blueprints.main.tool_search import build_tool_search_index
 from Blueprints.main.tools_registry import build_tool_counts
 from Blueprints.services.convertions_services.runtime.file_cleanup import (
-    run_conversion_file_cleanup,
+    ensure_cleanup_running,
 )
 from Blueprints.services.convertions_services.runtime.media_dependencies import (
     configure_media_dependencies,
@@ -25,7 +26,7 @@ from config import Config
 from error_pages import register_error_handlers
 from extensions import db, lm, oauth
 from flask_migrate import Migrate
-from models import Usuario, utc_now
+from models import utc_now
 from register_blueprints import register_blueprints
 from security import init_security
 from trailing_slash import init_trailing_slash_redirect
@@ -63,7 +64,7 @@ def create_app() -> Flask:
 
     @lm.user_loader
     def user_loader(user_id: str):
-        return db.session.get(Usuario, int(user_id))
+        return load_session_user(user_id)
 
     @lru_cache(maxsize=1)
     def get_cached_tool_search_index():
@@ -107,7 +108,7 @@ def create_app() -> Flask:
 
     @app.before_request
     def cleanup_conversion_files() -> None:
-        run_conversion_file_cleanup(app)
+        ensure_cleanup_running(app)
 
     @app.get("/favicon.ico")
     def favicon():

@@ -1,5 +1,6 @@
 import hashlib
 import hmac
+from functools import lru_cache
 
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -20,6 +21,15 @@ def verify_password(stored_hash: str | None, password: str | None) -> bool:
         return hmac.compare_digest(stored_hash, legacy_sha256(password))
 
     return check_password_hash(stored_hash, password)
+
+
+def spend_password_check_time(password: str) -> None:
+    check_password_hash(get_decoy_hash(), password)
+
+
+@lru_cache(maxsize=1)
+def get_decoy_hash() -> str:
+    return generate_password_hash("conta inexistente")
 
 
 def needs_password_rehash(stored_hash: str) -> bool:

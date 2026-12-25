@@ -3,10 +3,12 @@ import re
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from flask.typing import ResponseReturnValue
 from flask_login import current_user, login_user, logout_user
+from sqlalchemy.exc import IntegrityError
 
 from extensions import db, oauth
 from models import Usuario
-from Blueprints.auth.passwords import hash_password, needs_password_rehash, verify_password
+from Blueprints.auth.passwords import hash_password, needs_password_rehash, spend_password_check_time, verify_password
+from Blueprints.auth.session_guard import remember_credential
 
 
 auth_bp = Blueprint("auth", __name__)
@@ -15,14 +17,18 @@ EMAIL_FIELD = "nomeForm"
 PASSWORD_FIELD = "senhaForm"
 INVALID_LOGIN_MESSAGE = "Usuario ou senha invalidos."
 MAX_EMAIL_LENGTH = 200
-MIN_PASSWORD_LENGTH = 6
-EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+MIN_PASSWORD_LENGTH = 8
+EMAIL_PATTERN = re.compile(r"[^@\s\x00-\x1f]+@[^@\s\x00-\x1f]+\.[^@\s\x00-\x1f]+")
+REGISTRATION_REFUSED_MESSAGE = "Nao foi possivel concluir o cadastro com estes dados."
+GOOGLE_FAILED_MESSAGE = "Nao foi possivel entrar com Google. Tente novamente."
+PASSWORD_REPLACED_MESSAGE = "Sua conta agora entra pelo Google. A senha antiga foi desativada por segurança."
+ACCOUNT_FLASH = "billing"
 GOOGLE_PICTURE_PREFIX = "https://lh3.googleusercontent.com/"
 PICTURE_URL_MAX_LENGTH = 500
 
 
 def normalize_email(email: str | None) -> str:
-    return (email or "").strip().lower()
+    return (email or "").replace("\x00", "").strip().lower()
 
 
 def get_auth_form_data() -> tuple[str, str]:
@@ -42,7 +48,7 @@ def get_registration_error(email: str, password: str) -> str | None:
     if not email or not password:
         return "Preencha email e senha para continuar."
 
-    if len(email) > MAX_EMAIL_LENGTH or not EMAIL_PATTERN.match(email):
+    if len(email) > MAX_EMAIL_LENGTH or not EMAIL_PATTERN.fullmatch(email):
         return "Informe um email valido."
 
     if len(password) < MIN_PASSWORD_LENGTH:
@@ -62,6 +68,7 @@ def start_authenticated_session(user: Usuario) -> None:
     session.clear()
     session.permanent = True
     login_user(user)
+    remember_credential(user)
 
 
 def create_local_user(email: str, password: str) -> Usuario:
@@ -78,7 +85,11 @@ def create_local_user(email: str, password: str) -> Usuario:
 def authenticate_local_user(email: str, password: str) -> Usuario | None:
     user = db.session.query(Usuario).filter_by(email=email).first()
 
-    if user is None or not verify_password(user.senha, password):
+    if user is None or not user.senha:
+        spend_password_check_time(password)
+        return None
+
+    if not verify_password(user.senha, password):
         return None
 
     if needs_password_rehash(user.senha):
@@ -104,12 +115,25 @@ def get_or_create_google_user(user_info: dict) -> Usuario | None:
         user = Usuario(email=email, google_id=google_id)
         db.session.add(user)
 
+    if is_unproven_password_account(user):
+        user.senha = None
+
     user.google_id = google_id
     user.nome = user.nome or user_info.get("name")
     user.picture_url = google_picture_url(user_info) or user.picture_url
     db.session.commit()
 
     return user
+
+
+def has_unproven_password(user_info: dict) -> bool:
+    user = Usuario.query.filter_by(email=normalize_email(user_info.get("email"))).first()
+
+    return user is not None and is_unproven_password_account(user)
+
+
+def is_unproven_password_account(user: Usuario) -> bool:
+    return user.google_id is None and bool(user.senha)
 
 
 def google_picture_url(user_info: dict) -> str | None:
@@ -143,9 +167,14 @@ def registrar() -> ResponseReturnValue:
         return flash_and_redirect(registration_error, "auth.registrar")
 
     if Usuario.query.filter_by(email=email).first():
-        return flash_and_redirect("Nao foi possivel concluir o cadastro com estes dados.", "auth.registrar")
+        return flash_and_redirect(REGISTRATION_REFUSED_MESSAGE, "auth.registrar")
 
-    user = create_local_user(email, password)
+    try:
+        user = create_local_user(email, password)
+    except IntegrityError:
+        db.session.rollback()
+        return flash_and_redirect(REGISTRATION_REFUSED_MESSAGE, "auth.registrar")
+
     start_authenticated_session(user)
 
     return redirect(url_for("home.conta"))
@@ -183,22 +212,30 @@ def logout() -> ResponseReturnValue:
 def google_login() -> ResponseReturnValue:
     redirect_uri = current_app.config["GOOGLE_REDIRECT_URI"]
 
-    return oauth.google.authorize_redirect(redirect_uri)
+    try:
+        return oauth.google.authorize_redirect(redirect_uri)
+    except Exception as error:
+        current_app.logger.warning("Falha ao iniciar o login Google: %s", type(error).__name__)
+        return flash_and_redirect(GOOGLE_FAILED_MESSAGE, "auth.login")
 
 
 @auth_bp.route("/login/google/callback")
 def google_callback() -> ResponseReturnValue:
     try:
-        token = oauth.google.authorize_access_token()
-        user = get_or_create_google_user(get_google_user_info(token))
+        user_info = get_google_user_info(oauth.google.authorize_access_token())
+        replaces_password = has_unproven_password(user_info)
+        user = get_or_create_google_user(user_info)
     except Exception as error:
         db.session.rollback()
         current_app.logger.warning("Falha no callback do login Google: %s", type(error).__name__)
-        return flash_and_redirect("Nao foi possivel entrar com Google. Tente novamente.", "auth.login")
+        return flash_and_redirect(GOOGLE_FAILED_MESSAGE, "auth.login")
 
     if not user:
         return flash_and_redirect("Nao foi possivel entrar com Google.", "auth.login")
 
     start_authenticated_session(user)
+
+    if replaces_password:
+        flash(PASSWORD_REPLACED_MESSAGE, ACCOUNT_FLASH)
 
     return redirect(url_for("home.conta"))
