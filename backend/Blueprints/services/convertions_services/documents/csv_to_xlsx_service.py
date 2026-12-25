@@ -1,9 +1,6 @@
-from Blueprints.services.convertions_services.documents.tabular_data import (
-    read_csv_preserving_text,
-    to_spreadsheet_values,
-)
+from Blueprints.services.convertions_services.documents.spreadsheet_writer import write_workbook
+from Blueprints.services.convertions_services.documents.tabular_data import SheetTable, read_csv_table
 
 
 def convert_csv_xlsx(input_path, output_path):
-    data_frame = to_spreadsheet_values(read_csv_preserving_text(input_path))
-    data_frame.to_excel(output_path, index=False)
+    write_workbook(output_path, [SheetTable("Planilha1", read_csv_table(input_path))])

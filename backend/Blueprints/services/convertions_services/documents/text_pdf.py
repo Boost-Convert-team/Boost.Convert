@@ -10,7 +10,7 @@ from Blueprints.services.convertions_services.documents.text_encoding_preservati
 
 
 PAGE_MARGIN_POINTS = 54
-TEXT_STYLE = "white-space: pre-wrap; font-family: sans-serif; font-size: 11pt; line-height: 1.35"
+TEXT_STYLE = "white-space: pre-wrap; font-family: sans-serif; font-size: 11pt; line-height: 1.35; overflow-wrap: break-word"
 
 
 def convert_text_file_to_pdf(input_path: TextPath, output_path: TextPath) -> None:
@@ -19,7 +19,11 @@ def convert_text_file_to_pdf(input_path: TextPath, output_path: TextPath) -> Non
 
 
 def write_text_pdf(text: str, output_path: TextPath) -> None:
-    story = pymupdf.Story(f'<pre style="{TEXT_STYLE}">{html.escape(text)}</pre>')
+    write_html_pdf(f'<pre style="{TEXT_STYLE}">{html.escape(text)}</pre>', output_path)
+
+
+def write_html_pdf(content: str, output_path: TextPath, css: str = "") -> None:
+    story = pymupdf.Story(content, user_css=css)
     page_rect = pymupdf.paper_rect("a4")
     content_rect = page_rect + (
         PAGE_MARGIN_POINTS,

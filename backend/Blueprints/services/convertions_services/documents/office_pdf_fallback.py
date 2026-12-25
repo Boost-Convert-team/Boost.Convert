@@ -25,6 +25,20 @@ TEXT_COLOR = (0.12, 0.14, 0.18)
 BORDER_COLOR = (0.78, 0.80, 0.84)
 HEADER_FILL = (0.94, 0.95, 0.97)
 
+FALLBACK_FONT_ENCODING = "latin-1"
+OFFICE_ONLY_DOCX_TAGS = (
+    "w:drawing",
+    "w:pict",
+    "w:object",
+    "w:footnoteReference",
+    "w:endnoteReference",
+    "w:numPr",
+    "w:ins",
+    "w:del",
+    "w:sdt",
+    "w:instrText",
+)
+
 logger = logging.getLogger(__name__)
 
 
@@ -52,7 +66,8 @@ class PdfWriter:
     def draw_heading(self, text: str, size: float = 18) -> None:
         height = max(32, estimate_text_height(text, size, self.usable_width))
         self.ensure_space(height)
-        self.page.insert_textbox(
+        insert_complete_text(
+            self.page,
             pymupdf.Rect(MARGIN, self.y, self.page_rect.width - MARGIN, self.y + height),
             text,
             fontsize=size,
@@ -69,7 +84,8 @@ class PdfWriter:
 
         height = max(28, estimate_text_height(text, size, self.usable_width) + 8)
         self.ensure_space(height)
-        self.page.insert_textbox(
+        insert_complete_text(
+            self.page,
             pymupdf.Rect(MARGIN, self.y, self.page_rect.width - MARGIN, self.y + height),
             text,
             fontsize=size,
@@ -99,7 +115,8 @@ class PdfWriter:
             for value in row_values:
                 rect = pymupdf.Rect(x, self.y, x + column_width, self.y + row_height)
                 self.page.draw_rect(rect, color=BORDER_COLOR, fill=fill, width=0.45)
-                self.page.insert_textbox(
+                insert_complete_text(
+                    self.page,
                     rect + (5, 5, -5, -4),
                     value,
                     fontsize=9.2,
@@ -109,6 +126,38 @@ class PdfWriter:
                 x += column_width
             self.y += row_height
         self.y += 10
+
+
+def insert_complete_text(
+    page: pymupdf.Page,
+    rect: pymupdf.Rect,
+    text: str,
+    **style: object,
+) -> None:
+    if not is_supported_by_fallback_font(text) or page.insert_textbox(rect, text, **style) < 0:
+        raise RuntimeError("Conversor de arquivos Office indisponível para este documento. Tente novamente mais tarde.")
+
+
+def docx_needs_office_layout(input_path: PathLike) -> bool:
+    source = Document(input_path)
+    body = source.element.body
+
+    if len(source.sections) != 1 or _has_header_or_footer(source.sections[0]):
+        return True
+
+    if any(next(body.iter(qn(tag)), None) is not None for tag in OFFICE_ONLY_DOCX_TAGS):
+        return True
+
+    return not is_supported_by_fallback_font("".join(body.itertext()))
+
+
+def is_supported_by_fallback_font(text: str) -> bool:
+    try:
+        text.encode(FALLBACK_FONT_ENCODING)
+    except UnicodeEncodeError:
+        return False
+
+    return True
 
 
 def convert_docx_to_pdf_fallback(input_path: PathLike, output_path: PathLike) -> None:
@@ -153,20 +202,7 @@ def _is_fixed_table_document(document) -> bool:
     if len(document.sections) != 1 or len(document.tables) != 1:
         return False
 
-    section = document.sections[0]
-    header_footer_parts = (
-        section.header,
-        section.first_page_header,
-        section.even_page_header,
-        section.footer,
-        section.first_page_footer,
-        section.even_page_footer,
-    )
-    if any(
-        paragraph.text.strip()
-        for part in header_footer_parts
-        for paragraph in part.paragraphs
-    ):
+    if _has_header_or_footer(document.sections[0]):
         return False
 
     table_seen = False
@@ -179,6 +215,23 @@ def _is_fixed_table_document(document) -> bool:
         elif child in paragraph_map and paragraph_map[child].text.strip() and not table_seen:
             return False
     return table_seen
+
+
+def _has_header_or_footer(section) -> bool:
+    parts = (
+        section.header,
+        section.first_page_header,
+        section.even_page_header,
+        section.footer,
+        section.first_page_footer,
+        section.even_page_footer,
+    )
+
+    return any(
+        paragraph.text.strip()
+        for part in parts
+        for paragraph in part.paragraphs
+    )
 
 
 def render_fixed_table_pdf_with_playwright(document, output_path: PathLike) -> None:
@@ -553,7 +606,8 @@ def draw_sheet_table(writer: PdfWriter, sheet, rows: Sequence[Sequence[Cell]]) -
             rect = pymupdf.Rect(x, writer.y, x + width, writer.y + row_height)
             fill = get_cell_fill(cell, row_index)
             writer.page.draw_rect(rect, color=BORDER_COLOR, fill=fill, width=0.45)
-            writer.page.insert_textbox(
+            insert_complete_text(
+                writer.page,
                 rect + (4, 4, -4, -3),
                 values[column_index],
                 fontsize=8.5,
