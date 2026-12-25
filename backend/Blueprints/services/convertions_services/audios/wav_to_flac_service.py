@@ -1,10 +1,5 @@
-from Blueprints.services.convertions_services.runtime.ffmpeg_runner import run_ffmpeg
+from Blueprints.services.convertions_services.audios.audio_conversion import convert_to_flac
 
 
 def convert_wav_flac(input_path, output_path, options=None):
-    run_ffmpeg([
-        "-i", input_path,
-        "-vn",
-        "-c:a", "flac",
-        output_path,
-    ])
+    convert_to_flac(input_path, output_path)

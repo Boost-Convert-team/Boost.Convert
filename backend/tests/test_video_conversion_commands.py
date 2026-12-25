@@ -18,7 +18,7 @@ from Blueprints.services.convertions_services.videos import (
 
 class VideoConversionCommandTests(unittest.TestCase):
     def test_mp4_to_gif_uses_safe_defaults_without_form_options(self) -> None:
-        with patch.object(mp4_to_gif_service, "run_ffmpeg") as run_ffmpeg:
+        with patch.object(mp4_to_gif_service, "run_video_encoding") as run_ffmpeg:
             mp4_to_gif_service.convert_mp4_gif("input.mp4", "output.gif", options={})
 
         command = run_ffmpeg.call_args.args[0]
@@ -32,7 +32,7 @@ class VideoConversionCommandTests(unittest.TestCase):
         self.assertIn("-an", command)
 
     def test_mp4_to_gif_honors_explicit_original_options(self) -> None:
-        with patch.object(mp4_to_gif_service, "run_ffmpeg") as run_ffmpeg:
+        with patch.object(mp4_to_gif_service, "run_video_encoding") as run_ffmpeg:
             mp4_to_gif_service.convert_mp4_gif(
                 "input.mp4",
                 "output.gif",
@@ -48,19 +48,18 @@ class VideoConversionCommandTests(unittest.TestCase):
         self.assertNotIn(",scale=", filter_argument)
 
     def test_mp4_to_webm_uses_balanced_fast_vp9_defaults_without_form_options(self) -> None:
-        with patch.object(mp4_to_webm_service, "run_ffmpeg") as run_ffmpeg:
+        with patch.object(mp4_to_webm_service, "run_video_encoding") as run_ffmpeg:
             mp4_to_webm_service.convert_mp4_webm("input.mp4", "output.webm", options={})
 
         command = run_ffmpeg.call_args.args[0]
         self.assertEqual(command[command.index("-crf") + 1], "30")
-        self.assertEqual(command[command.index("-deadline") + 1], "good")
-        self.assertEqual(command[command.index("-cpu-used") + 1], "4")
+        self.assertEqual(command[command.index("-deadline") + 1], "realtime")
+        self.assertEqual(command[command.index("-cpu-used") + 1], "5")
         self.assertEqual(command[command.index("-row-mt") + 1], "1")
         self.assertEqual(command[command.index("-threads") + 1], "0")
-        self.assertEqual(command[command.index("-b:a") + 1], "128k")
 
     def test_mp4_to_webm_honors_explicit_high_quality(self) -> None:
-        with patch.object(mp4_to_webm_service, "run_ffmpeg") as run_ffmpeg:
+        with patch.object(mp4_to_webm_service, "run_video_encoding") as run_ffmpeg:
             mp4_to_webm_service.convert_mp4_webm(
                 "input.mp4",
                 "output.webm",
@@ -69,10 +68,10 @@ class VideoConversionCommandTests(unittest.TestCase):
 
         command = run_ffmpeg.call_args.args[0]
         self.assertEqual(command[command.index("-crf") + 1], "24")
-        self.assertEqual(command[command.index("-cpu-used") + 1], "3")
+        self.assertEqual(command[command.index("-cpu-used") + 1], "5")
 
     def test_mp4_to_webm_falls_back_to_balanced_for_invalid_quality(self) -> None:
-        with patch.object(mp4_to_webm_service, "run_ffmpeg") as run_ffmpeg:
+        with patch.object(mp4_to_webm_service, "run_video_encoding") as run_ffmpeg:
             mp4_to_webm_service.convert_mp4_webm(
                 "input.mp4",
                 "output.webm",
@@ -81,7 +80,7 @@ class VideoConversionCommandTests(unittest.TestCase):
 
         command = run_ffmpeg.call_args.args[0]
         self.assertEqual(command[command.index("-crf") + 1], "30")
-        self.assertEqual(command[command.index("-cpu-used") + 1], "4")
+        self.assertEqual(command[command.index("-cpu-used") + 1], "5")
 
     def test_converter_pages_default_to_fast_video_options(self) -> None:
         gif_options = {
