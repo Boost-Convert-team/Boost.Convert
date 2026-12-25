@@ -1,70 +1,148 @@
+import os
 import zipfile
-from pathlib import Path
+from dataclasses import dataclass
+
 import pymupdf
 
+from Blueprints.services.convertions_services.documents.pdf_to_common import (
+    MEDIUM_PDF_BYTES,
+    in_long_process,
+    open_pdf_with_visible_content,
+    render_page,
+)
+from Blueprints.services.convertions_services.documents.pdf_to_pptx_text import (
+    create_text_boxes,
+    has_editable_text,
+    remove_page_text,
+)
+
+
 EMU_PER_POINT = 12700
+MIN_SLIDE_EMU = 914_400
+MAX_SLIDE_EMU = 51_206_400
 RENDER_ZOOM = 2
-
-def convert_pdf_pptx(input_path, output_path):
-    pages = []
-
-    with pymupdf.open(input_path) as document:
-        if document.page_count == 0:
-            raise RuntimeError("PDF sem paginas para converter em PPTX.")
-
-        slide_cx = _points_to_emu(document[0].rect.width)
-        slide_cy = _points_to_emu(document[0].rect.height)
-
-        for page_number, page in enumerate(document, start=1):
-            width = _points_to_emu(page.rect.width)
-            height = _points_to_emu(page.rect.height)
-            image_cx, image_cy = _fit_size(width, height, slide_cx, slide_cy)
-
-            pages.append({
-                "number": page_number,
-                "image": _render_page(page),
-                "x": (slide_cx - image_cx) // 2,
-                "y": (slide_cy - image_cy) // 2,
-                "cx": image_cx,
-                "cy": image_cy,
-            })
-
-    _write_pptx(output_path, slide_cx, slide_cy, pages)
+JPEG_QUALITY = 90
 
 
-def _points_to_emu(value): return max(1, int(round(value * EMU_PER_POINT)))
+@dataclass(frozen=True)
+class Slide:
+    picture: str
+    text_boxes: str
 
-def _fit_size(width, height, max_width, max_height):
-    scale = min(max_width / width, max_height / height)
-    return int(round(width * scale)), int(round(height * scale))
 
-def _render_page(page):
-    matrix = pymupdf.Matrix(RENDER_ZOOM, RENDER_ZOOM)
-    pixmap = page.get_pixmap(matrix=matrix, alpha=False)
+@in_long_process(above_bytes=MEDIUM_PDF_BYTES)
+def convert_pdf_pptx(
+    input_path: str | os.PathLike[str],
+    output_path: str | os.PathLike[str],
+    options: dict | None = None,
+) -> None:
+    with open_pdf_with_visible_content(input_path) as document:
+        slide_width, slide_height = _get_slide_size(document[0].rect)
+
+        with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as package:
+            _write_presentation(package, slide_width, slide_height, document.page_count)
+
+            for page in document:
+                _write_slide(package, page, slide_width, slide_height)
+
+
+def _get_slide_size(rect: pymupdf.Rect) -> tuple[int, int]:
+    scale = min(1.0, MAX_SLIDE_EMU / (EMU_PER_POINT * max(rect.width, rect.height)))
+
+    return (
+        max(MIN_SLIDE_EMU, round(rect.width * EMU_PER_POINT * scale)),
+        max(MIN_SLIDE_EMU, round(rect.height * EMU_PER_POINT * scale)),
+    )
+
+
+def _write_presentation(
+    package: zipfile.ZipFile,
+    slide_width: int,
+    slide_height: int,
+    slide_count: int,
+) -> None:
+    parts = {
+        "[Content_Types].xml": _content_types(slide_count),
+        "_rels/.rels": _root_rels(),
+        "ppt/presentation.xml": _presentation_xml(slide_width, slide_height, slide_count),
+        "ppt/_rels/presentation.xml.rels": _presentation_rels(slide_count),
+        "ppt/slideMasters/slideMaster1.xml": _slide_master_xml(),
+        "ppt/slideMasters/_rels/slideMaster1.xml.rels": _slide_master_rels(),
+        "ppt/slideLayouts/slideLayout1.xml": _slide_layout_xml(),
+        "ppt/slideLayouts/_rels/slideLayout1.xml.rels": _slide_layout_rels(),
+        "ppt/theme/theme1.xml": _theme_xml(),
+        "ppt/presProps.xml": _pres_props_xml(),
+        "ppt/viewProps.xml": _view_props_xml(),
+    }
+
+    for name, content in parts.items():
+        package.writestr(name, content)
+
+
+def _write_slide(
+    package: zipfile.ZipFile,
+    page: pymupdf.Page,
+    slide_width: int,
+    slide_height: int,
+) -> None:
+    if page.rotation:
+        page.remove_rotation()
+
+    number = page.number + 1
+    scale = min(slide_width / page.rect.width, slide_height / page.rect.height)
+    width = round(page.rect.width * scale)
+    height = round(page.rect.height * scale)
+    left = (slide_width - width) // 2
+    top = (slide_height - height) // 2
+    text_boxes = ""
+
+    if has_editable_text(page):
+        text_boxes = create_text_boxes(page, scale, left, top)
+        remove_page_text(page)
+
+    image_name = ""
+    if page.get_images() or page.get_cdrawings() or not text_boxes:
+        extension = "jpeg" if page.get_images() else "png"
+        image_name = f"page{number}.{extension}"
+        package.writestr(
+            f"ppt/media/{image_name}",
+            _render_image(page, extension),
+            compress_type=zipfile.ZIP_STORED,
+        )
+
+    picture = _picture_xml(number, left, top, width, height) if image_name else ""
+    package.writestr(f"ppt/slides/slide{number}.xml", _slide_xml(Slide(picture, text_boxes)))
+    package.writestr(f"ppt/slides/_rels/slide{number}.xml.rels", _slide_rels(number, image_name))
+
+
+def _render_image(page: pymupdf.Page, extension: str) -> bytes:
+    pixmap = render_page(page, RENDER_ZOOM)
+    if extension == "jpeg":
+        return pixmap.tobytes("jpeg", jpg_quality=JPEG_QUALITY)
+
     return pixmap.tobytes("png")
 
-def _write_pptx(output_path, slide_cx, slide_cy, pages):
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with zipfile.ZipFile(output_path, "w", zipfile.ZIP_DEFLATED, compresslevel=1) as package:
-        package.writestr("[Content_Types].xml", _content_types(len(pages)))
-        package.writestr("_rels/.rels", _root_rels())
-        package.writestr("ppt/presentation.xml", _presentation_xml(slide_cx, slide_cy, len(pages)))
-        package.writestr("ppt/_rels/presentation.xml.rels", _presentation_rels(len(pages)))
-        package.writestr("ppt/slideMasters/slideMaster1.xml", _slide_master_xml())
-        package.writestr("ppt/slideMasters/_rels/slideMaster1.xml.rels", _slide_master_rels())
-        package.writestr("ppt/slideLayouts/slideLayout1.xml", _slide_layout_xml())
-        package.writestr("ppt/slideLayouts/_rels/slideLayout1.xml.rels", _slide_layout_rels())
-        package.writestr("ppt/theme/theme1.xml", _theme_xml())
-        package.writestr("ppt/presProps.xml", _pres_props_xml())
-        package.writestr("ppt/viewProps.xml", _view_props_xml())
+def _picture_xml(number: int, left: int, top: int, width: int, height: int) -> str:
+    return f'''<p:pic>
+<p:nvPicPr>
+<p:cNvPr id="2" name="Pagina {number}"/>
+<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr>
+<p:nvPr/>
+</p:nvPicPr>
+<p:blipFill>
+<a:blip r:embed="rId1"/>
+<a:stretch><a:fillRect/></a:stretch>
+</p:blipFill>
+<p:spPr>
+<a:xfrm>
+<a:off x="{left}" y="{top}"/>
+<a:ext cx="{width}" cy="{height}"/>
+</a:xfrm>
+<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+</p:spPr>
+</p:pic>'''
 
-        for page in pages:
-            number = page["number"]
-            package.writestr(f"ppt/slides/slide{number}.xml", _slide_xml(page))
-            package.writestr(f"ppt/slides/_rels/slide{number}.xml.rels", _slide_rels(number))
-            package.writestr(f"ppt/media/page{number}.png", page["image"], compress_type=zipfile.ZIP_STORED)
 
 def _content_types(slide_count):
     slide_overrides = "\n".join(
@@ -78,6 +156,7 @@ def _content_types(slide_count):
 <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
 <Default Extension="xml" ContentType="application/xml"/>
 <Default Extension="png" ContentType="image/png"/>
+<Default Extension="jpeg" ContentType="image/jpeg"/>
 <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
 <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
 <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
@@ -121,7 +200,7 @@ def _presentation_rels(slide_count):
 {slide_rels}
 </Relationships>'''
 
-def _slide_xml(page):
+def _slide_xml(page: Slide) -> str:
     return f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
 <p:cSld>
@@ -139,33 +218,25 @@ def _slide_xml(page):
 <a:chExt cx="0" cy="0"/>
 </a:xfrm>
 </p:grpSpPr>
-<p:pic>
-<p:nvPicPr>
-<p:cNvPr id="2" name="Pagina {page["number"]}"/>
-<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr>
-<p:nvPr/>
-</p:nvPicPr>
-<p:blipFill>
-<a:blip r:embed="rId1"/>
-<a:stretch><a:fillRect/></a:stretch>
-</p:blipFill>
-<p:spPr>
-<a:xfrm>
-<a:off x="{page["x"]}" y="{page["y"]}"/>
-<a:ext cx="{page["cx"]}" cy="{page["cy"]}"/>
-</a:xfrm>
-<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
-</p:spPr>
-</p:pic>
+{page.picture}
+{page.text_boxes}
 </p:spTree>
 </p:cSld>
 <p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr>
 </p:sld>'''
 
-def _slide_rels(number):
+def _slide_rels(number: int, image_name: str) -> str:
+    image = ""
+    if image_name:
+        image = (
+            '<Relationship Id="rId1" '
+            'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" '
+            f'Target="../media/{image_name}"/>'
+        )
+
     return f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
-<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/page{number}.png"/>
+{image}
 <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
 </Relationships>'''
 
