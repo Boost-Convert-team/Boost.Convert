@@ -9,7 +9,8 @@
         const note = zone.querySelector(".upload-note");
         const addButton = zone.querySelector("[data-upload-add-button]");
         const upgradeHint = zone.querySelector("[data-upload-upgrade]");
-        const submitButton = zone.closest("form")?.querySelector('button[type="submit"]');
+        const form = zone.closest("form");
+        const submitButton = form?.querySelector('button[type="submit"]');
 
         if (!input || !list) return;
 
@@ -17,6 +18,7 @@
 
         const defaultAccept = input.getAttribute("accept") || "";
         const limits = readUploadLimits(zone);
+        const rules = readFormatRules(zone, defaultAccept);
         const state = {
             files: Array.from(input.files || []),
             shownFiles: new WeakSet(),
@@ -49,11 +51,14 @@
         };
 
         const acceptFiles = (files) => {
-            const sameExtension = getSameExtensionFiles(state.files, files, input.multiple);
-            const withinPlan = applyPlanLimits(sameExtension.files, limits);
+            const usable = getUsableFiles(files, rules.accepted);
+            const compatible = rules.sameFormat
+                ? getSameExtensionFiles(state.files, usable.files, input.multiple)
+                : { files: state.files.concat(usable.files), message: "" };
+            const withinPlan = applyPlanLimits(compatible.files, limits);
 
             state.files = withinPlan.files;
-            state.validationMessage = [sameExtension.message, withinPlan.message].filter(Boolean).join(" ");
+            state.validationMessage = [usable.message, compatible.message, withinPlan.message].filter(Boolean).join(" ");
             state.showUpgrade = withinPlan.blocked && limits?.plan === "free";
             commit();
         };
@@ -61,12 +66,98 @@
         addUploadDragEvents(zone, acceptFiles);
         input.addEventListener("change", () => acceptFiles(input.files));
         if (addButton) addButton.addEventListener("click", (event) => {
-            restrictInputToFirstExtension(input, state.files);
+            if (rules.sameFormat) restrictInputToFirstExtension(input, state.files);
             openUploadPicker(event, input);
         });
         input.addEventListener("cancel", () => restoreInputAccept(input, defaultAccept));
         renderUploadFiles(zone, list, note, state, actions);
         if (submitButton) submitButton.disabled = state.files.length === 0;
+
+        window.addEventListener("pageshow", () => {
+            if (state.files.length || !input.files.length) return;
+
+            state.files = Array.from(input.files);
+            commit();
+        });
+
+        const showError = (message) => {
+            state.validationMessage = message;
+            renderUploadNote(note, state.files.length, message);
+            zone.scrollIntoView({ block: "center" });
+        };
+
+        if (form && submitButton) initUploadSubmit(form, submitButton, () => {
+            if (state.files.length >= rules.minFiles) return true;
+
+            showError(`Adicione pelo menos ${rules.minFiles} arquivos para continuar.`);
+            return false;
+        }, showError);
+    }
+
+    function initUploadSubmit(form, button, canSubmit, showError) {
+        const label = button.firstChild;
+        const defaultLabel = label.textContent;
+        let isSending = false;
+
+        const setSending = (sending) => {
+            isSending = sending;
+            setButtonLoading(button, sending);
+            label.textContent = sending ? "Enviando" : defaultLabel;
+        };
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (isSending || !canSubmit()) return;
+
+            setSending(true);
+
+            try {
+                await window.BoostUpload.submitUpload(form, form.action, (percent) => {
+                    label.textContent = window.BoostUpload.getProgressLabel(percent);
+                });
+            } catch (error) {
+                setSending(false);
+                showError(error.message);
+            }
+        });
+        onPageRestored(() => setSending(false));
+    }
+
+    function setButtonLoading(button, isLoading) {
+        button.classList.toggle("is-loading", isLoading);
+        button.setAttribute("aria-busy", String(isLoading));
+    }
+
+    function onPageRestored(callback) {
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) callback();
+        });
+    }
+
+    function readFormatRules(zone, accept) {
+        return {
+            accepted: accept.split(",").map((extension) => extension.trim().slice(1).toLowerCase()).filter(Boolean),
+            sameFormat: zone.hasAttribute("data-same-format"),
+            minFiles: Number(zone.dataset.minFiles) || 1
+        };
+    }
+
+    function getUsableFiles(files, accepted) {
+        const incoming = Array.from(files || []);
+        const supported = incoming.filter((file) => !accepted.length || accepted.includes(getFileExtension(file)));
+        const filled = supported.filter((file) => file.size > 0);
+        const unsupportedCount = incoming.length - supported.length;
+        const emptyCount = supported.length - filled.length;
+        const messages = [];
+
+        if (unsupportedCount) {
+            const formats = accepted.map((extension) => `.${extension}`).join(", ");
+            messages.push(`Esta ferramenta aceita ${formats}. ${unsupportedCount} arquivo(s) ignorado(s).`);
+        }
+
+        if (emptyCount) messages.push(`${emptyCount} arquivo(s) vazio(s) ignorado(s).`);
+
+        return { files: filled, message: messages.join(" ") };
     }
 
     function readUploadLimits(zone) {
@@ -78,6 +169,7 @@
         return {
             maxFiles,
             maxBytes,
+            isTotal: zone.hasAttribute("data-total-size-limit"),
             plan: zone.dataset.plan || "free",
             planLabel: zone.dataset.plan === "pro" ? "PRO" : "Free",
             maxSizeLabel: zone.dataset.maxSizeLabel || window.BoostUtils.formatBytes(maxBytes)
@@ -88,9 +180,11 @@
         if (!limits) return { files, message: "", blocked: false };
 
         const fitting = files.filter((file) => file.size <= limits.maxBytes);
-        const kept = fitting.slice(0, limits.maxFiles);
+        const counted = fitting.slice(0, limits.maxFiles);
+        const kept = limits.isTotal ? takeWithinTotal(counted, limits.maxBytes) : counted;
         const oversized = files.length - fitting.length;
-        const overflow = fitting.length - kept.length;
+        const overflow = fitting.length - counted.length;
+        const overTotal = counted.length - kept.length;
         const messages = [];
 
         if (oversized) {
@@ -101,7 +195,22 @@
             messages.push(`O plano ${limits.planLabel} aceita até ${limits.maxFiles} arquivo(s) por envio; ${overflow} ficaram de fora.`);
         }
 
+        if (overTotal) {
+            messages.push(`Os arquivos juntos passam de ${limits.maxSizeLabel}, o limite do plano ${limits.planLabel}; ${overTotal} ficaram de fora.`);
+        }
+
         return { files: kept, message: messages.join(" "), blocked: messages.length > 0 };
+    }
+
+    function takeWithinTotal(files, maxBytes) {
+        let total = 0;
+
+        return files.filter((file) => {
+            if (total + file.size > maxBytes) return false;
+
+            total += file.size;
+            return true;
+        });
     }
 
     function renderUploadFiles(zone, list, note, state, actions) {
@@ -298,12 +407,38 @@
 
     function initLoadingForms() {
         document.querySelectorAll("form[data-loading-form]").forEach((form) => {
-            form.addEventListener("submit", () => {
-                const button = form.querySelector('button[type="submit"]');
-                if (!button) return;
-                button.classList.add("is-loading");
-                button.setAttribute("aria-busy", "true");
+            const button = form.querySelector('button[type="submit"]');
+            if (!button) return;
+
+            form.addEventListener("submit", (event) => {
+                if (button.classList.contains("is-loading")) {
+                    event.preventDefault();
+                    return;
+                }
+
+                setButtonLoading(button, true);
             });
+            onPageRestored(() => setButtonLoading(button, false));
+        });
+    }
+
+    function initOptionDependencies() {
+        document.querySelectorAll("[data-visible-when]").forEach((field) => {
+            const [name, value] = field.dataset.visibleWhen.split("=");
+            const control = field.closest("form")?.elements[name];
+            if (!control) return;
+
+            const update = () => {
+                const isVisible = control.value === value;
+                field.hidden = !isVisible;
+                field.querySelectorAll("input, select").forEach((input) => {
+                    input.disabled = !isVisible;
+                });
+            };
+
+            control.addEventListener("change", update);
+            window.addEventListener("pageshow", update);
+            update();
         });
     }
 
@@ -327,7 +462,8 @@
 
         let heroFiles = Array.from(input.files || []);
         let shouldAppendHeroFiles = false;
-        let selectedRoute = "";
+        let selectedTool = null;
+        let isSending = false;
 
         const setMessage = (text) => {
             if (!message) return;
@@ -371,8 +507,7 @@
         };
 
         const resetOptions = () => {
-            selectedRoute = "";
-            form.removeAttribute("action");
+            selectedTool = null;
             form.classList.remove("has-conversions");
             panel.hidden = true;
             optionsList.innerHTML = "";
@@ -390,8 +525,7 @@
             const button = document.createElement("button");
             button.type = "submit";
             button.addEventListener("click", () => {
-                selectedRoute = tool.route;
-                form.action = tool.route;
+                selectedTool = tool;
             });
             return button;
         };
@@ -523,21 +657,47 @@
             });
         }
 
-        form.addEventListener("submit", (event) => {
+        const setSending = (sending) => {
+            isSending = sending;
+            form.classList.toggle("is-submitting", sending);
+        };
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (isSending) return;
+
             if (!input.files?.length) {
-                event.preventDefault();
                 setMessage("Selecione um arquivo primeiro.");
                 return;
             }
 
-            if (!selectedRoute) {
-                event.preventDefault();
+            if (!selectedTool) {
                 setMessage("Escolha uma saida antes de converter.");
                 return;
             }
 
-            form.action = selectedRoute;
-            form.classList.add("is-submitting");
+            const withinPlan = applyPlanLimits(heroFiles, selectedTool.limits);
+
+            if (withinPlan.blocked) {
+                setMessage(withinPlan.message.replaceAll("ficaram de fora", "não podem ser enviados"));
+                return;
+            }
+
+            setSending(true);
+            setMessage("Enviando");
+
+            try {
+                await window.BoostUpload.submitUpload(form, selectedTool.route, (percent) => {
+                    setMessage(window.BoostUpload.getProgressLabel(percent));
+                });
+            } catch (error) {
+                setSending(false);
+                setMessage(error.message);
+            }
+        });
+        onPageRestored(() => {
+            setSending(false);
+            if (selectedTool) setMessage("Escolha uma saida para converter agora.");
         });
     }
 
@@ -563,6 +723,7 @@
         initHeroUpload,
         initAuthToggle,
         initLoadingForms,
+        initOptionDependencies,
         initUploadZones,
         getFileExtension,
         getSameExtensionFiles

@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.BoostForms?.initUploadZones();
     window.BoostForms?.initHeroUpload();
     window.BoostForms?.initLoadingForms();
+    window.BoostForms?.initOptionDependencies();
     window.BoostForms?.initAuthToggle();
     initFaqAccordion();
     initConversionStatusPage();
@@ -167,12 +168,16 @@ function handleFaqKeyboard(event, buttons) {
     action();
 }
 
+const CONVERSION_POLL_DELAYS_MS = [250, 400, 600, 800, 1000, 1500, 2000, 3000];
+const PENDING_CONVERSION_STATUSES = ["queued", "processing"];
+const MISSING_CONVERSION_CODES = [401, 403, 404];
+
 function initConversionStatusPage() {
     const root = document.querySelector("[data-conversion-status-page]");
     if (!root) return;
 
     showLongConversionMessage(root);
-    startConversionStatusPolling(root);
+    watchConversionStatus(root);
 }
 
 function showLongConversionMessage(root) {
@@ -185,13 +190,38 @@ function showLongConversionMessage(root) {
     }, 10000);
 }
 
-function startConversionStatusPolling(root) {
-    const urls = getConversionStatusUrls(root);
-    if (urls.length === 0) return;
+async function watchConversionStatus(root) {
+    const pendingUrls = getConversionStatusUrls(root);
+    if (pendingUrls.length === 0) return;
 
-    window.setInterval(() => {
-        refreshCompletedConversionStatus(urls);
-    }, 3000);
+    let checks = 0;
+
+    while (pendingUrls.length > 0) {
+        const status = await fetchConversionStatus(pendingUrls[0]);
+        showConnectionNote(root, status === "offline");
+
+        if (status === "missing") {
+            showMissingConversion(root);
+            return;
+        }
+
+        if (isConversionFinished(status)) {
+            pendingUrls.shift();
+            continue;
+        }
+
+        await waitBeforeNextCheck(checks);
+        checks += 1;
+    }
+
+    window.location.reload();
+}
+
+function waitBeforeNextCheck(checks) {
+    const lastDelay = CONVERSION_POLL_DELAYS_MS.length - 1;
+    const delay = CONVERSION_POLL_DELAYS_MS[Math.min(checks, lastDelay)];
+
+    return new Promise((resolve) => window.setTimeout(resolve, delay));
 }
 
 function getConversionStatusUrls(root) {
@@ -202,28 +232,41 @@ function getConversionStatusUrls(root) {
     }
 }
 
-async function refreshCompletedConversionStatus(urls) {
+async function fetchConversionStatus(url) {
     try {
-        const statuses = await Promise.all(urls.map(fetchConversionStatus));
-        if (statuses.length > 0 && statuses.every(isConversionStatusReady)) {
-            window.location.reload();
-        }
+        const response = await fetch(url, { headers: { Accept: "application/json" }, cache: "no-store" });
+        if (MISSING_CONVERSION_CODES.includes(response.status)) return "missing";
+        if (!response.ok) return "offline";
+
+        const payload = await response.json();
+        return String(payload.status || "");
     } catch (error) {
-        return;
+        return "offline";
     }
 }
 
-async function fetchConversionStatus(url) {
-    const response = await fetch(url, { headers: { Accept: "application/json" } });
-    if (!response.ok) return "";
-
-    const payload = await response.json();
-    return String(payload.status || "");
+function isConversionFinished(status) {
+    return status !== "" && status !== "offline" && !PENDING_CONVERSION_STATUSES.includes(status);
 }
 
-function isConversionStatusReady(status) {
-    const pendingStatuses = ["queued", "processing"];
-    if (!status) return false;
+function showConnectionNote(root, isOffline) {
+    const text = root.querySelector(".conversion-status-text");
+    if (!text) return;
 
-    return !pendingStatuses.includes(status);
+    text.dataset.defaultText = text.dataset.defaultText || text.textContent;
+    const message = isOffline ? "Sem conexão com o Boost. Vamos continuar tentando." : text.dataset.defaultText;
+    if (text.textContent !== message) text.textContent = message;
+}
+
+function showMissingConversion(root) {
+    const title = root.querySelector("h1");
+    const text = root.querySelector(".conversion-status-text");
+    const link = document.createElement("a");
+
+    link.href = "/tools";
+    link.textContent = "Enviar de novo";
+    root.querySelector(".conversion-status-spinner")?.remove();
+    root.querySelector("[data-delayed-conversion-note]")?.remove();
+    if (title) title.textContent = "Conversão não encontrada";
+    if (text) text.replaceChildren("Sua sessão expirou ou o arquivo já foi removido. ", link);
 }

@@ -10,6 +10,7 @@ from Blueprints.main.seo_helpers import (
     public_url,
     web_application_schema,
 )
+from Blueprints.main.upload_requests import is_upload_request
 from Blueprints.services.access.access_service import FREE_PLAN, PRO_PLAN, has_unlimited_pro, is_pro_user
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_plan_limits
 
@@ -80,6 +81,9 @@ def build_pricing_context() -> dict[str, object]:
 
 @planos_bp.route("/planos")
 def planos():
+    if is_upload_request():
+        return "", 204
+
     return render_template(
         "planos.html",
         seo=build_planos_seo(),
