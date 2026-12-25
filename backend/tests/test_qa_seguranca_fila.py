@@ -17,6 +17,7 @@ from Blueprints.services.convertions_services.runtime.conversion_lanes import (
     DOCUMENT_LANE,
     LIBREOFFICE_TOOLS,
     OCR_LANE,
+    OFFICE_LANE,
     VIDEO_LANE,
     ConversionLane,
     LaneSettings,
@@ -229,8 +230,11 @@ class LaneTests(unittest.TestCase):
         for tool_name in ("pdf_ocr", "pdf_ocr_docx", "pdf_ocr_txt"):
             self.assertIs(OCR_LANE, get_lane(tool_name))
 
-        for tool_name in ("pdf_merge", "docx_to_pdf", "text_to_pdf", "png_to_jpg", "mp3_to_wav"):
+        for tool_name in ("pdf_merge", "text_to_pdf", "png_to_jpg", "mp3_to_wav"):
             self.assertIs(DOCUMENT_LANE, get_lane(tool_name))
+
+        for tool_name in ("docx_to_pdf", "odt_to_docx", "xls_to_pdf"):
+            self.assertIs(OFFICE_LANE, get_lane(tool_name))
 
     def test_one_person_does_not_hold_the_queue(self) -> None:
         lane = ConversionLane(LaneSettings("teste", 1, 1, 0))

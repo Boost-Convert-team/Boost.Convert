@@ -106,6 +106,14 @@ DOCUMENT_LANE = ConversionLane(
         niceness=5,
     )
 )
+OFFICE_LANE = ConversionLane(
+    LaneSettings(
+        name="office",
+        workers=get_positive_int_env("OFFICE_CONVERTER_SLOTS", 2),
+        timeout_seconds=get_positive_int_env("CONVERSION_DOCUMENT_TIMEOUT_SECONDS", 600),
+        niceness=5,
+    )
+)
 OCR_LANE = ConversionLane(
     LaneSettings(
         name="ocr",
@@ -125,6 +133,9 @@ VIDEO_LANE = ConversionLane(
 
 
 def get_lane(tool_name: str) -> ConversionLane:
+    if tool_name in LIBREOFFICE_TOOLS:
+        return OFFICE_LANE
+
     if tool_name.startswith(OCR_TOOL_PREFIX):
         return OCR_LANE
 
