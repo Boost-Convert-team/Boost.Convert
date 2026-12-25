@@ -1479,7 +1479,7 @@ body:has(.home-page) .site-shell {
         transform: none;
     }
 
-    .home-page .hero-upload-card {
+    :is(.home-page, .account-page) .hero-upload-card {
         width: min(100%, 700px);
     }
 }
@@ -1493,67 +1493,67 @@ body:has(.home-page) .site-shell {
         margin-top: 2px;
     }
 
-    .home-page .hero-upload-card {
+    :is(.home-page, .account-page) .hero-upload-card {
         width: 100%;
         padding: 12px;
         border-radius: 24px;
     }
 
-    .home-page .hero-upload-dropzone {
+    :is(.home-page, .account-page) .hero-upload-dropzone {
         min-height: 356px;
         padding: 38px 18px;
         border-radius: 18px;
     }
 
-    .home-page .hero-upload-card.has-conversions .hero-upload-dropzone {
+    :is(.home-page, .account-page) .hero-upload-card.has-conversions .hero-upload-dropzone {
         min-height: 280px;
         padding-block: 30px;
     }
 
-    .home-page .hero-upload-card.has-file .hero-upload-dropzone {
+    :is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-dropzone {
         min-height: 0;
         padding: 22px 14px;
     }
 
-    .home-page .hero-upload-icon {
+    :is(.home-page, .account-page) .hero-upload-icon {
         width: 76px;
         height: 76px;
         margin-bottom: 22px;
         border-radius: 24px;
     }
 
-    .home-page .hero-upload-icon svg {
+    :is(.home-page, .account-page) .hero-upload-icon svg {
         width: 40px;
         height: 40px;
     }
 
-    .home-page .hero-upload-dropzone strong {
+    :is(.home-page, .account-page) .hero-upload-dropzone strong {
         max-width: 280px;
         font-size: 22px;
     }
 
-    .home-page .hero-upload-limit strong {
+    :is(.home-page, .account-page) .hero-upload-limit strong {
         font-size: 1.08em;
         line-height: inherit;
     }
 
-    .home-page .hero-upload-dropzone small {
+    :is(.home-page, .account-page) .hero-upload-dropzone small {
         font-size: 15px;
     }
 
-    .home-page .hero-upload-file-types {
+    :is(.home-page, .account-page) .hero-upload-file-types {
         gap: 7px;
         width: 100%;
         margin-top: 16px;
     }
 
-    .home-page .hero-upload-file-types span {
+    :is(.home-page, .account-page) .hero-upload-file-types span {
         min-height: 28px;
         padding-inline: 9px;
         font-size: 11px;
     }
 
-    .home-page .hero-upload-limit {
+    :is(.home-page, .account-page) .hero-upload-limit {
         width: 100%;
         align-items: flex-start;
         justify-content: flex-start;
@@ -1561,12 +1561,12 @@ body:has(.home-page) .site-shell {
         font-size: 13px;
     }
 
-    .home-page .hero-upload-output-options {
+    :is(.home-page, .account-page) .hero-upload-output-options {
         grid-template-columns: 1fr;
         max-height: 172px;
     }
 
-    .home-page .hero-upload-selected {
+    :is(.home-page, .account-page) .hero-upload-selected {
         width: 100%;
         max-width: 100%;
     }
@@ -1581,7 +1581,7 @@ body:has(.home-page) .site-shell {
         min-height: 68px;
     }
 
-    .home-page .hero-upload-dropzone {
+    :is(.home-page, .account-page) .hero-upload-dropzone {
         min-height: 324px;
         padding-inline: 14px;
     }

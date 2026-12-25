@@ -2,7 +2,7 @@ import re
 
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from flask.typing import ResponseReturnValue
-from flask_login import login_user, logout_user
+from flask_login import current_user, login_user, logout_user
 
 from extensions import db, oauth
 from models import Usuario
@@ -49,6 +49,13 @@ def get_registration_error(email: str, password: str) -> str | None:
         return f"A senha precisa ter pelo menos {MIN_PASSWORD_LENGTH} caracteres."
 
     return None
+
+
+def show_auth_page(template: str) -> ResponseReturnValue:
+    if current_user.is_authenticated:
+        return redirect(url_for("home.conta"))
+
+    return render_template(template)
 
 
 def start_authenticated_session(user: Usuario) -> None:
@@ -127,7 +134,7 @@ def get_google_user_info(token: dict) -> dict:
 @auth_bp.route("/cadastro", methods=["GET", "POST"])
 def registrar() -> ResponseReturnValue:
     if request.method == "GET":
-        return render_template("registrar.html")
+        return show_auth_page("registrar.html")
 
     email, password = get_auth_form_data()
     registration_error = get_registration_error(email, password)
@@ -147,7 +154,7 @@ def registrar() -> ResponseReturnValue:
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login() -> ResponseReturnValue:
     if request.method == "GET":
-        return render_template("login.html")
+        return show_auth_page("login.html")
 
     email, password = get_auth_form_data()
 

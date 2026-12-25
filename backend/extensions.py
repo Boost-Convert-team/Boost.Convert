@@ -6,7 +6,7 @@ from db import db
 
 lm = LoginManager()
 lm.login_view = "auth.login"
-lm.session_protection = "strong"
+lm.session_protection = "basic"
 
 oauth = OAuth()
 

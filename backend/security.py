@@ -3,6 +3,7 @@ from __future__ import annotations
 import hmac
 import secrets
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from math import ceil
 from time import monotonic
 
@@ -16,6 +17,7 @@ from Blueprints.main.seo_helpers import PRIVATE_PATH_PREFIXES
 CSRF_FIELD_NAME = "_csrf_token"
 CSRF_HEADER_NAME = "X-CSRF-Token"
 CSRF_SESSION_KEY = "_boost_csrf_token"
+LOGIN_SESSION_KEY = "_user_id"
 CSRF_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 SAFE_METHODS = {"GET", "HEAD"}
 CANONICAL_HOSTNAME = "boostconvert.com.br"
@@ -51,6 +53,12 @@ class AssetAwareSessionInterface(SecureCookieSessionInterface):
             return False
 
         return super().should_set_cookie(app, session)
+
+    def get_expiration_time(self, app: Flask, session: SessionMixin) -> datetime | None:
+        if not session.permanent or LOGIN_SESSION_KEY in session:
+            return super().get_expiration_time(app, session)
+
+        return datetime.now(timezone.utc) + app.config["VISITOR_SESSION_LIFETIME"]
 
 
 def init_security(app: Flask) -> None:

@@ -347,7 +347,7 @@ _PAGES = {
         ),
         h1="Política de Privacidade",
         intro="Informações sobre tratamento de dados, retenção, finalidades e direitos do usuário.",
-        updated_at=date(2026, 12, 20),
+        updated_at=date(2026, 12, 25),
         status="indexable",
     ),
     "contact": PageSeo(

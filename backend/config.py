@@ -8,6 +8,7 @@ from sqlalchemy.engine import URL
 from Blueprints.billing.settings import MercadoPagoSettings
 
 BASE_DIR = Path(__file__).resolve().parent
+SIXTY_DAYS_IN_MINUTES = 60 * 24 * 60
 DEFAULT_DATABASE_URI = (
     f"sqlite:///{(BASE_DIR / 'instance' / 'boost_converter_dev.sqlite').as_posix()}"
 )
@@ -150,8 +151,9 @@ class Config:
     SESSION_COOKIE_SAMESITE = os.getenv("SESSION_COOKIE_SAMESITE", "Lax")
     SESSION_COOKIE_SECURE = get_bool_env("SESSION_COOKIE_SECURE", FORCE_HTTPS)
     PERMANENT_SESSION_LIFETIME = timedelta(
-        minutes=get_int_env("SESSION_LIFETIME_MINUTES", 120)
+        minutes=get_int_env("SESSION_LIFETIME_MINUTES", SIXTY_DAYS_IN_MINUTES)
     )
+    VISITOR_SESSION_LIFETIME = timedelta(hours=2)
     SESSION_PERMANENT = get_bool_env("SESSION_PERMANENT", True)
     TRUST_PROXY_HEADERS = get_bool_env(
         "TRUST_PROXY_HEADERS", is_production_environment()

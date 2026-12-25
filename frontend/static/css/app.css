@@ -15,8 +15,9 @@
 @import url("./home/ecosystem.css");
 @import url("./commerce-interactions.css");
 @import url("./page-headers.css");
+@import url("./account-upload.css");
 
-.home-page .hero-upload-actions {
+:is(.home-page, .account-page) .hero-upload-actions {
     display: flex;
     justify-content: center;
     width: min(100%, 554px);
@@ -24,7 +25,7 @@
     margin-top: 22px;
 }
 
-.home-page .hero-upload-actions .button.button-primary {
+:is(.home-page, .account-page) .hero-upload-actions .button.button-primary {
     position: relative;
     isolation: isolate;
     display: inline-flex;
@@ -52,7 +53,7 @@
     will-change: transform;
 }
 
-.home-page .hero-upload-actions .button.button-primary::before {
+:is(.home-page, .account-page) .hero-upload-actions .button.button-primary::before {
     content: "";
     position: absolute;
     inset: -1px;
@@ -63,35 +64,35 @@
     transition: opacity 720ms var(--ease-air);
 }
 
-.home-page .hero-upload-actions .button.button-primary svg {
+:is(.home-page, .account-page) .hero-upload-actions .button.button-primary svg {
     width: 17px;
     height: 17px;
     color: currentColor;
     transition: transform 620ms var(--ease-air), opacity 620ms var(--ease-air);
 }
 
-.home-page .hero-upload-actions .button.button-primary:hover {
+:is(.home-page, .account-page) .hero-upload-actions .button.button-primary:hover {
     background: #e9821d;
     color: #fff;
     transform: translateY(-2px);
     box-shadow: 0 18px 38px rgba(240, 138, 36, .18);
 }
 
-.home-page .hero-upload-actions .button.button-primary:hover::before {
+:is(.home-page, .account-page) .hero-upload-actions .button.button-primary:hover::before {
     opacity: 1;
 }
 
-.home-page .hero-upload-actions .button.button-primary:hover svg {
+:is(.home-page, .account-page) .hero-upload-actions .button.button-primary:hover svg {
     transform: translateX(2px);
 }
 
-.home-page .hero-upload-actions .button.button-primary:active {
+:is(.home-page, .account-page) .hero-upload-actions .button.button-primary:active {
     transform: translateY(0);
     box-shadow: 0 9px 20px rgba(88, 58, 24, .10);
     transition-duration: 180ms;
 }
 
-.home-page .hero-upload-add-file {
+:is(.home-page, .account-page) .hero-upload-add-file {
     position: relative;
     z-index: 1;
     display: none;
@@ -120,21 +121,21 @@
         color 520ms var(--ease-air);
 }
 
-.home-page .hero-upload-add-file:not([hidden]) {
+:is(.home-page, .account-page) .hero-upload-add-file:not([hidden]) {
     display: inline-flex;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-limit,
-.home-page .hero-upload-limit[hidden],
-.home-page .hero-upload-add-file[hidden] {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-limit,
+:is(.home-page, .account-page) .hero-upload-limit[hidden],
+:is(.home-page, .account-page) .hero-upload-add-file[hidden] {
     display: none !important;
 }
 
-.home-page .hero-upload-card,
-.home-page .hero-upload-dropzone,
-.home-page .hero-upload-dropzone > *,
-.home-page .hero-upload-output-panel,
-.home-page .hero-upload-output-options {
+:is(.home-page, .account-page) .hero-upload-card,
+:is(.home-page, .account-page) .hero-upload-dropzone,
+:is(.home-page, .account-page) .hero-upload-dropzone > *,
+:is(.home-page, .account-page) .hero-upload-output-panel,
+:is(.home-page, .account-page) .hero-upload-output-options {
     box-sizing: border-box;
     min-width: 0;
     max-width: 100%;
@@ -155,51 +156,51 @@
     transform: none;
 }
 
-.home-page .hero-upload-output-options {
+:is(.home-page, .account-page) .hero-upload-output-options {
     max-height: 124px;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-dropzone {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-dropzone {
     min-height: 0;
     padding-block: clamp(24px, 3.5vw, 34px);
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-icon {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-icon {
     width: 70px;
     height: 70px;
     margin-bottom: 20px;
     border-radius: 18px;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-icon svg {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-icon svg {
     width: 40px;
     height: 40px;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-dropzone > small {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-dropzone > small {
     margin-top: 12px;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-file-types {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-file-types {
     gap: 7px 8px;
     margin-top: 16px;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-file-types span {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-file-types span {
     min-height: 28px;
     padding-inline: 10px;
     font-size: 12px;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-actions {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-actions {
     margin-top: 20px;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-add-file {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-add-file {
     margin-top: 22px;
 }
 
-.home-page .hero-upload-selected {
+:is(.home-page, .account-page) .hero-upload-selected {
     width: min(100%, 460px);
     max-width: 100%;
     white-space: nowrap;
@@ -209,42 +210,42 @@
     word-break: normal;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-selected {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-selected {
     margin-top: 14px;
     padding-block: 9px;
 }
 
-.home-page .hero-upload-card.has-file .hero-upload-file-types,
-.home-page .hero-upload-card.has-file .hero-upload-actions,
-.home-page .hero-upload-card.has-file .hero-upload-add-file,
-.home-page .hero-upload-card.has-file .hero-upload-selected {
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-file-types,
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-actions,
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-add-file,
+:is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-selected {
     flex-shrink: 1;
 }
 
-.home-page .hero-upload-add-file svg {
+:is(.home-page, .account-page) .hero-upload-add-file svg {
     flex: 0 0 auto;
     width: 16px;
     height: 16px;
 }
 
-.home-page .hero-upload-add-file:hover,
-.home-page .hero-upload-add-file:focus-visible {
+:is(.home-page, .account-page) .hero-upload-add-file:hover,
+:is(.home-page, .account-page) .hero-upload-add-file:focus-visible {
     border-color: rgba(217, 107, 4, .42);
     color: #171717;
     transform: translateY(-1px);
     box-shadow: 0 14px 28px rgba(88, 58, 24, .075);
 }
 
-.home-page .hero-upload-add-file:focus-visible {
+:is(.home-page, .account-page) .hero-upload-add-file:focus-visible {
     outline: 0;
     box-shadow: var(--focus-ring);
 }
 
-.home-page .hero-upload-add-file:active {
+:is(.home-page, .account-page) .hero-upload-add-file:active {
     transform: translateY(0);
 }
 
-.home-page .hero-upload-limit {
+:is(.home-page, .account-page) .hero-upload-limit {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -267,12 +268,12 @@
     backdrop-filter: blur(12px);
 }
 
-.home-page .hero-upload-limit > span {
+:is(.home-page, .account-page) .hero-upload-limit > span {
     min-width: 0;
     overflow-wrap: anywhere;
 }
 
-.home-page .hero-upload-limit svg {
+:is(.home-page, .account-page) .hero-upload-limit svg {
     flex: 0 0 auto;
     width: 17px;
     height: 17px;
@@ -280,40 +281,40 @@
     stroke-width: 2.2;
 }
 
-.home-page .hero-upload-limit strong {
+:is(.home-page, .account-page) .hero-upload-limit strong {
     color: #1f2933;
     font-size: 1.08em;
     font-weight: 800;
 }
 
 @media (max-width: 420px) {
-    .home-page .hero-upload-card.has-file .hero-upload-dropzone {
+    :is(.home-page, .account-page) .hero-upload-card.has-file .hero-upload-dropzone {
         padding-inline: 14px;
         padding-block: 22px;
     }
 
-    .home-page .hero-upload-actions {
+    :is(.home-page, .account-page) .hero-upload-actions {
         width: 100% !important;
     }
 
-    .home-page .hero-upload-add-file {
+    :is(.home-page, .account-page) .hero-upload-add-file {
         width: min(100%, 230px);
         min-height: 36px;
         padding-inline: 12px;
         font-size: 12px;
     }
 
-    .home-page .hero-upload-file-types {
+    :is(.home-page, .account-page) .hero-upload-file-types {
         width: 100%;
     }
 
-    .home-page .hero-upload-selected {
+    :is(.home-page, .account-page) .hero-upload-selected {
         width: 100%;
         max-width: 100%;
         font-size: 12px;
     }
 
-    .home-page .hero-upload-output-options {
+    :is(.home-page, .account-page) .hero-upload-output-options {
         max-height: 178px;
     }
 }

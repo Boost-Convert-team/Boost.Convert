@@ -1,0 +1,55 @@
+.account-upload {
+    margin-bottom: 22px;
+}
+
+.account-page .account-upload .hero-upload-card {
+    width: 100%;
+    padding: 14px;
+    border-radius: 24px;
+}
+
+.account-page .account-upload .hero-upload-card .hero-upload-dropzone {
+    min-height: 0;
+    padding: 30px 20px;
+    border-radius: 18px;
+}
+
+.account-page .account-upload .hero-upload-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 16px;
+    border-radius: 18px;
+}
+
+.account-page .account-upload .hero-upload-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+.account-page .account-upload .hero-upload-limit {
+    margin-top: 18px;
+}
+
+@media (max-width: 720px) {
+    .account-page .account-workspace {
+        padding-top: 24px;
+    }
+
+    .account-page .account-shell {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .account-page .account-upload {
+        order: -1;
+        margin-bottom: 34px;
+    }
+
+    .account-page .account-upload .hero-upload-card .hero-upload-dropzone {
+        padding: 22px 14px;
+    }
+
+    .account-page .account-upload .hero-upload-card .hero-upload-file-types {
+        display: none;
+    }
+}

@@ -414,7 +414,7 @@ class BillingRouteTests(DatabaseTestCase):
         db.session.commit()
         self.login()
 
-        html = self.http.get("/").get_data(as_text=True)
+        html = self.http.get("/dashboard").get_data(as_text=True)
 
         self.assertIn("Seu BoostConvert PRO termina em", html)
         self.assertIn('href="/planos">Renovar</a>', html)

@@ -330,6 +330,9 @@ def build_hub_page(hub_key):
 
 @home_bp.route("/")
 def home():
+    if current_user.is_authenticated:
+        return redirect(url_for("home.conta"))
+
     page, seo = build_page_seo(
         "home",
         schemas=(website_schema(),),
