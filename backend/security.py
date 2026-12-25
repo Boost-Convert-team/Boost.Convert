@@ -1,18 +1,27 @@
 from __future__ import annotations
 
+import hashlib
 import hmac
 import secrets
+import threading
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from math import ceil
 from time import monotonic
 
 from flask import Flask, Response, abort, current_app, redirect, request, session
+from flask_login import current_user
 from flask.sessions import SecureCookieSessionInterface, SessionMixin
 from werkzeug.exceptions import TooManyRequests
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from Blueprints.main.seo_helpers import PRIVATE_PATH_PREFIXES
+from Blueprints.services.convertions_services.conversion_rules.conversion_limits import (
+    BYTES_PER_MB,
+    MULTI_FILE_LIMITS,
+    UPLOAD_LIMITS_MB,
+    get_plan_name,
+)
 
 CSRF_FIELD_NAME = "_csrf_token"
 CSRF_HEADER_NAME = "X-CSRF-Token"
@@ -33,17 +42,29 @@ class RateLimitRule:
 
 
 RATE_LIMIT_HITS: dict[str, list[float]] = {}
+RATE_LIMIT_LOCK = threading.Lock()
+RATE_LIMIT_PURGE_SIZE = 5000
+RATE_LIMIT_LONGEST_WINDOW_SECONDS = 300
+LOGIN_ENDPOINT = "auth.login"
+LOGIN_EMAIL_FIELD = "nomeForm"
+LOGIN_ACCOUNT_RATE_LIMIT = RateLimitRule(5, 300)
 AUTH_RATE_LIMITS = {
-    "auth.login": RateLimitRule(5, 300),
-    "auth.registrar": RateLimitRule(5, 300),
+    LOGIN_ENDPOINT: RateLimitRule(20, 300),
+    "auth.registrar": RateLimitRule(10, 300),
 }
 ENDPOINT_RATE_LIMITS = {
     "home.conversion_download": RateLimitRule(120, 60),
     "home.conversion_batch_download": RateLimitRule(60, 60),
     "billing.start_checkout": RateLimitRule(10, 60),
+    "billing.payment_return": RateLimitRule(20, 60),
     "billing.mercado_pago_webhook": RateLimitRule(120, 60),
 }
-CONVERSION_RATE_LIMIT = RateLimitRule(30, 60)
+CONVERSION_PATH_PREFIX = "/convert/"
+CONVERSION_RATE_LIMIT_KEY = "convert"
+CONVERSION_RATE_LIMIT = RateLimitRule(60, 60)
+JOB_PATH_PREFIX = "/conversions/"
+SMALL_REQUEST_BYTES = BYTES_PER_MB
+UPLOAD_OVERHEAD_BYTES = 10 * BYTES_PER_MB
 SESSIONLESS_ENDPOINTS = frozenset({"static", "stylesheet"})
 
 
@@ -67,8 +88,9 @@ def init_security(app: Flask) -> None:
     app.context_processor(inject_csrf_helpers)
     app.before_request(enforce_canonical_origin)
     app.before_request(mark_session_permanent)
-    app.before_request(enforce_csrf_token)
+    app.before_request(limit_request_size)
     app.before_request(enforce_rate_limit)
+    app.before_request(enforce_csrf_token)
     app.after_request(apply_security_headers)
 
 
@@ -120,6 +142,24 @@ def mark_session_permanent() -> None:
         session.permanent = True
 
 
+def limit_request_size() -> None:
+    if request.method not in CSRF_METHODS:
+        return
+
+    general_limit = current_app.config["MAX_CONTENT_LENGTH"]
+    request.max_content_length = min(general_limit, get_request_size_limit())
+
+
+def get_request_size_limit() -> int:
+    if not request.path.startswith(CONVERSION_PATH_PREFIX):
+        return SMALL_REQUEST_BYTES
+
+    plan = get_plan_name(current_user if current_user.is_authenticated else None)
+    largest_file_mb = max(UPLOAD_LIMITS_MB[plan].values())
+
+    return largest_file_mb * MULTI_FILE_LIMITS[plan] * BYTES_PER_MB + UPLOAD_OVERHEAD_BYTES
+
+
 def enforce_csrf_token() -> None:
     if not is_csrf_required():
         return
@@ -163,27 +203,60 @@ def enforce_rate_limit() -> None:
     if rule is None or not current_app.config.get("RATE_LIMIT_ENABLED", True):
         return
 
+    count_rate_limit_hit(get_rate_limit_key(), rule)
+
+    if request.method == "POST" and request.endpoint == LOGIN_ENDPOINT:
+        count_rate_limit_hit(get_login_account_key(), LOGIN_ACCOUNT_RATE_LIMIT)
+
+
+def count_rate_limit_hit(key: str, rule: RateLimitRule) -> None:
     now = monotonic()
-    hits = get_recent_rate_limit_hits(get_rate_limit_key(), rule.window_seconds, now)
 
-    if len(hits) >= rule.max_requests:
-        raise_rate_limit(hits, rule.window_seconds, now)
+    with RATE_LIMIT_LOCK:
+        purge_expired_rate_limit_hits(now)
+        hits = get_recent_rate_limit_hits(key, rule.window_seconds, now)
 
-    hits.append(now)
+        if len(hits) >= rule.max_requests:
+            raise_rate_limit(hits, rule.window_seconds, now)
+
+        hits.append(now)
+
+
+def purge_expired_rate_limit_hits(now: float) -> None:
+    if len(RATE_LIMIT_HITS) < RATE_LIMIT_PURGE_SIZE:
+        return
+
+    cutoff = now - RATE_LIMIT_LONGEST_WINDOW_SECONDS
+    expired_keys = [key for key, hits in RATE_LIMIT_HITS.items() if not hits or hits[-1] < cutoff]
+
+    for key in expired_keys:
+        del RATE_LIMIT_HITS[key]
 
 
 def get_rate_limit_rule() -> RateLimitRule | None:
     if request.method == "POST" and request.endpoint in AUTH_RATE_LIMITS:
         return AUTH_RATE_LIMITS[request.endpoint]
 
-    if request.method == "POST" and request.path.startswith("/convert/"):
+    if request.method == "POST" and request.path.startswith(CONVERSION_PATH_PREFIX):
         return CONVERSION_RATE_LIMIT
 
     return ENDPOINT_RATE_LIMITS.get(request.endpoint or "")
 
 
 def get_rate_limit_key() -> str:
-    return f"{request.remote_addr or 'unknown'}:{request.endpoint or request.path}"
+    address = request.remote_addr or "unknown"
+
+    if request.path.startswith(CONVERSION_PATH_PREFIX):
+        return f"{address}:{CONVERSION_RATE_LIMIT_KEY}"
+
+    return f"{address}:{request.endpoint}"
+
+
+def get_login_account_key() -> str:
+    email = request.form.get(LOGIN_EMAIL_FIELD, "").strip().lower()
+    email_digest = hashlib.sha256(email.encode("utf-8", "replace")).hexdigest()
+
+    return f"{get_rate_limit_key()}:{email_digest}"
 
 
 def get_recent_rate_limit_hits(
@@ -224,6 +297,9 @@ def apply_security_headers(response: Response) -> Response:
     response.headers.setdefault(
         "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
     )
+
+    if request.path.startswith(JOB_PATH_PREFIX):
+        response.headers.setdefault("Cache-Control", "private, no-store")
 
     if should_noindex_response(response):
         response.headers.setdefault("X-Robots-Tag", "noindex, follow, noarchive")

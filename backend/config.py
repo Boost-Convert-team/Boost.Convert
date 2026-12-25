@@ -99,6 +99,10 @@ def get_bool_env(name: str, default: bool = False) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
+def get_optional_bool_env(name: str) -> bool | None:
+    return None if os.getenv(name) is None else get_bool_env(name)
+
+
 def get_int_env(name: str, default: int) -> int:
     try:
         return int(os.getenv(name, str(default)))
@@ -166,8 +170,9 @@ class Config:
         "CONVERSION_FILE_RETENTION_MINUTES", 15
     )
     CONVERSION_CLEANUP_INTERVAL_MINUTES = get_int_env(
-        "CONVERSION_CLEANUP_INTERVAL_MINUTES", 5
+        "CONVERSION_CLEANUP_INTERVAL_MINUTES", 1
     )
+    CONVERSION_ISOLATION = get_optional_bool_env("CONVERSION_ISOLATION")
     GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
     GOOGLE_CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
     GOOGLE_REDIRECT_URI = os.getenv(
