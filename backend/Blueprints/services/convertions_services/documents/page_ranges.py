@@ -1,10 +1,21 @@
-def parse_page_ranges(page_ranges: str | None, page_count: int) -> list[list[int]]:
+import re
+
+
+SEPARATORS = re.compile(r"[,;\n]")
+LONG_DASHES = re.compile(r"[\u2010-\u2015\u2212]")
+
+
+def parse_page_ranges(
+    page_ranges: str | None,
+    page_count: int,
+    keep_direction: bool = False,
+) -> list[list[int]]:
     if not page_ranges:
         return all_pages(page_count)
 
     ranges = [
-        parse_range_part(part.strip(), page_count)
-        for part in page_ranges.split(",")
+        parse_range_part(part.strip(), page_count, keep_direction)
+        for part in SEPARATORS.split(LONG_DASHES.sub("-", page_ranges))
         if part.strip()
     ]
     return ranges or all_pages(page_count)
@@ -14,13 +25,17 @@ def all_pages(page_count: int) -> list[list[int]]:
     return [[page_index] for page_index in range(page_count)]
 
 
-def parse_range_part(part: str, page_count: int) -> list[int]:
+def parse_range_part(part: str, page_count: int, keep_direction: bool = False) -> list[int]:
     if "-" not in part:
         return [parse_page_number(part, part, page_count)]
 
     start_text, end_text = part.split("-", 1)
     start = parse_page_number(start_text, part, page_count)
     end = parse_page_number(end_text, part, page_count)
+
+    if keep_direction and start > end:
+        return list(range(start, end - 1, -1))
+
     first, last = sorted((start, end))
     return list(range(first, last + 1))
 
