@@ -9,6 +9,14 @@ from Blueprints.billing.errors import CheckoutNotAllowedError, PaymentNotFoundEr
 from Blueprints.billing.mercado_pago_client import APPROVED, MercadoPagoClient, MercadoPagoPayment
 from Blueprints.billing.plans import BillingCycle
 from Blueprints.billing.settings import MercadoPagoSettings
+from Blueprints.billing.team_plans import TeamOffer, extra_seats_offer, period_offer
+from Blueprints.billing.team_time import (
+    find_owned_team,
+    grant_team_time,
+    is_active,
+    require_seats_for_members,
+    revoke_team_time,
+)
 from Blueprints.services.access.access_service import PRO_PLAN, as_utc, has_unlimited_pro, utc_now
 from extensions import db
 from models import BillingCheckout, BillingPayment, Usuario
@@ -40,6 +48,54 @@ class BillingService:
             billing_cycle=cycle.value,
             amount=offer.price,
             created_at=now or utc_now(),
+        )
+        checkout_url = self._client.create_checkout(checkout.id, offer)
+
+        db.session.add(checkout)
+        db.session.commit()
+
+        return checkout_url
+
+    def start_team_checkout(
+        self,
+        user: Usuario,
+        seats: int,
+        cycle: BillingCycle,
+        now: datetime | None = None,
+    ) -> str:
+
+        now = now or utc_now()
+        team = find_owned_team(user)
+        require_seats_for_members(team, seats)
+
+        if is_active(team, now) and seats != team.seats:
+            raise CheckoutNotAllowedError(
+                f"Sua equipe tem {team.seats} vagas. Renove com as mesmas {team.seats} ou compre vagas extras."
+            )
+
+        return self._start_team_purchase(user, period_offer(seats, cycle, now), now)
+
+    def start_extra_seats_checkout(self, user: Usuario, extra_seats: int, now: datetime | None = None) -> str:
+        now = now or utc_now()
+        team = find_owned_team(user)
+
+        if not is_active(team, now):
+            raise CheckoutNotAllowedError("Renove o PRO Equipe antes de comprar vagas extras.")
+
+        offer = extra_seats_offer(team.seats, extra_seats, as_utc(team.paid_until), now)
+
+        return self._start_team_purchase(user, offer, now)
+
+    def _start_team_purchase(self, user: Usuario, offer: TeamOffer, now: datetime) -> str:
+        checkout = BillingCheckout(
+            id=str(uuid4()),
+            user_id=user.id,
+            billing_cycle=offer.cycle.value,
+            amount=offer.price,
+            team_seats=offer.seats,
+            team_seconds=offer.seconds,
+            adds_seats=offer.adds_seats,
+            created_at=now,
         )
         checkout_url = self._client.create_checkout(checkout.id, offer)
 
@@ -112,9 +168,10 @@ class BillingService:
         if find_payment(payment.id) is not None:
             return PaymentOutcome.APPROVED
 
-        offer = self._settings.offer(BillingCycle(checkout.billing_cycle))
-        period_start = paid_period_start(user, now)
-        period_end = offer.period_end(period_start)
+        if checkout.team_seats is None:
+            period_start, period_end = self._grant_personal_pro(user, checkout, now)
+        else:
+            period_start, period_end = now, grant_team_time(user.id, checkout, now)
 
         db.session.add(
             BillingPayment(
@@ -130,11 +187,24 @@ class BillingService:
             )
         )
 
+        return commit_once(PaymentOutcome.APPROVED)
+
+    def _grant_personal_pro(
+        self,
+        user: Usuario,
+        checkout: BillingCheckout,
+        now: datetime,
+    ) -> tuple[datetime, datetime]:
+
+        offer = self._settings.offer(BillingCycle(checkout.billing_cycle))
+        period_start = paid_period_start(user, now)
+        period_end = offer.period_end(period_start)
+
         if not has_unlimited_pro(user):
             user.plano = PRO_PLAN
             user.pro_until = period_end
 
-        return commit_once(PaymentOutcome.APPROVED)
+        return period_start, period_end
 
     def _revoke(self, payment: MercadoPagoPayment, now: datetime) -> PaymentOutcome:
         record = find_payment(payment.id)
@@ -148,7 +218,9 @@ class BillingService:
         if record.status != APPROVED:
             return PaymentOutcome.REVERSED
 
-        if user.pro_until is not None:
+        if record.checkout.team_seats is not None:
+            revoke_team_time(user.id, record.checkout, now)
+        elif user.pro_until is not None:
             paid_time = as_utc(record.period_end) - as_utc(record.period_start)
             user.pro_until = max(now, as_utc(user.pro_until) - paid_time)
 

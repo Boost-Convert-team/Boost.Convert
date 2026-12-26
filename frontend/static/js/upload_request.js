@@ -37,6 +37,11 @@
             throw new Error(CONNECTION_MESSAGE);
         }
 
+        if (isRedirected(response.url, window.location.href)) {
+            window.location.assign(response.url);
+            return new Promise(() => {});
+        }
+
         if (!response.ok) return null;
 
         return parseHtml(await response.text());

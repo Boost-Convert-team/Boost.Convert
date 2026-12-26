@@ -44,7 +44,7 @@
         {% if renewal_notice %}
         <p class="renewal-notice{{ ' is-expired' if renewal_notice.expired else '' }}" role="status">
             {{ renewal_notice.message }}
-            <a href="{{ url_for('main.planos') }}">Renovar</a>
+            <a href="{{ url_for(renewal_notice.endpoint) }}">Renovar</a>
         </p>
         {% endif %}
 

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Minha equipe | BoostConvert{% endblock %}
+{% block meta_description %}Convide pessoas e administre as vagas do BoostConvert PRO Equipe.{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    {% include "partials/billing_messages.html" %}
+    <section class="team-page">
+        <header class="team-header">
+            <h1>Minha equipe</h1>
+            <p>
+                {{ occupied }} de {{ team.seats }} vagas em uso.
+                {{ 'Ativo até' if active else 'Venceu em' }} {{ paid_until_label }}.
+            </p>
+        </header>
+
+        {% if active and occupied < team.seats %}
+        <form class="team-panel" method="post" action="{{ url_for('teams.invite') }}">
+            {% include "partials/csrf_field.html" %}
+            <label for="team-emails">Convidar pessoas</label>
+            <textarea id="team-emails" name="emails" rows="3" placeholder="ana@escritorio.com.br, joao@escritorio.com.br" required></textarea>
+            <button class="button button-primary" type="submit">Convidar</button>
+        </form>
+        {% endif %}
+
+        <ul class="team-panel team-people" aria-label="Pessoas da equipe">
+            <li>
+                <span><strong>{{ current_user.email }}</strong><small>Você, responsável pela equipe</small></span>
+            </li>
+            {% for member in team.members %}
+            <li>
+                <span>
+                    <strong>{{ member.email }}</strong>
+                    <small>{{ 'Usando o PRO' if member.user_id else 'Convite pendente' }}</small>
+                </span>
+                <div class="team-person-actions">
+                    {% if not member.user_id %}
+                    <button class="team-action" type="button" data-copy-link="{{ invite_url(member) }}">Copiar link</button>
+                    {% if mail_enabled %}
+                    <form method="post" action="{{ url_for('teams.resend_invite', member_id=member.id) }}">
+                        {% include "partials/csrf_field.html" %}
+                        <button class="team-action" type="submit">Reenviar</button>
+                    </form>
+                    {% endif %}
+                    {% endif %}
+                    <form method="post" action="{{ url_for('teams.remove_person', member_id=member.id) }}">
+                        {% include "partials/csrf_field.html" %}
+                        <button class="team-action" type="submit">Remover</button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+
+        {% if checkout_enabled %}
+        <div class="team-payments">
+            {% if active %}
+            <form class="team-panel" method="post" action="{{ url_for('teams.add_seats') }}">
+                {% include "partials/csrf_field.html" %}
+                <label for="extra-seats">Vagas extras</label>
+                <input id="extra-seats" name="seats" type="number" min="1" max="{{ max_seats - team.seats }}" value="1" required>
+                <small>Você paga só os dias que faltam até {{ paid_until_label }}.</small>
+                <button class="button button-secondary" type="submit">Comprar vagas</button>
+            </form>
+            {% endif %}
+            <form class="team-panel" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-team-form data-pricing='{{ team_pricing|tojson }}'>
+                {% include "partials/csrf_field.html" %}
+                <label for="renew-seats">Renovar</label>
+                {% if active %}
+                <input id="renew-seats" name="seats" type="number" value="{{ team.seats }}" readonly>
+                {% else %}
+                <input id="renew-seats" name="seats" type="number" min="{{ [min_seats, occupied]|max }}" max="{{ max_seats }}" value="{{ team.seats }}" required>
+                {% endif %}
+                {% include "partials/team_cycle.html" %}
+                <button class="button button-primary" type="submit">Renovar<span data-team-total></span></button>
+            </form>
+        </div>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/team.js') }}?v={{ js_version }}"></script>
+{% endblock %}

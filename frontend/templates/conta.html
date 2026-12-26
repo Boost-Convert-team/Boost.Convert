@@ -83,6 +83,9 @@
                         <div><dt>Juntar PDF</dt><dd>At&eacute; {{ limits.merge_pdf_files }} PDFs</dd></div>
                         <div><dt>Imagens para PDF</dt><dd>At&eacute; {{ limits.images_to_pdf_files }} imagens</dd></div>
                     </dl>
+                    {% if account_workspace.team %}
+                    <a class="account-team-link" href="{{ url_for('teams.overview') }}">Ver minha equipe</a>
+                    {% endif %}
                 </article>
 
                 <article class="account-card account-recent">
@@ -138,17 +141,30 @@
                     <div class="account-card-heading">
                         <span><i data-lucide="shield-check" aria-hidden="true"></i></span>
                         <div>
-                            <h2>Sess&otilde;es</h2>
-                            <p>Seguran&ccedil;a ativa</p>
+                            <h2>Aparelhos</h2>
+                            <p>At&eacute; 3 conectados por conta</p>
                         </div>
                     </div>
+                    {% for device in account_workspace.devices %}
                     <div class="session-device">
                         <i data-lucide="monitor" aria-hidden="true"></i>
                         <div>
-                            <strong>Dispositivo atual</strong>
-                            <small>{% if account_workspace.google_connected %}Login Google conectado{% else %}Sess&atilde;o local ativa{% endif %}</small>
+                            <strong>{{ device.label }}</strong>
+                            <small>{{ 'Este aparelho' if device.id == account_workspace.current_device_id else 'Conectado' }}</small>
                         </div>
+                        {% if device.id != account_workspace.current_device_id %}
+                        <form method="post" action="{{ url_for('devices.sign_out_device', device_id=device.id) }}">
+                            {% include "partials/csrf_field.html" %}
+                            <button class="team-action" type="submit">Desconectar</button>
+                        </form>
+                        {% endif %}
                     </div>
+                    {% else %}
+                    <div class="session-device">
+                        <i data-lucide="monitor" aria-hidden="true"></i>
+                        <div><strong>Dispositivo atual</strong><small>Sess&atilde;o local ativa</small></div>
+                    </div>
+                    {% endfor %}
                 </article>
 
             </div>

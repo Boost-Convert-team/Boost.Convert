@@ -1,10 +1,10 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import text, update
+from sqlalchemy import or_, text, update
 
 from extensions import db
-from models import DailyUsage, Usuario
+from models import DailyUsage, Team, TeamMember, Usuario
 
 
 FREE_PLAN = "free"
@@ -49,6 +49,10 @@ def brazil_date_label(moment: datetime, pattern: str = "%d/%m/%Y") -> str:
 
 
 def is_pro_user(usuario: Usuario | None, now: datetime | None = None) -> bool:
+    return has_personal_pro(usuario, now) or has_team_access(usuario, now)
+
+
+def has_personal_pro(usuario: Usuario | None, now: datetime | None = None) -> bool:
     if usuario is None or getattr(usuario, "plano", None) != PRO_PLAN:
         return False
 
@@ -58,7 +62,27 @@ def is_pro_user(usuario: Usuario | None, now: datetime | None = None) -> bool:
 
 
 def has_unlimited_pro(usuario: Usuario | None) -> bool:
-    return is_pro_user(usuario) and getattr(usuario, "pro_until", None) is None
+    return has_personal_pro(usuario) and getattr(usuario, "pro_until", None) is None
+
+
+def has_team_access(usuario: Usuario | None, now: datetime | None = None) -> bool:
+    return find_active_team(usuario, now) is not None
+
+
+def find_active_team(usuario: Usuario | None, now: datetime | None = None) -> Team | None:
+    user_id = getattr(usuario, "id", None)
+
+    if user_id is None:
+        return None
+
+    joined_teams = db.session.query(TeamMember.team_id).filter(TeamMember.user_id == user_id)
+
+    return (
+        Team.query.filter(Team.paid_until > (now or utc_now()))
+        .filter(or_(Team.owner_id == user_id, Team.id.in_(joined_teams)))
+        .order_by(Team.paid_until.desc())
+        .first()
+    )
 
 
 def get_usage_identity(usuario: Usuario | None = None, session_id: str | None = None) -> tuple[str, object]:

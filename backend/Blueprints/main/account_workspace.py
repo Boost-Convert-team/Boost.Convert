@@ -1,23 +1,27 @@
 import os
 from collections import Counter
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from flask import session
 from flask_login import current_user
 
+from Blueprints.auth.devices import current_device_id, list_devices
 from Blueprints.services.access.access_service import (
     FREE_PLAN,
     PRO_PLAN,
     UsageStatus,
     as_utc,
     brazil_date_label,
+    find_active_team,
     get_usage_status,
+    has_personal_pro,
+    has_unlimited_pro,
     is_pro_user,
     utc_now,
 )
 from Blueprints.services.access.session_service import ANONYMOUS_SESSION_KEY
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_plan_limits
-from models import ConversionJob
+from models import ConversionJob, Team, Usuario
 
 RECENT_JOBS_LIMIT = 60
 RECENT_JOBS_SHOWN = 4
@@ -49,7 +53,8 @@ def get_account_workspace() -> dict[str, object]:
 
 def authenticated_workspace():
     is_pro = is_pro_user(current_user)
-    pro_until = as_utc(current_user.pro_until) if is_pro else None
+    team = find_active_team(current_user)
+    pro_until = pro_access_end(current_user, team)
     profile = build_profile(
         display_name=current_user.nome or current_user.email.split("@")[0],
         email=current_user.email,
@@ -59,7 +64,23 @@ def authenticated_workspace():
     )
     profile["pro_until_label"] = brazil_date_label(pro_until) if pro_until else None
 
+    profile["team"] = team
+    profile["devices"] = list_devices(current_user.id)
+    profile["current_device_id"] = current_device_id()
+
     return ConversionJob.query.filter_by(user_id=current_user.id), profile
+
+
+def pro_access_end(user: Usuario, team: Team | None) -> datetime | None:
+    if has_unlimited_pro(user):
+        return None
+
+    ends = [as_utc(user.pro_until)] if has_personal_pro(user) else []
+
+    if team is not None:
+        ends.append(as_utc(team.paid_until))
+
+    return max(ends, default=None)
 
 
 def anonymous_workspace():
@@ -78,6 +99,8 @@ def anonymous_workspace():
         google_connected=False,
     )
     profile["pro_until_label"] = None
+    profile["team"] = None
+    profile["devices"] = []
 
     return jobs_query, profile
 

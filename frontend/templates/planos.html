@@ -66,7 +66,7 @@
                 <p class="plan-annual">ou R$ {{ offers.anual.price_label }} por ano (R$ {{ offers.anual.monthly_price_label }}/m&ecirc;s)</p>
 
                 <ul class="plan-list" aria-label="Recursos do BoostConvert PRO">
-                    <li><i data-lucide="check" aria-hidden="true"></i> Convers&otilde;es ilimitadas</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> Convers&otilde;es ilimitadas para 1 pessoa</li>
                     <li><i data-lucide="check" aria-hidden="true"></i> Juntar at&eacute; {{ pro.merge_pdf_files }} PDFs</li>
                     <li><i data-lucide="check" aria-hidden="true"></i> At&eacute; {{ pro.images_to_pdf_files }} imagens em um PDF</li>
                     <li><i data-lucide="check" aria-hidden="true"></i> {{ pro.files_per_upload }} arquivos por envio nas outras ferramentas</li>
@@ -86,7 +86,7 @@
                     <form method="post" action="{{ url_for('billing.start_checkout', cycle=offer.cycle.value) }}">
                         {% include "partials/csrf_field.html" %}
                         <button class="button {{ 'button-primary' if loop.first else 'button-secondary' }} plan-button" type="submit">
-                            {{ 'Somar' if is_pro else 'Pagar' }} {{ offer.period_label }}: R$ {{ offer.price_label }}
+                            {{ 'Somar' if has_personal_pro else 'Pagar' }} {{ offer.period_label }}: R$ {{ offer.price_label }}
                         </button>
                     </form>
                     {% endfor %}
@@ -108,6 +108,39 @@
                 {% endif %}
             </article>
         </div>
+
+        <section class="plan-team" id="equipe" aria-labelledby="team-title">
+            <div>
+                <h2 id="team-title">PRO Equipe</h2>
+                <p>Para escrit&oacute;rios. Cada pessoa tem a pr&oacute;pria conta PRO, e voc&ecirc; troca quem usa quando quiser.</p>
+                <dl class="plan-team-prices">
+                    {% for tier in team_tiers %}
+                    <div><dt>{{ tier.people_label }}</dt><dd>R$ {{ tier.price_label }}/m&ecirc;s cada</dd></div>
+                    {% endfor %}
+                </dl>
+            </div>
+            {% if owned_team %}
+            <div class="plan-team-form">
+                <a class="button button-primary" href="{{ url_for('teams.overview') }}">Ver minha equipe</a>
+            </div>
+            {% elif not checkout_enabled %}
+            <div class="plan-team-form">
+                <button class="button button-primary" type="button" disabled>Em breve</button>
+            </div>
+            {% elif current_user.is_authenticated %}
+            <form class="plan-team-form" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-team-form data-pricing='{{ team_pricing|tojson }}'>
+                {% include "partials/csrf_field.html" %}
+                <label for="team-seats">Quantas pessoas, contando voc&ecirc;?</label>
+                <input id="team-seats" name="seats" type="number" min="{{ team_min_seats }}" max="{{ team_max_seats }}" value="5" required>
+                {% include "partials/team_cycle.html" %}
+                <button class="button button-primary" type="submit">Pagar<span data-team-total></span></button>
+            </form>
+            {% else %}
+            <div class="plan-team-form">
+                <a class="button button-primary" href="{{ url_for('auth.login') }}">Entrar para assinar</a>
+            </div>
+            {% endif %}
+        </section>
 
         <aside class="pricing-benefits reveal" aria-label="Benef&iacute;cios dos planos">
             <article>
@@ -134,4 +167,8 @@
         </aside>
     </section>
 </main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/team.js') }}?v={{ js_version }}"></script>
 {% endblock %}

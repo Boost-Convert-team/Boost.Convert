@@ -16,6 +16,7 @@
 @import url("./commerce-interactions.css");
 @import url("./page-headers.css");
 @import url("./password-reset.css");
+@import url("./team.css");
 
 .home-page .hero-upload-actions {
     display: flex;

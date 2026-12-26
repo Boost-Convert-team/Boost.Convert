@@ -15,6 +15,9 @@
                 </ul>
             {% endif %}
         {% endwith %}
+        {% if notice %}
+        <ul class="flash-list auth-flash" role="alert"><li>{{ notice }}</li></ul>
+        {% endif %}
 
         <div class="form-container sign-up">
             <form class="auth-form" action="{{ url_for('auth.registrar') }}" method="post" data-loading-form>

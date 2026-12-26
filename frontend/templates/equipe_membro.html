@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Minha equipe | BoostConvert{% endblock %}
+{% block meta_description %}Veja a equipe que libera o BoostConvert PRO na sua conta.{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    <section class="team-page">
+        <header class="team-header">
+            <h1>Minha equipe</h1>
+            <p>Seu BoostConvert PRO é pago por {{ team.owner.email }}.</p>
+        </header>
+        <form method="post" action="{{ url_for('teams.leave') }}">
+            {% include "partials/csrf_field.html" %}
+            <button class="button button-secondary" type="submit">Sair da equipe</button>
+        </form>
+    </section>
+</main>
+{% endblock %}

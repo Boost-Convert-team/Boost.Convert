@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Convite para a equipe | BoostConvert{% endblock %}
+{% block meta_description %}Aceite o convite para usar o BoostConvert PRO com a sua equipe.{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    {% include "partials/billing_messages.html" %}
+    <section class="team-page">
+        <header class="team-header">
+            {% if member is none %}
+            <h1>Convite não encontrado</h1>
+            <p>Ele foi cancelado. Peça outro a quem convidou você.</p>
+            {% else %}
+            <h1>Você foi convidado para uma equipe</h1>
+            <p>{{ member.team.owner.email }} paga o BoostConvert PRO para você. O convite é de <strong>{{ member.email }}</strong>.</p>
+            {% endif %}
+        </header>
+
+        {% if member is not none %}
+        <div class="team-choices">
+            {% if not current_user.is_authenticated %}
+            <a class="button button-primary" href="{{ url_for('auth.login') }}">Já tenho conta</a>
+            <a class="button button-secondary" href="{{ url_for('auth.registrar') }}">Criar conta</a>
+            {% elif current_user.email == member.email %}
+            <form method="post" action="{{ url_for('teams.accept', invite_id=member.id) }}">
+                {% include "partials/csrf_field.html" %}
+                <button class="button button-primary" type="submit">Aceitar convite</button>
+            </form>
+            {% else %}
+            <p>Você entrou como {{ current_user.email }}. Entre com a conta convidada para aceitar.</p>
+            <a class="button button-primary" href="{{ url_for('auth.login') }}">Trocar de conta</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

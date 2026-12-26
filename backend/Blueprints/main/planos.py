@@ -2,6 +2,7 @@ from flask import Blueprint, current_app, render_template
 from flask_login import current_user
 
 from Blueprints.billing.plans import BillingCycle
+from Blueprints.billing.team_plans import MAX_TEAM_SEATS, MIN_TEAM_SEATS, TEAM_TIERS, team_pricing_data
 from Blueprints.main.seo_helpers import (
     breadcrumb_schema,
     build_seo,
@@ -11,8 +12,9 @@ from Blueprints.main.seo_helpers import (
     web_application_schema,
 )
 from Blueprints.main.upload_requests import is_upload_request
-from Blueprints.services.access.access_service import FREE_PLAN, PRO_PLAN, has_unlimited_pro, is_pro_user
+from Blueprints.services.access.access_service import FREE_PLAN, PRO_PLAN, has_personal_pro, has_unlimited_pro
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_plan_limits
+from Blueprints.billing.team_time import find_owned_team
 
 planos_bp = Blueprint("main", __name__)
 
@@ -73,8 +75,13 @@ def build_pricing_context() -> dict[str, object]:
         "offers": offers,
         "pro_price": offers[BillingCycle.MONTHLY.value].price_label,
         "checkout_enabled": settings.enabled,
-        "is_pro": is_pro_user(current_user),
+        "has_personal_pro": has_personal_pro(current_user),
         "has_unlimited_pro": has_unlimited_pro(current_user),
+        "team_tiers": TEAM_TIERS,
+        "team_pricing": team_pricing_data(),
+        "team_min_seats": MIN_TEAM_SEATS,
+        "team_max_seats": MAX_TEAM_SEATS,
+        "owned_team": find_owned_team(current_user),
         "refund_days": CDC_WITHDRAWAL_DAYS,
     }
 

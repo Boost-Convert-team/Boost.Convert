@@ -62,6 +62,7 @@ PRIVATE_PATH_PREFIXES = (
     "/convert/",
     "/conversions/",
     "/dashboard",
+    "/equipe",
     "/esqueci-senha",
     "/login",
     "/logout",

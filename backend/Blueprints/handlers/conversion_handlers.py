@@ -1,5 +1,6 @@
 from flask import current_app, flash, redirect, url_for
 from extensions import db
+from Blueprints.auth.devices import current_device_id, ensure_single_device_in_use
 from Blueprints.handlers.conversion_error_pages import render_conversion_error_response
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import (
     validate_multi_file_count,
@@ -132,7 +133,13 @@ def validate_uploaded_file_count(files, usuario, tool_name):
 
     raise ValueError(count_message)
 
-def reserve_usage(context, amount): reserve_tool_usage(usuario=context.usuario, session_id=context.session_id, amount=amount)
+def reserve_usage(context, amount):
+    ensure_single_device_in_use(context.usuario)
+    reserve_tool_usage(
+        usuario=context.usuario,
+        session_id=context.session_id,
+        amount=amount,
+    )
 
 def save_submit_and_redirect(jobs, convert_function):
     job_ids = save_and_submit_jobs(jobs, convert_function)
@@ -150,6 +157,7 @@ def save_jobs(jobs):
     job_ids = [job.id for job in jobs]
 
     for job in jobs:
+        job.device_id = current_device_id()
         db.session.add(job)
         create_conversion_audit(job)
 

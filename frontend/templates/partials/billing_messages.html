@@ -1,0 +1,5 @@
+{% with messages = get_flashed_messages(category_filter=["billing"]) %}
+{% for message in messages %}
+<p class="pricing-notice" role="status">{{ message }}</p>
+{% endfor %}
+{% endwith %}

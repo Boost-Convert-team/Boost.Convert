@@ -1,12 +1,17 @@
+from collections.abc import Callable
+
 from flask import Blueprint, Flask, abort, current_app, flash, redirect, request, url_for
 from flask_login import current_user, login_required
 
-from Blueprints.billing.billing_service import BillingService, PaymentOutcome
+from Blueprints.billing.billing_service import BillingService, PaymentOutcome, find_payment
 from Blueprints.billing.errors import BillingError, PaymentNotFoundError, PaymentUnavailableError
 from Blueprints.billing.mercado_pago_client import WEBHOOK_PATH, MercadoPagoClient
 from Blueprints.billing.plans import BillingCycle
-from Blueprints.billing.renewal_notice import renewal_notice
+from Blueprints.billing.renewal_notice import RenewalNotice, renewal_notice, team_renewal_notice
 from Blueprints.billing.settings import MercadoPagoSettings
+from Blueprints.billing.team_plans import read_seats
+from Blueprints.billing.team_time import find_owned_team
+from Blueprints.services.access.access_service import has_team_access
 
 BILLING_FLASH = "billing"
 SETTINGS_KEY = "MERCADOPAGO"
@@ -34,7 +39,19 @@ def init_billing(app: Flask) -> None:
 
 
 def inject_renewal_notice() -> dict[str, object]:
-    return {"renewal_notice": renewal_notice(current_user)}
+    return {"renewal_notice": find_renewal_notice(current_user)}
+
+
+def find_renewal_notice(user) -> RenewalNotice | None:
+    team = find_owned_team(user)
+
+    if team is not None:
+        return team_renewal_notice(team)
+
+    if has_team_access(user):
+        return None
+
+    return renewal_notice(user)
 
 
 def billing_settings() -> MercadoPagoSettings:
@@ -51,15 +68,40 @@ def start_checkout(cycle: str):
     if cycle not in {option.value for option in BillingCycle}:
         abort(404)
 
+    return redirect_to_checkout(
+        lambda: billing_service().start_checkout(current_user, BillingCycle(cycle)),
+        error_endpoint="main.planos",
+    )
+
+
+@billing_bp.post("/planos/equipe")
+@login_required
+def start_team_checkout():
+    cycle = request.form.get("cycle", "")
+
+    if cycle not in {option.value for option in BillingCycle}:
+        abort(400)
+
+    return redirect_to_checkout(
+        lambda: billing_service().start_team_checkout(
+            current_user,
+            read_seats(request.form.get("seats")),
+            BillingCycle(cycle),
+        ),
+        error_endpoint="teams.overview" if find_owned_team(current_user) else "main.planos",
+    )
+
+
+def redirect_to_checkout(start: Callable[[], str], error_endpoint: str):
     if not billing_settings().enabled:
         flash("O pagamento online ainda não está disponível.", BILLING_FLASH)
-        return redirect(url_for("main.planos"))
+        return redirect(url_for(error_endpoint))
 
     try:
-        checkout_url = billing_service().start_checkout(current_user, BillingCycle(cycle))
+        checkout_url = start()
     except BillingError as error:
         flash(error.message, BILLING_FLASH)
-        return redirect(url_for("main.planos"))
+        return redirect(url_for(error_endpoint))
 
     return redirect(checkout_url, code=303)
 
@@ -80,7 +122,13 @@ def payment_return():
         return redirect(url_for("main.planos"))
 
     flash(OUTCOME_MESSAGES[outcome], BILLING_FLASH)
-    return redirect(url_for("home.conta"))
+    return redirect(url_for("teams.overview" if is_team_payment(payment_id) else "home.conta"))
+
+
+def is_team_payment(payment_id: str) -> bool:
+    payment = find_payment(payment_id)
+
+    return payment is not None and payment.checkout.team_seats is not None
 
 
 @billing_bp.post(WEBHOOK_PATH)

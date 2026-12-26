@@ -7,6 +7,7 @@ from sqlalchemy.exc import IntegrityError
 
 from extensions import db, oauth
 from models import Usuario
+from Blueprints.auth.devices import DEVICE_REMOVED_MESSAGE, forget_current_device, register_current_device
 from Blueprints.auth.passwords import hash_password, needs_password_rehash, spend_password_check_time, verify_password
 from Blueprints.auth.session_guard import remember_credential
 
@@ -25,6 +26,7 @@ PASSWORD_REPLACED_MESSAGE = "Sua conta agora entra pelo Google. A senha antiga f
 ACCOUNT_FLASH = "billing"
 GOOGLE_PICTURE_PREFIX = "https://lh3.googleusercontent.com/"
 PICTURE_URL_MAX_LENGTH = 500
+PENDING_INVITE_KEY = "pending_team_invite"
 
 
 def normalize_email(email: str | None) -> str:
@@ -58,10 +60,25 @@ def get_registration_error(email: str, password: str) -> str | None:
 
 
 def start_authenticated_session(user: Usuario) -> None:
+    pending_invite = session.get(PENDING_INVITE_KEY)
+    forget_current_device()
     session.clear()
     session.permanent = True
     login_user(user)
     remember_credential(user)
+    register_current_device(user.id)
+
+    if pending_invite:
+        session[PENDING_INVITE_KEY] = pending_invite
+
+
+def redirect_after_login() -> ResponseReturnValue:
+    pending_invite = session.get(PENDING_INVITE_KEY)
+
+    if pending_invite:
+        return redirect(url_for("teams.invitation", invite_id=pending_invite))
+
+    return redirect(url_for("home.conta"))
 
 
 def create_local_user(email: str, password: str) -> Usuario:
@@ -170,13 +187,15 @@ def registrar() -> ResponseReturnValue:
 
     start_authenticated_session(user)
 
-    return redirect(url_for("home.conta"))
+    return redirect_after_login()
 
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login() -> ResponseReturnValue:
     if request.method == "GET":
-        return render_template("login.html")
+        device_removed = request.args.get("aparelho") == "removido"
+        notice = DEVICE_REMOVED_MESSAGE if device_removed else None
+        return render_template("login.html", notice=notice)
 
     email, password = get_auth_form_data()
 
@@ -190,11 +209,12 @@ def login() -> ResponseReturnValue:
 
     start_authenticated_session(user)
 
-    return redirect(url_for("home.conta"))
+    return redirect_after_login()
 
 
 @auth_bp.route("/logout")
 def logout() -> ResponseReturnValue:
+    forget_current_device()
     logout_user()
     session.clear()
 
@@ -231,4 +251,4 @@ def google_callback() -> ResponseReturnValue:
     if replaces_password:
         flash(PASSWORD_REPLACED_MESSAGE, ACCOUNT_FLASH)
 
-    return redirect(url_for("home.conta"))
+    return redirect_after_login()

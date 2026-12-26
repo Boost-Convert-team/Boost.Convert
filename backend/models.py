@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from uuid import uuid4
 
 from flask_login import UserMixin
 
@@ -7,6 +8,10 @@ from extensions import db
 
 def utc_now():
     return datetime.now(timezone.utc)
+
+
+def new_public_id() -> str:
+    return str(uuid4())
 
 
 class Usuario(UserMixin, db.Model):
@@ -20,6 +25,47 @@ class Usuario(UserMixin, db.Model):
     picture_url = db.Column(db.String(500), nullable=True)
     plano = db.Column(db.String(20), nullable=False, default="free")
     pro_until = db.Column(db.DateTime(timezone=True), nullable=True)
+
+
+class AccountDevice(db.Model):
+    __tablename__ = "account_devices"
+
+    id = db.Column(db.String(36), primary_key=True, default=new_public_id)
+    user_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=False, index=True)
+    label = db.Column(db.String(80), nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+    last_seen_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+
+
+class Team(db.Model):
+    __tablename__ = "teams"
+
+    id = db.Column(db.Integer, primary_key=True)
+    owner_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=False, unique=True)
+    seats = db.Column(db.Integer, nullable=False)
+    paid_until = db.Column(db.DateTime(timezone=True), nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+
+    owner = db.relationship("Usuario")
+    members = db.relationship(
+        "TeamMember",
+        back_populates="team",
+        order_by="TeamMember.invited_at",
+    )
+
+
+class TeamMember(db.Model):
+    __tablename__ = "team_members"
+    __table_args__ = (db.UniqueConstraint("team_id", "email", name="uq_team_members_team_email"),)
+
+    id = db.Column(db.String(36), primary_key=True, default=new_public_id)
+    team_id = db.Column(db.Integer, db.ForeignKey("teams.id"), nullable=False, index=True)
+    email = db.Column(db.String(200), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=True, unique=True)
+    invited_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+    accepted_at = db.Column(db.DateTime(timezone=True), nullable=True)
+
+    team = db.relationship("Team", back_populates="members")
 
 
 class DailyUsage(db.Model):
@@ -46,6 +92,7 @@ class ConversionJob(db.Model):
 
     user_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=True)
     session_id = db.Column(db.String(255), nullable=True)
+    device_id = db.Column(db.String(36), nullable=True)
 
     tool_name = db.Column(db.String(100), nullable=False)
     status = db.Column(db.String(20), nullable=False, default="queued")
@@ -96,6 +143,9 @@ class BillingCheckout(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=False, index=True)
     billing_cycle = db.Column(db.String(20), nullable=False)
     amount = db.Column(db.Numeric(10, 2), nullable=False)
+    team_seats = db.Column(db.Integer, nullable=True)
+    team_seconds = db.Column(db.BigInteger, nullable=True)
+    adds_seats = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
 
     user = db.relationship("Usuario", backref=db.backref("billing_checkouts", lazy=True))

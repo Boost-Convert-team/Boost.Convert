@@ -11,13 +11,28 @@ NOTICE_AFTER_END = timedelta(days=7)
 class RenewalNotice:
     message: str
     expired: bool
+    endpoint: str = "main.planos"
 
 
 def renewal_notice(user, now: datetime | None = None) -> RenewalNotice | None:
     if not getattr(user, "is_authenticated", False):
         return None
 
-    pro_until = as_utc(getattr(user, "pro_until", None))
+    return build_notice("BoostConvert PRO", getattr(user, "pro_until", None), "main.planos", now)
+
+
+def team_renewal_notice(team, now: datetime | None = None) -> RenewalNotice | None:
+    return build_notice("PRO Equipe", team.paid_until, "teams.overview", now)
+
+
+def build_notice(
+    plan_name: str,
+    paid_until: datetime | None,
+    endpoint: str,
+    now: datetime | None,
+) -> RenewalNotice | None:
+
+    pro_until = as_utc(paid_until)
 
     if pro_until is None:
         return None
@@ -29,14 +44,14 @@ def renewal_notice(user, now: datetime | None = None) -> RenewalNotice | None:
         if now - pro_until > NOTICE_AFTER_END:
             return None
 
-        return RenewalNotice(f"Seu BoostConvert PRO terminou em {end_label}.", expired=True)
+        return RenewalNotice(f"Seu {plan_name} terminou em {end_label}.", True, endpoint)
 
     if pro_until - now > NOTICE_BEFORE_END:
         return None
 
     days_left = days_left_label(pro_until - now)
 
-    return RenewalNotice(f"Seu BoostConvert PRO termina em {days_left} ({end_label}).", expired=False)
+    return RenewalNotice(f"Seu {plan_name} termina em {days_left} ({end_label}).", False, endpoint)
 
 
 def days_left_label(remaining: timedelta) -> str:

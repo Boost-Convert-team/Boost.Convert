@@ -51,8 +51,8 @@ LOGIN_ACCOUNT_RATE_LIMIT = RateLimitRule(5, 300)
 PASSWORD_RESET_ENDPOINT = "password_reset.request_link"
 PASSWORD_RESET_EMAIL_RATE_LIMIT = RateLimitRule(3, 900)
 AUTH_RATE_LIMITS = {
-    LOGIN_ENDPOINT: RateLimitRule(20, 300),
-    "auth.registrar": RateLimitRule(10, 300),
+    LOGIN_ENDPOINT: RateLimitRule(60, 300),
+    "auth.registrar": RateLimitRule(40, 300),
     PASSWORD_RESET_ENDPOINT: RateLimitRule(10, 900),
     "password_reset.choose_password": RateLimitRule(20, 300),
 }
@@ -60,6 +60,10 @@ ENDPOINT_RATE_LIMITS = {
     "home.conversion_download": RateLimitRule(120, 60),
     "home.conversion_batch_download": RateLimitRule(60, 60),
     "billing.start_checkout": RateLimitRule(10, 60),
+    "billing.start_team_checkout": RateLimitRule(10, 60),
+    "teams.add_seats": RateLimitRule(10, 60),
+    "teams.invite": RateLimitRule(20, 300),
+    "teams.resend_invite": RateLimitRule(20, 300),
     "billing.payment_return": RateLimitRule(20, 60),
     "billing.mercado_pago_webhook": RateLimitRule(120, 60),
 }
@@ -254,6 +258,7 @@ def get_rate_limit_key() -> str:
     address = request.remote_addr or "unknown"
 
     if request.path.startswith(CONVERSION_PATH_PREFIX):
+        address = f"user-{current_user.id}" if current_user.is_authenticated else address
         return f"{address}:{CONVERSION_RATE_LIMIT_KEY}"
 
     return f"{address}:{request.endpoint}"
