@@ -79,6 +79,11 @@ Veja `.env.production.example`. As principais:
 
 ## Deploy
 
-O workflow manual **Deploy to Hostinger VPS** (`.github/workflows/deploy.yml`) atualiza o código na VPS, instala as dependências, aplica as migrations e reinicia o serviço `boostconvert`.
+Nada vai ao ar no push. Em **Actions → Deploy to Hostinger VPS → Run workflow**:
+
+- **Publicar:** deixe a versão vazia. O que há de mais novo na `clean-main` vai ao ar e vira a próxima versão (`v2`, `v3`...), com a descrição que você escrever.
+- **Voltar:** digite a versão (`v1`). As versões ficam em **Releases**, e a marcada como *Latest* é a que está no ar.
+
+O deploy copia o banco (`/root/backups-boostconvert/deploy`, 5 últimas), instala as dependências, aplica as migrations, reinicia o serviço e confere se o site responde; se não responder, a versão anterior volta sozinha. Voltar versão não desfaz migrations. No fim, ele confere que uma sessão aberta antes do deploy continua valendo: as sessões dependem da `SECRET_KEY`, que nunca deve mudar.
 
 Liberar o PRO à mão: `flask --app app:create_app set-plan email@exemplo.com pro`.

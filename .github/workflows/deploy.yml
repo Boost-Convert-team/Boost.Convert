@@ -1,59 +1,62 @@
 name: Deploy to Hostinger VPS
+run-name: "Deploy: ${{ inputs.versao || 'versão nova' }}"
 
 on:
   workflow_dispatch:
+    inputs:
+      versao:
+        description: "Vazio publica o que há de mais novo. Para voltar, digite a versão (ex.: v2)"
+        required: false
+      descricao:
+        description: "O que mudou nesta versão (aparece na lista de versões)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: boostconvert-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
     name: Deploy
+    if: github.ref == 'refs/heads/clean-main'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - name: Deploy via SSH
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Escolher a versão
+        id: versao
+        env:
+          BRANCH: clean-main
+          VERSAO: ${{ inputs.versao }}
+        run: bash .github/scripts/escolher-versao.sh
+
+      - name: Publicar na VPS
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          SHA: ${{ steps.versao.outputs.sha }}
+          APP_PATH: ${{ secrets.APP_PATH }}
         with:
           host: 187.127.28.99
           username: root
           port: 22
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
-          script: |
-            set -e
+          envs: SHA,APP_PATH
+          command_timeout: 15m
+          script_path: .github/scripts/deploy-vps.sh
 
-            APP_PATH="${{ secrets.APP_PATH }}"
-
-            echo "APP_PATH=$APP_PATH"
-
-            mkdir -p "$APP_PATH"
-
-            if [ ! -d "$APP_PATH/.git" ]; then
-              echo "Clonando repositório..."
-              git clone --branch clean-main https://github.com/Boost-Convert-team/Boost.Convert.git "$APP_PATH"
-            else
-              echo "Atualizando repositório..."
-              cd "$APP_PATH"
-              git fetch origin clean-main
-              git reset --hard origin/clean-main
-            fi
-
-            cd "$APP_PATH"
-
-            echo "Instalando dependências..."
-            venv/bin/pip install -q -r backend/requirements.txt gunicorn
-
-            echo "Aplicando migrations..."
-            cd backend
-            set -a
-            . ./.env
-            set +a
-            ../venv/bin/flask --app app:create_app db upgrade
-            cd ..
-
-            echo "Reiniciando serviço..."
-            if systemctl list-units --type=service --all | grep -q "boostconvert.service"; then
-              sudo systemctl restart boostconvert.service
-              sudo systemctl status boostconvert.service --no-pager
-            else
-              echo "boostconvert.service não encontrado"
-            fi
-
-            echo "Deploy finalizado."
+      - name: Registrar a versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ steps.versao.outputs.sha }}
+          TAG: ${{ steps.versao.outputs.tag }}
+          ANTERIOR: ${{ steps.versao.outputs.anterior }}
+          NOVA: ${{ steps.versao.outputs.nova }}
+          DESCRICAO: ${{ inputs.descricao }}
+        run: bash .github/scripts/registrar-versao.sh
