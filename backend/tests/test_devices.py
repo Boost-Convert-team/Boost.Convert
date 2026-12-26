@@ -97,6 +97,13 @@ class DeviceTests(unittest.TestCase):
 
         self.assertEqual(1, self.device_count())
 
+    def test_tabs_restored_together_count_as_one_device(self) -> None:
+        tabs = [self.qa.visitor(user_id=self.user_id) for _ in range(5)]
+
+        self.assertEqual([True] * 5, [self.is_signed_in(tab) for tab in tabs])
+        self.assertEqual([True] * 5, [self.is_signed_in(tab) for tab in tabs])
+        self.assertEqual(1, self.device_count())
+
     def test_account_page_disconnects_another_device(self) -> None:
         first = self.sign_in()
         second = self.sign_in()

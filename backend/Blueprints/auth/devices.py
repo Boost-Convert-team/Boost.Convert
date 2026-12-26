@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from uuid import NAMESPACE_URL, uuid5
 
 from flask import Blueprint, Flask, redirect, request, session, url_for
 from flask.typing import ResponseReturnValue
@@ -6,7 +7,8 @@ from flask_login import current_user, login_required, logout_user
 
 from Blueprints.services.access.access_service import UpgradeRequiredError, as_utc, is_pro_user, utc_now
 from extensions import db
-from models import AccountDevice, ConversionJob, Usuario
+from models import AccountDevice, ConversionJob, Usuario, new_public_id
+from security import CSRF_SESSION_KEY
 
 devices_bp = Blueprint("devices", __name__)
 
@@ -56,7 +58,7 @@ def guard_device() -> ResponseReturnValue | None:
         return None
 
     if DEVICE_SESSION_KEY not in session:
-        register_current_device(current_user.id)
+        adopt_existing_session(current_user.id)
         return None
 
     device = find_device(current_user.id, current_device_id())
@@ -87,14 +89,32 @@ def list_devices(user_id: int) -> list[AccountDevice]:
     )
 
 
-def register_current_device(user_id: int, now: datetime | None = None) -> None:
-    now = now or utc_now()
+def adopt_existing_session(user_id: int) -> None:
+    session_token = session.get(CSRF_SESSION_KEY)
+
+    if session_token is None:
+        register_current_device(user_id)
+        return
+
+    device_id = str(uuid5(NAMESPACE_URL, f"{user_id}:{session_token}"))
+    register_current_device(user_id, device_id)
+
+
+def register_current_device(user_id: int, device_id: str | None = None) -> None:
+    now = utc_now()
+    device_id = device_id or new_public_id()
     db.session.get(Usuario, user_id, with_for_update=True)
+
+    if find_device(user_id, device_id) is not None:
+        db.session.commit()
+        session[DEVICE_SESSION_KEY] = device_id
+        return
 
     for device in list_devices(user_id)[MAX_DEVICES - 1:]:
         db.session.delete(device)
 
     device = AccountDevice(
+        id=device_id,
         user_id=user_id,
         label=describe_device(request.user_agent.string),
         created_at=now,
@@ -103,7 +123,7 @@ def register_current_device(user_id: int, now: datetime | None = None) -> None:
     db.session.add(device)
     db.session.commit()
 
-    session[DEVICE_SESSION_KEY] = device.id
+    session[DEVICE_SESSION_KEY] = device_id
 
 
 def forget_current_device() -> None:

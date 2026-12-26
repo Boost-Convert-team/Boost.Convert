@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -25,12 +26,7 @@ class PersistentSessionTests(unittest.TestCase):
         clear_rate_limit_state()
         Config.SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
         Config.SQLALCHEMY_ENGINE_OPTIONS = {}
-        self.app = create_app()
-        self.app.config.update(
-            TESTING=True,
-            CSRF_ENABLED=False,
-            SESSION_COOKIE_SECURE=False,
-        )
+        self.app = self.start_server()
 
         with self.app.app_context():
             db.create_all()
@@ -42,6 +38,16 @@ class PersistentSessionTests(unittest.TestCase):
         with self.app.app_context():
             db.session.remove()
             db.drop_all()
+
+    def start_server(self):
+        app = create_app()
+        app.config.update(
+            TESTING=True,
+            CSRF_ENABLED=False,
+            SESSION_COOKIE_SECURE=False,
+        )
+
+        return app
 
     def sign_in(self):
         return self.client.post(
@@ -82,6 +88,31 @@ class PersistentSessionTests(unittest.TestCase):
         lifetime = self.cookie_lifetime(self.client.get("/conta", environ_overrides=WIFI))
 
         self.assertAlmostEqual(60, lifetime / timedelta(days=1), delta=0.1)
+
+    def test_restarting_the_server_does_not_sign_out(self) -> None:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as directory:
+            Config.SQLALCHEMY_DATABASE_URI = f"sqlite:///{Path(directory).as_posix()}/boost.db"
+            before = self.start_server()
+
+            with before.app_context():
+                db.create_all()
+                create_local_user(EMAIL, PASSWORD)
+
+            self.client = before.test_client()
+            self.sign_in()
+            cookie = self.client.get_cookie("session")
+
+            after = self.start_server()
+            returning_client = after.test_client()
+            returning_client.set_cookie("session", cookie.value)
+
+            page = returning_client.get("/conta", environ_overrides=WIFI).get_data(as_text=True)
+
+            for app in (before, after):
+                with app.app_context():
+                    db.engine.dispose()
+
+        self.assertIn(EMAIL, page)
 
     def test_visitor_session_stays_short(self) -> None:
         lifetime = self.cookie_lifetime(self.client.get("/"))
