@@ -196,9 +196,6 @@ body:has(.converter-grid) .section-heading p {
 .tools-sidebar a:hover,
 .tools-sidebar a.is-active {
     background: rgba(255, 250, 245, .88);
-    box-shadow:
-        inset 0 0 0 1px rgba(240, 138, 36, .10),
-        0 12px 28px rgba(88, 58, 24, .035);
 }
 
 .tool-card {
