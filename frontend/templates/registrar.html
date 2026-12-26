@@ -46,6 +46,9 @@
                 <input type="email" name="nomeForm" autocomplete="email" placeholder="Email" aria-label="Email" required>
                 <input type="password" name="senhaForm" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required>
                 <button type="submit">Entrar</button>
+                {% if config.MAIL.enabled %}
+                <a class="auth-link" href="{{ url_for('password_reset.request_link') }}">Esqueci minha senha</a>
+                {% endif %}
             </form>
         </div>
 

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Esqueci minha senha | BoostConvert{% endblock %}
+{% block meta_description %}Receba por e-mail um link para criar uma nova senha da sua conta BoostConvert.{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <section class="auth-container auth-single" aria-label="Esqueci minha senha">
+        {% include "partials/auth_messages.html" %}
+
+        <div class="form-container">
+            <form class="auth-form" action="{{ url_for('password_reset.request_link') }}" method="post" data-loading-form>
+                {% include "partials/csrf_field.html" %}
+                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-400.webp') }}" width="400" height="80" alt="BoostConvert">
+                <h1>Esqueci minha senha</h1>
+                <p>Digite o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>
+                <input type="email" name="nomeForm" autocomplete="email" placeholder="Email" aria-label="Email" maxlength="200" required>
+                <button type="submit">Enviar link</button>
+                <a class="auth-link" href="{{ url_for('auth.login') }}">Voltar para o login</a>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}

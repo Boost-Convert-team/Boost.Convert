@@ -5,6 +5,7 @@ from pathlib import Path
 
 from sqlalchemy.engine import URL
 
+from Blueprints.auth.mail_settings import MailSettings
 from Blueprints.billing.settings import MercadoPagoSettings
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -180,6 +181,7 @@ class Config:
         "http://localhost:5001/login/google/callback",
     )
     MERCADOPAGO = MercadoPagoSettings.from_env()
+    MAIL = MailSettings.from_env()
 
 
 def should_auto_create_db() -> bool:

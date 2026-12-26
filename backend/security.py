@@ -44,13 +44,17 @@ class RateLimitRule:
 RATE_LIMIT_HITS: dict[str, list[float]] = {}
 RATE_LIMIT_LOCK = threading.Lock()
 RATE_LIMIT_PURGE_SIZE = 5000
-RATE_LIMIT_LONGEST_WINDOW_SECONDS = 300
+RATE_LIMIT_LONGEST_WINDOW_SECONDS = 900
 LOGIN_ENDPOINT = "auth.login"
 LOGIN_EMAIL_FIELD = "nomeForm"
 LOGIN_ACCOUNT_RATE_LIMIT = RateLimitRule(5, 300)
+PASSWORD_RESET_ENDPOINT = "password_reset.request_link"
+PASSWORD_RESET_EMAIL_RATE_LIMIT = RateLimitRule(3, 900)
 AUTH_RATE_LIMITS = {
     LOGIN_ENDPOINT: RateLimitRule(20, 300),
     "auth.registrar": RateLimitRule(10, 300),
+    PASSWORD_RESET_ENDPOINT: RateLimitRule(10, 900),
+    "password_reset.choose_password": RateLimitRule(20, 300),
 }
 ENDPOINT_RATE_LIMITS = {
     "home.conversion_download": RateLimitRule(120, 60),
@@ -208,6 +212,9 @@ def enforce_rate_limit() -> None:
     if request.method == "POST" and request.endpoint == LOGIN_ENDPOINT:
         count_rate_limit_hit(get_login_account_key(), LOGIN_ACCOUNT_RATE_LIMIT)
 
+    if request.method == "POST" and request.endpoint == PASSWORD_RESET_ENDPOINT:
+        count_rate_limit_hit(get_password_reset_email_key(), PASSWORD_RESET_EMAIL_RATE_LIMIT)
+
 
 def count_rate_limit_hit(key: str, rule: RateLimitRule) -> None:
     now = monotonic()
@@ -253,10 +260,17 @@ def get_rate_limit_key() -> str:
 
 
 def get_login_account_key() -> str:
-    email = request.form.get(LOGIN_EMAIL_FIELD, "").strip().lower()
-    email_digest = hashlib.sha256(email.encode("utf-8", "replace")).hexdigest()
+    return f"{get_rate_limit_key()}:{get_submitted_email_digest()}"
 
-    return f"{get_rate_limit_key()}:{email_digest}"
+
+def get_password_reset_email_key() -> str:
+    return f"{PASSWORD_RESET_ENDPOINT}:{get_submitted_email_digest()}"
+
+
+def get_submitted_email_digest() -> str:
+    email = request.form.get(LOGIN_EMAIL_FIELD, "").replace("\x00", "").strip().lower()
+
+    return hashlib.sha256(email.encode("utf-8", "replace")).hexdigest()
 
 
 def get_recent_rate_limit_hits(

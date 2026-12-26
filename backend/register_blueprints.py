@@ -1,4 +1,5 @@
 from Blueprints.auth.authentication import auth_bp
+from Blueprints.auth.password_reset import password_reset_bp
 from Blueprints.billing.routes import init_billing
 from Blueprints.main.tool_intro import register_tool_intro_helpers
 from Blueprints.services.access.upload_limits import register_upload_limit_helpers
@@ -8,6 +9,7 @@ from Blueprints.main.planos import planos_bp
 
 MAIN_BLUEPRINTS = (
     auth_bp,
+    password_reset_bp,
     home_bp,
     planos_bp,
 )

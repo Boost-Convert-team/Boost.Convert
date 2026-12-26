@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Criar nova senha | BoostConvert{% endblock %}
+{% block meta_description %}Escolha uma nova senha para a sua conta BoostConvert.{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+    <section class="auth-container auth-single" aria-label="Criar nova senha">
+        {% include "partials/auth_messages.html" %}
+
+        <div class="form-container">
+            <form class="auth-form" action="{{ url_for('password_reset.choose_password') }}" method="post" data-loading-form>
+                {% include "partials/csrf_field.html" %}
+                <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-400.webp') }}" width="400" height="80" alt="BoostConvert">
+                <h1>Criar nova senha</h1>
+                <p>Escolha uma senha com pelo menos 8 caracteres.</p>
+                <input type="hidden" name="token" value="{{ token }}" data-reset-token>
+                <input type="password" name="senhaForm" autocomplete="new-password" placeholder="Nova senha" aria-label="Nova senha" minlength="8" required>
+                <button type="submit">Salvar senha</button>
+                <a class="auth-link" href="{{ url_for('auth.login') }}">Voltar para o login</a>
+            </form>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/password_reset.js') }}?v={{ js_version }}"></script>
+{% endblock %}

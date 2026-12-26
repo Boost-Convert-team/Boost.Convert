@@ -62,8 +62,10 @@ PRIVATE_PATH_PREFIXES = (
     "/convert/",
     "/conversions/",
     "/dashboard",
+    "/esqueci-senha",
     "/login",
     "/logout",
+    "/redefinir-senha",
     "/registrar",
 )
 SITEMAP_NAMESPACE = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}

@@ -25,10 +25,14 @@ def load_session_user(user_id: str) -> Usuario | None:
         remember_credential(user)
         return user
 
-    if not hmac.compare_digest(str(remembered), credential_fingerprint(user)):
+    if not matches_credential(user, remembered):
         return None
 
     return user
+
+
+def matches_credential(user: Usuario, fingerprint: object) -> bool:
+    return hmac.compare_digest(str(fingerprint), credential_fingerprint(user))
 
 
 def credential_fingerprint(user: Usuario) -> str:
