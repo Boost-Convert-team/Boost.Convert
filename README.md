@@ -87,3 +87,5 @@ Nada vai ao ar no push. Em **Actions → Deploy to Hostinger VPS → Run workflo
 O deploy copia o banco (`/root/backups-boostconvert/deploy`, 5 últimas), instala as dependências, aplica as migrations, reinicia o serviço e confere se o site responde; se não responder, a versão anterior volta sozinha. Voltar versão não desfaz migrations. No fim, ele confere que uma sessão aberta antes do deploy continua valendo: as sessões dependem da `SECRET_KEY`, que nunca deve mudar.
 
 Liberar o PRO à mão: `flask --app app:create_app set-plan email@exemplo.com pro`.
+
+Dar a administração (página `/admin`): `flask --app app:create_app set-admin email@exemplo.com`. Para tirar, acrescente `--remover`.

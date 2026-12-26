@@ -20,6 +20,7 @@ DEFAULT_DESCRIPTION = (
 # standalone search value. security.py also applies this list to JSON and error
 # responses, where an HTML meta tag is not available.
 PRIVATE_PATH_PREFIXES = (
+    "/admin",
     "/api/",
     "/cadastro",
     "/conta",

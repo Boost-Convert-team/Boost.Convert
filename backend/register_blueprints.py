@@ -1,3 +1,4 @@
+from Blueprints.admin.routes import admin_bp
 from Blueprints.auth.authentication import auth_bp
 from Blueprints.auth.password_reset import password_reset_bp
 from Blueprints.auth.devices import init_devices
@@ -15,6 +16,7 @@ MAIN_BLUEPRINTS = (
     home_bp,
     planos_bp,
     teams_bp,
+    admin_bp,
 )
 
 ALL_BLUEPRINTS = (

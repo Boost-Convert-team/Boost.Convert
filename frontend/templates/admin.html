@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Administração | BoostConvert{% endblock %}
+{% block meta_description %}Usuários, conversões e pagamentos do BoostConvert.{% endblock %}
+
+{% macro money(value) %}R$ {{ '%.2f'|format(value)|replace('.', ',') }}{% endmacro %}
+
+{% macro plan_button(row, change, label) %}
+<form method="post" action="{{ url_for('admin.update_plan', user_id=row.user.id) }}">
+    {% include "partials/csrf_field.html" %}
+    <input type="hidden" name="busca" value="{{ search }}">
+    <input type="hidden" name="pagina" value="{{ users.number }}">
+    <button class="team-action" type="submit" name="plano" value="{{ change.value }}" aria-label="{{ label }}: {{ row.user.email }}">{{ label }}</button>
+</form>
+{% endmacro %}
+
+{% block content %}
+<main class="account-page">
+    {% include "partials/billing_messages.html" %}
+    <section class="team-page admin-page">
+        <header class="team-header">
+            <h1>Administração</h1>
+        </header>
+
+        <dl class="admin-summary">
+            <div class="team-panel"><dt>Contas</dt><dd>{{ summary.users }}</dd></div>
+            <div class="team-panel"><dt>Com PRO</dt><dd>{{ summary.pro_users }}</dd></div>
+            <div class="team-panel"><dt>Conversões em 30 dias</dt><dd>{{ summary.conversions }}</dd><small>{{ summary.failed_conversions }} com falha</small></div>
+            <div class="team-panel"><dt>Recebido em 30 dias</dt><dd>{{ money(summary.revenue) }}</dd></div>
+        </dl>
+
+        <section class="team-panel" id="usuarios" aria-labelledby="admin-users-title">
+            <h2 id="admin-users-title">Usuários</h2>
+            <form class="admin-search" method="get" action="{{ url_for('admin.overview') }}" role="search">
+                <input type="search" name="busca" value="{{ search }}" placeholder="E-mail ou nome" aria-label="Buscar usuário">
+                <button class="button button-secondary" type="submit">Buscar</button>
+            </form>
+
+            <ul class="team-people admin-list">
+                {% for row in users.rows %}
+                <li>
+                    <span>
+                        <strong>{{ row.user.email }}</strong>
+                        <small>
+                            {{ row.plan_label }}{{ ' · Administrador' if row.user.is_admin else '' }}
+                            · {{ row.conversions }} {{ 'conversão' if row.conversions == 1 else 'conversões' }}
+                            {% if row.last_activity %}· Último uso em {{ date_label(row.last_activity) }}{% endif %}
+                        </small>
+                    </span>
+                    {% if row.has_paid_period %}
+                    <small>Plano pago</small>
+                    {% else %}
+                    <div class="team-person-actions">
+                        {{ plan_button(row, plan_changes.PRO_30_DAYS, 'PRO 30 dias') }}
+                        {% if row.plan_label != 'PRO sem prazo' %}
+                        {{ plan_button(row, plan_changes.PRO_UNLIMITED, 'PRO sem prazo') }}
+                        {% endif %}
+                        {% if row.plan_label.startswith('PRO ') and not row.plan_label.startswith('PRO Equipe') %}
+                        {{ plan_button(row, plan_changes.FREE, 'Tirar PRO') }}
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </li>
+                {% else %}
+                <li>Nenhuma conta encontrada.</li>
+                {% endfor %}
+            </ul>
+
+            {% if users.previous or users.next %}
+            <nav class="admin-pages" aria-label="Páginas de usuários">
+                {% if users.previous %}<a href="{{ url_for('admin.overview', busca=search or none, pagina=users.previous) }}">Anterior</a>{% endif %}
+                {% if users.next %}<a href="{{ url_for('admin.overview', busca=search or none, pagina=users.next) }}">Próxima</a>{% endif %}
+            </nav>
+            {% endif %}
+        </section>
+
+        <div class="team-payments">
+            <section class="team-panel" aria-labelledby="admin-payments-title">
+                <h2 id="admin-payments-title">Últimos pagamentos</h2>
+                <ul class="team-people admin-list">
+                    {% for payment, email in payments %}
+                    <li>
+                        <span>
+                            <strong>{{ email }}</strong>
+                            <small>{{ date_label(payment.approved_at) }}{{ '' if payment.status == 'approved' else ' · Estornado' }}</small>
+                        </span>
+                        <strong>{{ money(payment.amount) }}</strong>
+                    </li>
+                    {% else %}
+                    <li>Nenhum pagamento ainda.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="team-panel" aria-labelledby="admin-tools-title">
+                <h2 id="admin-tools-title">Mais usadas em 30 dias</h2>
+                <ul class="team-people admin-list">
+                    {% for name, count in tools %}
+                    <li><span>{{ name }}</span><strong>{{ count }}</strong></li>
+                    {% else %}
+                    <li>Nenhuma conversão no período.</li>
+                    {% endfor %}
+                </ul>
+            </section>
+        </div>
+    </section>
+</main>
+{% endblock %}

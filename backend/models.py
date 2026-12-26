@@ -25,6 +25,7 @@ class Usuario(UserMixin, db.Model):
     picture_url = db.Column(db.String(500), nullable=True)
     plano = db.Column(db.String(20), nullable=False, default="free")
     pro_until = db.Column(db.DateTime(timezone=True), nullable=True)
+    is_admin = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
 
 
 class AccountDevice(db.Model):

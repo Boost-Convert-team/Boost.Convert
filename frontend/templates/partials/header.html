@@ -128,6 +128,9 @@
 
         <a class="nav-link" href="{{ url_for('home.conta') }}">Conta</a>
         <a class="nav-link" href="{{ url_for('main.planos') }}">Planos</a>
+        {% if current_user.is_authenticated and current_user.is_admin %}
+        <a class="nav-link" href="{{ url_for('admin.overview') }}">Admin</a>
+        {% endif %}
     </nav>
 
     <div class="header-utilities" aria-label="A&ccedil;&otilde;es do cabe&ccedil;alho">
@@ -224,6 +227,12 @@
                     <i data-lucide="info" aria-hidden="true"></i>
                     <span>Sobre n&oacute;s</span>
                 </a>
+                {% if current_user.is_authenticated and current_user.is_admin %}
+                <a class="mobile-menu-link" href="{{ url_for('admin.overview') }}">
+                    <i data-lucide="shield-check" aria-hidden="true"></i>
+                    <span>Admin</span>
+                </a>
+                {% endif %}
             </nav>
 
             <div class="mobile-menu-actions">

@@ -56,6 +56,7 @@ GUIDE_SLUGS = (
     "como-assinar-pdf",
 )
 PRIVATE_PATH_PREFIXES = (
+    "/admin",
     "/api/",
     "/cadastro",
     "/conta",
