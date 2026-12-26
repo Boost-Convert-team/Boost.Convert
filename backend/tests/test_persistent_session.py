@@ -20,7 +20,7 @@ WIFI = {"REMOTE_ADDR": "192.0.2.10"}
 MOBILE_NETWORK = {"REMOTE_ADDR": "198.51.100.77"}
 
 
-class DirectEntryTests(unittest.TestCase):
+class PersistentSessionTests(unittest.TestCase):
     def setUp(self) -> None:
         clear_rate_limit_state()
         Config.SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
@@ -56,15 +56,15 @@ class DirectEntryTests(unittest.TestCase):
 
         return parsedate_to_datetime(expires) - datetime.now(timezone.utc)
 
-    def test_signed_in_user_opens_the_site_at_the_dashboard(self) -> None:
+    def test_signed_in_user_sees_the_same_home_page(self) -> None:
         self.sign_in()
 
-        for path in ("/", "/login", "/registrar", "/cadastro"):
-            with self.subTest(path=path):
-                response = self.client.get(path, environ_overrides=WIFI)
+        response = self.client.get("/", environ_overrides=WIFI)
+        html = response.get_data(as_text=True)
 
-                self.assertEqual(302, response.status_code)
-                self.assertEqual("/dashboard", response.location)
+        self.assertEqual(200, response.status_code)
+        self.assertIn("home-page", html)
+        self.assertEqual(1, html.count("data-hero-upload-form"))
 
     def test_visitor_still_sees_home_and_auth_pages(self) -> None:
         for path in ("/", "/login", "/registrar"):
@@ -74,9 +74,6 @@ class DirectEntryTests(unittest.TestCase):
     def test_changing_network_does_not_sign_out(self) -> None:
         self.sign_in()
 
-        response = self.client.get("/", environ_overrides=MOBILE_NETWORK)
-
-        self.assertEqual("/dashboard", response.location)
         self.assertIn(EMAIL, self.client.get("/conta", environ_overrides=MOBILE_NETWORK).get_data(as_text=True))
 
     def test_each_visit_renews_the_sixty_day_session(self) -> None:
@@ -99,13 +96,13 @@ class DirectEntryTests(unittest.TestCase):
         self.assertEqual("/", response.request.path)
         self.assertEqual(200, self.client.get("/").status_code)
 
-    def test_dashboard_has_the_file_upload(self) -> None:
+    def test_dashboard_has_only_the_account_data(self) -> None:
         self.sign_in()
 
         dashboard = self.client.get("/conta", environ_overrides=WIFI).get_data(as_text=True)
 
-        self.assertIn('id="upload"', dashboard)
-        self.assertEqual(1, dashboard.count("data-hero-upload-form"))
+        self.assertIn(EMAIL, dashboard)
+        self.assertNotIn("data-hero-upload-form", dashboard)
 
 
 if __name__ == "__main__":

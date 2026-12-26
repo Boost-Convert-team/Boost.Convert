@@ -31,6 +31,9 @@ class AccessTestCase(unittest.TestCase):
     def login(self, client, email: str = EMAIL, password: str = PASSWORD):
         return client.post("/login", data=with_csrf({"nomeForm": email, "senhaForm": password}))
 
+    def is_signed_in(self, client) -> bool:
+        return EMAIL in client.get("/dashboard").get_data(as_text=True)
+
 
 class RateLimitTests(AccessTestCase):
     def test_expired_addresses_leave_the_memory(self) -> None:
@@ -80,19 +83,19 @@ class SessionTests(AccessTestCase):
     def test_password_change_ends_the_other_sessions(self) -> None:
         user_id = self.create_user()
         self.login(self.client)
-        self.assertEqual(302, self.client.get("/login").status_code)
+        self.assertTrue(self.is_signed_in(self.client))
 
         with self.qa.app.app_context():
             db.session.get(Usuario, user_id).senha = "outra"
             db.session.commit()
 
-        self.assertEqual(200, self.client.get("/login").status_code)
+        self.assertFalse(self.is_signed_in(self.client))
 
     def test_session_from_before_this_version_still_works(self) -> None:
         client = self.qa.visitor(user_id=self.create_user())
 
-        self.assertEqual(302, client.get("/login").status_code)
-        self.assertEqual(302, client.get("/login").status_code)
+        self.assertTrue(self.is_signed_in(client))
+        self.assertTrue(self.is_signed_in(client))
 
 
 class GoogleTests(AccessTestCase):
@@ -110,8 +113,8 @@ class GoogleTests(AccessTestCase):
 
         self.google_login(owner)
 
-        self.assertEqual(302, owner.get("/login").status_code)
-        self.assertEqual(200, intruder.get("/login").status_code)
+        self.assertTrue(self.is_signed_in(owner))
+        self.assertFalse(self.is_signed_in(intruder))
         self.assertIn("/login", self.login(self.qa.visitor("outro")).location)
 
     def test_password_created_after_google_is_kept(self) -> None:
