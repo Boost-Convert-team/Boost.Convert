@@ -43,8 +43,9 @@
                     <li><i data-lucide="check" aria-hidden="true"></i> V&iacute;deos at&eacute; {{ free.upload_labels.videos }}</li>
                 </ul>
 
-                <a class="button button-secondary plan-button" href="{{ url_for('home.tools') }}">Converter gr&aacute;tis</a>
-                <p class="plan-note">Uso pontual.</p>
+                <div class="plan-action">
+                    <a class="button button-secondary plan-button" href="{{ url_for('home.tools') }}">Converter gr&aacute;tis</a>
+                </div>
             </article>
 
             <article class="plan-pro pricing-card" aria-label="BoostConvert PRO, mais escolhido">
@@ -53,7 +54,7 @@
 
                 <div class="plan-head">
                     <h2>BoostConvert PRO</h2>
-                    <p>Para quem converte arquivos todos os dias</p>
+                    <p>Para quem converte todos os dias</p>
                 </div>
 
                 <div class="plan-price" aria-label="R$ {{ pro_price }} por m&ecirc;s">
@@ -96,51 +97,68 @@
                 </div>
                 {% if has_unlimited_pro %}
                 <p class="plan-note"><i data-lucide="zap" aria-hidden="true"></i> Voc&ecirc; j&aacute; tem todos os limites do PRO.</p>
-                {% elif checkout_enabled %}
-                <ul class="plan-trust" aria-label="Como funciona o pagamento">
-                    <li><i data-lucide="credit-card" aria-hidden="true"></i> Pix ou cart&atilde;o pelo Mercado Pago</li>
-                    <li><i data-lucide="calendar-x" aria-hidden="true"></i> Sem renova&ccedil;&atilde;o autom&aacute;tica</li>
-                    <li><i data-lucide="undo-2" aria-hidden="true"></i> <a href="{{ url_for('home.terms_page') }}">{{ refund_days }} dias para pedir reembolso (CDC)</a></li>
-                    <li><i data-lucide="trash-2" aria-hidden="true"></i> Arquivos apagados em at&eacute; {{ config.CONVERSION_FILE_RETENTION_MINUTES }} min</li>
-                </ul>
-                {% else %}
+                {% elif not checkout_enabled %}
                 <p class="plan-note"><i data-lucide="zap" aria-hidden="true"></i> Novas assinaturas abrem em breve.</p>
                 {% endif %}
             </article>
-        </div>
 
-        <section class="plan-team" id="equipe" aria-labelledby="team-title">
-            <div>
-                <h2 id="team-title">PRO Equipe</h2>
-                <p>Para escrit&oacute;rios. Cada pessoa tem a pr&oacute;pria conta PRO, e voc&ecirc; troca quem usa quando quiser.</p>
+            <article class="plan-team pricing-card" id="equipe">
+                <span class="plan-icon plan-icon-soft"><i data-lucide="users" aria-hidden="true"></i></span>
+
+                <div class="plan-head">
+                    <h2>PRO Equipe</h2>
+                    <p>Para escrit&oacute;rios, a partir de {{ team_min_seats }} pessoas</p>
+                </div>
+
+                <div class="plan-price" aria-label="R$ {{ team_tiers[0].price_label }} por pessoa por m&ecirc;s">
+                    <div class="plan-price-current">
+                        <b>R$</b>
+                        <strong>{{ team_tiers[0].price_label }}</strong>
+                        <small>/ m&ecirc;s cada</small>
+                    </div>
+                </div>
+                <p class="plan-annual">Quanto maior a equipe, menor o pre&ccedil;o</p>
+
                 <dl class="plan-team-prices">
                     {% for tier in team_tiers %}
-                    <div><dt>{{ tier.people_label }}</dt><dd>R$ {{ tier.price_label }}/m&ecirc;s cada</dd></div>
+                    <div><dt>{{ tier.people_label }}</dt><dd>R$ {{ tier.price_label }} cada</dd></div>
                     {% endfor %}
                 </dl>
-            </div>
-            {% if owned_team %}
-            <div class="plan-team-form">
-                <a class="button button-primary" href="{{ url_for('teams.overview') }}">Ver minha equipe</a>
-            </div>
-            {% elif not checkout_enabled %}
-            <div class="plan-team-form">
-                <button class="button button-primary" type="button" disabled>Em breve</button>
-            </div>
-            {% elif current_user.is_authenticated %}
-            <form class="plan-team-form" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-team-form data-pricing='{{ team_pricing|tojson }}'>
-                {% include "partials/csrf_field.html" %}
-                <label for="team-seats">Quantas pessoas, contando voc&ecirc;?</label>
-                <input id="team-seats" name="seats" type="number" min="{{ team_min_seats }}" max="{{ team_max_seats }}" value="5" required>
-                {% include "partials/team_cycle.html" %}
-                <button class="button button-primary" type="submit">Pagar<span data-team-total></span></button>
-            </form>
-            {% else %}
-            <div class="plan-team-form">
-                <a class="button button-primary" href="{{ url_for('auth.login') }}">Entrar para assinar</a>
-            </div>
-            {% endif %}
-        </section>
+
+                <ul class="plan-list" aria-label="Recursos do PRO Equipe">
+                    <li><i data-lucide="check" aria-hidden="true"></i> Todos os limites do PRO para cada pessoa</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> Cada pessoa com a pr&oacute;pria conta</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> Troque quem usa quando quiser</li>
+                </ul>
+
+                <div class="plan-action">
+                    {% if owned_team %}
+                    <a class="button button-primary plan-button" href="{{ url_for('teams.overview') }}">Ver minha equipe</a>
+                    {% elif not checkout_enabled %}
+                    <button class="button button-primary plan-button" type="button" disabled>Em breve</button>
+                    {% elif current_user.is_authenticated %}
+                    <form class="plan-team-form" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-team-form data-pricing='{{ team_pricing|tojson }}'>
+                        {% include "partials/csrf_field.html" %}
+                        <label for="team-seats">Quantas pessoas, contando voc&ecirc;?</label>
+                        <input id="team-seats" name="seats" type="number" min="{{ team_min_seats }}" max="{{ team_max_seats }}" value="5" required>
+                        {% include "partials/team_cycle.html" %}
+                        <button class="button button-primary plan-button" type="submit"><span>Pagar <span data-team-total></span></span></button>
+                    </form>
+                    {% else %}
+                    <a class="button button-primary plan-button" href="{{ url_for('auth.login') }}">Entrar para assinar</a>
+                    {% endif %}
+                </div>
+            </article>
+        </div>
+
+        {% if checkout_enabled %}
+        <ul class="plan-trust" aria-label="Como funciona o pagamento">
+            <li><i data-lucide="credit-card" aria-hidden="true"></i> Pix ou cart&atilde;o pelo Mercado Pago</li>
+            <li><i data-lucide="calendar-x" aria-hidden="true"></i> Sem renova&ccedil;&atilde;o autom&aacute;tica</li>
+            <li><i data-lucide="undo-2" aria-hidden="true"></i> <a href="{{ url_for('home.terms_page') }}">{{ refund_days }} dias para pedir reembolso (CDC)</a></li>
+            <li><i data-lucide="trash-2" aria-hidden="true"></i> Arquivos apagados em at&eacute; {{ config.CONVERSION_FILE_RETENTION_MINUTES }} min</li>
+        </ul>
+        {% endif %}
 
         <aside class="pricing-benefits reveal" aria-label="Benef&iacute;cios dos planos">
             <article>

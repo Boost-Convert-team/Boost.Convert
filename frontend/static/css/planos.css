@@ -54,10 +54,9 @@
 
 .pricing-stage {
     display: grid;
-    grid-template-columns: minmax(0, .98fr) minmax(0, 1.02fr);
-    gap: 32px;
-    align-items: start;
-    max-width: 940px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
     width: 100%;
     margin: 0 auto;
 }
@@ -67,7 +66,7 @@
     display: flex;
     flex-direction: column;
     min-height: 480px;
-    padding: 34px 34px 28px;
+    padding: 50px 26px 28px;
     border: 1px solid rgba(234, 223, 211, .88);
     border-radius: 24px;
     background: rgba(255, 255, 255, .74);
@@ -84,10 +83,6 @@
     border-color: rgba(240, 138, 36, .26);
     background: rgba(255, 255, 255, .88);
     box-shadow: 0 26px 70px rgba(88, 58, 24, .075);
-}
-
-.plan-free {
-    margin-top: 4px;
 }
 
 .plan-pro {
@@ -285,6 +280,8 @@
 .plan-action {
     display: grid;
     gap: 10px;
+    margin-top: auto;
+    padding-top: 26px;
 }
 
 .plan-action form {
@@ -422,10 +419,11 @@
 }
 
 .plan-trust {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 14px;
-    margin: 14px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px 26px;
+    margin: 0;
     padding: 0;
     list-style: none;
     color: #5f676d;
@@ -454,10 +452,3 @@
     text-decoration: underline;
     text-underline-offset: 2px;
 }
-
-@media (max-width: 520px) {
-    .plan-trust {
-        grid-template-columns: 1fr;
-    }
-}
-

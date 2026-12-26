@@ -294,11 +294,6 @@
         margin: 0 auto;
     }
 
-    .pricing-stage {
-        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-        gap: 20px;
-    }
-
     .tools-sidebar {
         position: sticky;
         top: 78px;
@@ -806,11 +801,6 @@
 
     .plan-list {
         margin-top: 20px;
-    }
-
-    .plan-free .button,
-    .plan-action {
-        margin-top: 26px;
     }
 
     .plan-price {
@@ -1335,11 +1325,22 @@ body:has(.home-page) .site-shell {
 
     .pricing-card {
         min-height: 480px;
-        padding: 34px 28px 26px;
+        padding: 50px 20px 26px;
     }
 
     .pricing-benefits article {
         padding: 18px 22px;
+    }
+}
+
+@media (max-width: 980px) {
+    .pricing-stage {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
+
+    .pricing-card {
+        min-height: auto;
     }
 }
 
@@ -1395,11 +1396,6 @@ body:has(.home-page) .site-shell {
 
     .plan-list {
         margin-top: 20px;
-    }
-
-    .plan-free .button,
-    .plan-action {
-        margin-top: 26px;
     }
 
     .pricing-benefits {

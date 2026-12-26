@@ -19,8 +19,7 @@
     overflow-wrap: anywhere;
 }
 
-.team-panel,
-.plan-team {
+.team-panel {
     border: 1px solid rgba(234, 223, 211, .88);
     border-radius: 20px;
     background: rgba(255, 255, 255, .82);
@@ -139,31 +138,18 @@
 }
 
 .plan-team {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 32px;
-    width: 100%;
-    max-width: 940px;
-    margin: 0 auto;
-    padding: 34px;
-    font-family: var(--font-ui);
     scroll-margin-top: 90px;
-}
-
-.plan-team h2 {
-    margin: 0 0 8px;
-}
-
-.plan-team p {
-    margin: 0;
-    color: #686868;
-    line-height: 1.5;
 }
 
 .plan-team-prices {
     display: grid;
-    gap: 10px;
-    margin: 20px 0 0;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(255, 244, 232, .78);
+    font-family: var(--font-ui);
+    font-size: 14px;
 }
 
 .plan-team-prices div {
@@ -179,8 +165,8 @@
 
 .plan-team-form {
     display: grid;
-    align-content: center;
-    gap: 14px;
+    gap: 12px;
+    font-family: var(--font-ui);
 }
 
 .account-session .session-device + .session-device {
@@ -196,11 +182,4 @@
     margin-top: 14px;
     color: var(--orange-deep);
     font-weight: 700;
-}
-
-@media (max-width: 720px) {
-    .plan-team {
-        grid-template-columns: 1fr;
-        padding: 24px;
-    }
 }
