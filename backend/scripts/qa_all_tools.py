@@ -90,6 +90,7 @@ def create_samples(test_dir):
 
     create_pdf(samples_dir / "sample.pdf")
     create_pdf_with_image(samples_dir / "sample_image.pdf", samples_dir)
+    create_two_page_pdf(samples_dir / "two_pages.pdf")
     create_protected_pdf(samples_dir / "protected.pdf")
     create_scanned_pdf(samples_dir / "scanned.pdf")
     create_pptx(samples_dir / "sample.pdf", samples_dir / "sample.pptx")
@@ -112,6 +113,7 @@ def create_samples(test_dir):
     return {
         "pdf": samples_dir / "sample.pdf",
         "pdf_image": samples_dir / "sample_image.pdf",
+        "pdf_two_pages": samples_dir / "two_pages.pdf",
         "pdf_protected": samples_dir / "protected.pdf",
         "pdf_scanned": samples_dir / "scanned.pdf",
         "pptx": samples_dir / "sample.pptx",
@@ -173,6 +175,14 @@ def create_scanned_pdf(path):
     with pymupdf.open() as document:
         scanned_page = document.new_page()
         scanned_page.insert_image(scanned_page.rect, stream=pixmap.tobytes("png"))
+        document.save(path)
+
+def create_two_page_pdf(path):
+    import pymupdf
+
+    with pymupdf.open() as document:
+        document.new_page().insert_text((72, 72), "Boost Converter QA pagina 1")
+        document.new_page().insert_text((72, 72), "Boost Converter QA pagina 2")
         document.save(path)
 
 def create_protected_pdf(path):
@@ -329,7 +339,8 @@ def test_single_tool_conversions(client, samples):
         "/convert/pdf-edit": (samples["pdf"], {"edit_text": "QA"}),
         "/convert/pdf-merge": [samples["pdf"], samples["pdf"]],
         "/convert/pdf-split": samples["pdf"],
-        "/convert/pdf-organize": (samples["pdf"], {"page_order": "1", "pages_to_delete": ""}),
+        "/convert/pdf-organize": (samples["pdf"], {"page_order": "1"}),
+        "/convert/pdf-remove-pages": (samples["pdf_two_pages"], {"pages_to_delete": "1"}),
         "/convert/pdf-watermark": (samples["pdf"], {"watermark_text": "QA", "watermark_position": "diagonal"}),
         "/convert/pdf-ocr": samples["pdf_scanned"],
         "/convert/pdf-ocr-docx": samples["pdf_scanned"],

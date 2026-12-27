@@ -406,9 +406,9 @@ _GUIDE_CONTENT = {
             ),
         ),
         _section(
-            "Dividir, organizar ou extrair: qual ferramenta usar",
+            "Dividir, remover ou reordenar: qual ferramenta usar",
             (
-                "Dividir PDF é a melhor opção quando você precisa de vários arquivos separados. Se você quer um único PDF sem algumas páginas, ou com as páginas em outra ordem, a ferramenta Organizar Páginas do PDF resolve em um passo. E se o objetivo é aproveitar fotos que estão dentro do documento, use Extrair Imagens do PDF.",
+                "Dividir PDF é a melhor opção quando você precisa de vários arquivos separados. Se você quer um único PDF sem algumas páginas, use Remover Páginas do PDF. Para mudar a sequência, use Reordenar Páginas do PDF. E se o objetivo é aproveitar fotos que estão dentro do documento, use Extrair Imagens do PDF.",
             ),
         ),
     ),
@@ -513,7 +513,7 @@ _GUIDE_CONTENT = {
             bullets=(
                 "Contrato em Word: converta com DOCX para PDF e revise as páginas.",
                 "Anexos separados: reúna tudo com Juntar PDF, na ordem certa.",
-                "Páginas sobrando ou fora de ordem: ajuste com Organizar Páginas do PDF.",
+                "Páginas sobrando: tire com Remover Páginas do PDF. Fora de ordem: ajuste com Reordenar Páginas do PDF.",
                 "Arquivo pesado: reduza com Comprimir PDF, já que o gov.br aceita até 100 MB.",
             ),
         ),

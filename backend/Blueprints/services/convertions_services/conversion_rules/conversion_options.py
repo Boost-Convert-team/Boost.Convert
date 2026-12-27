@@ -189,10 +189,10 @@ PDF_PAGE_ORDER_OPTION: Option = {
 }
 PDF_PAGES_TO_DELETE_OPTION: Option = {
     "name": "pages_to_delete",
-    "label": "Páginas para excluir",
+    "label": "Páginas para remover",
     "type": "text",
     "default": "",
-    "placeholder": "Ex: 4-5,8. Vazio não exclui nenhuma página.",
+    "placeholder": "Ex: 2 ou 4-6,9",
 }
 WATERMARK_TEXT_OPTION: Option = {
     "name": "watermark_text",
@@ -338,7 +338,8 @@ CONVERSION_OPTIONS_BY_ROUTE = {
         GIF_DURATION_OPTION,
     ),
     "/convert/mp4-to-webm": (WEBM_QUALITY_OPTION,),
-    "/convert/pdf-organize": (PDF_PAGE_ORDER_OPTION, PDF_PAGES_TO_DELETE_OPTION),
+    "/convert/pdf-organize": (PDF_PAGE_ORDER_OPTION,),
+    "/convert/pdf-remove-pages": (PDF_PAGES_TO_DELETE_OPTION,),
     "/convert/pdf-watermark": (
         WATERMARK_TEXT_OPTION,
         WATERMARK_OPACITY_OPTION,

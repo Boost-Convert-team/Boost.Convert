@@ -25,6 +25,7 @@ from Blueprints.services.convertions_services.documents.pdf_ocr_service import c
 from Blueprints.services.convertions_services.documents.pdf_ocr_txt_service import convert_pdf_ocr_txt
 from Blueprints.services.convertions_services.documents.pdf_organize_service import convert_pdf_organize
 from Blueprints.services.convertions_services.documents.pdf_protect_service import convert_pdf_protect
+from Blueprints.services.convertions_services.documents.pdf_remove_pages_service import convert_pdf_remove_pages
 from Blueprints.services.convertions_services.documents.pdf_rotate_service import convert_pdf_rotate
 from Blueprints.services.convertions_services.documents.pdf_split_service import convert_pdf_split
 from Blueprints.services.convertions_services.documents.pdf_to_csv_service import convert_pdf_csv
@@ -80,6 +81,7 @@ DOCUMENT_CONVERTER_ROUTES = (
     SimpleConverterRoute("pdf_ocr_txt", "/convert/pdf-ocr-txt", ("pdf",), convert_pdf_ocr_txt, "txt", "pdf_ocr_txt", pro_only=True),
     SimpleConverterRoute("pdf_organize", "/convert/pdf-organize", ("pdf",), convert_pdf_organize, "pdf", "pdf_organize"),
     SimpleConverterRoute("pdf_protect", "/convert/pdf-protect", ("pdf",), convert_pdf_protect, "pdf", "pdf_protect"),
+    SimpleConverterRoute("pdf_remove_pages", "/convert/pdf-remove-pages", ("pdf",), convert_pdf_remove_pages, "pdf", "pdf_remove_pages"),
     SimpleConverterRoute("pdf_rotate", "/convert/pdf-rotate", ("pdf",), convert_pdf_rotate, "pdf", "pdf_rotate"),
     SimpleConverterRoute("pdf_split", "/convert/pdf-split", ("pdf",), convert_pdf_split, "zip", "pdf_split"),
     SimpleConverterRoute("pdf_csv", "/convert/pdf-to-csv", ("pdf",), convert_pdf_csv, "csv", "pdf_to_csv"),

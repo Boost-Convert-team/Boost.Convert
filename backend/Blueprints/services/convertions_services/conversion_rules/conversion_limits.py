@@ -64,6 +64,7 @@ SPECIAL_ROUTE_EXTENSIONS = {
     "/convert/files-to-zip": ("zip", "zip"),
     "/convert/images-to-pdf": ("jpg", "pdf"),
     "/convert/pdf-organize": ("pdf", "pdf"),
+    "/convert/pdf-remove-pages": ("pdf", "pdf"),
     "/convert/pdf-watermark": ("pdf", "pdf"),
     "/convert/pdf-ocr": ("pdf", "pdf"),
     "/convert/pdf-ocr-docx": ("pdf", "docx"),

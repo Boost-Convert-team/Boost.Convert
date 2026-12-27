@@ -535,7 +535,7 @@ _GUIDES = {
             "e resolver os problemas mais comuns antes de enviar."
         ),
         primary_tool="pdf-merge",
-        related_tools=("pdf-compress", "pdf-unlock", "pdf-rotate", "pdf-organize"),
+        related_tools=("pdf-compress", "pdf-unlock", "pdf-remove-pages", "pdf-organize"),
         outline=(
             "Quando faz sentido juntar PDFs",
             "Como juntar PDF no BoostConvert",
@@ -550,7 +550,7 @@ _GUIDES = {
         title="Como Dividir PDF e Separar Páginas | BoostConvert",
         description=(
             "Aprenda a dividir um PDF em vários arquivos, escolher páginas e intervalos como "
-            "1-3,5 e quando usar organizar ou extrair no lugar."
+            "1-3,5 e quando remover ou reordenar páginas no lugar."
         ),
         h1="Como dividir PDF e separar páginas",
         summary=(
@@ -558,12 +558,12 @@ _GUIDES = {
             "e escolher a ferramenta certa para cada caso."
         ),
         primary_tool="pdf-split",
-        related_tools=("pdf-organize", "pdf-extract-images", "pdf-merge", "pdf-compress"),
+        related_tools=("pdf-remove-pages", "pdf-organize", "pdf-merge", "pdf-compress"),
         outline=(
             "Para que serve dividir um PDF",
             "Como dividir PDF no BoostConvert",
             "Como escrever páginas e intervalos",
-            "Dividir, organizar ou extrair: qual ferramenta usar",
+            "Dividir, remover ou reordenar: qual ferramenta usar",
         ),
         updated_at=UPDATED_AT,
         status="indexable",
@@ -628,7 +628,7 @@ _GUIDES = {
             "e os erros que invalidam um documento assinado."
         ),
         primary_tool="pdf-merge",
-        related_tools=("pdf-organize", "pdf-compress", "docx-to-pdf", "jpg-to-pdf"),
+        related_tools=("pdf-remove-pages", "pdf-organize", "pdf-compress", "docx-to-pdf"),
         outline=(
             "Assinatura eletrônica e foto da assinatura são coisas diferentes",
             "Prepare o PDF antes de assinar",
@@ -939,9 +939,65 @@ _TOOL_SEO = {
                 "Não. Novos PDFs são criados a partir das páginas selecionadas; o original no seu dispositivo não é alterado.",
             ),
         ),
-        related_tools=("pdf-merge", "pdf-compress", "pdf-rotate", "pdf-to-jpg", "pdf-extract-images"),
+        related_tools=("pdf-merge", "pdf-remove-pages", "pdf-compress", "pdf-to-jpg", "pdf-extract-images"),
         related_guides=("como-dividir-pdf", "como-reduzir-pdf"),
         updated_at=UPDATED_AT,
+        status="indexable",
+    ),
+    "pdf-remove-pages": ToolSeo(
+        slug="pdf-remove-pages",
+        category="pdf",
+        title="Remover Páginas do PDF Online Grátis | BoostConvert",
+        description=(
+            "Remova páginas de um PDF online e grátis. Informe os números das páginas que quer "
+            "excluir e baixe o documento só com o que interessa."
+        ),
+        h1="Remover Páginas do PDF Online",
+        intro=(
+            "Apague páginas em branco, repetidas ou que não deveriam estar no documento. "
+            "Você informa os números e recebe um novo PDF com as páginas restantes, na mesma ordem."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione o PDF", "Escolha o arquivo do qual quer tirar páginas."),
+            HowToStep(2, "Informe as páginas", "Digite os números das páginas para remover, como 2 ou 4-6,9."),
+            HowToStep(3, "Remova e baixe", "Inicie o processamento e baixe o PDF sem as páginas indicadas."),
+        ),
+        benefits=(
+            "Remove uma página, várias páginas ou intervalos de uma só vez.",
+            "Mantém as páginas restantes na ordem e com a qualidade original.",
+            "Preserva os campos preenchíveis das páginas que ficaram.",
+            "Não altera o PDF original que está no seu dispositivo.",
+        ),
+        technical_notes=(
+            "A lista aceita números e intervalos separados por vírgula, como 1,4-6,9.",
+            "A contagem segue a posição da página no arquivo, começando em 1, e não a numeração impressa na folha.",
+            "A saída é um único PDF.",
+        ),
+        accepted_formats=("PDF",),
+        output_formats=("PDF",),
+        limitations=(
+            "Pelo menos uma página precisa permanecer no documento.",
+            "A ferramenta remove páginas inteiras; ela não apaga trechos dentro de uma página.",
+            "PDFs com senha precisam ser desbloqueados antes.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Como remover várias páginas de uma vez?",
+                "Separe os números com vírgula e use hífen para intervalos. Por exemplo, 2,5-7 remove as páginas 2, 5, 6 e 7.",
+            ),
+            (
+                "O PDF perde qualidade ao remover páginas?",
+                "Não. As páginas que ficam são mantidas como estavam, sem recompressão das imagens.",
+            ),
+            (
+                "O arquivo original é alterado?",
+                "Não. A ferramenta cria um novo PDF e o original continua igual no seu dispositivo.",
+            ),
+        ),
+        related_tools=("pdf-organize", "pdf-split", "pdf-merge", "pdf-compress", "pdf-rotate"),
+        related_guides=("como-dividir-pdf", "como-juntar-pdf"),
+        updated_at=date(2026, 12, 27),
         status="indexable",
     ),
     "pdf-to-jpg": ToolSeo(
@@ -1491,8 +1547,8 @@ _SPECIAL_ACTIONS = MappingProxyType(
             "Útil para correções rápidas sem precisar de um editor de PDF instalado.",
         ),
         "pdf-organize": (
-            "Organizar Páginas do PDF",
-            "Reordene e exclua páginas de um PDF e gere uma nova versão na ordem escolhida.",
+            "Reordenar Páginas do PDF",
+            "Mude a ordem das páginas de um PDF e gere uma nova versão na sequência escolhida.",
             "Ajuda a montar o documento certo antes de enviar ou imprimir.",
         ),
         "pdf-watermark": (
@@ -1537,6 +1593,7 @@ _TOOLS_THAT_REWRITE_PDF = frozenset(
         "pdf-ocr",
         "pdf-organize",
         "pdf-protect",
+        "pdf-remove-pages",
         "pdf-rotate",
         "pdf-split",
         "pdf-unlock",

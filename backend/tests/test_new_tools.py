@@ -20,6 +20,7 @@ from Blueprints.services.convertions_services.documents.pdf_ocr_docx_service imp
 from Blueprints.services.convertions_services.documents.pdf_ocr_service import convert_pdf_ocr
 from Blueprints.services.convertions_services.documents.pdf_ocr_txt_service import convert_pdf_ocr_txt
 from Blueprints.services.convertions_services.documents.pdf_organize_service import convert_pdf_organize
+from Blueprints.services.convertions_services.documents.pdf_remove_pages_service import convert_pdf_remove_pages
 from Blueprints.services.convertions_services.documents.pdf_watermark_service import convert_pdf_watermark
 from Blueprints.services.convertions_services.images.image_compress_service import convert_image_compress
 from Blueprints.services.convertions_services.images.image_resize_service import convert_image_resize
@@ -69,17 +70,41 @@ def write_noisy_image(path: Path, image_format: str, size: tuple[int, int] = (80
 
 
 class PdfOrganizeTests(unittest.TestCase):
-    def test_reorders_and_deletes_pages(self) -> None:
+    def test_moves_the_chosen_pages_to_the_front(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             input_path = Path(temp_dir) / "entrada.pdf"
             output_path = Path(temp_dir) / "saida.pdf"
             write_numbered_pdf(input_path, 5)
 
-            convert_pdf_organize(input_path, output_path, {"page_order": "3,1", "pages_to_delete": "4-5"})
+            convert_pdf_organize(input_path, output_path, {"page_order": "3,1"})
 
             texts = read_page_texts(output_path)
 
-        self.assertEqual(["Pagina 3", "Pagina 1", "Pagina 2"], texts)
+        self.assertEqual(["Pagina 3", "Pagina 1", "Pagina 2", "Pagina 4", "Pagina 5"], texts)
+
+
+class PdfRemovePagesTests(unittest.TestCase):
+    def test_removes_pages_and_ranges_keeping_the_order(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "entrada.pdf"
+            output_path = Path(temp_dir) / "saida.pdf"
+            write_numbered_pdf(input_path, 6)
+
+            convert_pdf_remove_pages(input_path, output_path, {"pages_to_delete": "1,4-5"})
+
+            texts = read_page_texts(output_path)
+
+        self.assertEqual(["Pagina 2", "Pagina 3", "Pagina 6"], texts)
+
+    def test_refuses_an_empty_or_unknown_page(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            input_path = Path(temp_dir) / "entrada.pdf"
+            write_numbered_pdf(input_path, 2)
+
+            for pages in ("", ",", "3"):
+                with self.subTest(pages=pages):
+                    with self.assertRaises(ValueError):
+                        convert_pdf_remove_pages(input_path, Path(temp_dir) / "saida.pdf", {"pages_to_delete": pages})
 
     def test_refuses_to_delete_every_page(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
@@ -87,7 +112,7 @@ class PdfOrganizeTests(unittest.TestCase):
             write_numbered_pdf(input_path, 2)
 
             with self.assertRaises(ValueError):
-                convert_pdf_organize(input_path, Path(temp_dir) / "saida.pdf", {"pages_to_delete": "1-2"})
+                convert_pdf_remove_pages(input_path, Path(temp_dir) / "saida.pdf", {"pages_to_delete": "1-2"})
 
 
 class PdfWatermarkTests(unittest.TestCase):
@@ -310,7 +335,7 @@ class NewToolRouteTests(unittest.TestCase):
         self.assertEqual(400, response.status_code)
 
     def test_new_tool_pages_render(self) -> None:
-        for slug in ("pdf-organize", "pdf-watermark", "pdf-ocr", "pdf-ocr-docx", "pdf-ocr-txt", "image-compress", "image-resize"):
+        for slug in ("pdf-organize", "pdf-remove-pages", "pdf-watermark", "pdf-ocr", "pdf-ocr-docx", "pdf-ocr-txt", "image-compress", "image-resize"):
             with self.subTest(slug=slug):
                 response = self.client.get(f"/tools/{slug}")
                 self.assertEqual(200, response.status_code)

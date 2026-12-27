@@ -21,6 +21,12 @@ def parse_page_ranges(
     return ranges or all_pages(page_count)
 
 
+def parse_page_list(page_ranges: str, page_count: int, keep_direction: bool = False) -> list[int]:
+    page_groups = parse_page_ranges(page_ranges, page_count, keep_direction)
+
+    return [page_index for page_group in page_groups for page_index in page_group]
+
+
 def all_pages(page_count: int) -> list[list[int]]:
     return [[page_index] for page_index in range(page_count)]
 

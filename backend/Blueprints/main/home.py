@@ -48,7 +48,7 @@ from Blueprints.services.convertions_services.conversion_rules.conversion_limits
 
 home_bp = Blueprint("home", __name__)
 
-REQUIRED_OPTIONS = frozenset({"pdf_password", "edit_text", "watermark_text"})
+REQUIRED_OPTIONS = frozenset({"pdf_password", "edit_text", "watermark_text", "page_order", "pages_to_delete"})
 OPTION_VISIBILITY = {
     "resize_percent": "resize_mode=percent",
     "resize_width": "resize_mode=dimensions",

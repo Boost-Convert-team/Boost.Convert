@@ -14,7 +14,7 @@ from security import clear_rate_limit_state
 
 
 NEW_TOOL_ROUTES = {
-    "pdf": {"/convert/pdf-organize", "/convert/pdf-watermark", "/convert/pdf-ocr", "/convert/pdf-ocr-docx", "/convert/pdf-ocr-txt"},
+    "pdf": {"/convert/pdf-organize", "/convert/pdf-remove-pages", "/convert/pdf-watermark", "/convert/pdf-ocr", "/convert/pdf-ocr-docx", "/convert/pdf-ocr-txt"},
     "png": {"/convert/image-compress", "/convert/image-resize"},
 }
 
@@ -68,7 +68,7 @@ class SmartDropApiTests(unittest.TestCase):
     def test_tools_with_required_choices_open_their_page(self) -> None:
         pdf_tools = self.get_tools("pdf")
 
-        for route in ("/convert/pdf-watermark", "/convert/pdf-organize", "/convert/pdf-protect", "/convert/pdf-edit"):
+        for route in ("/convert/pdf-watermark", "/convert/pdf-organize", "/convert/pdf-remove-pages", "/convert/pdf-protect", "/convert/pdf-edit"):
             with self.subTest(route=route):
                 self.assertFalse(pdf_tools[route]["submit_directly"])
 

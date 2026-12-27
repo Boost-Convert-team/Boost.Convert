@@ -27,6 +27,7 @@ from Blueprints.services.convertions_services.documents.pdf_ocr_service import c
 from Blueprints.services.convertions_services.documents.pdf_ocr_txt_service import convert_pdf_ocr_txt
 from Blueprints.services.convertions_services.documents.pdf_organize_service import convert_pdf_organize
 from Blueprints.services.convertions_services.documents.pdf_protect_service import convert_pdf_protect
+from Blueprints.services.convertions_services.documents.pdf_remove_pages_service import convert_pdf_remove_pages
 from Blueprints.services.convertions_services.documents.pdf_rotate_service import convert_pdf_rotate
 from Blueprints.services.convertions_services.documents.pdf_split_service import convert_pdf_split
 from Blueprints.services.convertions_services.documents.pdf_unlock_service import convert_pdf_unlock
@@ -130,6 +131,7 @@ class UnreadablePdfTests(PdfTestCase):
         (convert_pdf_ocr, {}),
         (convert_pdf_organize, {}),
         (convert_pdf_protect, {"pdf_password": "x"}),
+        (convert_pdf_remove_pages, {"pages_to_delete": "1"}),
         (convert_pdf_rotate, {}),
         (convert_pdf_split, {}),
         (convert_pdf_unlock, {"pdf_password": "x"}),
@@ -223,10 +225,10 @@ class PdfSplitAndOrganizeTests(PdfTestCase):
         with pymupdf.open(self.output_path) as document:
             self.assertEqual(["Três", "Dois", "Um", "Quatro"], [page.get_text().strip() for page in document])
 
-    def test_organize_keeps_the_form_and_drops_deleted_fields(self) -> None:
+    def test_remove_pages_keeps_the_form_and_drops_deleted_fields(self) -> None:
         write_form_pdf(self.input_path, "Segredo")
 
-        convert_pdf_organize(self.input_path, self.output_path, {"pages_to_delete": "1"})
+        convert_pdf_remove_pages(self.input_path, self.output_path, {"pages_to_delete": "1"})
 
         with pymupdf.open(self.output_path) as document:
             self.assertEqual(1, document.is_form_pdf)
