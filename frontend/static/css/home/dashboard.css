@@ -1424,9 +1424,6 @@
     color: var(--orange-deep);
 }
 
-.file-action-spacer {
-    width: 30px;
-}
 
 .file-action svg {
     width: 16px;

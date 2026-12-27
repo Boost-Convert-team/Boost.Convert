@@ -1,4 +1,6 @@
 (function () {
+    const MAX_HERO_THUMBNAILS = 3;
+
     function initUploadZones() {
         document.querySelectorAll(".upload-zone").forEach(initUploadZone);
     }
@@ -32,6 +34,7 @@
             renderUploadFiles(zone, list, note, state, actions);
             if (upgradeHint) upgradeHint.hidden = !state.showUpgrade;
             if (submitButton) submitButton.disabled = state.files.length === 0;
+            announceFiles(form, state.files);
         };
 
         const actions = {
@@ -92,6 +95,10 @@
             showError(`Adicione pelo menos ${rules.minFiles} arquivos para continuar.`);
             return false;
         }, showError);
+    }
+
+    function announceFiles(form, files) {
+        form?.dispatchEvent(new CustomEvent("boost:files-changed", { detail: { files: Array.from(files) } }));
     }
 
     function initUploadSubmit(form, button, canSubmit, showError) {
@@ -322,10 +329,6 @@
         item.className = "file-preview";
         item.style.animationDelay = `${Math.min(index, 6) * 70}ms`;
 
-        const icon = document.createElement("span");
-        icon.className = "file-icon";
-        icon.appendChild(createIcon(total > 1 ? "grip-vertical" : "file"));
-
         const name = document.createElement("span");
         name.className = "file-name file-name-safe";
         name.textContent = file.name;
@@ -334,17 +337,17 @@
         size.className = "file-size";
         size.textContent = window.BoostUtils.formatBytes(file.size);
 
-        item.append(icon, name, size);
+        item.append(window.BoostThumbnails.create(file), name, size);
 
         if (total > 1) {
             item.draggable = true;
             addReorderEvents(item, index, actions);
-            item.appendChild(index > 0
-                ? createFileAction("chevron-up", `Subir ${file.name}`, () => actions.move(index, index - 1))
-                : createActionSpacer());
+            item.appendChild(createMoveControls(file, index, total, actions));
         }
 
-        item.appendChild(createFileAction("x", `Remover ${file.name}`, () => actions.remove(index)));
+        const removeButton = createFileAction("x", `Remover ${file.name}`, () => actions.remove(index));
+        removeButton.classList.add("file-remove");
+        item.appendChild(removeButton);
         return item;
     }
 
@@ -355,11 +358,18 @@
         return glyph;
     }
 
-    function createActionSpacer() {
-        const spacer = document.createElement("span");
-        spacer.className = "file-action-spacer";
-        spacer.setAttribute("aria-hidden", "true");
-        return spacer;
+    function createMoveControls(file, index, total, actions) {
+        const controls = document.createElement("span");
+        const backButton = createFileAction("chevron-left", `Mover ${file.name} para trás`, () => actions.move(index, index - 1));
+        const position = document.createElement("span");
+        const forwardButton = createFileAction("chevron-right", `Mover ${file.name} para frente`, () => actions.move(index, index + 1));
+
+        controls.className = "file-move-controls";
+        position.textContent = String(index + 1);
+        backButton.disabled = index === 0;
+        forwardButton.disabled = index === total - 1;
+        controls.append(backButton, position, forwardButton);
+        return controls;
     }
 
     function createFileAction(iconName, label, onClick) {
@@ -442,6 +452,14 @@
         });
     }
 
+    function showHeroThumbnails(container, files) {
+        if (!container) return;
+
+        container.hidden = files.length === 0;
+        container.replaceChildren(...files.slice(0, MAX_HERO_THUMBNAILS).map(window.BoostThumbnails.create));
+        if (window.lucide) window.lucide.createIcons();
+    }
+
     function initHeroUpload() {
         const form = document.querySelector("[data-hero-upload-form]");
         if (!form) return;
@@ -449,6 +467,7 @@
         const input = form.querySelector("#hero-upload-file");
         const dropzone = form.querySelector(".hero-upload-dropzone");
         const selectedFile = form.querySelector("[data-hero-selected-file]");
+        const thumbnails = form.querySelector("[data-hero-thumbnails]");
         const uploadTitle = form.querySelector("[data-hero-upload-title]");
         const uploadButtonLabel = form.querySelector("[data-hero-upload-button-label]");
         const addFilesButton = form.querySelector("[data-hero-add-files]");
@@ -473,6 +492,7 @@
         const setSelectedFiles = (files) => {
             if (!selectedFile) return;
             const fileList = Array.from(files || []);
+            showHeroThumbnails(thumbnails, fileList);
             const hasFiles = fileList.length > 0;
             form.classList.toggle("has-file", hasFiles);
             if (addFilesButton) addFilesButton.hidden = !hasFiles;
