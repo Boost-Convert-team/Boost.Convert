@@ -19,7 +19,7 @@ MOST_USED_ROUTES = (
     "/convert/mp4-to-mp3",
 )
 SINGLE_FILE_UNSUPPORTED_ROUTES = {"/convert/pdf-merge"}
-FREE_INPUT_OPTION_TYPES = {"text", "password"}
+FREE_INPUT_OPTION_TYPES = {"text", "password", "signature"}
 ROUTES_THAT_NEED_A_CHOICE = {"/convert/image-resize"}
 
 

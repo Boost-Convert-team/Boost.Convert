@@ -48,11 +48,39 @@ from Blueprints.services.convertions_services.conversion_rules.conversion_limits
 
 home_bp = Blueprint("home", __name__)
 
-REQUIRED_OPTIONS = frozenset({"pdf_password", "edit_text", "watermark_text", "page_order", "pages_to_delete"})
+REQUIRED_OPTIONS = frozenset({"pdf_password", "edit_text", "watermark_text", "page_order", "pages_to_delete", "pages_to_extract", "max_size_mb", "target_size_mb"})
 OPTION_VISIBILITY = {
     "resize_percent": "resize_mode=percent",
     "resize_width": "resize_mode=dimensions",
     "resize_height": "resize_mode=dimensions",
+}
+SIGNATURE_ROUTES = frozenset({"/convert/pdf-sign"})
+PAGE_PICKERS = {
+    "/convert/pdf-remove-pages": {
+        "mode": "remove",
+        "field": "pages_to_delete",
+        "hint": "Clique nas páginas que quer remover",
+    },
+    "/convert/pdf-extract-pages": {
+        "mode": "extract",
+        "field": "pages_to_extract",
+        "hint": "Clique nas páginas que quer extrair",
+    },
+    "/convert/pdf-organize": {
+        "mode": "order",
+        "field": "page_order",
+        "hint": "Arraste as páginas para a ordem certa",
+    },
+    "/convert/pdf-rotate": {
+        "mode": "apply",
+        "field": "page_ranges",
+        "hint": "Clique nas páginas que quer girar",
+    },
+    "/convert/pdf-number-pages": {
+        "mode": "apply",
+        "field": "page_ranges",
+        "hint": "Clique nas páginas que quer numerar",
+    },
 }
 TOOL_NAME_ALIASES = {"excel": "xlsx", "text": "txt"}
 
@@ -649,6 +677,8 @@ def converter_tool(slug):
         conversion_options=get_conversion_options(tool["route"]),
         required_options=REQUIRED_OPTIONS,
         option_visibility=OPTION_VISIBILITY,
+        has_signature=tool["route"] in SIGNATURE_ROUTES,
+        page_picker=PAGE_PICKERS.get(tool["route"]),
         seo=build_tool_page_seo(tool, slug),
     )
 

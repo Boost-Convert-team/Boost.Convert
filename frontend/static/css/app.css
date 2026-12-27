@@ -18,6 +18,8 @@
 @import url("./password-reset.css");
 @import url("./team.css");
 @import url("./admin.css");
+@import url("./thumbnails.css");
+@import url("./signature-pad.css");
 
 .home-page .hero-upload-actions {
     display: flex;

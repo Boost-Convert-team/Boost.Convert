@@ -558,7 +558,7 @@ _GUIDES = {
             "e escolher a ferramenta certa para cada caso."
         ),
         primary_tool="pdf-split",
-        related_tools=("pdf-remove-pages", "pdf-organize", "pdf-merge", "pdf-compress"),
+        related_tools=("pdf-extract-pages", "pdf-remove-pages", "pdf-split-size", "pdf-organize"),
         outline=(
             "Para que serve dividir um PDF",
             "Como dividir PDF no BoostConvert",
@@ -628,7 +628,7 @@ _GUIDES = {
             "e os erros que invalidam um documento assinado."
         ),
         primary_tool="pdf-merge",
-        related_tools=("pdf-remove-pages", "pdf-organize", "pdf-compress", "docx-to-pdf"),
+        related_tools=("pdf-sign", "pdf-remove-pages", "pdf-compress", "docx-to-pdf"),
         outline=(
             "Assinatura eletrônica e foto da assinatura são coisas diferentes",
             "Prepare o PDF antes de assinar",
@@ -939,7 +939,7 @@ _TOOL_SEO = {
                 "Não. Novos PDFs são criados a partir das páginas selecionadas; o original no seu dispositivo não é alterado.",
             ),
         ),
-        related_tools=("pdf-merge", "pdf-remove-pages", "pdf-compress", "pdf-to-jpg", "pdf-extract-images"),
+        related_tools=("pdf-split-size", "pdf-extract-pages", "pdf-remove-pages", "pdf-merge", "pdf-to-jpg"),
         related_guides=("como-dividir-pdf", "como-reduzir-pdf"),
         updated_at=UPDATED_AT,
         status="indexable",
@@ -997,6 +997,431 @@ _TOOL_SEO = {
         ),
         related_tools=("pdf-organize", "pdf-split", "pdf-merge", "pdf-compress", "pdf-rotate"),
         related_guides=("como-dividir-pdf", "como-juntar-pdf"),
+        updated_at=date(2026, 12, 27),
+        status="indexable",
+    ),
+    "pdf-compress-target": ToolSeo(
+        slug="pdf-compress-target",
+        category="pdf",
+        title="Comprimir PDF até 5, 2 ou 1 MB Online | BoostConvert",
+        description=(
+            "Comprima um PDF até o tamanho que você precisa, como 5 MB ou 1,5 MB. Informe o limite "
+            "e baixe o arquivo com a menor perda de qualidade possível."
+        ),
+        h1="Comprimir PDF até X MB Online",
+        intro=(
+            "O site só aceita PDF de até 5 MB? Digite o limite e receba um arquivo que cabe nele. "
+            "A ferramenta reduz as imagens aos poucos e para assim que o PDF chega ao tamanho pedido."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione o PDF", "Escolha o arquivo que está grande demais."),
+            HowToStep(2, "Informe o tamanho máximo", "Digite o limite em MB, como 5 ou 1,5."),
+            HowToStep(3, "Comprima e baixe", "Inicie o processamento, baixe o PDF e confira as páginas."),
+        ),
+        benefits=(
+            "Você escolhe o tamanho máximo em MB, sem precisar testar vários níveis de compressão.",
+            "Tenta primeiro reduzir sem perder qualidade e só mexe nas imagens se for necessário.",
+            "O texto do PDF continua como texto, que pode ser selecionado e pesquisado.",
+            "Se o arquivo já couber no limite, ele é devolvido exatamente como foi enviado.",
+        ),
+        technical_notes=(
+            "O tamanho do resultado é medido antes da entrega e fica igual ou abaixo do limite informado.",
+            "Cada MB é contado como 1.000.000 de bytes, a conta mais rigorosa usada pelos sites.",
+            "O limite pode ir de 0,1 MB a 500 MB e aceita vírgula, como 1,5.",
+        ),
+        accepted_formats=("PDF",),
+        output_formats=("PDF",),
+        limitations=(
+            "Nem todo PDF chega a qualquer tamanho: a compressão para antes de prejudicar a leitura "
+            "e a ferramenta informa o menor tamanho possível.",
+            "PDFs só com texto ou digitalizados em preto e branco puro costumam diminuir pouco.",
+            "Um PDF com assinatura digital perde a validade da assinatura ao ser comprimido. Comprima antes de assinar.",
+            "PDFs com senha precisam ser desbloqueados antes.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Como deixar um PDF com menos de 5 MB?",
+                "Envie o arquivo, digite 5 no tamanho máximo e inicie. O PDF baixado terá 5 MB ou menos. "
+                "Se isso não for possível, a ferramenta avisa e mostra o menor tamanho a que chegou.",
+            ),
+            (
+                "O PDF perde qualidade?",
+                "Só se for preciso. As imagens e páginas digitalizadas podem perder detalhes, e quanto menor "
+                "o limite, maior a perda. O texto digitado não muda.",
+            ),
+            (
+                "O que fazer se o PDF não couber no limite?",
+                "Divida o documento em partes menores ou remova as páginas que não precisa enviar. "
+                "Depois, comprima cada parte se ainda for necessário.",
+            ),
+        ),
+        related_tools=("pdf-split-size", "pdf-compress", "pdf-remove-pages", "pdf-merge", "pdf-ocr"),
+        related_guides=("como-reduzir-pdf", "como-enviar-arquivo-grande-por-email"),
+        updated_at=date(2026, 12, 27),
+        status="indexable",
+    ),
+    "pdf-extract-pages": ToolSeo(
+        slug="pdf-extract-pages",
+        category="pdf",
+        title="Extrair Páginas do PDF Online Grátis | BoostConvert",
+        description=(
+            "Extraia páginas de um PDF online e grátis. Digite os números das páginas que quer "
+            "guardar e baixe um único PDF só com elas."
+        ),
+        h1="Extrair Páginas do PDF Online",
+        intro=(
+            "Separe só as páginas que interessam de um documento grande. Você digita os números "
+            "e recebe um único PDF com essas páginas, na ordem em que digitou."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione o PDF", "Escolha o arquivo do qual quer tirar uma cópia de algumas páginas."),
+            HowToStep(2, "Informe as páginas", "Digite os números das páginas que quer guardar, como 1-3,7."),
+            HowToStep(3, "Extraia e baixe", "Inicie o processamento e baixe o PDF só com as páginas escolhidas."),
+        ),
+        benefits=(
+            "Junta todas as páginas escolhidas em um único PDF, sem precisar abrir um ZIP.",
+            "Respeita a ordem digitada: 7,1-3 coloca a página 7 na frente.",
+            "Mantém os campos preenchíveis e os marcadores das páginas escolhidas.",
+            "Não leva para o novo arquivo o conteúdo das páginas que ficaram de fora.",
+        ),
+        technical_notes=(
+            "A lista aceita números e intervalos separados por vírgula, como 1-3,7. Um intervalo invertido, como 5-3, sai na ordem 5, 4, 3.",
+            "A contagem segue a posição da página no arquivo, começando em 1, e não a numeração impressa na folha.",
+            "Uma página digitada mais de uma vez aparece só uma vez no resultado.",
+        ),
+        accepted_formats=("PDF",),
+        output_formats=("PDF",),
+        limitations=(
+            "Links para páginas que ficaram de fora deixam de funcionar.",
+            "Arquivos anexados dentro do PDF e as marcações de acessibilidade para leitores de tela não vão para o novo arquivo.",
+            "PDFs com senha precisam ser desbloqueados antes.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Como extrair várias páginas de uma vez?",
+                "Separe os números com vírgula e use hífen para intervalos. Por exemplo, 1-3,7 gera um PDF com as páginas 1, 2, 3 e 7.",
+            ),
+            (
+                "Qual a diferença entre extrair páginas e dividir o PDF?",
+                "Extrair gera um único PDF com as páginas que você escolheu. Dividir gera vários PDFs separados, reunidos em um arquivo ZIP.",
+            ),
+            (
+                "O arquivo original é alterado?",
+                "Não. A ferramenta cria um novo PDF e o original continua completo no seu dispositivo.",
+            ),
+        ),
+        related_tools=("pdf-remove-pages", "pdf-split", "pdf-organize", "pdf-merge", "pdf-compress"),
+        related_guides=("como-dividir-pdf", "como-juntar-pdf"),
+        updated_at=date(2026, 12, 27),
+        status="indexable",
+    ),
+    "pdf-number-pages": ToolSeo(
+        slug="pdf-number-pages",
+        category="pdf",
+        title="Numerar Páginas do PDF Online Grátis | BoostConvert",
+        description=(
+            "Coloque números nas páginas do PDF online e grátis. Escolha o formato, como 1 de 10 "
+            "ou Fls. 1, o canto da folha e o número inicial."
+        ),
+        h1="Numerar Páginas do PDF Online",
+        intro=(
+            "Coloque a numeração em todas as páginas do documento ou só nas que você escolher. "
+            "Você define como o número aparece, em que canto da folha ele fica e por qual número começar."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione o PDF", "Escolha o arquivo que vai receber a numeração."),
+            HowToStep(
+                2,
+                "Escolha a numeração",
+                "Defina o formato, a posição e o número inicial. Para numerar só algumas páginas, informe quais.",
+            ),
+            HowToStep(3, "Numere e baixe", "Inicie o processamento e baixe o PDF com as páginas numeradas."),
+        ),
+        benefits=(
+            "Quatro formatos: 1, 1 de 10, Página 1 e Fls. 1.",
+            "Seis posições: no alto ou no rodapé, à esquerda, no centro ou à direita.",
+            "Começa pelo número que você quiser, útil para continuar a contagem de outro arquivo.",
+            "O número fica de pé e no canto certo mesmo em páginas deitadas ou giradas.",
+        ),
+        technical_notes=(
+            "Para numerar só algumas páginas, use números e intervalos separados por vírgula, como 2-10,12.",
+            "Páginas fora da lista ficam sem número e não entram na contagem.",
+            "No formato 1 de 10, o total é o último número usado na numeração.",
+            "O tamanho do número acompanha o tamanho da página, e um fundo claro discreto ajuda a leitura sobre fotos.",
+        ),
+        accepted_formats=("PDF",),
+        output_formats=("PDF",),
+        limitations=(
+            "A ferramenta não apaga números que já existam na página. Se o canto já tiver algo, mude a posição.",
+            "Numerar muda o arquivo e invalida assinaturas digitais já feitas. Numere antes de assinar.",
+            "PDFs com senha precisam ser desbloqueados antes.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Como deixar a capa sem número?",
+                "Informe as páginas a partir da segunda. Em um PDF de 10 páginas, digite 2-10: "
+                "a capa fica sem número e a página seguinte recebe o número inicial.",
+            ),
+            (
+                "Posso começar a numeração por outro número?",
+                "Sim. Preencha o número inicial. Se o arquivo anterior terminou na folha 57, comece este em 58.",
+            ),
+            (
+                "O texto do PDF continua selecionável?",
+                "Sim. O número é escrito por cima da página, e o texto que já era selecionável continua assim.",
+            ),
+        ),
+        related_tools=("pdf-merge", "pdf-remove-pages", "pdf-organize", "pdf-watermark", "pdf-split"),
+        related_guides=("como-juntar-pdf", "como-assinar-pdf"),
+        updated_at=date(2026, 12, 27),
+        status="indexable",
+    ),
+    "pdf-redact": ToolSeo(
+        slug="pdf-redact",
+        category="pdf",
+        title="Tarjar PDF: Apagar CPF, Nome e Dados | BoostConvert",
+        description=(
+            "Tarje nomes, endereços, CPF e CNPJ em PDF com tarja preta que apaga o texto de "
+            "verdade, sem deixar o dado escondido por baixo."
+        ),
+        h1="Tarjar Dados do PDF Online",
+        intro=(
+            "Esconda nomes, endereços, CPF, CNPJ e contatos antes de publicar ou enviar um documento. "
+            "A ferramenta procura os dados no PDF inteiro, apaga o texto e coloca uma tarja preta no lugar."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione o PDF", "Escolha o documento que tem dados para esconder."),
+            HowToStep(
+                2,
+                "Diga o que tarjar",
+                "Digite nomes e endereços separados por ponto e vírgula e escolha se quer tarjar também CPF, CNPJ e contatos.",
+            ),
+            HowToStep(3, "Baixe e confira", "Baixe o PDF tarjado e leia todas as páginas antes de publicar."),
+        ),
+        benefits=(
+            "Apaga o texto do arquivo: não dá para copiar nem buscar o que está sob a tarja.",
+            "Encontra CPF e CNPJ sozinho, com ou sem pontos e traços.",
+            "Acha o nome mesmo com maiúsculas, sem acento ou quebrado entre duas linhas.",
+            "Limpa também comentários, anexos, marcadores e dados do autor guardados no PDF.",
+        ),
+        technical_notes=(
+            "Os termos são separados por ponto e vírgula, como Maria da Silva; Rua das Flores, 10, até 500 caracteres.",
+            "A opção completa procura CPF, CNPJ, e-mail, telefone brasileiro e CEP.",
+            "Campos de formulário e comentários visíveis viram parte fixa da página, e os anexos são removidos.",
+            "Depois de tarjar, a ferramenta procura os dados de novo e não entrega o arquivo se ainda achar algum.",
+        ),
+        accepted_formats=("PDF",),
+        output_formats=("PDF",),
+        limitations=(
+            "Confira todas as páginas antes de publicar: nome abreviado, apelido ou escrito de outro jeito não é encontrado.",
+            "Texto dentro de fotos, carimbos, logotipos e assinaturas em imagem não é lido nem tarjado.",
+            "Páginas escaneadas precisam passar antes pelo OCR: PDF pesquisável, e uma palavra lida errado pelo OCR pode ficar sem tarja.",
+            "Um nome que começa no fim de uma página e termina na outra não é encontrado.",
+            "Se um dos termos digitados não existir no texto, o PDF não é gerado, para você corrigir a escrita.",
+            "PDFs com senha precisam ser desbloqueados antes.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Dá para tirar a tarja e ver o que estava embaixo?",
+                "Não no arquivo baixado. O texto encontrado é apagado do PDF, e o trecho da imagem que fica sob a tarja também. O tamanho da tarja ainda mostra mais ou menos o comprimento do que foi apagado, e o PDF original no seu dispositivo continua com os dados.",
+            ),
+            (
+                "Como tarjar vários nomes de uma vez?",
+                "Separe com ponto e vírgula, por exemplo: Maria da Silva; João Souza; Rua das Flores, 10. Escreva cada nome como aparece no documento e inclua também as formas abreviadas.",
+            ),
+            (
+                "Posso tarjar um documento escaneado?",
+                "Pode, depois de passar pelo OCR: PDF pesquisável. Confira página por página, porque o OCR pode ler uma palavra errado e ela ficar sem tarja.",
+            ),
+        ),
+        related_tools=("pdf-ocr", "pdf-remove-pages", "pdf-protect", "pdf-watermark", "pdf-to-pdfa"),
+        related_guides=("como-assinar-pdf", "como-reduzir-pdf"),
+        updated_at=date(2026, 12, 27),
+        status="indexable",
+    ),
+    "pdf-sign": ToolSeo(
+        slug="pdf-sign",
+        category="pdf",
+        title="Assinar PDF Online com sua Assinatura | BoostConvert",
+        description=(
+            "Coloque a imagem da sua assinatura no PDF online e grátis. Desenhe com o dedo ou envie "
+            "uma foto, escolha o lugar na página e baixe."
+        ),
+        h1="Assinar PDF Online",
+        intro=(
+            "Desenhe sua assinatura ou envie uma foto dela e coloque no lugar certo da página. "
+            "A ferramenta adiciona a imagem da assinatura; ela não faz assinatura digital com certificado."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione o PDF", "Escolha o documento que vai receber a sua assinatura."),
+            HowToStep(2, "Faça a assinatura", "Desenhe com o mouse ou o dedo, ou envie uma foto da assinatura em papel branco."),
+            HowToStep(3, "Posicione e baixe", "Escolha a página, arraste a assinatura até o lugar certo e baixe o PDF."),
+        ),
+        benefits=(
+            "Mostra a página do documento para você ver onde a assinatura vai ficar.",
+            "Funciona com mouse e com o dedo, no computador e no celular.",
+            "Retira o fundo branco da foto da assinatura.",
+            "Mantém o texto, os campos preenchíveis e a qualidade do PDF original.",
+        ),
+        technical_notes=(
+            "A assinatura entra como imagem com fundo transparente, em uma página por vez.",
+            "A imagem enviada pode ser PNG ou JPG.",
+            "Com vários PDFs no mesmo envio, a mesma página e a mesma posição valem para todos.",
+        ),
+        accepted_formats=("PDF",),
+        output_formats=("PDF",),
+        limitations=(
+            "Não é assinatura digital com certificado ICP-Brasil nem a assinatura eletrônica do gov.br. "
+            "Confirme com quem pediu o documento qual tipo de assinatura é aceito.",
+            "Se o PDF já tem uma assinatura digital, colocar a imagem altera o arquivo e invalida aquela assinatura.",
+            "PDFs com senha precisam ser desbloqueados antes.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Esta assinatura é uma assinatura digital?",
+                "Não. A ferramenta coloca a imagem da sua assinatura na página. Para assinar com certificado, use um "
+                "assinador ICP-Brasil; para a assinatura eletrônica gratuita do governo, use o gov.br.",
+            ),
+            (
+                "Posso usar uma foto da minha assinatura?",
+                "Sim. Assine em um papel branco, tire uma foto bem iluminada e envie em PNG ou JPG. O fundo branco é retirado.",
+            ),
+            (
+                "Como assinar mais de uma página?",
+                "Cada envio assina uma página. Para assinar outra, envie de novo o PDF que você baixou e escolha a próxima página.",
+            ),
+        ),
+        related_tools=("pdf-edit", "pdf-watermark", "pdf-protect", "pdf-merge", "docx-to-pdf"),
+        related_guides=("como-assinar-pdf", "como-juntar-pdf"),
+        updated_at=date(2026, 12, 27),
+        status="indexable",
+    ),
+    "pdf-split-size": ToolSeo(
+        slug="pdf-split-size",
+        category="pdf",
+        title="Dividir PDF por Tamanho em MB | BoostConvert",
+        description=(
+            "Divida um PDF grande em partes de até 5 MB ou do tamanho que você escolher. "
+            "Online, sem instalar nada e com as páginas na ordem original."
+        ),
+        h1="Dividir PDF por Tamanho Online",
+        intro=(
+            "Seu PDF é grande demais para o sistema onde precisa enviar? Informe o tamanho máximo em MB e receba "
+            "o documento dividido em partes que respeitam esse limite, numeradas e na ordem certa."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione o PDF", "Escolha o arquivo grande que precisa dividir."),
+            HowToStep(2, "Informe o tamanho máximo", "Digite o limite de cada parte em MB, como 5 ou 1,5."),
+            HowToStep(3, "Divida e baixe", "Inicie a divisão e baixe o ZIP com as partes numeradas."),
+        ),
+        benefits=(
+            "Confere o tamanho final de cada parte para que nenhuma passe do limite informado.",
+            "Mantém todas as páginas, na ordem original, sem repetir nenhuma.",
+            "Aproveita bem cada parte para não criar arquivos demais.",
+            "Não reduz a qualidade das imagens nem altera o PDF original no seu dispositivo.",
+        ),
+        technical_notes=(
+            "O limite aceita valores de 0,1 a 500 MB, com vírgula ou ponto. Sem valor informado, usa 5 MB.",
+            "Cada MB é contado como 1.000.000 bytes, a medida menor, para caber também em sistemas que contam assim.",
+            "As partes saem em um ZIP com os nomes parte_01.pdf, parte_02.pdf e assim por diante.",
+            "Os marcadores do PDF acompanham as páginas para onde apontam.",
+        ),
+        accepted_formats=("PDF",),
+        output_formats=("PDF", "ZIP"),
+        limitations=(
+            "Uma página que sozinha passa do limite não pode ser dividida; nesse caso, comprima o PDF antes.",
+            "Assinaturas digitais do PDF original perdem a validade nas partes. Divida primeiro e assine depois.",
+            "Links que levam a páginas de outra parte deixam de funcionar.",
+            "PDFs com senha precisam ser desbloqueados antes.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Como dividir um PDF em partes de até 5 MB?",
+                "Selecione o arquivo, digite 5 no tamanho máximo e inicie. Você recebe um ZIP com as partes, cada uma com até 5 MB.",
+            ),
+            (
+                "Qual limite devo informar para enviar a um tribunal?",
+                "Consulte o limite no próprio sistema onde vai enviar, pois ele varia. Depois, digite esse valor em MB na ferramenta.",
+            ),
+            (
+                "O que fazer se uma página sozinha passar do limite?",
+                "A ferramenta avisa qual é a página. Use Comprimir PDF para reduzir o arquivo e depois divida de novo.",
+            ),
+        ),
+        related_tools=("pdf-compress-target", "pdf-split", "pdf-extract-pages", "pdf-remove-pages", "pdf-merge"),
+        related_guides=("como-dividir-pdf", "como-reduzir-pdf"),
+        updated_at=date(2026, 12, 27),
+        status="indexable",
+    ),
+    "pdf-to-pdfa": ToolSeo(
+        slug="pdf-to-pdfa",
+        category="pdf",
+        title="Converter PDF para PDF/A Online | BoostConvert",
+        description=(
+            "Converta PDF para PDF/A online, o formato feito para guardar documentos por muitos anos. "
+            "Escolha PDF/A-2b ou PDF/A-1b e baixe o arquivo."
+        ),
+        h1="Converter PDF para PDF/A Online",
+        intro=(
+            "PDF/A é um tipo de PDF feito para arquivamento: as fontes e as cores ficam dentro do próprio arquivo, "
+            "para ele abrir igual daqui a muitos anos. Envie um PDF comum e baixe a versão em PDF/A."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione o PDF", "Escolha o documento que quer guardar ou enviar em PDF/A."),
+            HowToStep(2, "Escolha o tipo", "Use PDF/A-2b na maioria dos casos. PDF/A-1b só se pedirem esse tipo."),
+            HowToStep(3, "Converta e baixe", "Inicie a conversão, baixe o arquivo e confira antes de enviar."),
+        ),
+        benefits=(
+            "Coloca dentro do arquivo as fontes que faltavam, ou fontes equivalentes.",
+            "Mantém o tamanho das páginas, os marcadores e os links para sites e páginas.",
+            "Preserva o título e o autor do documento, com acentos.",
+            "Avisa quando o PDF não pode ser convertido, em vez de entregar um arquivo comum.",
+        ),
+        technical_notes=(
+            "A saída pode ser PDF/A-2b, o padrão da ferramenta, ou PDF/A-1b.",
+            "As cores em CMYK são convertidas para RGB, e o perfil de cor sRGB é incluído no arquivo.",
+            "A ferramenta confere a identificação PDF/A, o perfil de cor e as páginas antes de liberar o download.",
+        ),
+        accepted_formats=("PDF",),
+        output_formats=("PDF",),
+        limitations=(
+            "Assinaturas digitais perdem a validade. Converta primeiro e assine depois.",
+            "Formulários e comentários viram parte fixa da página e não podem mais ser editados.",
+            "Anexos, vídeos, scripts e senhas de permissão são removidos.",
+            "No PDF/A-1b, páginas com transparência viram imagem e perdem o texto selecionável. "
+            "No PDF/A-2b, o texto continua selecionável.",
+            "Páginas escaneadas continuam sendo imagens. Para pesquisar o texto, faça o OCR antes.",
+            "Algumas imagens podem ser comprimidas de novo, com pequena perda de qualidade.",
+            "PDFs com fontes raras ou com defeito podem não passar em validadores. Se o órgão exigir PDF/A, "
+            "confira o arquivo no validador dele.",
+            "PDFs com senha para abrir precisam ser desbloqueados antes.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Qual tipo escolher, PDF/A-1b ou PDF/A-2b?",
+                "Se ninguém pediu um tipo específico, use PDF/A-2b: ele aceita transparência e mantém o texto "
+                "selecionável. Use PDF/A-1b quando o sistema ou o órgão pedir esse tipo.",
+            ),
+            (
+                "Posso converter um PDF já assinado digitalmente?",
+                "Pode, mas a assinatura digital perde a validade, porque o arquivo é refeito. Guarde o original e "
+                "assine de novo depois da conversão.",
+            ),
+            (
+                "O tribunal vai aceitar o arquivo?",
+                "Cada sistema tem as próprias regras de tipo, tamanho e assinatura, então não há como garantir. "
+                "Confira as exigências do sistema e abra o arquivo antes de protocolar.",
+            ),
+        ),
+        related_tools=("pdf-split-size", "pdf-compress-target", "pdf-merge", "pdf-ocr", "docx-to-pdf"),
+        related_guides=("como-reduzir-pdf", "como-assinar-pdf"),
         updated_at=date(2026, 12, 27),
         status="indexable",
     ),
@@ -1587,6 +2012,13 @@ _SPECIAL_ACTIONS = MappingProxyType(
 
 _TOOLS_THAT_REWRITE_PDF = frozenset(
     {
+        "pdf-compress-target",
+        "pdf-extract-pages",
+        "pdf-number-pages",
+        "pdf-redact",
+        "pdf-sign",
+        "pdf-split-size",
+        "pdf-to-pdfa",
         "pdf-compress",
         "pdf-edit",
         "pdf-merge",

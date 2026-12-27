@@ -1,4 +1,4 @@
-SENSITIVE_OPTION_NAMES = {"pdf_password", "edit_text", "watermark_text"}
+SENSITIVE_OPTION_NAMES = {"pdf_password", "edit_text", "watermark_text", "redact_terms", "signature_image"}
 REDACTED_OPTION_VALUE = "removido_por_privacidade"
 
 

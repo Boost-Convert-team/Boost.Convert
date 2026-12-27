@@ -18,20 +18,27 @@ from Blueprints.services.convertions_services.documents.ods_to_xlsx_service impo
 from Blueprints.services.convertions_services.documents.odt_to_docx_service import convert_odt_docx
 from Blueprints.services.convertions_services.documents.odt_to_pdf_service import convert_odt_pdf
 from Blueprints.services.convertions_services.documents.pdf_compress_service import convert_pdf_compress
+from Blueprints.services.convertions_services.documents.pdf_compress_target_service import convert_pdf_compress_target
 from Blueprints.services.convertions_services.documents.pdf_edit_service import convert_pdf_edit
 from Blueprints.services.convertions_services.documents.pdf_extract_images_service import convert_pdf_extract_images
+from Blueprints.services.convertions_services.documents.pdf_extract_pages_service import convert_pdf_extract_pages
+from Blueprints.services.convertions_services.documents.pdf_number_pages_service import convert_pdf_number_pages
 from Blueprints.services.convertions_services.documents.pdf_ocr_docx_service import convert_pdf_ocr_docx
 from Blueprints.services.convertions_services.documents.pdf_ocr_service import convert_pdf_ocr
 from Blueprints.services.convertions_services.documents.pdf_ocr_txt_service import convert_pdf_ocr_txt
 from Blueprints.services.convertions_services.documents.pdf_organize_service import convert_pdf_organize
 from Blueprints.services.convertions_services.documents.pdf_protect_service import convert_pdf_protect
+from Blueprints.services.convertions_services.documents.pdf_redact_service import convert_pdf_redact
 from Blueprints.services.convertions_services.documents.pdf_remove_pages_service import convert_pdf_remove_pages
 from Blueprints.services.convertions_services.documents.pdf_rotate_service import convert_pdf_rotate
+from Blueprints.services.convertions_services.documents.pdf_sign_service import convert_pdf_sign
 from Blueprints.services.convertions_services.documents.pdf_split_service import convert_pdf_split
+from Blueprints.services.convertions_services.documents.pdf_split_size_service import convert_pdf_split_size
 from Blueprints.services.convertions_services.documents.pdf_to_csv_service import convert_pdf_csv
 from Blueprints.services.convertions_services.documents.pdf_to_docx_service import convert_pdf_docx
 from Blueprints.services.convertions_services.documents.pdf_to_html_service import convert_pdf_html
 from Blueprints.services.convertions_services.documents.pdf_to_jpg_service import convert_pdf_jpg
+from Blueprints.services.convertions_services.documents.pdf_to_pdfa_service import convert_pdf_pdfa
 from Blueprints.services.convertions_services.documents.pdf_to_png_service import convert_pdf_png
 from Blueprints.services.convertions_services.documents.pdf_to_pptx_service import convert_pdf_pptx
 from Blueprints.services.convertions_services.documents.pdf_to_text_service import convert_pdf_txt
@@ -92,6 +99,13 @@ DOCUMENT_CONVERTER_ROUTES = (
     SimpleConverterRoute("pdf_pptx", "/convert/pdf-to-pptx", ("pdf",), convert_pdf_pptx, "pptx", "pdf_to_pptx"),
     SimpleConverterRoute("pdf_txt", "/convert/pdf-to-txt", ("pdf",), convert_pdf_txt, "txt", "pdf_to_txt"),
     SimpleConverterRoute("pdf_xlsx", "/convert/pdf-to-xlsx", ("pdf",), convert_pdf_xlsx, "xlsx", "pdf_to_xlsx"),
+    SimpleConverterRoute("pdf_compress_target", "/convert/pdf-compress-target", ("pdf",), convert_pdf_compress_target, "pdf", "pdf_compress_target"),
+    SimpleConverterRoute("pdf_extract_pages", "/convert/pdf-extract-pages", ("pdf",), convert_pdf_extract_pages, "pdf", "pdf_extract_pages"),
+    SimpleConverterRoute("pdf_number_pages", "/convert/pdf-number-pages", ("pdf",), convert_pdf_number_pages, "pdf", "pdf_number_pages"),
+    SimpleConverterRoute("pdf_redact", "/convert/pdf-redact", ("pdf",), convert_pdf_redact, "pdf", "pdf_redact", pro_only=True),
+    SimpleConverterRoute("pdf_sign", "/convert/pdf-sign", ("pdf",), convert_pdf_sign, "pdf", "pdf_sign"),
+    SimpleConverterRoute("pdf_split_size", "/convert/pdf-split-size", ("pdf",), convert_pdf_split_size, "zip", "pdf_split_size"),
+    SimpleConverterRoute("pdf_to_pdfa", "/convert/pdf-to-pdfa", ("pdf",), convert_pdf_pdfa, "pdf", "pdf_to_pdfa"),
     SimpleConverterRoute("pdf_unlock", "/convert/pdf-unlock", ("pdf",), convert_pdf_unlock, "pdf", "pdf_unlock"),
     SimpleConverterRoute("pdf_watermark", "/convert/pdf-watermark", ("pdf",), convert_pdf_watermark, "pdf", "pdf_watermark"),
     SimpleConverterRoute("ppt_pdf", "/convert/ppt-to-pdf", ("ppt",), convert_ppt_pdf, "pdf", "ppt_to_pdf"),

@@ -335,7 +335,7 @@ class NewToolRouteTests(unittest.TestCase):
         self.assertEqual(400, response.status_code)
 
     def test_new_tool_pages_render(self) -> None:
-        for slug in ("pdf-organize", "pdf-remove-pages", "pdf-watermark", "pdf-ocr", "pdf-ocr-docx", "pdf-ocr-txt", "image-compress", "image-resize"):
+        for slug in ("pdf-organize", "pdf-remove-pages", "pdf-extract-pages", "pdf-split-size", "pdf-compress-target", "pdf-number-pages", "pdf-redact", "pdf-to-pdfa", "pdf-sign", "pdf-watermark", "pdf-ocr", "pdf-ocr-docx", "pdf-ocr-txt", "image-compress", "image-resize"):
             with self.subTest(slug=slug):
                 response = self.client.get(f"/tools/{slug}")
                 self.assertEqual(200, response.status_code)
@@ -349,7 +349,7 @@ class ProOnlyCatalogTests(unittest.TestCase):
         pro_routes = {route.url_rule for route in SIMPLE_CONVERTER_ROUTES if route.pro_only}
         pro_catalog = {tool["route"] for tools in TOOLS.values() for tool in tools if tool.get("pro_only")}
 
-        self.assertEqual({"/convert/pdf-ocr", "/convert/pdf-ocr-docx", "/convert/pdf-ocr-txt"}, pro_routes)
+        self.assertEqual({"/convert/pdf-ocr", "/convert/pdf-ocr-docx", "/convert/pdf-ocr-txt", "/convert/pdf-redact"}, pro_routes)
         self.assertEqual(pro_routes, pro_catalog)
 
 

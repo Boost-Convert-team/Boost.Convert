@@ -1,0 +1,261 @@
+.signature-field [hidden] {
+    display: none;
+}
+
+.signature-notice,
+.signature-help,
+.signature-error {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.signature-notice {
+    max-width: 760px;
+    color: #5d6865;
+}
+
+.signature-help {
+    color: var(--muted);
+}
+
+.signature-error {
+    color: #a63a12;
+    font-weight: var(--weight-ui-medium);
+}
+
+.signature-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.signature-source,
+.signature-placement,
+.signature-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    min-width: 0;
+}
+
+.signature-tabs {
+    display: flex;
+    gap: 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.signature-tab {
+    min-height: 44px;
+    margin-bottom: -1px;
+    padding: 0 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: var(--weight-ui-medium);
+}
+
+.signature-tab[aria-selected="true"] {
+    border-bottom-color: var(--orange);
+    color: var(--text);
+}
+
+.signature-pad {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.signature-pad-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 2;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.signature-pad-hint {
+    position: absolute;
+    right: 8%;
+    bottom: 20%;
+    left: 8%;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.signature-text-button {
+    justify-self: start;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #294541;
+    cursor: pointer;
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.signature-upload {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    place-items: center;
+    align-content: center;
+    min-height: 180px;
+    padding: 20px;
+    border: 1px dashed rgba(217, 107, 4, .5);
+    border-radius: 14px;
+    background: #fff;
+    color: #2d4743;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: var(--weight-ui-medium);
+    text-align: center;
+}
+
+.signature-upload input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    opacity: 0;
+}
+
+.signature-upload-image {
+    max-width: 90%;
+    max-height: 110px;
+    object-fit: contain;
+}
+
+.signature-pages {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.signature-page-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: #263f3b;
+    cursor: pointer;
+}
+
+.signature-page-button:disabled {
+    cursor: default;
+    opacity: .4;
+}
+
+.signature-page-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.signature-page-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #2d4743;
+    font-size: 14px;
+}
+
+.signature-page-input {
+    width: 68px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    color: var(--text);
+    font-size: 16px;
+    text-align: center;
+}
+
+.signature-stage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+}
+
+.signature-stage-page canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+.signature-stage[aria-busy="true"] .signature-stage-page {
+    opacity: .5;
+}
+
+.signature-box {
+    position: absolute;
+    outline: 1px dashed var(--orange-deep);
+    cursor: move;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.signature-box-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.signature-box-handle {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 40px;
+    height: 40px;
+    cursor: nwse-resize;
+    touch-action: none;
+}
+
+.signature-box-handle::after {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--orange-deep);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+
+.signature-tab:focus-visible,
+.signature-text-button:focus-visible,
+.signature-page-button:focus-visible,
+.signature-page-input:focus-visible,
+.signature-box:focus-visible,
+.signature-upload:focus-within {
+    outline: 2px solid var(--orange-deep);
+    outline-offset: 2px;
+}
+
+@media (max-width: 780px) {
+    .signature-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+}

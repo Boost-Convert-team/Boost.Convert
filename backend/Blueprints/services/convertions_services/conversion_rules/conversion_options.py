@@ -1,5 +1,9 @@
 Option = dict[str, object]
 
+DEFAULT_TEXT_LENGTH = 500
+PAGE_LIST_LENGTH = 5000
+SIGNATURE_IMAGE_LENGTH = 400_001
+
 
 def choice(value: str, label: str) -> dict[str, str]:
     return {"value": value, "label": label}
@@ -131,6 +135,7 @@ PDF_PAGE_RANGES_OPTION: Option = {
     "type": "text",
     "default": "",
     "placeholder": "Ex: 1-3,5,8-10. Vazio vale para todas as páginas.",
+    "max_length": PAGE_LIST_LENGTH,
 }
 PDF_PASSWORD_OPTION: Option = {
     "name": "pdf_password",
@@ -186,6 +191,7 @@ PDF_PAGE_ORDER_OPTION: Option = {
     "type": "text",
     "default": "",
     "placeholder": "Ex: 3,1,2. Páginas fora da lista vêm depois, na ordem original.",
+    "max_length": PAGE_LIST_LENGTH,
 }
 PDF_PAGES_TO_DELETE_OPTION: Option = {
     "name": "pages_to_delete",
@@ -193,7 +199,123 @@ PDF_PAGES_TO_DELETE_OPTION: Option = {
     "type": "text",
     "default": "",
     "placeholder": "Ex: 2 ou 4-6,9",
+    "max_length": PAGE_LIST_LENGTH,
 }
+PDF_PAGES_TO_EXTRACT_OPTION: Option = {
+    "name": "pages_to_extract",
+    "label": "Páginas para extrair",
+    "type": "text",
+    "default": "",
+    "placeholder": "Ex: 2 ou 4-6,9",
+    "max_length": PAGE_LIST_LENGTH,
+}
+PDF_MAX_SIZE_OPTION: Option = {
+    "name": "max_size_mb",
+    "label": "Tamanho máximo de cada parte (MB)",
+    "type": "text",
+    "default": "5",
+    "placeholder": "Ex: 5 ou 1,5",
+}
+PDF_TARGET_SIZE_OPTION: Option = {
+    "name": "target_size_mb",
+    "label": "Tamanho máximo do PDF (MB)",
+    "type": "text",
+    "default": "5",
+    "placeholder": "Ex: 5 ou 1,5",
+}
+PDF_NUMBER_FORMAT_OPTION = select_option(
+    "number_format",
+    "Formato do número",
+    "plain",
+    [
+        choice("plain", "1"),
+        choice("of_total", "1 de 10"),
+        choice("page", "Página 1"),
+        choice("sheet", "Fls. 1"),
+    ],
+)
+PDF_NUMBER_POSITION_OPTION = select_option(
+    "number_position",
+    "Posição na página",
+    "bottom-right",
+    [
+        choice("bottom-right", "Embaixo, à direita"),
+        choice("bottom-center", "Embaixo, no centro"),
+        choice("bottom-left", "Embaixo, à esquerda"),
+        choice("top-right", "Em cima, à direita"),
+        choice("top-center", "Em cima, no centro"),
+        choice("top-left", "Em cima, à esquerda"),
+    ],
+)
+PDF_NUMBER_START_OPTION: Option = {
+    "name": "number_start",
+    "label": "Começar do número",
+    "type": "number",
+    "default": "1",
+    "min": "1",
+    "max": "99999",
+    "step": "1",
+}
+PDF_REDACT_TERMS_OPTION: Option = {
+    "name": "redact_terms",
+    "label": "Palavras para tarjar (separe com ponto e vírgula)",
+    "type": "text",
+    "default": "",
+    "placeholder": "Ex: Maria da Silva; Rua das Flores, 10",
+    "max_length": 2000,
+}
+PDF_REDACT_PATTERNS_OPTION = select_option(
+    "redact_patterns",
+    "Tarjar automaticamente",
+    "cpf_cnpj",
+    [
+        choice("cpf_cnpj", "CPF e CNPJ"),
+        choice("all", "CPF, CNPJ, e-mail, telefone e CEP"),
+        choice("none", "Só as palavras que eu digitar"),
+    ],
+)
+PDFA_LEVEL_OPTION = select_option(
+    "pdfa_level",
+    "Versão do PDF/A",
+    "2b",
+    [
+        choice("2b", "PDF/A-2b (recomendado)"),
+        choice("1b", "PDF/A-1b (só se pedirem)"),
+    ],
+)
+SIGNATURE_IMAGE_OPTION: Option = {
+    "name": "signature_image",
+    "label": "Assinatura",
+    "type": "signature",
+    "default": "",
+}
+SIGNATURE_PAGE_OPTION: Option = {
+    "name": "signature_page",
+    "label": "Página da assinatura",
+    "type": "number",
+    "default": "1",
+    "min": "1",
+}
+
+
+def signature_position_option(name: str, label: str, default: str) -> Option:
+    return {
+        "name": name,
+        "label": label,
+        "type": "number",
+        "default": default,
+        "min": "0",
+        "max": "1000",
+    }
+
+
+SIGNATURE_OPTIONS = (
+    SIGNATURE_IMAGE_OPTION,
+    SIGNATURE_PAGE_OPTION,
+    signature_position_option("signature_x", "Posição horizontal", "350"),
+    signature_position_option("signature_y", "Posição vertical", "780"),
+    signature_position_option("signature_width", "Largura", "300"),
+)
 WATERMARK_TEXT_OPTION: Option = {
     "name": "watermark_text",
     "label": "Texto da marca d'água",
@@ -340,6 +462,18 @@ CONVERSION_OPTIONS_BY_ROUTE = {
     "/convert/mp4-to-webm": (WEBM_QUALITY_OPTION,),
     "/convert/pdf-organize": (PDF_PAGE_ORDER_OPTION,),
     "/convert/pdf-remove-pages": (PDF_PAGES_TO_DELETE_OPTION,),
+    "/convert/pdf-extract-pages": (PDF_PAGES_TO_EXTRACT_OPTION,),
+    "/convert/pdf-split-size": (PDF_MAX_SIZE_OPTION,),
+    "/convert/pdf-compress-target": (PDF_TARGET_SIZE_OPTION,),
+    "/convert/pdf-number-pages": (
+        PDF_NUMBER_FORMAT_OPTION,
+        PDF_NUMBER_POSITION_OPTION,
+        PDF_NUMBER_START_OPTION,
+        PDF_PAGE_RANGES_OPTION,
+    ),
+    "/convert/pdf-redact": (PDF_REDACT_TERMS_OPTION, PDF_REDACT_PATTERNS_OPTION),
+    "/convert/pdf-to-pdfa": (PDFA_LEVEL_OPTION,),
+    "/convert/pdf-sign": SIGNATURE_OPTIONS,
     "/convert/pdf-watermark": (
         WATERMARK_TEXT_OPTION,
         WATERMARK_OPACITY_OPTION,
@@ -377,8 +511,10 @@ def sanitize_conversion_options(route: str, form) -> dict[str, object]:
             value = sanitize_number_option(value, option)
         elif option["type"] == "password":
             value = str(value)[:500]
+        elif option["type"] == "signature":
+            value = str(value).strip()[:SIGNATURE_IMAGE_LENGTH]
         elif option["type"] == "text":
-            value = str(value).strip()[:500]
+            value = str(value).strip()[:int(option.get("max_length", DEFAULT_TEXT_LENGTH))]
 
         sanitized[name] = value
 

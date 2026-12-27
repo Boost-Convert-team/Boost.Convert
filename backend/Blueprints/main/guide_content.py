@@ -408,7 +408,7 @@ _GUIDE_CONTENT = {
         _section(
             "Dividir, remover ou reordenar: qual ferramenta usar",
             (
-                "Dividir PDF é a melhor opção quando você precisa de vários arquivos separados. Se você quer um único PDF sem algumas páginas, use Remover Páginas do PDF. Para mudar a sequência, use Reordenar Páginas do PDF. E se o objetivo é aproveitar fotos que estão dentro do documento, use Extrair Imagens do PDF.",
+                "Dividir PDF é a melhor opção quando você precisa de vários arquivos separados. Se cada parte precisa caber em um limite de tamanho, use Dividir PDF por Tamanho. Se você quer um único PDF só com algumas páginas, use Extrair Páginas do PDF; para tirar as que sobram, Remover Páginas do PDF. Para mudar a sequência, use Reordenar Páginas do PDF. E se o objetivo é aproveitar fotos que estão dentro do documento, use Extrair Imagens do PDF.",
             ),
         ),
     ),
@@ -508,7 +508,7 @@ _GUIDE_CONTENT = {
         _section(
             "Prepare o PDF antes de assinar",
             (
-                "Deixe o arquivo pronto antes, porque qualquer mudança depois da assinatura pode invalidá-la. O BoostConvert não assina documentos, mas ajuda nesta etapa.",
+                "Deixe o arquivo pronto antes, porque qualquer mudança depois da assinatura pode invalidá-la. O BoostConvert não faz assinatura eletrônica: a ferramenta Assinar PDF coloca só a imagem da assinatura. Mas ajuda nesta etapa.",
             ),
             bullets=(
                 "Contrato em Word: converta com DOCX para PDF e revise as páginas.",

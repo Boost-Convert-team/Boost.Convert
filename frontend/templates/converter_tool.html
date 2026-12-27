@@ -42,7 +42,20 @@
                     <p class="upload-limit-hint" data-upload-upgrade hidden>Precisa de mais? <a href="{{ url_for('main.planos') }}">O PRO aceita arquivos maiores e mais arquivos por envio.</a></p>
                 </div>
 
-                {% if conversion_options %}
+                {% if page_picker %}
+                    <section class="page-picker" data-page-picker="{{ page_picker.mode }}" data-page-field="{{ page_picker.field }}" aria-label="Páginas do PDF" hidden>
+                        <div class="page-picker-heading">
+                            <strong>{{ page_picker.hint }}</strong>
+                            <span data-page-status role="status"></span>
+                        </div>
+                        <p class="page-picker-note">Com vários arquivos, a escolha feita no primeiro vale para todos.</p>
+                        <ol class="page-picker-grid" data-page-grid></ol>
+                    </section>
+                {% endif %}
+
+                {% if has_signature %}
+                    {% include "partials/signature_field.html" %}
+                {% elif conversion_options %}
                     <fieldset class="converter-options">
                         <legend>Op&ccedil;&otilde;es de convers&atilde;o</legend>
                         {% for option in conversion_options %}
@@ -57,7 +70,7 @@
                                         {% endfor %}
                                     </select>
                                 {% elif option.type == "text" %}
-                                    <input id="{{ option.name }}" type="text" name="{{ option.name }}" value="{{ option.default }}" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}{% if option.name in required_options %} required{% endif %}>
+                                    <input id="{{ option.name }}" type="text" name="{{ option.name }}" value="{{ option.default }}" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}{% if option.max_length %} maxlength="{{ option.max_length }}"{% endif %}{% if option.name in required_options %} required{% endif %}>
                                 {% elif option.type == "password" %}
                                     <input id="{{ option.name }}" type="password" name="{{ option.name }}" autocomplete="off" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}{% if option.name in required_options %} required{% endif %}>
                                 {% elif option.type == "number" %}
@@ -197,4 +210,9 @@
         {% include "partials/related_guides.html" %}
     </div>
 </main>
+{% endblock %}
+
+{% block extra_scripts %}
+    {% if page_picker %}<script src="{{ url_for('static', filename='js/page_picker.js') }}?v={{ js_version }}"></script>{% endif %}
+    {% if has_signature %}<script src="{{ url_for('static', filename='js/signature_pad.js') }}?v={{ js_version }}"></script>{% endif %}
 {% endblock %}

@@ -185,6 +185,19 @@ def create_two_page_pdf(path):
         document.new_page().insert_text((72, 72), "Boost Converter QA pagina 2")
         document.save(path)
 
+def create_signature():
+    import base64
+    import io
+
+    from PIL import Image, ImageDraw
+
+    signature = Image.new("RGBA", (300, 100))
+    ImageDraw.Draw(signature).line((10, 80, 150, 20, 290, 70), fill="black", width=6)
+    buffer = io.BytesIO()
+    signature.save(buffer, "PNG")
+
+    return f"data:image/png;base64,{base64.b64encode(buffer.getvalue()).decode()}"
+
 def create_protected_pdf(path):
     import pymupdf
 
@@ -341,6 +354,13 @@ def test_single_tool_conversions(client, samples):
         "/convert/pdf-split": samples["pdf"],
         "/convert/pdf-organize": (samples["pdf"], {"page_order": "1"}),
         "/convert/pdf-remove-pages": (samples["pdf_two_pages"], {"pages_to_delete": "1"}),
+        "/convert/pdf-extract-pages": (samples["pdf_two_pages"], {"pages_to_extract": "2"}),
+        "/convert/pdf-split-size": (samples["pdf_two_pages"], {"max_size_mb": "5"}),
+        "/convert/pdf-compress-target": (samples["pdf_scanned"], {"target_size_mb": "1"}),
+        "/convert/pdf-number-pages": (samples["pdf_two_pages"], {"number_format": "sheet"}),
+        "/convert/pdf-redact": (samples["pdf_two_pages"], {"redact_terms": "Boost"}),
+        "/convert/pdf-to-pdfa": samples["pdf"],
+        "/convert/pdf-sign": (samples["pdf"], {"signature_image": create_signature()}),
         "/convert/pdf-watermark": (samples["pdf"], {"watermark_text": "QA", "watermark_position": "diagonal"}),
         "/convert/pdf-ocr": samples["pdf_scanned"],
         "/convert/pdf-ocr-docx": samples["pdf_scanned"],

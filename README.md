@@ -1,6 +1,6 @@
 # Boost.Convert
 
-Conversor de arquivos online em português: **80 ferramentas** para documentos, PDF, imagens, vídeo e áudio, com plano Free e BoostConvert PRO pago por Pix ou cartão.
+Conversor de arquivos online em português: **mais de 90 ferramentas** para documentos, PDF, imagens, vídeo e áudio, com plano Free e BoostConvert PRO pago por Pix ou cartão.
 
 Em produção em [boostconvert.com.br](https://boostconvert.com.br), com usuários reais.
 
