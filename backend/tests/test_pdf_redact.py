@@ -406,6 +406,19 @@ class RedactScannedPageTests(RedactTestCase):
 
         self.assertLess(self.output_path.stat().st_size, self.input_path.stat().st_size * 1.8)
 
+    def test_bar_over_a_scan_covers_the_whole_word(self) -> None:
+        self.write_scan("CPF 529.982.247-25, autor")
+
+        with pymupdf.open(self.input_path) as document:
+            word_box = next(pymupdf.Rect(word[:4]) for word in document[1].get_text("words") if "247-25" in word[4])
+
+        self.redact(redact_patterns="cpf_cnpj")
+
+        with pymupdf.open(self.output_path) as document:
+            pixmap = document[1].get_pixmap(clip=word_box, colorspace=pymupdf.csGRAY)
+
+        self.assertLess(max(pixmap.samples), 30)
+
     def test_erases_author_and_place_saved_inside_a_photo(self) -> None:
         details = Image.Exif()
         details[0x013B] = NAME

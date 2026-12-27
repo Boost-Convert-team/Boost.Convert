@@ -44,22 +44,46 @@ class TextLine(NamedTuple):
 @dataclass(frozen=True)
 class SensitiveRun:
     line: TextLine
-    letters: list[Letter]
+    first: int
+    last: int
+
+    @property
+    def letters(self) -> list[Letter]:
+        return self.line.letters[self.first : self.last + 1]
+
+    # O OCR acerta a posição da palavra, mas só estima a de cada letra dentro dela.
+    @property
+    def whole_words(self) -> list[Letter]:
+        letters = self.line.letters
+        first, last = self.first, self.last
+
+        while first > 0 and not letters[first - 1].character.isspace():
+            first -= 1
+
+        while last < len(letters) - 1 and not letters[last + 1].character.isspace():
+            last += 1
+
+        return letters[first : last + 1]
 
     def get_marks(self) -> list[pymupdf.Rect]:
-        return [get_center_box(letters) for letters in self.split_letters()]
+        return [get_center_box(letters) for letters in self.split_letters(self.letters)]
 
     def get_bars(self, image_boxes: list[pymupdf.Rect]) -> list[pymupdf.Rect]:
-        return [self.get_bar(letters, image_boxes) for letters in self.split_letters()]
-
-    def split_letters(self) -> list[list[Letter]]:
-        return [self.letters] if self.line.is_straight else [[letter] for letter in self.letters]
-
-    def get_bar(self, letters: list[Letter], image_boxes: list[pymupdf.Rect]) -> pymupdf.Rect:
-        box = join_boxes([letter.box for letter in letters])
+        box = join_boxes([letter.box for letter in self.letters])
 
         if any(box.intersects(image_box) for image_box in image_boxes):
-            return box + get_margin(IMAGE_MARGIN)
+            return [
+                join_boxes([letter.box for letter in letters]) + get_margin(IMAGE_MARGIN)
+                for letters in self.split_letters(self.whole_words)
+            ]
+
+        return [self.get_bar(letters) for letters in self.split_letters(self.letters)]
+
+    def split_letters(self, letters: list[Letter]) -> list[list[Letter]]:
+        return [letters] if self.line.is_straight else [[letter] for letter in letters]
+
+    def get_bar(self, letters: list[Letter]) -> pymupdf.Rect:
+        box = join_boxes([letter.box for letter in letters])
 
         if not self.line.is_horizontal:
             return box
@@ -175,7 +199,7 @@ def find_sensitive_runs(lines: list[TextLine], page_text: PageText, data: Sensit
     }
 
     return [
-        SensitiveRun(lines[line_index], lines[line_index].letters[first : last + 1])
+        SensitiveRun(lines[line_index], first, last)
         for line_index, first, last in group_neighbors(sorted(letter_keys))
     ]
 
