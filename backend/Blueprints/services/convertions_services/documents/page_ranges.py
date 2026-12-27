@@ -50,9 +50,9 @@ def parse_page_number(value: str, part: str, page_count: int) -> int:
     try:
         page_number = int(value.strip())
     except ValueError as exc:
-        raise ValueError(f"Intervalo invalido: {part[:40]}") from exc
+        raise ValueError(f"Intervalo inválido: {part[:40]}") from exc
 
     if page_number < 1 or page_number > page_count:
-        raise ValueError(f"Pagina fora do intervalo permitido: {page_number}")
+        raise ValueError(f"Página fora do intervalo permitido: {page_number}")
 
     return page_number - 1

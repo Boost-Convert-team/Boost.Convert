@@ -6,8 +6,17 @@ import pymupdf
 REFERENCE_PATTERN = re.compile(r"(\d+) 0 R")
 
 
+# O xref_set_key grava um valor inválido quando o AcroForm fica em um objeto separado do catálogo.
+def inline_form(document: pymupdf.Document) -> None:
+    catalog = document.pdf_catalog()
+
+    if document.xref_get_key(catalog, "AcroForm")[0] == "xref":
+        document.xref_set_key(catalog, "AcroForm", read_dictionary(document, catalog, "AcroForm"))
+
+
 # O select() do PyMuPDF apaga o AcroForm e os campos preenchíveis param de funcionar.
 def select_pages_keeping_form(document: pymupdf.Document, page_indexes: list[int]) -> None:
+    inline_form(document)
     form_type, form_value = document.xref_get_key(document.pdf_catalog(), "AcroForm")
     field_xrefs = read_references(document, document.pdf_catalog(), "AcroForm/Fields")
 
@@ -43,6 +52,15 @@ def read_references(document: pymupdf.Document, xref: int, key: str) -> list[int
         value = document.xref_object(int(value.split()[0]))
 
     return [int(reference) for reference in REFERENCE_PATTERN.findall(value)]
+
+
+def read_dictionary(document: pymupdf.Document, xref: int, key: str) -> str:
+    value_type, value = document.xref_get_key(xref, key)
+
+    if value_type == "xref":
+        return document.xref_object(int(value.split()[0]))
+
+    return value
 
 
 def format_references(xrefs: list[int]) -> str:

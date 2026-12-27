@@ -234,7 +234,7 @@ def get_prefix_message(message: str) -> FriendlyConversionError | None:
     if message.startswith("Voce atingiu") or message.startswith("Voce tem"):
         return build_limit_error(message)
 
-    if message.startswith("Pagina fora do intervalo permitido:") or message.startswith("Intervalo invalido:"):
+    if message.startswith("Página fora do intervalo permitido:") or message.startswith("Intervalo inválido:"):
         return page_range_error(message)
 
     if message.startswith("Imagem invalida:") or message.startswith("Imagem vazia:"):
@@ -305,6 +305,9 @@ def dependency_error(message: str) -> FriendlyConversionError | None:
 
     if message.startswith("OCR nao disponivel"):
         return FriendlyConversionError("OCR indispon\u00edvel", "O reconhecimento de texto n\u00e3o est\u00e1 dispon\u00edvel no momento.", "Tente novamente mais tarde ou fale com o suporte.")
+
+    if message.startswith("Ghostscript nao encontrado."):
+        return FriendlyConversionError("Conversão para PDF/A indisponível", "O Boost não encontrou o processador de PDF/A.", "Tente novamente mais tarde ou fale com o suporte.")
 
     if message.startswith("LibreOffice nao encontrado."):
         return FriendlyConversionError("Convers\u00e3o Office indispon\u00edvel", "O Boost n\u00e3o encontrou o processador de arquivos Office.", "Tente novamente mais tarde ou use outro formato de entrada.")

@@ -28,11 +28,28 @@ def repeat_overlay(page: pymupdf.Page, form_xref: int) -> None:
     drawing_xref = document.get_new_xref()
 
     page.wrap_contents()
-    document.xref_set_key(resources_xref, f"XObject/{form_name}", f"{form_xref} 0 R")
+    add_resource(document, resources_xref, "XObject", form_name, form_xref)
     document.update_object(drawing_xref, "<<>>")
     document.update_stream(drawing_xref, f"q /{form_name} Do Q".encode())
     contents = " ".join(f"{xref} 0 R" for xref in [*page.get_contents(), drawing_xref])
     document.xref_set_key(page.xref, "Contents", f"[{contents}]")
+
+
+def add_resource(
+    document: pymupdf.Document,
+    resources_xref: int,
+    category: str,
+    name: str,
+    resource_xref: int,
+) -> None:
+    category_type, category_value = document.xref_get_key(resources_xref, category)
+    reference = f"{resource_xref} 0 R"
+
+    if category_type == "xref":
+        document.xref_set_key(int(category_value.split()[0]), name, reference)
+        return
+
+    document.xref_set_key(resources_xref, f"{category}/{name}", reference)
 
 
 def get_own_resources_xref(page: pymupdf.Page) -> int:

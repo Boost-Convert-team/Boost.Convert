@@ -105,6 +105,44 @@ def write_scanned_pdf(path: Path, image: Image.Image, stamp: str = "", dpi: int 
         document.save(path)
 
 
+def move_form_out_of_the_catalog(path: Path) -> None:
+    with pymupdf.open(path) as document:
+        catalog = document.pdf_catalog()
+        form_xref = document.get_new_xref()
+        document.update_object(form_xref, document.xref_get_key(catalog, "AcroForm")[1])
+        document.xref_set_key(catalog, "AcroForm", f"{form_xref} 0 R")
+        content = document.tobytes()
+
+    path.write_bytes(content)
+
+
+def tag_first_page(path: Path) -> None:
+    with pymupdf.open(path) as document:
+        tree_xref = document.get_new_xref()
+        document.update_object(
+            tree_xref,
+            f"<</Type/StructTreeRoot/K<</S/P/Pg {document[0].xref} 0 R/ActualText(Sigiloso)>>>>",
+        )
+        document.xref_set_key(document.pdf_catalog(), "StructTreeRoot", f"{tree_xref} 0 R")
+        content = document.tobytes()
+
+    path.write_bytes(content)
+
+
+def write_pdf_with_shared_drawing_list(path: Path) -> None:
+    with pymupdf.open() as document:
+        list_xref = document.get_new_xref()
+        document.update_object(list_xref, "<<>>")
+
+        for _page in range(3):
+            page = document.new_page()
+            page.insert_text((72, 72), "Texto")
+            resources_xref = int(document.xref_get_key(page.xref, "Resources")[1].split()[0])
+            document.xref_set_key(resources_xref, "XObject", f"{list_xref} 0 R")
+
+        document.save(path)
+
+
 class PdfTestCase(unittest.TestCase):
     def setUp(self) -> None:
         temp_dir = tempfile.TemporaryDirectory()
@@ -236,6 +274,47 @@ class PdfSplitAndOrganizeTests(PdfTestCase):
             objects = " ".join(document.xref_object(xref) for xref in range(1, document.xref_length()))
 
         self.assertNotIn("nome1", objects)
+
+    def test_remove_pages_and_organize_keep_a_form_stored_outside_the_catalog(self) -> None:
+        write_form_pdf(self.input_path, "Segredo")
+        move_form_out_of_the_catalog(self.input_path)
+
+        for convert, options in (
+            (convert_pdf_remove_pages, {"pages_to_delete": "1"}),
+            (convert_pdf_organize, {"page_order": "2,1"}),
+        ):
+            with self.subTest(tool=convert.__name__):
+                convert(self.input_path, self.output_path, options)
+
+                with pymupdf.open(self.output_path) as document:
+                    self.assertTrue(document.is_form_pdf)
+                    self.assertEqual("Segredo 2", next(document[0].widgets()).field_value)
+
+    def test_remove_pages_leaves_nothing_of_the_removed_page_in_a_tagged_pdf(self) -> None:
+        write_text_pdf(self.input_path, ["Sigiloso", "Publico"])
+        tag_first_page(self.input_path)
+
+        convert_pdf_remove_pages(self.input_path, self.output_path, {"pages_to_delete": "1"})
+
+        with pymupdf.open(self.output_path) as document:
+            contents = [document.xref_object(xref) for xref in range(1, document.xref_length())]
+            streams = [
+                (document.xref_stream(xref) or b"").decode("latin-1")
+                for xref in range(1, document.xref_length())
+                if document.xref_is_stream(xref)
+            ]
+
+        leaked = " ".join(contents + streams)
+        self.assertNotIn("Sigiloso", leaked)
+        self.assertNotIn(b"Sigiloso".hex(), leaked.lower())
+
+    def test_watermark_accepts_drawings_listed_in_another_object(self) -> None:
+        write_pdf_with_shared_drawing_list(self.input_path)
+
+        convert_pdf_watermark(self.input_path, self.output_path, {"watermark_text": "COPIA"})
+
+        with pymupdf.open(self.output_path) as document:
+            self.assertTrue(all("COPIA" in page.get_text() for page in document))
 
     def test_ranges_accept_long_dash_and_semicolon(self) -> None:
         self.assertEqual([[0, 1, 2], [4]], parse_page_ranges(" 1 – 3 ; 5 ", 5))
@@ -452,7 +531,7 @@ class PdfProcessTests(PdfTestCase):
     def test_worker_converts_and_returns_the_error_message(self) -> None:
         write_text_pdf(self.input_path, ["Um", "Dois"])
 
-        with self.assertRaisesRegex(ValueError, "Pagina fora do intervalo permitido: 9"):
+        with self.assertRaisesRegex(ValueError, "Página fora do intervalo permitido: 9"):
             self.run_in_worker(convert_pdf_rotate, {"page_ranges": "9"})
 
         self.run_in_worker(convert_pdf_rotate, {"page_ranges": "2"})

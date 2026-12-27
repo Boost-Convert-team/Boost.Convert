@@ -1,8 +1,8 @@
 import re
 
 from Blueprints.services.convertions_services.documents.page_ranges import parse_page_list
-from Blueprints.services.convertions_services.documents.pdf_document import choose_garbage_level, open_pdf
-from Blueprints.services.convertions_services.documents.pdf_form_fields import select_pages_keeping_form
+from Blueprints.services.convertions_services.documents.pdf_discarded_pages import select_pages_without_leftovers
+from Blueprints.services.convertions_services.documents.pdf_document import REMOVE_UNUSED, open_pdf
 from Blueprints.services.convertions_services.documents.pdf_process import in_own_process
 
 
@@ -11,8 +11,8 @@ def convert_pdf_remove_pages(input_path, output_path, options=None):
     pages_to_delete = (options or {}).get("pages_to_delete")
 
     with open_pdf(input_path) as document:
-        select_pages_keeping_form(document, get_remaining_pages(pages_to_delete, document.page_count))
-        document.save(output_path, garbage=choose_garbage_level(document), deflate=True)
+        select_pages_without_leftovers(document, get_remaining_pages(pages_to_delete, document.page_count))
+        document.save(output_path, garbage=REMOVE_UNUSED, deflate=True)
 
 
 def get_remaining_pages(pages_to_delete: str | None, page_count: int) -> list[int]:
