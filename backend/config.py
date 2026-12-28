@@ -7,6 +7,7 @@ from sqlalchemy.engine import URL
 
 from Blueprints.auth.mail_settings import MailSettings
 from Blueprints.billing.settings import MercadoPagoSettings
+from Blueprints.main.drive_settings import DrivePickerSettings
 
 BASE_DIR = Path(__file__).resolve().parent
 SIXTY_DAYS_IN_MINUTES = 60 * 24 * 60
@@ -180,6 +181,7 @@ class Config:
         "GOOGLE_REDIRECT_URI",
         "http://localhost:5001/login/google/callback",
     )
+    DRIVE_PICKER = DrivePickerSettings.from_env()
     MERCADOPAGO = MercadoPagoSettings.from_env()
     MAIL = MailSettings.from_env()
 
