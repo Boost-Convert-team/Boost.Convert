@@ -1,6 +1,7 @@
 import io
 import unittest
 from datetime import timedelta
+from unittest.mock import patch
 
 from qa_seguranca_app import QaApp, with_csrf
 
@@ -132,7 +133,8 @@ class DeviceTests(unittest.TestCase):
 
         self.assertTrue(self.is_signed_in(victim))
 
-    def test_pro_account_converts_on_one_device_at_a_time(self) -> None:
+    @patch("Blueprints.services.convertions_services.runtime.job_queue.get_lane")
+    def test_pro_account_converts_on_one_device_at_a_time(self, _get_lane) -> None:
         self.make_pro()
         first = self.sign_in()
         second = self.sign_in()
