@@ -5,6 +5,7 @@ import pymupdf
 from Blueprints.services.convertions_services.documents.pdf_form_fields import (
     format_references,
     read_dictionary,
+    read_key,
     read_references,
     select_pages_keeping_form,
 )
@@ -76,6 +77,17 @@ def find_field_tree(document: pymupdf.Document, field_xrefs: list[int]) -> set[i
 def drop_discarded_pages(document: pymupdf.Document, page_xrefs: set[int]) -> None:
     for page_xref in page_xrefs:
         document.update_object(page_xref, "null")
+
+
+# Um campo de formulário repetido em várias páginas traz junto as páginas dos outros campos.
+def drop_pages_outside_the_tree(document: pymupdf.Document) -> None:
+    all_pages = {
+        xref
+        for xref in range(1, document.xref_length())
+        if read_key(document, xref, "Type")[1] == "/Page"
+    }
+
+    drop_discarded_pages(document, all_pages - get_page_xrefs(document))
 
 
 # O select() já copiou para cada página os recursos que ela herdava.

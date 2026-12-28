@@ -249,6 +249,39 @@ class PdfSplitAndOrganizeTests(PdfTestCase):
                 self.assertEqual(["Dois", "Três"], [page.get_text().strip() for page in document])
                 self.assertEqual([[1, "Dois", 1], [1, "Três", 2]], document.get_toc())
 
+    def test_split_does_not_hide_other_pages_that_share_a_form_field(self) -> None:
+        with pymupdf.open() as document:
+            widget_xrefs = []
+
+            for page_number in (1, 2, 3):
+                page = document.new_page()
+                page.insert_text((72, 72), f"Folha {page_number}")
+                widget = pymupdf.Widget()
+                widget.field_name = f"nome{page_number}"
+                widget.field_type = pymupdf.PDF_WIDGET_TYPE_TEXT
+                widget.rect = pymupdf.Rect(72, 100, 200, 120)
+                widget.field_value = "Ana"
+                page.add_widget(widget)
+                widget_xrefs.append(widget.xref)
+
+            field_xref = document.get_new_xref()
+            kids = " ".join(f"{xref} 0 R" for xref in widget_xrefs)
+            document.update_object(field_xref, f"<</FT/Tx/T(nome)/V(Ana)/Kids[{kids}]>>")
+
+            for xref in widget_xrefs:
+                document.xref_set_key(xref, "Parent", f"{field_xref} 0 R")
+                document.xref_set_key(xref, "T", "null")
+
+            document.save(self.input_path)
+
+        convert_pdf_split(self.input_path, self.output_path, {"page_ranges": "1,2-3"})
+
+        with zipfile.ZipFile(self.output_path) as archive, pymupdf.open("pdf", archive.read("pdf_1.pdf")) as part:
+            page_count = sum(part.xref_get_key(xref, "Type")[1] == "/Page" for xref in range(1, part.xref_length()))
+
+            self.assertEqual(1, page_count)
+            self.assertEqual(["Ana"], [widget.field_value for widget in part[0].widgets()])
+
     def test_split_refuses_endless_repetition(self) -> None:
         write_text_pdf(self.input_path, ["Um", "Dois"])
 
@@ -262,6 +295,13 @@ class PdfSplitAndOrganizeTests(PdfTestCase):
 
         with pymupdf.open(self.output_path) as document:
             self.assertEqual(["Três", "Dois", "Um", "Quatro"], [page.get_text().strip() for page in document])
+
+    def test_organize_asks_for_the_order_when_the_list_has_no_number(self) -> None:
+        write_text_pdf(self.input_path, ["Um", "Dois"])
+
+        for page_order in (" , ", "todas"):
+            with self.subTest(page_order=page_order), self.assertRaisesRegex(ValueError, "Digite a nova ordem"):
+                convert_pdf_organize(self.input_path, self.output_path, {"page_order": page_order})
 
     def test_remove_pages_keeps_the_form_and_drops_deleted_fields(self) -> None:
         write_form_pdf(self.input_path, "Segredo")

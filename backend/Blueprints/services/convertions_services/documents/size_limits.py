@@ -5,7 +5,7 @@ import re
 BYTES_PER_LIMIT_MB = 1_000_000
 MIN_LIMIT_MB = 0.1
 MAX_LIMIT_MB = 500
-SIZE_PATTERN = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:mb)?", re.IGNORECASE)
+SIZE_PATTERN = re.compile(r"([0-9]+(?:[.,][0-9]+)?)\s*(?:mbs?|m|mega(?:byte)?s?)?\.?", re.IGNORECASE)
 
 
 def parse_size_limit(value: str | None) -> int:

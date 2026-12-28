@@ -124,6 +124,33 @@ class PdfExtractPagesTests(unittest.TestCase):
 
                 self.assertEqual([f"Petição {page_number}" for page_number in page_numbers], texts)
 
+    def test_understands_the_words_people_type(self) -> None:
+        write_petition(self.input_path, 7)
+        expected_pages = {
+            "1 a 3": [1, 2, 3],
+            "5 até 3": [5, 4, 3],
+            "1 e 3": [1, 3],
+            "Páginas 1 a 3, 5 e 7.": [1, 2, 3, 5, 7],
+            "pág. 2": [2],
+            "1--3": [1, 2, 3],
+        }
+
+        for pages, page_numbers in expected_pages.items():
+            with self.subTest(pages=pages):
+                texts = [page.get_text().strip() for page in self.extract(pages)]
+
+                self.assertEqual([f"Petição {page_number}" for page_number in page_numbers], texts)
+
+    def test_explains_how_to_fix_the_list(self) -> None:
+        write_petition(self.input_path, 5)
+
+        for pages in ("1 3", "1/3", "1_2", "1-", "9" * 5000):
+            with self.subTest(pages=pages[:10]), self.assertRaisesRegex(ValueError, "vírgula .* como 1-3,7"):
+                self.extract(pages)
+
+        with self.assertRaisesRegex(ValueError, "permitido: 999. Este PDF tem 5 páginas."):
+            self.extract("999")
+
     def test_asks_for_the_pages_when_the_list_has_no_number(self) -> None:
         write_petition(self.input_path, 2)
 
@@ -191,6 +218,19 @@ class PdfExtractPagesTests(unittest.TestCase):
                 self.assertEqual(2, calculation_order.count(" R"))
                 self.assertNotIn(b"campo1", everything)
                 self.assertNotIn(b"Valor1", everything)
+
+    def test_refuses_a_form_field_that_points_to_itself(self) -> None:
+        for key, value in (("Parent", "{0} 0 R"), ("Kids", "[{0} 0 R]")):
+            with self.subTest(key=key):
+                write_form(self.input_path, has_separate_form_object=False)
+
+                with pymupdf.open(self.input_path) as document:
+                    field_xref = next(document[0].widgets()).xref
+                    document.xref_set_key(field_xref, key, value.format(field_xref))
+                    document.saveIncr()
+
+                with self.assertRaisesRegex(ValueError, "formulário deste PDF está com defeito"):
+                    self.extract("1")
 
     def test_nothing_of_the_other_pages_stays_in_the_file(self) -> None:
         write_petition(self.input_path, 3)

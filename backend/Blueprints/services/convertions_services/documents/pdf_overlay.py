@@ -12,8 +12,7 @@ def add_overlay(page: pymupdf.Page, overlay: pymupdf.Document, overlay_to_visibl
     overlay_to_page = (
         pymupdf.Matrix(1, 0, 0, -1, 0, overlay_height)
         * overlay_to_visible
-        * page.derotation_matrix
-        * get_page_to_pdf_matrix(page)
+        * get_visible_to_pdf_matrix(page)
     )
     newest_form_xref = max(form[0] for form in page.get_xobjects())
     page.parent.xref_set_key(newest_form_xref, "Matrix", format_matrix(overlay_to_page))
@@ -77,10 +76,20 @@ def get_own_resources_xref(page: pymupdf.Page) -> int:
     return resources_xref
 
 
-def get_page_to_pdf_matrix(page: pymupdf.Page) -> pymupdf.Matrix:
-    visible_top = page.mediabox.y1 - page.cropbox.y0
+# O transformation_matrix do PyMuPDF ignora a rotação; este cálculo inclui rotação, corte e UserUnit.
+def get_visible_to_pdf_matrix(page: pymupdf.Page) -> pymupdf.Matrix:
+    pdf_to_visible = pymupdf.mupdf.FzMatrix()
+    pdf_page = pymupdf.mupdf.pdf_page_from_fz_page(page.this)
+    pymupdf.mupdf.pdf_page_transform(pdf_page, pymupdf.mupdf.FzRect(), pdf_to_visible)
 
-    return pymupdf.Matrix(1, 0, 0, -1, page.cropbox.x0, visible_top)
+    return ~pymupdf.Matrix(
+        pdf_to_visible.a,
+        pdf_to_visible.b,
+        pdf_to_visible.c,
+        pdf_to_visible.d,
+        pdf_to_visible.e,
+        pdf_to_visible.f,
+    )
 
 
 def format_matrix(matrix: pymupdf.Matrix) -> str:

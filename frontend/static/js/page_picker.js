@@ -222,9 +222,19 @@
         });
     }
 
+    function replaceTypedWords(text) {
+        return text
+            .replace(/p[áa]g(?:ina)?s?(?![a-zà-ú])\.?/gi, " ")
+            .trim()
+            .replace(/\.$/, "")
+            .replace(/[-\u2010-\u2015\u2212]+/g, "-")
+            .replace(/(\d)\s*(?:at[ée]|ao|a|à)\s*(?=\d)/gi, "$1-")
+            .replace(/(\d)\s*e\s*(?=\d)/gi, "$1,");
+    }
+
     function parsePages(text, pageCount, keepDirection) {
-        const pages = text.split(/[,;]/).flatMap((part) => {
-            const match = part.replace(/[\u2010-\u2015\u2212]/g, "-").match(/^\s*(\d+)\s*(?:-\s*(\d+)\s*)?$/);
+        const pages = replaceTypedWords(text).split(/[,;]/).flatMap((part) => {
+            const match = part.match(/^\s*(\d+)\s*(?:-\s*(\d+)\s*)?$/);
             if (!match) return [];
 
             const start = Number(match[1]);

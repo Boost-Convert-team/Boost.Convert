@@ -146,8 +146,6 @@ RUNTIME_MESSAGES: dict[str, str] = {
     "Informe a senha do PDF.": "Informe a senha do PDF.",
     "Informe uma senha para proteger o PDF.": "Informe uma senha para proteger o PDF.",
     "Nao encontrei imagens incorporadas neste PDF.": "Não encontrei imagens incorporadas neste PDF.",
-    "Informe as paginas que deseja remover.": "Informe as páginas que deseja remover.",
-    "Nenhuma pagina sobraria no PDF. Remova menos paginas.": "Nenhuma página sobraria no PDF. Remova menos páginas.",
     "Pagina informada nao existe no PDF.": "A página informada não existe no PDF.",
     "PDF sem paginas para converter.": "O PDF não tem páginas para converter.",
     "PDF sem paginas para converter em PPTX.": "O PDF não tem páginas para converter em PPTX.",

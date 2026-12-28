@@ -9,7 +9,7 @@ from Blueprints.services.convertions_services.documents.pdf_overlay import (
     FONT,
     add_resource,
     get_own_resources_xref,
-    get_page_to_pdf_matrix,
+    get_visible_to_pdf_matrix,
 )
 from Blueprints.services.convertions_services.documents.pdf_process import in_own_process
 
@@ -88,9 +88,15 @@ def write_label(
     drawing = build_drawing(page, label, text_box, font_size, font_name)
 
     page.wrap_contents()
-    page.insert_font(fontname=font_name, fontbuffer=FONT.buffer)
+    insert_number_font(page, font_name)
     add_resource(page.parent, get_own_resources_xref(page), "ExtGState", PLATE_NAME, plate_xref)
     append_contents(page, drawing)
+
+
+# Se a página herda os recursos e não tem fontes, o insert_font cria uma lista nova e as imagens dela somem.
+def insert_number_font(page: pymupdf.Page, font_name: str) -> None:
+    get_own_resources_xref(page)
+    page.insert_font(fontname=font_name, fontbuffer=FONT.buffer)
 
 
 def build_drawing(
@@ -100,7 +106,7 @@ def build_drawing(
     font_size: float,
     font_name: str,
 ) -> bytes:
-    visible_to_pdf = page.derotation_matrix * get_page_to_pdf_matrix(page)
+    visible_to_pdf = get_visible_to_pdf_matrix(page)
     padding = font_size * PLATE_PADDING_RATIO
     plate = text_box + (-padding, -padding, padding, padding)
     glyphs = "".join(f"{FONT.has_glyph(ord(character)):04x}" for character in label)
@@ -114,7 +120,7 @@ def build_drawing(
 
 
 def format_numbers(numbers: Iterable[float]) -> str:
-    return " ".join(f"{number:.4f}" for number in numbers)
+    return " ".join(f"{number:.6f}" for number in numbers)
 
 
 def append_contents(page: pymupdf.Page, drawing: bytes) -> None:

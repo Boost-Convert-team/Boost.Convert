@@ -1,3 +1,4 @@
+import contextlib
 import os
 
 import pymupdf
@@ -17,6 +18,7 @@ def open_pdf(path: str | os.PathLike[str]) -> pymupdf.Document:
         if document.needs_pass:
             raise ValueError(PROTECTED_PDF_MESSAGE)
 
+        repair_before_editing(document)
         ensure_every_page(document)
     except ValueError:
         document.close()
@@ -36,6 +38,16 @@ def open_any_pdf(path: str | os.PathLike[str]) -> pymupdf.Document:
 
     document.close()
     raise ValueError(BROKEN_PDF_MESSAGE)
+
+
+# O MuPDF só conserta o arquivo ao ler um objeto quebrado e, nessa hora, descarta as edições já feitas.
+def repair_before_editing(document: pymupdf.Document) -> None:
+    for xref in range(1, document.xref_length()):
+        if document.is_repaired:
+            return
+
+        with contextlib.suppress(Exception):
+            document.xref_get_key(xref, "Type")
 
 
 def ensure_every_page(document: pymupdf.Document) -> None:
@@ -65,8 +77,9 @@ def is_page_readable(document: pymupdf.Document, page_index: int) -> bool:
 
 
 # A busca por objetos repetidos compara todos com todos: 20 mil objetos levam 25 s.
+# Ela também junta camadas de mesmo nome, e uma camada visível some junto com a oculta.
 def choose_garbage_level(document: pymupdf.Document, max_objects: int = MAX_DEDUPLICATED_OBJECTS) -> int:
-    if document.xref_length() > max_objects:
+    if document.xref_length() > max_objects or document.get_ocgs():
         return REMOVE_UNUSED
 
     return REMOVE_DUPLICATES

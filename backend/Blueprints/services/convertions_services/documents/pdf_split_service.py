@@ -4,6 +4,7 @@ from itertools import groupby
 import pymupdf
 
 from Blueprints.services.convertions_services.documents.page_ranges import parse_page_ranges
+from Blueprints.services.convertions_services.documents.pdf_discarded_pages import drop_pages_outside_the_tree
 from Blueprints.services.convertions_services.documents.pdf_document import choose_garbage_level, open_pdf
 from Blueprints.services.convertions_services.documents.pdf_outline import (
     OutlineEntry,
@@ -45,6 +46,7 @@ def build_split_pdf(source_pdf: pymupdf.Document, page_indexes: list[int], outli
                 to_page=last_page,
             )
 
+        drop_pages_outside_the_tree(split_pdf)
         set_outline(split_pdf, select_outline(outline, page_indexes))
 
         return split_pdf.tobytes(garbage=choose_garbage_level(split_pdf), deflate=True)

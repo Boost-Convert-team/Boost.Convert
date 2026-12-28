@@ -17,12 +17,12 @@ def convert_pdf_remove_pages(input_path, output_path, options=None):
 
 def get_remaining_pages(pages_to_delete: str | None, page_count: int) -> list[int]:
     if not re.search(r"\d", pages_to_delete or ""):
-        raise ValueError("Informe as paginas que deseja remover.")
+        raise ValueError("Digite as páginas que deseja remover, como 2 ou 4-6,9.")
 
     removed_pages = set(parse_page_list(pages_to_delete, page_count))
     remaining_pages = [page_index for page_index in range(page_count) if page_index not in removed_pages]
 
     if not remaining_pages:
-        raise ValueError("Nenhuma pagina sobraria no PDF. Remova menos paginas.")
+        raise ValueError("Nenhuma página sobraria no PDF. Remova menos páginas.")
 
     return remaining_pages

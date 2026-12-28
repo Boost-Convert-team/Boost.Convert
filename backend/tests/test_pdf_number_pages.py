@@ -125,6 +125,71 @@ class PdfNumberPagesTest(unittest.TestCase):
                     self.assert_visible_corner(page, f"Página {page_number}", position)
                     self.assert_only_the_label_changed(page)
 
+    def test_number_appears_when_the_page_uses_another_unit_or_a_bigger_crop(self) -> None:
+        page_keys = (
+            {"UserUnit": "2"},
+            {"CropBox": "[-100 -200 900 1500]"},
+            {"UserUnit": "2", "CropBox": "[60 90 500 700]"},
+        )
+
+        for keys in page_keys:
+            for rotation in ROTATIONS:
+                with self.subTest(keys=keys, rotation=rotation):
+                    self.write_page_with_keys({**keys, "Rotate": str(rotation)})
+
+                    for position in ("bottom-right", "top-left"):
+                        page = self.number_pages(number_format="page", number_position=position)[0]
+                        self.assert_near_corner(page, "Página 1", position)
+
+    def test_keeps_the_scanned_image_inherited_from_the_page_tree(self) -> None:
+        self.write_scan_with_images_in_the_page_tree()
+
+        document = self.number_pages(number_format="page")
+
+        self.assertEqual(["Página 1", "Página 2"], self.read_labels(document))
+
+        for page in document:
+            self.assert_only_the_label_changed(page)
+
+    def write_page_with_keys(self, keys: dict[str, str]) -> None:
+        with pymupdf.open() as document:
+            page = document.new_page()
+
+            for key, value in keys.items():
+                document.xref_set_key(page.xref, key, value)
+
+            document.save(self.input_path)
+
+    def write_scan_with_images_in_the_page_tree(self) -> None:
+        with pymupdf.open() as document:
+            pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 20, 20))
+            pixmap.set_rect(pixmap.irect, (200, 0, 0))
+
+            for _ in range(2):
+                document.new_page().insert_image(pymupdf.Rect(72, 72, 300, 300), pixmap=pixmap)
+
+            page_tree = int(document.xref_get_key(document.pdf_catalog(), "Pages")[1].split()[0])
+            document.xref_set_key(page_tree, "Resources", document.xref_get_key(document[0].xref, "Resources")[1])
+
+            for page in document:
+                document.xref_set_key(page.xref, "Resources", "null")
+
+            document.save(self.input_path)
+
+    def assert_near_corner(self, page: pymupdf.Page, label: str, position: str) -> None:
+        self.assertEqual(label, page.get_text().strip())
+
+        pixels = ImageChops.invert(self.render(page)).getbbox()
+        width, height = page.rect.width, page.rect.height
+
+        if position == "bottom-right":
+            corner = pymupdf.Rect(width * 0.6, height * 0.9, width, height)
+        else:
+            corner = pymupdf.Rect(0, 0, width * 0.4, height * 0.1)
+
+        self.assertIsNotNone(pixels)
+        self.assertIn(pymupdf.Rect(pixels), corner)
+
     def assert_visible_corner(self, page: pymupdf.Page, label: str, position: str) -> None:
         vertical, horizontal = position.split("-")
         line = self.find_line(page, label)

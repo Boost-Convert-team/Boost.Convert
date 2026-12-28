@@ -2,7 +2,11 @@ import re
 
 
 SEPARATORS = re.compile(r"[,;\n]")
-LONG_DASHES = re.compile(r"[\u2010-\u2015\u2212]")
+DASHES = re.compile(r"[-\u2010-\u2015\u2212]+")
+PAGE_WORDS = re.compile(r"p[áa]g(?:ina)?s?\b\.?", re.IGNORECASE)
+RANGE_WORDS = re.compile(r"(?<=[0-9])\s*(?:at[ée]|ao|a|à)\s*(?=[0-9])", re.IGNORECASE)
+AND_WORD = re.compile(r"(?<=[0-9])\s*e\s*(?=[0-9])", re.IGNORECASE)
+PAGE_NUMBER = re.compile(r"[0-9]{1,9}")
 
 
 def parse_page_ranges(
@@ -15,10 +19,16 @@ def parse_page_ranges(
 
     ranges = [
         parse_range_part(part.strip(), page_count, keep_direction)
-        for part in SEPARATORS.split(LONG_DASHES.sub("-", page_ranges))
+        for part in SEPARATORS.split(replace_typed_words(page_ranges))
         if part.strip()
     ]
     return ranges or all_pages(page_count)
+
+
+def replace_typed_words(page_ranges: str) -> str:
+    numbers_only = PAGE_WORDS.sub(" ", page_ranges).strip().removesuffix(".")
+
+    return AND_WORD.sub(",", RANGE_WORDS.sub("-", DASHES.sub("-", numbers_only)))
 
 
 def parse_page_list(page_ranges: str, page_count: int, keep_direction: bool = False) -> list[int]:
@@ -47,12 +57,22 @@ def parse_range_part(part: str, page_count: int, keep_direction: bool = False) -
 
 
 def parse_page_number(value: str, part: str, page_count: int) -> int:
-    try:
-        page_number = int(value.strip())
-    except ValueError as exc:
-        raise ValueError(f"Intervalo inválido: {part[:40]}") from exc
+    if PAGE_NUMBER.fullmatch(value.strip()) is None:
+        raise ValueError(
+            f"Intervalo inválido: {part[:40]}. "
+            "Separe as páginas com vírgula e use hífen para intervalos, como 1-3,7."
+        )
+
+    page_number = int(value)
 
     if page_number < 1 or page_number > page_count:
-        raise ValueError(f"Página fora do intervalo permitido: {page_number}")
+        raise ValueError(f"Página fora do intervalo permitido: {page_number}. {describe_page_count(page_count)}")
 
     return page_number - 1
+
+
+def describe_page_count(page_count: int) -> str:
+    if page_count == 1:
+        return "Este PDF tem só 1 página."
+
+    return f"Este PDF tem {page_count} páginas."

@@ -17,6 +17,7 @@ sys.path.insert(0, str(BACKEND_ROOT))
 from Blueprints.services.convertions_services.documents import pdf_split_size_service
 from Blueprints.services.convertions_services.documents.pdf_split_service import build_split_pdf
 from Blueprints.services.convertions_services.documents.pdf_split_size_service import convert_pdf_split_size
+from Blueprints.services.convertions_services.documents.size_limits import parse_size_limit
 
 
 def build_noise_jpeg(random_source: random.Random, side: int) -> bytes:
@@ -136,6 +137,11 @@ class PdfSplitSizeTests(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "A página 3 sozinha tem .* limite de 0,2 MB.*Comprimir PDF"):
             self.split("0,2")
+
+    def test_accepts_the_unit_as_people_type_it(self):
+        for typed_limit in ("1,5", "1.5", "1,5mb", "1,5 MB.", "1,5 megas", "1,5 megabytes", "1,5M"):
+            with self.subTest(typed_limit=typed_limit):
+                self.assertEqual(1_500_000, parse_size_limit(typed_limit))
 
     def test_invalid_limits(self):
         self.write_scanned_pdf([50])
