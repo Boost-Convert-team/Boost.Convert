@@ -262,7 +262,7 @@ class PdfSplitAndOrganizeTests(PdfTestCase):
                 widget.rect = pymupdf.Rect(72, 100, 200, 120)
                 widget.field_value = "Ana"
                 page.add_widget(widget)
-                widget_xrefs.append(widget.xref)
+                widget_xrefs.append(next(page.widgets()).xref)
 
             field_xref = document.get_new_xref()
             kids = " ".join(f"{xref} 0 R" for xref in widget_xrefs)
