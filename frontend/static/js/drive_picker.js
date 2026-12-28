@@ -4,6 +4,7 @@
         buttonLabel: "Escolher arquivos do Google Drive",
         cancel: "Cancelar",
         cancelLabel: "Cancelar o download do Google Drive",
+        close: "Fechar o Google Drive",
         opening: "Abrindo o Google Drive",
         checking: "Conferindo os arquivos do Google Drive",
         downloading: "Baixando do Google Drive",
@@ -107,7 +108,8 @@
             apiKey,
             appId,
             mimeTypes: window.BoostDriveFiles.getSelectableTypes(target.getAccepted()),
-            maxFiles: target.getFreeSlots()
+            maxFiles: target.getFreeSlots(),
+            closeLabel: MESSAGES.close
         });
     }
 
@@ -175,6 +177,7 @@
     }
 
     function setTransferring(button, isTransferring) {
+        button.classList.toggle("is-transferring", isTransferring);
         button.querySelector("[data-drive-label]").textContent = isTransferring ? MESSAGES.cancel : MESSAGES.button;
         button.setAttribute("aria-label", isTransferring ? MESSAGES.cancelLabel : MESSAGES.buttonLabel);
     }
