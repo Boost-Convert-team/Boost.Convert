@@ -16,6 +16,10 @@ from extensions import db
 from models import ConversionJob, utc_now
 from Blueprints.services.access.access_service import refund_tool_usage
 from Blueprints.services.convertions_services.errors.conversion_errors import get_user_friendly_conversion_error
+from Blueprints.services.convertions_services.naming.output_names import (
+    DOCUMENT_NAME_OPTION,
+    get_document_name,
+)
 from Blueprints.services.convertions_services.runtime.conversion_lanes import get_lane, needs_child_process
 from Blueprints.services.convertions_services.runtime.isolated_conversion import (
     ConversionInterruptedError,
@@ -39,7 +43,6 @@ TEMP_DIR_PREFIX = "boost-"
 ABANDONED_TEMP_PATTERNS = (
     f"{TEMP_DIR_PREFIX}????????-*",
     f"{TEMP_DIR_PREFIX}office-job-*",
-    "boost_converter_*.zip",
 )
 
 logger = logging.getLogger(__name__)
@@ -51,6 +54,7 @@ active_jobs_lock = threading.Lock()
 class ClaimedJob:
     id: str
     tool_name: str
+    original_filename: str
     input_path: str
     output_path: str
     options: dict
@@ -126,7 +130,10 @@ def process_conversion_job(
         if job is None:
             return
 
-        options = runtime_options if runtime_options is not None else job.options
+        options = {
+            **(runtime_options if runtime_options is not None else job.options),
+            DOCUMENT_NAME_OPTION: get_document_name(job.original_filename),
+        }
 
         try:
             run_conversion(app, job, convert_function, options)
@@ -163,6 +170,7 @@ def claim_job(job_id: str) -> ClaimedJob | None:
     claimed_job = ClaimedJob(
         id=job.id,
         tool_name=job.tool_name,
+        original_filename=job.original_filename,
         input_path=job.input_path,
         output_path=job.output_path,
         options=dict(job.options or {}),

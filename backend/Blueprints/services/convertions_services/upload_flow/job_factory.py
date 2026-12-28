@@ -13,6 +13,7 @@ from Blueprints.services.convertions_services.conversion_rules.conversion_limits
     get_upload_limit_mb,
     validate_upload_size,
 )
+from Blueprints.services.convertions_services.naming.output_names import get_output_filename
 from Blueprints.services.convertions_services.validation.file_security import (
     remove_file_quietly,
     validate_saved_file,
@@ -33,7 +34,6 @@ from models import ConversionJob, Usuario
 INVALID_FILE_MESSAGE = "Arquivo invalido"
 ONLY_PDF_MESSAGE = "Todos os arquivos precisam ser PDF."
 INVALID_DIRECTORY_MESSAGE = "Diretorio de processamento invalido."
-MERGED_PDF_NAME = "pdf_merge"
 ZIP_TOOL_NAME = "files_to_zip"
 NO_DISK_SPACE_MESSAGE = "O servidor está sem espaço no momento. Tente novamente em alguns minutos."
 MIN_FREE_DISK_BYTES = 1024 * BYTES_PER_MB
@@ -49,7 +49,7 @@ def create_single_conversion_job(
     options: dict,
 ) -> ConversionJob:
     filename = get_upload_filename(file)
-    name, extension = split_filename(filename)
+    _name, extension = split_filename(filename)
     ensure_allowed_extension(extension, allowed_extensions)
 
     validate_single_file_upload(file, usuario, extension, output_extension)
@@ -67,7 +67,7 @@ def create_single_conversion_job(
         session_id,
         tool_name,
         filename,
-        get_output_filename(name, filename, output_extension),
+        get_output_filename(tool_name, [filename], output_extension),
         input_path,
         output_path,
         options,
@@ -98,7 +98,7 @@ def create_pdf_collection_job(
         session_id,
         tool_name,
         f"{len(saved_files)} arquivos PDF",
-        f"{MERGED_PDF_NAME}.{output_extension}",
+        get_output_filename(tool_name, get_original_filenames(saved_files), output_extension),
         job_dir,
         output_path,
         options,
@@ -112,7 +112,6 @@ def create_file_collection_job(
     allowed_extensions: tuple[str, ...],
     output_extension: str,
     tool_name: str,
-    output_filename: str,
     original_label: str | None,
     options: dict,
 ) -> ConversionJob:
@@ -132,7 +131,7 @@ def create_file_collection_job(
         session_id,
         tool_name,
         original_label or f"{len(saved_files)} arquivos",
-        output_filename,
+        get_output_filename(tool_name, get_original_filenames(saved_files), output_extension),
         job_dir,
         output_path,
         options,
@@ -291,13 +290,8 @@ def get_storage_filename(prefix: str, extension: str) -> str:
     return f"{prefix}_{uuid.uuid4().hex}.{extension.lower().lstrip('.')}"
 
 
-def get_output_filename(name: str, original_filename: str, output_extension: str) -> str:
-    output_filename = f"{name}.{output_extension}"
-
-    if output_filename == original_filename:
-        return f"{name}_convertido.{output_extension}"
-
-    return output_filename
+def get_original_filenames(saved_files: list[dict[str, str]]) -> list[str]:
+    return [saved_file["original_filename"] for saved_file in saved_files]
 
 
 def save_and_validate_file(file: FileStorage, input_path: str, extension: str) -> None:

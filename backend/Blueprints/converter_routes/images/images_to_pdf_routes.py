@@ -10,6 +10,5 @@ def images_pdf():
         convert_function=convert_images_pdf,
         output_extension="pdf",
         tool_name="images_to_pdf",
-        output_filename="imagens.pdf",
         original_label="Imagens para PDF",
     )

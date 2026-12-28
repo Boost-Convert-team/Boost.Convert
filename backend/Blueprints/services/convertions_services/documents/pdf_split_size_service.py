@@ -1,9 +1,11 @@
 import os
+import tempfile
 import zipfile
 from bisect import bisect_right
 from dataclasses import dataclass
 from itertools import accumulate
-from typing import Iterator
+from pathlib import Path
+from typing import Iterator, Sequence
 
 import pymupdf
 
@@ -12,6 +14,7 @@ from Blueprints.services.convertions_services.documents.pdf_outline import Outli
 from Blueprints.services.convertions_services.documents.pdf_process import BYTES_PER_MB, in_own_process
 from Blueprints.services.convertions_services.documents.pdf_split_service import build_split_pdf
 from Blueprints.services.convertions_services.documents.size_limits import BYTES_PER_LIMIT_MB, parse_size_limit
+from Blueprints.services.convertions_services.naming.output_names import get_part_filename, read_document_name
 
 
 DEFAULT_MAX_SIZE_MB = "5"
@@ -37,26 +40,44 @@ class Measurement:
 @in_own_process(above_bytes=2 * BYTES_PER_MB)
 def convert_pdf_split_size(input_path, output_path, options=None):
     max_bytes = parse_size_limit((options or {}).get("max_size_mb") or DEFAULT_MAX_SIZE_MB)
+    document_name = read_document_name(options)
 
     with open_pdf(input_path) as source_pdf:
-        with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_STORED) as archive:
-            if os.path.getsize(input_path) <= max_bytes:
-                archive.write(input_path, get_part_name(1))
-                return
+        if os.path.getsize(input_path) <= max_bytes:
+            write_parts_archive(output_path, document_name, [input_path])
+            return
 
-            plan = SplitPlan(
-                source_pdf,
-                source_pdf.get_toc(),
-                estimate_page_offsets(source_pdf, os.path.getsize(input_path)),
-                max_bytes,
-            )
+        plan = SplitPlan(
+            source_pdf,
+            source_pdf.get_toc(),
+            estimate_page_offsets(source_pdf, os.path.getsize(input_path)),
+            max_bytes,
+        )
 
-            for part_number, content in enumerate(build_parts(plan), start=1):
-                archive.writestr(get_part_name(part_number), content)
+        with tempfile.TemporaryDirectory(prefix="boost-partes-") as temp_dir:
+            part_paths = save_parts(build_parts(plan), Path(temp_dir))
+            write_parts_archive(output_path, document_name, part_paths)
 
 
-def get_part_name(part_number: int) -> str:
-    return f"parte_{part_number:02d}.pdf"
+def save_parts(parts: Iterator[bytes], directory: Path) -> list[Path]:
+    part_paths = []
+
+    for part_number, content in enumerate(parts, start=1):
+        part_path = directory / f"{part_number}.pdf"
+        part_path.write_bytes(content)
+        part_paths.append(part_path)
+
+    return part_paths
+
+
+def write_parts_archive(
+    output_path: str | os.PathLike[str],
+    document_name: str,
+    part_paths: Sequence[str | os.PathLike[str]],
+) -> None:
+    with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_STORED) as archive:
+        for part_number, part_path in enumerate(part_paths, start=1):
+            archive.write(part_path, get_part_filename(document_name, part_number, len(part_paths)))
 
 
 def estimate_page_offsets(document: pymupdf.Document, file_size: int) -> list[float]:

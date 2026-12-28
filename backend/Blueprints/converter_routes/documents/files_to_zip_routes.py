@@ -11,6 +11,5 @@ def files_zip():
         convert_function=convert_files_zip,
         output_extension="zip",
         tool_name="files_to_zip",
-        output_filename="boost_converter_arquivos.zip",
         original_label="Arquivos para ZIP",
     )

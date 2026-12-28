@@ -319,7 +319,7 @@ class TextAndHtmlTests(TemporaryFilesTestCase):
             patch.object(html_conversion, "render_html_pdf_with_playwright", side_effect=html_conversion.HtmlTooLongError),
             self.assertRaises(html_conversion.HtmlTooLongError),
         ):
-            html_conversion.convert_html_to_pdf(self.write("a.html", "<p>x</p>"), self.root / "a.pdf")
+            html_conversion.convert_html_to_pdf(self.write("a.html", "<p>x</p>"), self.root / "a.pdf", "a")
 
 
 class SpreadsheetPdfFallbackTests(TemporaryFilesTestCase):

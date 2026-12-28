@@ -12,6 +12,7 @@ from Blueprints.services.convertions_services.documents.pdf_outline import (
     set_outline,
 )
 from Blueprints.services.convertions_services.documents.pdf_process import BYTES_PER_MB, in_own_process
+from Blueprints.services.convertions_services.naming.output_names import get_part_filename, read_document_name
 
 
 MAX_PAGE_REPETITIONS = 5
@@ -19,6 +20,8 @@ MAX_PAGE_REPETITIONS = 5
 
 @in_own_process(above_bytes=2 * BYTES_PER_MB)
 def convert_pdf_split(input_path, output_path, options=None):
+    document_name = read_document_name(options)
+
     with open_pdf(input_path) as source_pdf:
         page_groups = parse_page_ranges(
             (options or {}).get("page_ranges"),
@@ -29,7 +32,8 @@ def convert_pdf_split(input_path, output_path, options=None):
 
         with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_STORED) as archive:
             for index, page_indexes in enumerate(page_groups, start=1):
-                archive.writestr(f"pdf_{index}.pdf", build_split_pdf(source_pdf, page_indexes, outline))
+                filename = get_part_filename(document_name, index, len(page_groups))
+                archive.writestr(filename, build_split_pdf(source_pdf, page_indexes, outline))
 
 
 def ensure_reasonable_repetition(page_groups: list[list[int]], page_count: int) -> None:

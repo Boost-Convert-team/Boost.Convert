@@ -38,9 +38,12 @@ def shorten_filename(filename: str) -> str:
         stem = f"{stem}_"
 
     available_bytes = MAX_FILENAME_BYTES - len(extension.encode("utf-8"))
-    shortened = stem.encode("utf-8")[:available_bytes].decode("utf-8", errors="ignore").rstrip()
 
-    return f"{shortened}{extension}"
+    return f"{cut_to_bytes(stem, available_bytes)}{extension}"
+
+
+def cut_to_bytes(text: str, max_bytes: int) -> str:
+    return text.encode("utf-8")[:max_bytes].decode("utf-8", errors="ignore").rstrip()
 
 
 def get_ascii_filename(filename: str) -> str:

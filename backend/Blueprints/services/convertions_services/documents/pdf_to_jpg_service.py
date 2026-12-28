@@ -5,6 +5,7 @@ from Blueprints.services.convertions_services.documents.pdf_to_common import (
     in_long_process,
     save_page_images,
 )
+from Blueprints.services.convertions_services.naming.output_names import read_document_name
 
 
 @in_long_process(above_bytes=MEDIUM_PDF_BYTES)
@@ -18,4 +19,5 @@ def convert_pdf_jpg(
         output_path,
         encode=lambda pixmap: pixmap.tobytes("jpeg"),
         extension="jpg",
+        document_name=read_document_name(options),
     )

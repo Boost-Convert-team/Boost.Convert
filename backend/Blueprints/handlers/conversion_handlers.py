@@ -83,7 +83,7 @@ def handle_pdf_collection_conversion(convert_function, output_extension, tool_na
         return handle_conversion_error(exc, "Colecao PDF recusada: %s", "Erro ao criar job de colecao PDF")
 
 
-def handle_file_collection_conversion(allowed_extensions, convert_function, output_extension, tool_name, output_filename, original_label=None):
+def handle_file_collection_conversion(allowed_extensions, convert_function, output_extension, tool_name, original_label=None):
     try:
         context = get_conversion_request_context()
         files = get_valid_upload_files()
@@ -101,7 +101,6 @@ def handle_file_collection_conversion(allowed_extensions, convert_function, outp
             allowed_extensions=allowed_extensions,
             output_extension=output_extension,
             tool_name=tool_name,
-            output_filename=output_filename,
             original_label=original_label,
             options=context.options,
         )

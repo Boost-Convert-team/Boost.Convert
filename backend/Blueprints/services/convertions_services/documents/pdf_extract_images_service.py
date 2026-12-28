@@ -5,6 +5,10 @@ import pymupdf
 
 from Blueprints.services.convertions_services.documents.pdf_document import open_pdf
 from Blueprints.services.convertions_services.documents.pdf_process import in_own_process
+from Blueprints.services.convertions_services.naming.output_names import (
+    get_page_image_filename,
+    read_document_name,
+)
 
 
 COMMON_IMAGE_EXTENSIONS = {"jpeg", "jpg", "png"}
@@ -13,13 +17,16 @@ MAX_IMAGE_PIXELS = 100_000_000
 
 @in_own_process()
 def convert_pdf_extract_images(input_path, output_path, options=None):
+    document_name = read_document_name(options)
     seen_xrefs = set()
     seen_digests = set()
 
     with open_pdf(input_path) as document:
         with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_STORED) as archive:
             for page_number, page in enumerate(document, start=1):
-                for image_number, image_info in enumerate(page.get_images(full=True), start=1):
+                images = page.get_images(full=True)
+
+                for image_number, image_info in enumerate(images, start=1):
                     xref, mask_xref, width, height = image_info[:4]
 
                     if xref in seen_xrefs or width * height > MAX_IMAGE_PIXELS:
@@ -38,7 +45,15 @@ def convert_pdf_extract_images(input_path, output_path, options=None):
                         continue
 
                     seen_digests.add(digest)
-                    archive.writestr(f"pagina_{page_number}_imagem_{image_number}.{extension}", content)
+                    filename = get_page_image_filename(
+                        document_name,
+                        page_number,
+                        document.page_count,
+                        image_number,
+                        len(images),
+                        extension,
+                    )
+                    archive.writestr(filename, content)
 
     if not seen_digests:
         raise ValueError("Nao encontrei imagens incorporadas neste PDF.")
