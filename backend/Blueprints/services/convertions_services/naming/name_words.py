@@ -12,7 +12,7 @@ TOOL_SUFFIXES: dict[str, str] = {
     "pdf_organize": "reordenado",
     "pdf_protect": "protegido",
     "pdf_redact": "tarjado",
-    "pdf_remove_pages": "sem_paginas",
+    "pdf_remove_pages": "paginas_removidas",
     "pdf_rotate": "rotacionado",
     "pdf_sign": "assinado",
     "pdf_split": "dividido",
