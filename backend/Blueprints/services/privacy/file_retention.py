@@ -9,12 +9,23 @@ from extensions import db
 from models import ConversionJob, utc_now
 from Blueprints.services.access.access_service import refund_tool_usage
 from Blueprints.services.privacy.audit import update_conversion_audit_status
+from i18n.markers import translatable
+from i18n.messages import translate
 
 
-REMOVED_INPUT_FILENAME = "arquivo_removido"
-REMOVED_OUTPUT_FILENAME = "arquivo_convertido_removido"
+REMOVED_INPUT_FILENAME = translatable("arquivo_removido")
+REMOVED_OUTPUT_FILENAME = translatable("arquivo_convertido_removido")
 PENDING_JOB_STATUSES = ("queued", "processing")
 STALE_JOB_ERROR_MESSAGE = "O servidor reiniciou durante a conversão. Envie o arquivo novamente."
+
+
+def localize_removed_filename(filename: str | None) -> str:
+    stem, extension = os.path.splitext(filename or "")
+
+    if stem not in (REMOVED_INPUT_FILENAME, REMOVED_OUTPUT_FILENAME):
+        return filename or ""
+
+    return f"{translate(stem)}{extension}"
 
 
 def get_config_int(app, name, default):

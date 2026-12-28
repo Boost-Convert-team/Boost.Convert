@@ -1307,6 +1307,14 @@
     "en": "unknown device",
     "es": "dispositivo desconocido"
   },
+  "arquivo_convertido_removido": {
+    "en": "removed_converted_file",
+    "es": "archivo_convertido_eliminado"
+  },
+  "arquivo_removido": {
+    "en": "removed_file",
+    "es": "archivo_eliminado"
+  },
   "arquivos": {
     "en": "files",
     "es": "archivos"

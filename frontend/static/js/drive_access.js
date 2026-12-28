@@ -108,10 +108,17 @@
         });
     }
 
-    function pickDocuments({ accessToken, apiKey, appId, mimeTypes, maxFiles }) {
+    function pickDocuments({ accessToken, apiKey, appId, mimeTypes, maxFiles, closeLabel }) {
         const { Action, DocsView, Feature, PickerBuilder, ViewId } = window.google.picker;
 
         return new Promise((resolve, reject) => {
+            const finish = (settle, value) => {
+                closeButton.remove();
+                picker.setVisible(false);
+                picker.dispose();
+                settle(value);
+            };
+            const closeButton = createCloseButton(closeLabel, () => finish(resolve, []));
             const builder = new PickerBuilder()
                 .addView(createView(new DocsView(ViewId.DOCS), mimeTypes))
                 .addView(createView(new DocsView(ViewId.DOCS).setEnableDrives(true), mimeTypes))
@@ -121,16 +128,31 @@
                 .setOrigin(window.location.origin)
                 .setLocale(document.documentElement.lang || "pt-BR")
                 .setCallback(({ action, docs }) => {
-                    if (action === Action.PICKED) resolve(docs || []);
-                    if (action === Action.CANCEL) resolve([]);
-                    if (action === Action.ERROR) reject(createError("unavailable"));
+                    if (action === Action.PICKED) finish(resolve, docs || []);
+                    if (action === Action.CANCEL) finish(resolve, []);
+                    if (action === Action.ERROR) finish(reject, createError("unavailable"));
                 });
 
             if (maxFiles > 1) builder.enableFeature(Feature.MULTISELECT_ENABLED);
             if (Number.isFinite(maxFiles)) builder.setMaxItems(maxFiles);
 
-            builder.build().setVisible(true);
+            const picker = builder.build();
+
+            picker.setVisible(true);
+            document.body.appendChild(closeButton);
         });
+    }
+
+    function createCloseButton(label, close) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "drive-close";
+        button.textContent = "×";
+        button.setAttribute("aria-label", label);
+        button.addEventListener("click", close);
+
+        return button;
     }
 
     function createView(view, mimeTypes) {

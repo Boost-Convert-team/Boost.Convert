@@ -53,7 +53,7 @@ window.google = Object.assign(window.google || {}, { accounts: { oauth2: {
 } } });
 """
 FAKE_LOADER_SCRIPT = """
-window.fakePicker = window.fakePicker || { documents: null, settings: [] };
+window.fakePicker = window.fakePicker || { documents: null, settings: [], staysOpen: false, open: 0 };
 window.gapi = { load(name, { callback }) {
     class DocsView {
         constructor() { this.types = ""; }
@@ -76,9 +76,17 @@ window.gapi = { load(name, { callback }) {
         setMaxItems(value) { this.settings.maxItems = value; return this; }
         build() {
             fakePicker.settings.push(this.settings);
-            return { setVisible: () => setTimeout(() => this.callback(
-                fakePicker.documents ? { action: "picked", docs: fakePicker.documents } : { action: "cancel" }
-            )) };
+            return {
+                setVisible: (visible) => {
+                    fakePicker.open += visible ? 1 : -1;
+                    if (!visible || fakePicker.staysOpen) return;
+
+                    setTimeout(() => this.callback(
+                        fakePicker.documents ? { action: "picked", docs: fakePicker.documents } : { action: "cancel" }
+                    ));
+                },
+                dispose() {}
+            };
         }
     }
     window.google = Object.assign(window.google || {}, { picker: {
@@ -524,6 +532,35 @@ class DriveBrowserTests(DriveTestCase):
         expect(self.note).to_have_text(default_note)
         expect(self.button).to_be_focused()
         self.assertEqual([], self.requested)
+
+    def test_google_panel_leaves_the_screen_after_the_choice(self) -> None:
+        self.add_file("a", "contrato.pdf")
+        self.open("/tools/pdf-protect")
+        self.choose("a")
+
+        self.expect_files("contrato.pdf")
+        self.assertEqual(0, self.page.evaluate("fakePicker.open"))
+        expect(self.page.locator(".drive-close")).to_have_count(0)
+
+    def test_google_panel_can_be_closed_without_choosing(self) -> None:
+        self.open("/tools/pdf-protect")
+        self.page.evaluate("fakePicker.staysOpen = true")
+        self.button.click()
+        close_button = self.page.get_by_role("button", name="Fechar o Google Drive")
+        expect(close_button).to_be_visible()
+        self.assertEqual(1, self.page.evaluate("fakePicker.open"))
+
+        close_button.click()
+
+        self.assertEqual(0, self.page.evaluate("fakePicker.open"))
+        expect(self.page.locator(".drive-close")).to_have_count(0)
+        expect(self.button).to_be_focused()
+
+    def test_tool_pages_show_only_the_drive_logo(self) -> None:
+        self.open("/tools/pdf-protect")
+
+        expect(self.button.locator("[data-drive-label]")).to_be_hidden()
+        expect(self.button).to_have_accessible_name("Escolher arquivos do Google Drive")
 
     def test_expired_token_asks_for_access_again(self) -> None:
         self.add_file("a", "a.pdf", details_status=401)

@@ -178,6 +178,22 @@ class ContentTests(unittest.TestCase):
                 self.assertEqual(expected, status["error_message"])
                 self.assertIn(expected, client.get(f"/conversions/{job_id}", headers=headers).text)
 
+    def test_removed_file_names_follow_the_language_but_real_names_do_not(self) -> None:
+        self.qa.add_job("done", original_filename="arquivo_removido", output_filename="arquivo_convertido_removido.pdf")
+        self.qa.add_job("done", original_filename="Documento.docx", output_filename="Documento.pdf")
+        client = self.qa.visitor()
+
+        for language, expected in (
+            ("pt-BR", ("arquivo_removido", "arquivo_convertido_removido.pdf")),
+            ("en", ("removed_file", "removed_converted_file.pdf")),
+            ("es", ("archivo_eliminado", "archivo_convertido_eliminado.pdf")),
+        ):
+            page = client.get("/conta", headers={"Accept-Language": language}).text
+
+            for name in (*expected, "Documento.docx", "Documento.pdf"):
+                with self.subTest(language=language, name=name):
+                    self.assertIn(f'title="{name}"', page)
+
     def test_upload_errors_follow_the_language(self) -> None:
         for language, expected in (("en", "No file"), ("es", "Ningún archivo")):
             with self.subTest(language=language):

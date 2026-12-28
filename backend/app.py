@@ -20,6 +20,7 @@ from Blueprints.services.convertions_services.runtime.file_cleanup import (
 from Blueprints.services.convertions_services.runtime.media_dependencies import (
     configure_media_dependencies,
 )
+from Blueprints.services.privacy.file_retention import localize_removed_filename
 from assets import init_assets
 from commands import register_cli
 from config import Config
@@ -55,6 +56,7 @@ def create_app() -> Flask:
     lm.init_app(app)
     init_security(app)
     init_i18n(app)
+    app.jinja_env.filters["visible_filename"] = localize_removed_filename
     init_assets(app)
     init_trailing_slash_redirect(app)
 

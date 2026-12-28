@@ -54,13 +54,13 @@
                 <ul class="conversion-status-error-list" aria-label="{{ _("Resultado por arquivo") }}">
                     {% for job in jobs if job.id in downloadable_job_ids %}
                         <li>
-                            <strong class="file-name-safe">{{ job.output_filename }}</strong>
+                            <strong class="file-name-safe">{{ job.output_filename|visible_filename }}</strong>
                             <span><a href="{{ url_for('home.conversion_download', job_id=job.id) }}">{{ _("Baixar arquivo convertido") }}</a></span>
                         </li>
                     {% endfor %}
                     {% for job in failed_jobs %}
                         <li>
-                            <strong class="file-name-safe">{{ job.original_filename }}</strong>
+                            <strong class="file-name-safe">{{ job.original_filename|visible_filename }}</strong>
                             <span>
                                 {% if job.error_message %}
                                     {{ job.error_message|translated }}
