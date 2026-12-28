@@ -37,7 +37,15 @@
             announceFiles(form, state.files);
         };
 
+        const focusFile = (index, selector) => {
+            const preview = list.children[Math.min(index, state.files.length - 1)];
+            const button = preview?.querySelector(`${selector}:not(:disabled)`) || preview?.querySelector(".file-action:not(:disabled)");
+
+            (button || input).focus({ preventScroll: true });
+        };
+
         const actions = {
+            focusFile,
             remove(index) {
                 state.files.splice(index, 1);
                 state.validationMessage = "";
@@ -77,7 +85,12 @@
         if (submitButton) submitButton.disabled = state.files.length === 0;
 
         window.addEventListener("pageshow", () => {
-            if (state.files.length || !input.files.length) return;
+            if (state.files.length) {
+                announceFiles(form, state.files);
+                return;
+            }
+
+            if (!input.files.length) return;
 
             state.files = Array.from(input.files);
             commit();
@@ -345,7 +358,10 @@
             item.appendChild(createMoveControls(file, index, total, actions));
         }
 
-        const removeButton = createFileAction("x", `Remover ${file.name}`, () => actions.remove(index));
+        const removeButton = createFileAction("x", `Remover ${file.name}`, () => {
+            actions.remove(index);
+            return () => actions.focusFile(index, ".file-remove");
+        });
         removeButton.classList.add("file-remove");
         item.appendChild(removeButton);
         return item;
@@ -360,12 +376,18 @@
 
     function createMoveControls(file, index, total, actions) {
         const controls = document.createElement("span");
-        const backButton = createFileAction("chevron-left", `Mover ${file.name} para trás`, () => actions.move(index, index - 1));
+        const moveTo = (target, selector) => () => {
+            actions.move(index, target);
+            return () => actions.focusFile(target, selector);
+        };
+        const backButton = createFileAction("chevron-left", `Mover ${file.name} para trás`, moveTo(index - 1, ".file-move-back"));
         const position = document.createElement("span");
-        const forwardButton = createFileAction("chevron-right", `Mover ${file.name} para frente`, () => actions.move(index, index + 1));
+        const forwardButton = createFileAction("chevron-right", `Mover ${file.name} para frente`, moveTo(index + 1, ".file-move-forward"));
 
         controls.className = "file-move-controls";
         position.textContent = String(index + 1);
+        backButton.classList.add("file-move-back");
+        forwardButton.classList.add("file-move-forward");
         backButton.disabled = index === 0;
         forwardButton.disabled = index === total - 1;
         controls.append(backButton, position, forwardButton);
@@ -382,7 +404,10 @@
         button.addEventListener("click", (event) => {
             event.preventDefault();
             event.stopPropagation();
-            onClick();
+            const restoreFocus = onClick();
+            const usedKeyboard = event.detail === 0;
+
+            if (usedKeyboard) restoreFocus();
         });
         return button;
     }

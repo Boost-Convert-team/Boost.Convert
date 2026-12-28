@@ -1,10 +1,17 @@
 import json
 import re
 import sys
+import tempfile
+import threading
 import unittest
 import uuid
+from base64 import b64encode
 from html import unescape
 from pathlib import Path
+
+import pymupdf
+from playwright.sync_api import Error as BrowserError, Page, sync_playwright
+from werkzeug.serving import make_server
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_ROOT))
@@ -23,6 +30,28 @@ VISITOR_ID = "visitante-qa"
 ZIP_ROUTE = "/convert/files-to-zip"
 IMAGES_ROUTE = "/convert/images-to-pdf"
 ZIP_ONLY_FORMATS = {".htm", ".aac", ".flac", ".ogg", ".wma"}
+FIRST_TOOL_BY_SEARCH = {
+    "tirar página": "Remover páginas do PDF",
+    "tirar folhas do pdf": "Remover páginas do PDF",
+    "excluir folha": "Remover páginas do PDF",
+    "separar páginas": "Extrair páginas do PDF",
+    "colocar número": "Numerar páginas do PDF",
+    "tarja preta": "Tarjar dados do PDF",
+    "riscar nome": "Tarjar dados do PDF",
+    "assinatura": "Assinar PDF",
+    "pdf/a": "Converter PDF para PDF/A",
+    "diminuir pdf": "Comprimir PDF",
+    "pdf muito grande": "Comprimir PDF",
+}
+RESTORE_FILES_BEFORE_THE_PAGE_STARTS = """
+document.addEventListener("DOMContentLoaded", () => {
+    const bytes = Uint8Array.from(atob("%s"), (character) => character.charCodeAt(0));
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([bytes], "a.pdf"));
+    document.querySelector("#files").files = transfer.files;
+    document.querySelector("#pages_to_delete").value = "2";
+}, true);
+"""
 
 
 class SiteTestCase(unittest.TestCase):
@@ -46,7 +75,14 @@ class SiteTestCase(unittest.TestCase):
     def get_page(self, path: str) -> str:
         return self.client.get(path).get_data(as_text=True)
 
-    def create_job(self, status: str, filename: str, has_output: bool = False) -> str:
+    def create_job(
+        self,
+        status: str,
+        filename: str,
+        has_output: bool = False,
+        tool_name: str = "json_to_csv",
+        extensions: tuple[str, str] = ("json", "csv"),
+    ) -> str:
         job_id = str(uuid.uuid4())
         output_path = Path(self.app.instance_path) / "conversions" / job_id / "output.csv"
 
@@ -61,10 +97,10 @@ class SiteTestCase(unittest.TestCase):
                 ConversionJob(
                     id=job_id,
                     session_id=VISITOR_ID,
-                    tool_name="json_to_csv",
+                    tool_name=tool_name,
                     status=status,
-                    original_filename=f"{filename}.json",
-                    output_filename=f"{filename}.csv",
+                    original_filename=f"{filename}.{extensions[0]}",
+                    output_filename=f"{filename}.{extensions[1]}",
                     input_path=str(output_path),
                     output_path=str(output_path),
                 )
@@ -163,6 +199,22 @@ class ConversionStatusTests(SiteTestCase):
         super().setUp()
         self.enter_as_visitor()
 
+    def test_failure_also_points_to_the_chosen_options(self) -> None:
+        job_id = self.create_job("failed", "a")
+
+        self.assertIn("Confira as op&ccedil;&otilde;es escolhidas", self.get_page(f"/conversions/{job_id}"))
+
+    def test_waiting_title_makes_sense_when_the_format_stays_the_same(self) -> None:
+        titles = {
+            "pdf_remove_pages": "Processando seu arquivo PDF...",
+            "pdf_to_pdfa": "Convertendo PDF para PDF/A...",
+        }
+
+        for tool_name, title in titles.items():
+            with self.subTest(tool=tool_name):
+                job_id = self.create_job("queued", "a", tool_name=tool_name, extensions=("pdf", "pdf"))
+                self.assertIn(title, self.get_page(f"/conversions/{job_id}"))
+
     def test_upload_request_leaves_the_plan_notice_for_the_real_visit(self) -> None:
         with self.client.session_transaction() as session:
             session["_flashes"] = [("plan_limit", "Limite atingido")]
@@ -207,6 +259,101 @@ class ConversionStatusTests(SiteTestCase):
             for route in SIMPLE_CONVERTER_ROUTES:
                 with self.subTest(tool=route.tool_name):
                     self.assertTrue(related_tools_for_job(ConversionJob(tool_name=route.tool_name)))
+
+
+class ToolBrowserTests(SiteTestCase):
+    def setUp(self) -> None:
+        super().setUp()
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        self.base_url = self.start_server()
+        self.page = self.open_browser()
+
+    def start_server(self) -> str:
+        server = make_server("127.0.0.1", 0, self.app, threaded=True)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+
+        return f"http://127.0.0.1:{server.server_port}"
+
+    def open_browser(self) -> Page:
+        playwright = sync_playwright().start()
+        self.addCleanup(playwright.stop)
+
+        try:
+            browser = playwright.chromium.launch(args=["--no-sandbox"])
+        except BrowserError:
+            self.skipTest("Chromium ausente")
+
+        self.addCleanup(browser.close)
+        page = browser.new_page()
+        page.set_default_timeout(15000)
+
+        return page
+
+    def create_pdf(self, name: str, pages: int = 3) -> Path:
+        path = self.folder / name
+
+        with pymupdf.open() as document:
+            for number in range(pages):
+                document.new_page().insert_text((72, 72), str(number + 1))
+
+            document.save(path)
+
+        return path
+
+    def open_tool(self, slug: str) -> None:
+        self.page.goto(f"{self.base_url}/tools/{slug}")
+
+    def get_focused_label(self) -> str:
+        return self.page.evaluate("document.activeElement.getAttribute('aria-label')")
+
+    def test_everyday_words_find_the_right_tool(self) -> None:
+        self.open_tool("pdf-merge")
+        search = self.page.get_by_placeholder("Buscar ferramenta").first
+
+        for query, expected in FIRST_TOOL_BY_SEARCH.items():
+            with self.subTest(query=query):
+                search.fill(query)
+
+                self.assertEqual(expected, self.page.locator(".tool-search-result strong").first.text_content())
+
+    def test_pages_come_back_with_the_files_the_browser_restores(self) -> None:
+        content = b64encode(self.create_pdf("a.pdf").read_bytes()).decode()
+        self.page.add_init_script(RESTORE_FILES_BEFORE_THE_PAGE_STARTS % content)
+        self.open_tool("pdf-remove-pages")
+        self.page.locator(".page-card").nth(2).wait_for()
+
+        self.assertEqual("2", self.page.locator(".page-card.is-selected").inner_text().strip())
+
+    def test_files_that_disappear_do_not_block_the_next_preview(self) -> None:
+        self.open_tool("pdf-merge")
+        lost_files = [self.create_pdf("a.pdf"), self.create_pdf("b.pdf")]
+        good_file = self.create_pdf("c.pdf")
+        self.page.route("**/pdf.min.js", lambda route: (delete_files(lost_files), route.continue_()))
+        self.page.set_input_files("#files", lost_files)
+        self.page.wait_for_function("() => !document.querySelector('.is-reading')")
+        self.page.set_input_files("#files", good_file)
+
+        self.page.locator(".file-thumbnail canvas").wait_for()
+
+    def test_keyboard_keeps_the_place_after_moving_and_removing_files(self) -> None:
+        self.open_tool("pdf-merge")
+        self.page.set_input_files("#files", [self.create_pdf(name) for name in ("a.pdf", "b.pdf", "c.pdf")])
+        self.page.get_by_label("Mover a.pdf para frente").press("Enter")
+
+        self.assertEqual("Mover a.pdf para frente", self.get_focused_label())
+
+        self.page.get_by_label("Remover c.pdf").press("Enter")
+
+        self.assertEqual("Remover a.pdf", self.get_focused_label())
+
+
+def delete_files(paths: list[Path]) -> None:
+    for path in paths:
+        path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

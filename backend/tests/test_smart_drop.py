@@ -90,6 +90,7 @@ class SmartDropApiTests(unittest.TestCase):
 
         self.assertEqual("DOCX", pdf_tools["/convert/pdf-to-docx"]["output"])
         self.assertEqual("DOCX (OCR)", pdf_tools["/convert/pdf-ocr-docx"]["output"])
+        self.assertEqual("PDF/A", pdf_tools["/convert/pdf-to-pdfa"]["output"])
 
     def test_unknown_extension_returns_no_tools_and_the_tools_page(self) -> None:
         data = self.client.get("/api/conversion-options?extension=xyz").get_json()

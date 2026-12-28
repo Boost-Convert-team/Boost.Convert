@@ -1,4 +1,6 @@
 (function () {
+    const IGNORED_SEARCH_WORDS = new Set(["a", "o", "as", "os", "um", "uma", "de", "do", "da", "dos", "das", "em", "no", "na", "meu", "minha"]);
+
     function normalizeSearch(value) {
         return String(value || "")
             .normalize("NFD")
@@ -21,7 +23,9 @@
 
     function getToolSearchMatches(index, query) {
         const normalizedQuery = normalizeSearch(query);
-        const tokens = normalizedQuery.split(" ").filter(Boolean);
+        const words = normalizedQuery.split(" ").filter(Boolean);
+        const relevantWords = words.filter((word) => !IGNORED_SEARCH_WORDS.has(word));
+        const tokens = relevantWords.length ? relevantWords : words;
         if (!tokens.length) return [];
 
         return index
@@ -33,6 +37,7 @@
 
                 if (label === normalizedQuery) score += 140;
                 if (label.includes(normalizedQuery)) score += 90;
+                if (` ${label} `.includes(` ${normalizedQuery} `)) score += 20;
                 if (searchText.includes(normalizedQuery)) score += 72;
                 if (tokens.every((token) => searchText.includes(token))) score += 52;
                 if (tokens.some((token) => label.startsWith(token))) score += 26;

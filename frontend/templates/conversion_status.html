@@ -32,6 +32,7 @@
     "pdf": "PDF",
     "png": "PNG",
     "ppt": "POWERPOINT",
+    "pdfa": "PDF/A",
     "pptx": "POWERPOINT",
     "svg": "SVG",
     "text": "TXT",
@@ -69,7 +70,7 @@
 
     <section class="conversion-status-panel" aria-labelledby="conversion-status-title">
         {% if is_pending %}
-            <h1 id="conversion-status-title">Convertendo {{ source_format }} para {{ target_format }}...</h1>
+            <h1 id="conversion-status-title">{% if source_format == target_format %}Processando seu arquivo {{ source_format }}...{% else %}Convertendo {{ source_format }} para {{ target_format }}...{% endif %}</h1>
             <div class="conversion-status-spinner" aria-hidden="true"></div>
             <p class="conversion-status-text" role="status">Seu arquivo est&aacute; sendo processado. Isso normalmente leva apenas alguns segundos.</p>
             <p class="conversion-status-wait-note" data-delayed-conversion-note hidden>
@@ -106,7 +107,7 @@
                     O Boost n&atilde;o conseguiu processar este arquivo com seguran&ccedil;a.
                 {% endif %}
             </p>
-            <p class="conversion-status-help">Verifique se o arquivo abre normalmente, salve uma nova c&oacute;pia e tente converter novamente.</p>
+            <p class="conversion-status-help">Confira as op&ccedil;&otilde;es escolhidas e se o arquivo abre normalmente. Depois, tente de novo.</p>
             <div class="conversion-status-actions">
                 <a class="button button-primary" href="{{ url_for('home.tools') }}">Converter outro arquivo</a>
             </div>

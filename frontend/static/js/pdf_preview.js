@@ -22,16 +22,32 @@
         return library;
     }
 
-    async function openDocument(file) {
+    function openDocument(file) {
+        let failReading;
+        const readFailure = new Promise((_resolve, reject) => {
+            failReading = reject;
+        });
+
+        readFailure.catch(() => openDocuments.delete(file));
+
+        return { document: loadDocument(file, failReading), readFailure, uses: 0 };
+    }
+
+    async function loadDocument(file, failReading) {
         const pdfjs = await loadLibrary();
         const transport = new pdfjs.PDFDataRangeTransport(file.size, null);
 
         transport.requestDataRange = async (begin, end) => {
-            const chunk = await file.slice(begin, end).arrayBuffer();
-            transport.onDataRange(begin, new Uint8Array(chunk));
+            try {
+                const chunk = await file.slice(begin, end).arrayBuffer();
+                transport.onDataRange(begin, new Uint8Array(chunk));
+            } catch (error) {
+                failReading(error);
+                loadingTask.destroy().catch(() => {});
+            }
         };
 
-        return pdfjs.getDocument({
+        const loadingTask = pdfjs.getDocument({
             range: transport,
             disableAutoFetch: true,
             disableStream: true,
@@ -40,18 +56,20 @@
             wasmUrl: `${VENDOR_URL}wasm/`,
             iccUrl: `${VENDOR_URL}iccs/`,
             verbosity: 0
-        }).promise;
+        });
+
+        return loadingTask.promise;
     }
 
     async function useDocument(file, action) {
-        const entry = openDocuments.get(file) || { document: openDocument(file), uses: 0 };
+        const entry = openDocuments.get(file) || openDocument(file);
 
         entry.uses += 1;
         openDocuments.delete(file);
         openDocuments.set(file, entry);
 
         try {
-            return await action(await entry.document);
+            return await Promise.race([entry.document.then(action), entry.readFailure]);
         } finally {
             entry.uses -= 1;
             closeIdleDocuments();

@@ -149,7 +149,7 @@ def add_special_tool_aliases(slug, aliases):
         "doc-to-pdf": "doc antigo para pdf word para pdf",
         "xls-to-xlsx": "xls antigo para xlsx excel atualizar planilha",
         "xls-to-pdf": "xls antigo para pdf excel para pdf planilha",
-        "pdf-compress": "comprimir pdf compactar pdf reduzir pdf diminuir tamanho pdf",
+        "pdf-compress": "comprimir pdf compactar pdf reduzir pdf diminuir pdf diminuir tamanho pdf pesado pdf muito grande",
         "pdf-merge": "juntar pdf unir pdf combinar pdf mesclar pdf",
         "pdf-split": "dividir pdf separar pdf cortar pdf extrair paginas",
         "pdf-rotate": "rotacionar pdf girar pdf virar paginas",

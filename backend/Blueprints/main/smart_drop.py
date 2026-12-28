@@ -21,6 +21,7 @@ MOST_USED_ROUTES = (
 SINGLE_FILE_UNSUPPORTED_ROUTES = {"/convert/pdf-merge"}
 FREE_INPUT_OPTION_TYPES = {"text", "password", "signature"}
 ROUTES_THAT_NEED_A_CHOICE = {"/convert/image-resize"}
+OUTPUT_LABELS = {"pdfa": "PDF/A"}
 
 
 def build_smart_drop_catalog() -> list[dict]:
@@ -113,7 +114,8 @@ def get_conversion_output_label(name: str, slug: str) -> str:
         return add_tool_prefix(name, output)
 
     if "-to-" in slug:
-        return slug.split("-to-", 1)[1].replace("-", " ").upper()
+        output = slug.split("-to-", 1)[1]
+        return OUTPUT_LABELS.get(output, output.replace("-", " ").upper())
 
     return format_conversion_label(name)
 
