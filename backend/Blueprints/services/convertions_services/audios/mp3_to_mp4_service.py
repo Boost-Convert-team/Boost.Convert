@@ -19,6 +19,8 @@ FIT_COVER_FILTER = (
 )
 STILL_FRAMES = "10"
 AUDIO_BITRATE = "192k"
+# Com o servidor ocupado, a espera padrão de 10 s acaba antes de o áudio chegar, e o vídeo sai mais longo que a música.
+MAX_AUDIO_WAIT_SECONDS = "36000"
 
 
 def convert_mp3_mp4(input_path, output_path, options=None):
@@ -84,6 +86,7 @@ def _join_still_and_audio(
         "-c", "copy",
         "-map_metadata", "0",
         "-shortest",
+        "-shortest_buf_duration", MAX_AUDIO_WAIT_SECONDS,
         "-movflags", "+faststart",
         output_path,
     ])
