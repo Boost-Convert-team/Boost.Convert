@@ -161,7 +161,7 @@ def validate_multi_file_count(files, usuario, tool_name: str | None = None):
 
     return (
         False,
-        f"Voce enviou {len(files)} arquivos. "
+        f"Você enviou {len(files)} arquivos. "
         f"Limite do plano {plan_name}: {limit} arquivos.",
     )
 

@@ -267,7 +267,7 @@
 
         const requiredExtension = getFileExtension(existingFiles[0] || incomingFiles[0]);
         if (!requiredExtension) {
-            return { files: existingFiles, message: "Nao foi possivel identificar a extensao do arquivo." };
+            return { files: existingFiles, message: "Não foi possível identificar a extensão do arquivo." };
         }
 
         const acceptedFiles = incomingFiles.filter((file) => getFileExtension(file) === requiredExtension);
@@ -619,7 +619,7 @@
             form.classList.add("has-conversions");
             panel.hidden = false;
             optionsList.replaceChildren(...tools.map(createOption));
-            setMessage("Escolha uma saida para converter agora.");
+            setMessage("Escolha uma saída para converter agora.");
         };
 
         const loadConversions = async (validationMessage = "") => {
@@ -634,21 +634,21 @@
 
             const extension = getFileExtension(file);
             if (!extension) {
-                setMessage("Nao consegui identificar o formato do arquivo.");
+                setMessage("Não consegui identificar o formato do arquivo.");
                 return;
             }
 
-            setMessage("Buscando conversoes disponiveis...");
+            setMessage("Buscando conversões disponíveis...");
 
             try {
                 const response = await fetch(`/api/conversion-options?extension=${encodeURIComponent(extension)}`);
-                if (!response.ok) throw new Error("Erro ao buscar conversoes.");
+                if (!response.ok) throw new Error("Erro ao buscar conversões.");
                 const data = await response.json();
                 renderOptions(data.tools || [], extension, data.tools_url);
                 if (validationMessage) setMessage(validationMessage);
             } catch {
                 resetOptions();
-                setMessage("Nao foi possivel carregar as conversoes agora.");
+                setMessage("Não foi possível carregar as conversões agora.");
             }
         };
 
@@ -717,7 +717,7 @@
             }
 
             if (!selectedTool) {
-                setMessage("Escolha uma saida antes de converter.");
+                setMessage("Escolha uma saída antes de converter.");
                 return;
             }
 
@@ -742,7 +742,7 @@
         });
         onPageRestored(() => {
             setSending(false);
-            if (selectedTool) setMessage("Escolha uma saida para converter agora.");
+            if (selectedTool) setMessage("Escolha uma saída para converter agora.");
         });
     }
 

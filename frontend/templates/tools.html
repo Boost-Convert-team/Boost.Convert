@@ -23,7 +23,7 @@
             |replace("MD", "Markdown")
             |replace("ODT", "Documento")
             |replace("ODS", "Planilha")
-            |replace("ODP", "Apresentacao")
+            |replace("ODP", "Apresentação")
         %}
     {%- endif %}
     <a
@@ -61,6 +61,7 @@
 {% block content %}
 <main class="page-section tools-page">
     {% set category_order = ["Documentos", "Audios", "Imagens", "Videos"] %}
+    {% set category_names = {"Audios": "Áudios", "Videos": "Vídeos"} %}
     <div class="section-heading reveal">
         <div class="eyebrow"><i data-lucide="wand-sparkles" aria-hidden="true"></i> Biblioteca de convers&otilde;es</div>
         <h1>Escolha uma ferramenta e envie seus arquivos.</h1>
@@ -74,7 +75,7 @@
                     {% set category_tools = tools[category] %}
                     {% set category_id = category|lower|replace(' ', '-') %}
                     <a href="#{{ category_id }}" class="{% if loop.first %}is-active{% endif %}">
-                        <span>{{ category }}</span>
+                        <span>{{ category_names.get(category, category) }}</span>
                         <span>{{ category_tools|length }}</span>
                     </a>
                 {% endfor %}
@@ -127,7 +128,7 @@
                 <section class="tools-section" id="{{ category_id }}">
                     <div class="section-header">
                         <div>
-                            <h2>{{ category }}</h2>
+                            <h2>{{ category_names.get(category, category) }}</h2>
                             <p>{{ category_tools|length }} ferramentas dispon&iacute;veis</p>
                         </div>
                         <span class="mini-icon">

@@ -16,12 +16,12 @@ auth_bp = Blueprint("auth", __name__)
 
 EMAIL_FIELD = "nomeForm"
 PASSWORD_FIELD = "senhaForm"
-INVALID_LOGIN_MESSAGE = "Usuario ou senha invalidos."
+INVALID_LOGIN_MESSAGE = "Usuário ou senha inválidos."
 MAX_EMAIL_LENGTH = 200
 MIN_PASSWORD_LENGTH = 8
 EMAIL_PATTERN = re.compile(r"[^@\s\x00-\x1f]+@[^@\s\x00-\x1f]+\.[^@\s\x00-\x1f]+")
-REGISTRATION_REFUSED_MESSAGE = "Nao foi possivel concluir o cadastro com estes dados."
-GOOGLE_FAILED_MESSAGE = "Nao foi possivel entrar com Google. Tente novamente."
+REGISTRATION_REFUSED_MESSAGE = "Não foi possível concluir o cadastro com estes dados."
+GOOGLE_FAILED_MESSAGE = "Não foi possível entrar com o Google. Tente novamente."
 PASSWORD_REPLACED_MESSAGE = "Sua conta agora entra pelo Google. A senha antiga foi desativada por segurança."
 ACCOUNT_FLASH = "billing"
 GOOGLE_PICTURE_PREFIX = "https://lh3.googleusercontent.com/"
@@ -244,7 +244,7 @@ def google_callback() -> ResponseReturnValue:
         return flash_and_redirect(GOOGLE_FAILED_MESSAGE, "auth.login")
 
     if not user:
-        return flash_and_redirect("Nao foi possivel entrar com Google.", "auth.login")
+        return flash_and_redirect("Não foi possível entrar com o Google.", "auth.login")
 
     start_authenticated_session(user)
 

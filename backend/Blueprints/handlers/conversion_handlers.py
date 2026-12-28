@@ -12,7 +12,7 @@ from Blueprints.services.privacy.audit import create_conversion_audit
 from Blueprints.services.access.access_service import UpgradeRequiredError, is_pro_user, reserve_tool_usage
 
 
-PRO_ONLY_TOOL_MESSAGE = "Esta ferramenta e exclusiva do plano PRO. Assine o PRO para liberar o OCR de PDFs escaneados."
+PRO_ONLY_TOOL_MESSAGE = "Esta ferramenta é exclusiva do plano PRO. Assine o PRO para usar."
 
 def handle_conversion(allowed_extension, convert_function, output_extension, tool_name):
     try:

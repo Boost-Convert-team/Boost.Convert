@@ -81,10 +81,10 @@ def format_tool_search_label(name):
 
 def format_search_category(category):
     labels = {
-        "Audios": "Audio",
+        "Audios": "Áudio",
         "Documentos": "PDF",
         "Imagens": "Imagem",
-        "Videos": "Video",
+        "Videos": "Vídeo",
     }
     return labels.get(category, category)
 
