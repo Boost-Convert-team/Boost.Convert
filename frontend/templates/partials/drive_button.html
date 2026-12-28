@@ -3,8 +3,7 @@
     type="button"
     data-drive-button
     data-client-id="{{ drive_picker.client_id }}"
-    data-api-key="{{ drive_picker.api_key }}"
-    data-app-id="{{ drive_picker.app_id }}"
+    data-return-path="{{ url_for('home.drive_return') }}"
     aria-label="{{ _("Escolher arquivos do Google Drive") }}"
     title="Google Drive"
 >

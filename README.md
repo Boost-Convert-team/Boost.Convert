@@ -70,8 +70,6 @@ Veja `.env.production.example`. As principais:
 | --- | --- |
 | `SECRET_KEY`, `DATABASE_URL` | obrigatórias em produção |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` | login com Google |
-| `GOOGLE_PICKER_API_KEY` | botão "Google Drive" nas áreas de envio (sem ela, fica escondido); `backend/scripts/configurar_google_drive.py` grava a chave |
-| `GOOGLE_PICKER_APP_ID` | número do projeto no Google Cloud (padrão: o prefixo do `GOOGLE_CLIENT_ID`) |
 | `MERCADOPAGO_ENABLED`, `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_SITE_URL`, `MERCADOPAGO_LIVE_MODE` | checkout do PRO |
 | `MERCADOPAGO_MONTHLY_PRICE`, `MERCADOPAGO_ANNUAL_PRICE` | preços (padrão 25.90 e 199.90) |
 | `CONVERSION_WORKERS` | conversões de documento, imagem e áudio ao mesmo tempo (padrão 3) |

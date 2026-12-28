@@ -1,176 +1,98 @@
 (function () {
+    const AUTHORIZATION_URL = "https://accounts.google.com/o/oauth2/v2/auth";
     const SCOPE = "https://www.googleapis.com/auth/drive.file";
-    const IDENTITY_SCRIPT = "https://accounts.google.com/gsi/client";
-    const LOADER_SCRIPT = "https://apis.google.com/js/api.js";
-    const LOAD_TIMEOUT_MS = 20 * 1000;
-    const EXPIRY_MARGIN_MS = 60 * 1000;
-    const TOKEN_ERROR_CODES = {
-        access_denied: "denied",
-        popup_closed: "popup-closed",
-        popup_failed_to_open: "popup-blocked"
-    };
+    const CHANNEL_NAME = "boost-google-drive";
+    const WINDOW_NAME = "boost-google-drive";
+    const WINDOW_WIDTH = 960;
+    const WINDOW_HEIGHT = 720;
+    const CLOSED_CHECK_MS = 500;
 
-    let loading = null;
-    let isLoaded = false;
-    let token = null;
+    let stopWaiting = () => {};
 
     function createError(code) {
         return Object.assign(new Error(code), { code });
     }
 
-    function load() {
-        if (!loading) {
-            loading = Promise.all([loadScript(IDENTITY_SCRIPT), loadPicker()]).then(
-                () => {
-                    isLoaded = true;
-                },
-                () => {
-                    loading = null;
-                    throw createError("unavailable");
-                }
-            );
-        }
+    function chooseDocuments({ clientId, returnPath, mimeTypes, allowMultiple, onWindowClosed }) {
+        stopWaiting();
 
-        return loading;
+        const state = createState();
+        const url = buildUrl({ clientId, returnPath, mimeTypes, allowMultiple, state });
+        const googleWindow = window.open(url, WINDOW_NAME, getWindowFeatures());
+
+        if (!googleWindow) return Promise.reject(createError("popup-blocked"));
+
+        googleWindow.focus();
+
+        return waitForAnswer(googleWindow, state, onWindowClosed).then(readAnswer);
     }
 
-    function loadScript(source) {
-        return new Promise((resolve, reject) => {
-            const script = document.createElement("script");
-            const fail = () => {
-                script.remove();
-                reject(createError("unavailable"));
+    function createState() {
+        const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+
+        return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    function buildUrl({ clientId, returnPath, mimeTypes, allowMultiple, state }) {
+        const url = new URL(AUTHORIZATION_URL);
+
+        url.search = new URLSearchParams({
+            client_id: clientId,
+            redirect_uri: new URL(returnPath, window.location.origin).href,
+            response_type: "token",
+            scope: SCOPE,
+            prompt: "consent",
+            trigger_onepick: "true",
+            allow_multiple: String(allowMultiple),
+            hl: document.documentElement.lang,
+            state,
+            ...(mimeTypes.length ? { mimetypes: mimeTypes.join(",") } : {})
+        });
+
+        return url.href;
+    }
+
+    function getWindowFeatures() {
+        const left = Math.max(0, window.screenX + (window.outerWidth - WINDOW_WIDTH) / 2);
+        const top = Math.max(0, window.screenY + (window.outerHeight - WINDOW_HEIGHT) / 2);
+
+        return `popup,width=${WINDOW_WIDTH},height=${WINDOW_HEIGHT},left=${Math.round(left)},top=${Math.round(top)}`;
+    }
+
+    function waitForAnswer(googleWindow, state, onWindowClosed) {
+        return new Promise((resolve) => {
+            const channel = new BroadcastChannel(CHANNEL_NAME);
+            const closedCheck = window.setInterval(() => {
+                if (!googleWindow.closed) return;
+
+                window.clearInterval(closedCheck);
+                onWindowClosed();
+            }, CLOSED_CHECK_MS);
+
+            stopWaiting = () => {
+                window.clearInterval(closedCheck);
+                channel.close();
             };
-            const timer = window.setTimeout(fail, LOAD_TIMEOUT_MS);
+            channel.addEventListener("message", ({ data }) => {
+                if (data.state !== state) return;
 
-            script.src = source;
-            script.async = true;
-            script.addEventListener("load", () => {
-                window.clearTimeout(timer);
-                resolve();
-            });
-            script.addEventListener("error", () => {
-                window.clearTimeout(timer);
-                fail();
-            });
-            document.head.appendChild(script);
-        });
-    }
-
-    async function loadPicker() {
-        await loadScript(LOADER_SCRIPT);
-        await new Promise((resolve, reject) => {
-            window.gapi.load("picker", {
-                callback: resolve,
-                onerror: reject,
-                timeout: LOAD_TIMEOUT_MS,
-                ontimeout: reject
+                stopWaiting();
+                resolve(data);
             });
         });
     }
 
-    function getSavedToken() {
-        return token && token.expiresAt > Date.now() ? token.value : "";
+    function readAnswer(answer) {
+        if (answer.error) throw createError(answer.error === "access_denied" ? "denied" : "unavailable");
+        if (!answer.access_token || !answer.scope?.split(" ").includes(SCOPE)) throw createError("denied");
+
+        const fileIds = (answer.picked_file_ids || "").split(",").filter(Boolean);
+
+        return {
+            accessToken: answer.access_token,
+            documents: fileIds.map((id) => ({ id }))
+        };
     }
 
-    function forgetToken() {
-        token = null;
-    }
-
-    function requestToken(clientId) {
-        return new Promise((resolve, reject) => {
-            const client = window.google.accounts.oauth2.initTokenClient({
-                client_id: clientId,
-                scope: SCOPE,
-                include_granted_scopes: false,
-                prompt: "",
-                callback: (response) => {
-                    if (response.error) {
-                        reject(createError(TOKEN_ERROR_CODES[response.error] || "unavailable"));
-                        return;
-                    }
-
-                    if (!window.google.accounts.oauth2.hasGrantedAllScopes(response, SCOPE)) {
-                        reject(createError("denied"));
-                        return;
-                    }
-
-                    token = {
-                        value: response.access_token,
-                        expiresAt: Date.now() + Number(response.expires_in) * 1000 - EXPIRY_MARGIN_MS
-                    };
-                    resolve(token.value);
-                },
-                error_callback: (error) => reject(createError(TOKEN_ERROR_CODES[error?.type] || "unavailable"))
-            });
-
-            client.requestAccessToken();
-        });
-    }
-
-    function pickDocuments({ accessToken, apiKey, appId, mimeTypes, maxFiles, closeLabel }) {
-        const { Action, DocsView, Feature, PickerBuilder, ViewId } = window.google.picker;
-
-        return new Promise((resolve, reject) => {
-            const finish = (settle, value) => {
-                closeButton.remove();
-                picker.setVisible(false);
-                picker.dispose();
-                settle(value);
-            };
-            const closeButton = createCloseButton(closeLabel, () => finish(resolve, []));
-            const builder = new PickerBuilder()
-                .addView(createView(new DocsView(ViewId.DOCS), mimeTypes))
-                .addView(createView(new DocsView(ViewId.DOCS).setEnableDrives(true), mimeTypes))
-                .setOAuthToken(accessToken)
-                .setDeveloperKey(apiKey)
-                .setAppId(appId)
-                .setOrigin(window.location.origin)
-                .setLocale(document.documentElement.lang || "pt-BR")
-                .setCallback(({ action, docs }) => {
-                    if (action === Action.PICKED) finish(resolve, docs || []);
-                    if (action === Action.CANCEL) finish(resolve, []);
-                    if (action === Action.ERROR) finish(reject, createError("unavailable"));
-                });
-
-            if (maxFiles > 1) builder.enableFeature(Feature.MULTISELECT_ENABLED);
-            if (Number.isFinite(maxFiles)) builder.setMaxItems(maxFiles);
-
-            const picker = builder.build();
-
-            picker.setVisible(true);
-            document.body.appendChild(closeButton);
-        });
-    }
-
-    function createCloseButton(label, close) {
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "drive-close";
-        button.textContent = "×";
-        button.setAttribute("aria-label", label);
-        button.addEventListener("click", close);
-
-        return button;
-    }
-
-    function createView(view, mimeTypes) {
-        view.setIncludeFolders(true);
-        view.setSelectFolderEnabled(false);
-        view.setMode(window.google.picker.DocsViewMode.LIST);
-        if (mimeTypes.length) view.setMimeTypes(mimeTypes.join(","));
-
-        return view;
-    }
-
-    window.BoostDriveAccess = {
-        createError,
-        forgetToken,
-        getSavedToken,
-        isReady: () => isLoaded,
-        load,
-        pickDocuments,
-        requestToken
-    };
+    window.BoostDriveAccess = { chooseDocuments, createError };
 })();

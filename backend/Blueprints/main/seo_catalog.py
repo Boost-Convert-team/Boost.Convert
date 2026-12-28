@@ -1330,7 +1330,7 @@ _TOOL_SEO = {
         technical_notes=(
             "O limite aceita valores de 0,1 a 500 MB, com vírgula ou ponto. Sem valor informado, usa 5 MB.",
             "Cada MB é contado como 1.000.000 bytes, a medida menor, para caber também em sistemas que contam assim.",
-            "As partes saem em um ZIP com os nomes parte_01.pdf, parte_02.pdf e assim por diante.",
+            "As partes saem em um ZIP com o nome do arquivo original: Contrato_parte_01.pdf, Contrato_parte_02.pdf e assim por diante.",
             "Os marcadores do PDF acompanham as páginas para onde apontam.",
         ),
         accepted_formats=("PDF",),

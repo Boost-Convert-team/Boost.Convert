@@ -35,11 +35,7 @@ CSRF_EXEMPT_ENDPOINTS = {"billing.mercado_pago_webhook"}
 MERCADO_PAGO_CHECKOUT_ORIGINS = "https://www.mercadopago.com.br https://sandbox.mercadopago.com.br"
 
 DRIVE_PICKER_ENDPOINTS = frozenset({"home.home", "home.converter_tool"})
-DRIVE_PICKER_SOURCES = {
-    "script-src": "https://accounts.google.com/gsi/client https://apis.google.com",
-    "connect-src": "https://www.googleapis.com/drive/v3/files/",
-    "frame-src": "https://docs.google.com",
-}
+DRIVE_FILES_URL = "https://www.googleapis.com/drive/v3/files/"
 
 
 @dataclass(frozen=True)
@@ -356,7 +352,7 @@ def build_content_security_policy() -> str:
         "img-src 'self' data: blob: https://lh3.googleusercontent.com",
         "font-src 'self' data: https://cdn.fontshare.com",
         "media-src 'self' blob:",
-        "connect-src 'self'",
+        f"connect-src {get_connect_sources()}",
         "object-src 'none'",
         "frame-src 'none'",
         "frame-ancestors 'none'",
@@ -364,19 +360,14 @@ def build_content_security_policy() -> str:
         f"form-action 'self' {MERCADO_PAGO_CHECKOUT_ORIGINS}",
     ]
 
-    if current_app.config["DRIVE_PICKER"].enabled and request.endpoint in DRIVE_PICKER_ENDPOINTS:
-        directives = [allow_drive_picker(directive) for directive in directives]
-
     return "; ".join(directives)
 
 
-def allow_drive_picker(directive: str) -> str:
-    sources = DRIVE_PICKER_SOURCES.get(directive.partition(" ")[0])
+def get_connect_sources() -> str:
+    if current_app.config["DRIVE_PICKER"].enabled and request.endpoint in DRIVE_PICKER_ENDPOINTS:
+        return f"'self' {DRIVE_FILES_URL}"
 
-    if sources is None:
-        return directive
-
-    return f"{directive.removesuffix(" 'none'")} {sources}"
+    return "'self'"
 
 
 def build_hsts_header() -> str:

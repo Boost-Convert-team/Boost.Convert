@@ -85,32 +85,34 @@
         return settleAll(documents, async (document) => {
             const response = await request({
                 url: `${FILES_URL}${encodeURIComponent(document.id)}?fields=${encodeURIComponent(DETAIL_FIELDS)}&supportsAllDrives=true`,
-                document,
                 accessToken,
                 signal,
                 timeout: DETAILS_TIMEOUT_MS
             });
 
-            return describe(JSON.parse(await response.text()), document, accepted);
+            return describe(JSON.parse(await response.text()), accepted);
         });
     }
 
-    function describe(details, document, accepted) {
+    function describe(details, accepted) {
         const isNative = details.mimeType.startsWith(NATIVE_PREFIX);
         const exportExtension = getExportExtension(details.mimeType, accepted);
 
-        if (isNative && !exportExtension) throw createError("unsupported");
-        if (details.capabilities?.canDownload === false) throw createError("forbidden");
+        if (isNative && !exportExtension) throw createFileError("unsupported", details.name);
+        if (details.capabilities?.canDownload === false) throw createFileError("forbidden", details.name);
 
         return {
             id: details.id,
-            resourceKey: document.resourceKey,
             name: isNative ? addExtension(details.name, exportExtension) : completeName(details.name, details.mimeType),
             size: isNative ? UNKNOWN_EXPORT_SIZE : Number(details.size || 0),
             type: isNative ? TYPES_BY_EXTENSION[exportExtension][0] : details.mimeType,
             lastModified: Date.parse(details.modifiedTime) || Date.now(),
             isNative
         };
+    }
+
+    function createFileError(code, fileName) {
+        return Object.assign(createError(code), { fileName });
     }
 
     function completeName(name, type) {
@@ -170,7 +172,6 @@
         return settleAll(candidates, async (candidate) => {
             const blob = await request({
                 url: getContentUrl(candidate),
-                document: candidate,
                 accessToken,
                 signal,
                 onProgress: (loaded) => reportProgress(candidate, loaded)
@@ -210,7 +211,7 @@
         } catch (error) {
             if (error.code === "expired" || error.code === "cancelled") throw error;
 
-            return { name: item.name, code: error.code || "unavailable" };
+            return { name: error.fileName || item.name, code: error.code || "unavailable" };
         }
     }
 
@@ -228,7 +229,7 @@
         return send(options);
     }
 
-    function send({ url, document, accessToken, signal, timeout = 0, onProgress }) {
+    function send({ url, accessToken, signal, timeout = 0, onProgress }) {
         return new Promise((resolve, reject) => {
             if (signal.aborted) {
                 reject(createError("cancelled"));
@@ -242,9 +243,6 @@
             call.responseType = "blob";
             call.timeout = timeout;
             call.setRequestHeader("Authorization", `Bearer ${accessToken}`);
-            if (document.resourceKey) {
-                call.setRequestHeader("X-Goog-Drive-Resource-Keys", `${document.id}/${document.resourceKey}`);
-            }
             if (onProgress) call.addEventListener("progress", (event) => onProgress(event.loaded));
             call.addEventListener("load", async () => {
                 if (call.status === 200) {

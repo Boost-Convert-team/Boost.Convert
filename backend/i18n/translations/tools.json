@@ -367,9 +367,9 @@
     "en": "Images come out in the size they were stored in the document.",
     "es": "Las imágenes salen en el tamaño en que se guardaron en el documento."
   },
-  "As partes saem em um ZIP com os nomes parte_01.pdf, parte_02.pdf e assim por diante.": {
-    "en": "The parts come in a ZIP, named after your file and ending in part_01.pdf, part_02.pdf and so on.",
-    "es": "Las partes salen en un ZIP con el nombre de tu archivo y la terminación parte_01.pdf, parte_02.pdf y así sucesivamente."
+  "As partes saem em um ZIP com o nome do arquivo original: Contrato_parte_01.pdf, Contrato_parte_02.pdf e assim por diante.": {
+    "en": "The parts come in a ZIP and keep the original file name: Contract_part_01.pdf, Contract_part_02.pdf and so on.",
+    "es": "Las partes salen en un ZIP con el nombre del archivo original: Contrato_parte_01.pdf, Contrato_parte_02.pdf y así sucesivamente."
   },
   "As páginas são inseridas integralmente no documento de saída.": {
     "en": "Pages are added to the output document in full.",

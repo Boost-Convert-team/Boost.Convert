@@ -1,12 +1,10 @@
 import json
-import stat
 import sys
-import tempfile
 import threading
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 import pymupdf
 from playwright.sync_api import Browser, Error as BrowserError, Playwright, Route, expect, sync_playwright
@@ -19,178 +17,29 @@ from app import create_app
 from Blueprints.main.drive_settings import DrivePickerSettings
 from config import Config
 from extensions import db
-from scripts import configurar_google_drive
-from scripts.configurar_google_drive import is_api_key, save_api_key
 from security import clear_rate_limit_state
 
 CLIENT_ID = "123456789-exemplo.apps.googleusercontent.com"
-API_KEY = f"AIza{'x' * 35}"
-ENABLED = DrivePickerSettings(client_id=CLIENT_ID, api_key=API_KEY, app_id="123456789")
-DISABLED = DrivePickerSettings(client_id=CLIENT_ID, api_key="", app_id="123456789")
+ENABLED = DrivePickerSettings(client_id=CLIENT_ID)
+DISABLED = DrivePickerSettings(client_id="")
 UPLOAD_PAGES = ("/", "/tools/pdf-merge")
 GOOGLE_DOC = "application/vnd.google-apps.document"
 GOOGLE_FORM = "application/vnd.google-apps.form"
 PDF_TYPE = "application/pdf"
 DOCX_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-IDENTITY_URL = "https://accounts.google.com/gsi/client"
-LOADER_URL = "https://apis.google.com/js/api.js"
+AUTHORIZATION_URL = "https://accounts.google.com/o/oauth2/v2/auth"
+DRIVE_SCOPE = "https://www.googleapis.com/auth/drive.file"
 MEGABYTE = 1024 * 1024
-FAKE_IDENTITY_SCRIPT = """
-window.fakeAuth = window.fakeAuth || { result: "ok", requests: [] };
-window.google = Object.assign(window.google || {}, { accounts: { oauth2: {
-    initTokenClient: (config) => ({
-        requestAccessToken() {
-            fakeAuth.requests.push({ scope: config.scope, hasActivation: navigator.userActivation.isActive });
-            setTimeout(() => {
-                if (fakeAuth.result === "ok") config.callback({ access_token: "token-de-teste", expires_in: 3600, scope: config.scope });
-                if (fakeAuth.result === "access_denied") config.callback({ error: "access_denied" });
-                if (fakeAuth.result === "unchecked") config.callback({ access_token: "t", expires_in: 3600, scope: "" });
-                if (fakeAuth.result.startsWith("popup")) config.error_callback({ type: fakeAuth.result });
-            });
-        }
-    }),
-    hasGrantedAllScopes: (response, scope) => response.scope.includes(scope)
-} } });
-"""
-FAKE_LOADER_SCRIPT = """
-window.fakePicker = window.fakePicker || { documents: null, settings: [], staysOpen: false, open: 0 };
-window.gapi = { load(name, { callback }) {
-    class DocsView {
-        constructor() { this.types = ""; }
-        setEnableDrives(enabled) { this.drives = enabled; return this; }
-        setIncludeFolders() { return this; }
-        setSelectFolderEnabled() { return this; }
-        setMode() { return this; }
-        setMimeTypes(types) { this.types = types; return this; }
-    }
-    class PickerBuilder {
-        constructor() { this.settings = { views: [], features: [] }; }
-        addView(view) { this.settings.views.push({ types: view.types, drives: Boolean(view.drives) }); return this; }
-        setOAuthToken(value) { this.settings.token = value; return this; }
-        setDeveloperKey(value) { this.settings.key = value; return this; }
-        setAppId(value) { this.settings.appId = value; return this; }
-        setOrigin() { return this; }
-        setLocale(value) { this.settings.locale = value; return this; }
-        setCallback(value) { this.callback = value; return this; }
-        enableFeature(value) { this.settings.features.push(value); return this; }
-        setMaxItems(value) { this.settings.maxItems = value; return this; }
-        build() {
-            fakePicker.settings.push(this.settings);
-            return {
-                setVisible: (visible) => {
-                    fakePicker.open += visible ? 1 : -1;
-                    if (!visible || fakePicker.staysOpen) return;
-
-                    setTimeout(() => this.callback(
-                        fakePicker.documents ? { action: "picked", docs: fakePicker.documents } : { action: "cancel" }
-                    ));
-                },
-                dispose() {}
-            };
-        }
-    }
-    window.google = Object.assign(window.google || {}, { picker: {
-        Action: { PICKED: "picked", CANCEL: "cancel", ERROR: "error" },
-        DocsView,
-        DocsViewMode: { LIST: "list" },
-        Feature: { MULTISELECT_ENABLED: "multiselect" },
-        PickerBuilder,
-        ViewId: { DOCS: "all" }
-    } });
-    callback();
-} };
-"""
 
 
 class DriveSettingsTests(unittest.TestCase):
-    def read_settings(self, **environment: str) -> DrivePickerSettings:
-        with patch.dict("os.environ", environment, clear=True):
-            return DrivePickerSettings.from_env()
-
-    def test_app_id_comes_from_the_login_client(self) -> None:
-        settings = self.read_settings(GOOGLE_CLIENT_ID=CLIENT_ID, GOOGLE_PICKER_API_KEY=API_KEY)
-
-        self.assertEqual("123456789", settings.app_id)
-        self.assertTrue(settings.enabled)
-
-    def test_app_id_can_be_chosen(self) -> None:
-        settings = self.read_settings(
-            GOOGLE_CLIENT_ID=CLIENT_ID,
-            GOOGLE_PICKER_API_KEY=API_KEY,
-            GOOGLE_PICKER_APP_ID="42",
-        )
-
-        self.assertEqual("42", settings.app_id)
-
-    def test_stays_off_when_something_is_missing(self) -> None:
-        incomplete = (
-            {},
-            {"GOOGLE_CLIENT_ID": CLIENT_ID},
-            {"GOOGLE_PICKER_API_KEY": API_KEY},
-            {"GOOGLE_CLIENT_ID": "sem-numero", "GOOGLE_PICKER_API_KEY": API_KEY},
-        )
-
-        for environment in incomplete:
-            with self.subTest(environment=environment):
-                self.assertFalse(self.read_settings(**environment).enabled)
-
-
-class DriveKeyScriptTests(unittest.TestCase):
-    def save(self, content: str) -> str:
-        with tempfile.TemporaryDirectory() as folder:
-            env_path = Path(folder) / ".env"
-            env_path.write_bytes(content.encode("utf-8"))
-            env_path.chmod(0o640)
-            mode = stat.S_IMODE(env_path.stat().st_mode)
-            save_api_key(env_path, API_KEY)
-
-            self.assertEqual(mode, stat.S_IMODE(env_path.stat().st_mode))
-            self.assertEqual([env_path], list(Path(folder).iterdir()))
-
-            return env_path.read_bytes().decode("utf-8")
-
-    def test_other_lines_stay_the_same(self) -> None:
-        others = "# Ação\nSECRET_KEY=a=b#c\r\n\nMAIL_PASSWORD='x y'\n"
-
-        self.assertEqual(f"{others}GOOGLE_PICKER_API_KEY={API_KEY}\n", self.save(others))
-
-    def test_old_key_is_replaced(self) -> None:
-        content = "A=1\nGOOGLE_PICKER_API_KEY=velha\nGOOGLE_PICKER_APP_ID=42\nB=2"
-
-        self.assertEqual(f"A=1\nGOOGLE_PICKER_APP_ID=42\nB=2\nGOOGLE_PICKER_API_KEY={API_KEY}\n", self.save(content))
-
-    def run_script(self, content: str, answer: str) -> tuple[str, int]:
-        with tempfile.TemporaryDirectory() as folder:
-            env_path = Path(folder) / ".env"
-            env_path.write_text(content, encoding="utf-8")
-
+    def test_follows_the_google_login_client(self) -> None:
+        for client_id, enabled in ((CLIENT_ID, True), ("", False)):
             with (
-                patch.object(configurar_google_drive, "ENV_PATH", env_path),
-                patch.object(configurar_google_drive.subprocess, "run") as restart,
-                patch("builtins.input", return_value=answer),
-                patch("builtins.print"),
+                self.subTest(client_id=client_id),
+                patch.dict("os.environ", {"GOOGLE_CLIENT_ID": client_id}, clear=True),
             ):
-                try:
-                    configurar_google_drive.main()
-                except SystemExit:
-                    pass
-
-            return env_path.read_text(encoding="utf-8"), restart.call_count
-
-    def test_service_restarts_only_after_a_valid_key(self) -> None:
-        with_client = f"GOOGLE_CLIENT_ID={CLIENT_ID}\n"
-        saved = f"{with_client}GOOGLE_PICKER_API_KEY={API_KEY}\n"
-
-        self.assertEqual((saved, 1), self.run_script(with_client, f" {API_KEY} "))
-        self.assertEqual((with_client, 0), self.run_script(with_client, "errada"))
-        self.assertEqual(("A=1\n", 0), self.run_script("A=1\n", API_KEY))
-
-    def test_only_google_keys_are_accepted(self) -> None:
-        self.assertTrue(is_api_key(API_KEY))
-
-        for value in ("", "AIza", f"{API_KEY}x", CLIENT_ID, f"{API_KEY}\nSECRET_KEY=x"):
-            with self.subTest(value=value):
-                self.assertFalse(is_api_key(value))
+                self.assertEqual(enabled, DrivePickerSettings.from_env().enabled)
 
 
 class DriveTestCase(unittest.TestCase):
@@ -229,8 +78,6 @@ class DrivePageTests(DriveTestCase):
                 self.assertNotIn("data-drive-button", page)
                 self.assertNotIn("js/drive_", page)
                 self.assertNotIn("has-drive", page)
-                self.assertNotIn("google.com/gsi", self.get_policy(path))
-                self.assertIn("frame-src 'none'", self.get_policy(path))
                 self.assertIn("connect-src 'self';", self.get_policy(path))
 
         self.assertNotIn("Google Drive", self.get_page("/privacy"))
@@ -242,15 +89,21 @@ class DrivePageTests(DriveTestCase):
                 policy = self.get_policy(path)
 
                 self.assertEqual(1, page.count("data-drive-button"))
-                self.assertIn(f'data-api-key="{API_KEY}"', page)
-                self.assertNotIn('src="https://apis.google.com', page)
-                self.assertIn("frame-src https://docs.google.com;", policy)
+                self.assertIn('data-return-path="/drive/retorno"', page)
+                self.assertIn("script-src 'self' 'unsafe-inline';", policy)
+                self.assertIn("frame-src 'none'", policy)
                 self.assertIn("connect-src 'self' https://www.googleapis.com/drive/v3/files/;", policy)
-                self.assertIn("https://accounts.google.com/gsi/client https://apis.google.com;", policy)
 
         for path in ("/tools", "/planos", "/login"):
             with self.subTest(path=path):
-                self.assertIn("frame-src 'none'", self.get_policy(path))
+                self.assertIn("connect-src 'self';", self.get_policy(path))
+
+    def test_return_page_is_private(self) -> None:
+        response = self.client.get("/drive/retorno")
+
+        self.assertEqual(200, response.status_code)
+        self.assertEqual("no-store", response.headers["Cache-Control"])
+        self.assertIn("noindex", response.headers["X-Robots-Tag"])
 
     def test_privacy_page_explains_the_use(self) -> None:
         page = self.get_page("/privacy")
@@ -270,8 +123,9 @@ class DriveBrowserTests(DriveTestCase):
         self.page = self.open_browser().new_page(locale="pt-BR")
         self.page.set_default_timeout(15000)
         self.page.on("console", self.collect_violation)
-        self.page.route(IDENTITY_URL, lambda route: fulfill_script(route, FAKE_IDENTITY_SCRIPT))
-        self.page.route(LOADER_URL, lambda route: fulfill_script(route, FAKE_LOADER_SCRIPT))
+        self.google_answer: dict[str, str] | None = None
+        self.google_requests: list[dict[str, str]] = []
+        self.page.context.route(f"{AUTHORIZATION_URL}**", self.answer_authorization)
         self.page.route("https://www.googleapis.com/drive/v3/files/**", self.answer_drive)
 
     def start_server(self) -> str:
@@ -298,6 +152,22 @@ class DriveBrowserTests(DriveTestCase):
         if "Content Security Policy" in message.text:
             self.violations.append(message.text)
 
+    def answer_authorization(self, route: Route) -> None:
+        request = {name: values[0] for name, values in parse_qs(urlsplit(route.request.url).query).items()}
+        self.google_requests.append(request)
+        script = ""
+
+        if self.google_answer is not None:
+            answer = urlencode({"state": request["state"], **self.google_answer})
+            script = f"<script>location.replace({json.dumps(request['redirect_uri'] + '#' + answer)})</script>"
+
+        route.fulfill(
+            status=200,
+            body=f"<!DOCTYPE html><title>Google</title>{script}",
+            content_type="text/html",
+            headers={"Cross-Origin-Opener-Policy": "same-origin"},
+        )
+
     def answer_drive(self, route: Route) -> None:
         url = urlsplit(route.request.url)
         file_id, _, action = url.path.removeprefix("/drive/v3/files/").partition("/")
@@ -307,7 +177,6 @@ class DriveBrowserTests(DriveTestCase):
         self.requested.append(f"{file_id}:{action or ('media' if is_content else 'details')}")
 
         self.assertEqual("Bearer token-de-teste", route.request.headers["authorization"])
-        self.assertEqual(file.get("resource_key"), route.request.headers.get("x-goog-drive-resource-keys", "/").partition("/")[2] or None)
 
         if not is_content:
             self.answer_details(route, file_id, file)
@@ -352,10 +221,6 @@ class DriveBrowserTests(DriveTestCase):
 
     def open(self, path: str) -> None:
         self.page.goto(f"{self.base_url}{path}")
-        self.wait_for_google()
-
-    def wait_for_google(self) -> None:
-        self.page.evaluate("BoostDriveAccess.load()")
 
     @property
     def button(self):
@@ -370,35 +235,31 @@ class DriveBrowserTests(DriveTestCase):
         return self.page.locator("[data-hero-upload-message]")
 
     def choose(self, *file_ids: str) -> None:
-        documents = [
-            {"id": file_id, "name": self.files[file_id]["name"], "resourceKey": self.files[file_id].get("resource_key", "")}
-            for file_id in file_ids
-        ]
-        self.page.evaluate("(documents) => { fakePicker.documents = documents; }", documents)
+        self.google_answer = {
+            "access_token": "token-de-teste",
+            "scope": DRIVE_SCOPE,
+            "picked_file_ids": ",".join(file_ids),
+        }
         self.button.click()
 
-    def set_auth_result(self, result: str) -> None:
-        self.page.evaluate("(result) => { fakeAuth.result = result; }", result)
-
-    def get_picker_settings(self) -> dict[str, object]:
-        return self.page.evaluate("fakePicker.settings.at(-1)")
+    def expect_google_closed(self) -> None:
+        self.page.wait_for_timeout(300)
+        self.assertEqual([self.page], self.page.context.pages)
 
     def expect_files(self, *names: str) -> None:
         expect(self.page.locator(".upload-zone .file-name")).to_have_text(list(names))
 
-    def test_google_is_only_loaded_when_the_person_shows_interest(self) -> None:
+    def test_google_is_only_contacted_after_the_click(self) -> None:
         contacted = []
         self.page.on("request", lambda request: contacted.append(request.url) if "google" in urlsplit(request.url).netloc else None)
         self.page.goto(self.base_url)
+        self.button.focus()
         self.page.wait_for_load_state("networkidle")
 
         self.assertEqual([], contacted)
 
-        self.button.focus()
-        expect(self.page.locator(f'script[src="{IDENTITY_URL}"]')).to_have_count(1)
-
     def test_several_files_reach_the_tool_and_are_converted(self) -> None:
-        self.add_file("a", "contrato.pdf", resource_key="chave")
+        self.add_file("a", "contrato.pdf")
         self.add_file("b", "contrato.pdf")
         self.add_file("c", "Procuração", content=create_pdf())
         self.open("/tools/pdf-merge")
@@ -406,16 +267,15 @@ class DriveBrowserTests(DriveTestCase):
 
         self.expect_files("contrato.pdf", "contrato (2).pdf", "Procuração.pdf")
 
-        settings = self.get_picker_settings()
-        request = self.page.evaluate("fakeAuth.requests[0]")
+        request = self.google_requests[0]
 
-        self.assertEqual({"scope": "https://www.googleapis.com/auth/drive.file", "hasActivation": True}, request)
-        self.assertEqual("123456789", settings["appId"])
-        self.assertEqual("pt-BR", settings["locale"])
-        self.assertEqual(32, settings["maxItems"])
-        self.assertEqual([False, True], [view["drives"] for view in settings["views"]])
-        self.assertIn(PDF_TYPE, settings["views"][0]["types"])
-        self.assertNotIn("image/png", settings["views"][0]["types"])
+        self.assertEqual(CLIENT_ID, request["client_id"])
+        self.assertEqual(DRIVE_SCOPE, request["scope"])
+        self.assertEqual(f"{self.base_url}/drive/retorno", request["redirect_uri"])
+        self.assertEqual("true", request["trigger_onepick"])
+        self.assertEqual("true", request["allow_multiple"])
+        self.assertIn(PDF_TYPE, request["mimetypes"].split(","))
+        self.assertNotIn("image/png", request["mimetypes"])
 
         self.page.locator(".converter-button").click()
         self.page.wait_for_url("**/conversions/**")
@@ -440,7 +300,7 @@ class DriveBrowserTests(DriveTestCase):
 
                 self.expect_files(f"Petição v1.2.{extension}")
                 self.assertEqual(mime_type, self.files["doc"]["export_type"])
-                self.assertIn(GOOGLE_DOC, self.get_picker_settings()["views"][0]["types"])
+                self.assertIn(GOOGLE_DOC, self.google_requests[-1]["mimetypes"])
 
     def test_home_exports_google_docs_and_follows_the_format_already_there(self) -> None:
         self.add_file("doc", "Petição", GOOGLE_DOC)
@@ -491,7 +351,7 @@ class DriveBrowserTests(DriveTestCase):
         refusals = {
             "O dono não permite baixar “a.pdf”": {"can_download": False},
             "até 10 MB": {"mime_type": GOOGLE_DOC, "content_status": 403, "reason": "exportSizeLimitExceeded"},
-            "não encontrou “a.pdf”": {"details_status": 404, "reason": "notFound"},
+            "não encontrou um dos arquivos": {"details_status": 404, "reason": "notFound"},
             "A conexão caiu ao baixar “a.pdf”": {"drops": True},
             "Não foi possível baixar “a.pdf”": {"content_status": 403, "reason": "accessNotConfigured"},
         }
@@ -509,52 +369,77 @@ class DriveBrowserTests(DriveTestCase):
 
     def test_authorization_failures_are_explained(self) -> None:
         self.open("/tools/pdf-protect")
-        messages = {
-            "access_denied": "Você não liberou o acesso",
-            "unchecked": "Você não liberou o acesso",
-            "popup_closed": "foi fechada antes de liberar",
-            "popup_failed_to_open": "bloqueou a janela do Google",
+        answers = {
+            "Você não liberou o acesso": {"error": "access_denied"},
+            "Não foi possível abrir o Google Drive agora": {"error": "server_error"},
         }
 
-        for result, message in messages.items():
-            with self.subTest(result=result):
-                self.set_auth_result(result)
+        for message, answer in answers.items():
+            with self.subTest(message=message):
+                self.google_answer = answer
                 self.button.click()
 
                 expect(self.note).to_contain_text(message)
+                self.expect_google_closed()
 
-    def test_closing_the_picker_changes_nothing(self) -> None:
+    def test_unchecked_permission_is_explained(self) -> None:
         self.open("/tools/pdf-protect")
-        default_note = self.note.inner_text()
+        self.google_answer = {"access_token": "token-de-teste", "scope": ""}
         self.button.click()
-        self.page.wait_for_timeout(300)
 
-        expect(self.note).to_have_text(default_note)
-        expect(self.button).to_be_focused()
-        self.assertEqual([], self.requested)
+        expect(self.note).to_contain_text("Você não liberou o acesso")
 
-    def test_google_panel_leaves_the_screen_after_the_choice(self) -> None:
+    def test_blocked_window_is_explained(self) -> None:
+        self.page.add_init_script("window.open = () => null;")
+        self.open("/tools/pdf-protect")
+        self.button.click()
+
+        expect(self.note).to_contain_text("bloqueou a janela do Google")
+
+    def test_google_window_closes_after_the_choice(self) -> None:
         self.add_file("a", "contrato.pdf")
         self.open("/tools/pdf-protect")
         self.choose("a")
 
         self.expect_files("contrato.pdf")
-        self.assertEqual(0, self.page.evaluate("fakePicker.open"))
-        expect(self.page.locator(".drive-close")).to_have_count(0)
+        self.expect_google_closed()
 
-    def test_google_panel_can_be_closed_without_choosing(self) -> None:
+    def test_choosing_nothing_changes_nothing(self) -> None:
         self.open("/tools/pdf-protect")
-        self.page.evaluate("fakePicker.staysOpen = true")
+        default_note = self.note.inner_text()
+        self.choose()
+
+        self.expect_google_closed()
+        expect(self.note).to_have_text(default_note)
+        self.assertEqual([], self.requested)
+
+    def test_closing_the_google_window_allows_another_try(self) -> None:
+        self.add_file("a", "contrato.pdf")
+        self.open("/tools/pdf-protect")
+        default_note = self.note.inner_text()
+
+        with self.page.expect_popup() as google_window:
+            self.button.click()
+
+        google_window.value.close()
+        expect(self.note).to_have_text(default_note)
+
+        self.choose("a")
+        self.expect_files("contrato.pdf")
+
+    def test_answers_from_another_request_are_ignored(self) -> None:
+        self.add_file("a", "contrato.pdf")
+        self.open("/tools/pdf-protect")
+        self.google_answer = {
+            "state": "outro",
+            "access_token": "token-de-teste",
+            "scope": DRIVE_SCOPE,
+            "picked_file_ids": "a",
+        }
         self.button.click()
-        close_button = self.page.get_by_role("button", name="Fechar o Google Drive")
-        expect(close_button).to_be_visible()
-        self.assertEqual(1, self.page.evaluate("fakePicker.open"))
+        self.expect_google_closed()
 
-        close_button.click()
-
-        self.assertEqual(0, self.page.evaluate("fakePicker.open"))
-        expect(self.page.locator(".drive-close")).to_have_count(0)
-        expect(self.button).to_be_focused()
+        self.assertEqual([], self.requested)
 
     def test_tool_pages_show_only_the_drive_logo(self) -> None:
         self.open("/tools/pdf-protect")
@@ -573,7 +458,7 @@ class DriveBrowserTests(DriveTestCase):
         self.choose("a")
 
         self.expect_files("a.pdf")
-        self.assertEqual(2, self.page.evaluate("fakeAuth.requests.length"))
+        self.assertEqual(2, len(self.google_requests))
 
     def test_download_can_be_cancelled(self) -> None:
         self.add_file("a", "a.pdf", hangs=True)
@@ -586,31 +471,6 @@ class DriveBrowserTests(DriveTestCase):
 
         expect(self.note).to_contain_text("foi cancelado")
         expect(self.button).to_have_accessible_name("Escolher arquivos do Google Drive")
-
-    def test_google_unavailable_is_explained_and_can_be_retried(self) -> None:
-        self.add_file("a", "a.pdf")
-
-        def refuse(route: Route) -> None:
-            route.abort()
-
-        self.page.route(LOADER_URL, refuse)
-        self.page.goto(f"{self.base_url}/tools/pdf-protect")
-        self.button.click()
-
-        expect(self.note).to_contain_text("Não foi possível abrir o Google Drive agora")
-
-        self.page.unroute(LOADER_URL, refuse)
-        self.wait_for_google()
-        self.choose("a")
-
-        self.expect_files("a.pdf")
-
-    def test_blocked_popup_after_a_slow_load_asks_for_another_click(self) -> None:
-        self.page.add_init_script("window.fakeAuth = { result: 'popup_failed_to_open', requests: [] };")
-        self.page.goto(f"{self.base_url}/tools/pdf-protect")
-        self.button.evaluate("(button) => button.click()")
-
-        expect(self.note).to_contain_text("Clique de novo em Google Drive")
 
     def test_buttons_fit_the_phone(self) -> None:
         self.page.set_viewport_size({"width": 360, "height": 740})
@@ -630,7 +490,7 @@ class DriveBrowserTests(DriveTestCase):
     def test_keyboard_opens_the_picker(self) -> None:
         self.add_file("a", "contrato.pdf")
         self.open("/")
-        self.page.evaluate("fakePicker.documents = [{ id: 'a', name: 'contrato.pdf' }]")
+        self.google_answer = {"access_token": "token-de-teste", "scope": DRIVE_SCOPE, "picked_file_ids": "a"}
         self.button.press("Enter")
 
         expect(self.page.locator("[data-hero-selected-file]")).to_contain_text("contrato.pdf")
@@ -644,10 +504,6 @@ def launch_available_browser(playwright: Playwright) -> Browser | None:
             continue
 
     return None
-
-
-def fulfill_script(route: Route, body: str) -> None:
-    route.fulfill(status=200, body=body, content_type="application/javascript")
 
 
 def fulfill_drive_error(route: Route, status: int, reason: str) -> None:

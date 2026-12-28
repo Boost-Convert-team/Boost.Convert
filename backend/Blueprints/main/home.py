@@ -531,6 +531,14 @@ def security_page():
     return render_template("security.html", page=page, seo=seo)
 
 
+@home_bp.route("/drive/retorno")
+def drive_return() -> Response:
+    response = current_app.make_response(render_template("drive_return.html"))
+    response.headers["Cache-Control"] = "no-store"
+
+    return response
+
+
 @home_bp.route("/privacy")
 def privacy_page():
     page, seo = build_page_seo("privacy")
