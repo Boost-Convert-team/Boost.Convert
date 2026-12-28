@@ -20,6 +20,7 @@
 @import url("./admin.css");
 @import url("./thumbnails.css");
 @import url("./signature-pad.css");
+@import url("./drive-button.css");
 
 .home-page .hero-upload-actions {
     display: flex;

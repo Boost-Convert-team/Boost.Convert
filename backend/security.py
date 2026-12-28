@@ -34,6 +34,13 @@ PUBLIC_HOSTNAMES = {CANONICAL_HOSTNAME, f"www.{CANONICAL_HOSTNAME}"}
 CSRF_EXEMPT_ENDPOINTS = {"billing.mercado_pago_webhook"}
 MERCADO_PAGO_CHECKOUT_ORIGINS = "https://www.mercadopago.com.br https://sandbox.mercadopago.com.br"
 
+DRIVE_PICKER_ENDPOINTS = frozenset({"home.home", "home.converter_tool"})
+DRIVE_PICKER_SOURCES = {
+    "script-src": "https://accounts.google.com/gsi/client https://apis.google.com",
+    "connect-src": "https://www.googleapis.com/drive/v3/files/",
+    "frame-src": "https://docs.google.com",
+}
+
 
 @dataclass(frozen=True)
 class RateLimitRule:
@@ -357,7 +364,19 @@ def build_content_security_policy() -> str:
         f"form-action 'self' {MERCADO_PAGO_CHECKOUT_ORIGINS}",
     ]
 
+    if current_app.config["DRIVE_PICKER"].enabled and request.endpoint in DRIVE_PICKER_ENDPOINTS:
+        directives = [allow_drive_picker(directive) for directive in directives]
+
     return "; ".join(directives)
+
+
+def allow_drive_picker(directive: str) -> str:
+    sources = DRIVE_PICKER_SOURCES.get(directive.partition(" ")[0])
+
+    if sources is None:
+        return directive
+
+    return f"{directive.removesuffix(" 'none'")} {sources}"
 
 
 def build_hsts_header() -> str:

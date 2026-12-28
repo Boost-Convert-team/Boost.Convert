@@ -1,0 +1,81 @@
+.drive-button {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    max-width: 100%;
+    padding: 0 16px;
+    border: 1px solid rgba(217, 107, 4, .22);
+    border-radius: 999px;
+    background: #fff;
+    color: #263f3b;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: var(--weight-ui-medium);
+    line-height: 1;
+    white-space: nowrap;
+    transition: border-color 520ms var(--ease-air), color 520ms var(--ease-air);
+}
+
+.drive-button:hover {
+    border-color: rgba(217, 107, 4, .42);
+    color: #171717;
+}
+
+.drive-button:focus-visible {
+    outline: 0;
+    box-shadow: var(--focus-ring);
+}
+
+.drive-button img {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 16px;
+}
+
+.upload-actions {
+    display: contents;
+}
+
+.upload-actions.has-drive {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.converter-grid .upload-actions.has-drive .upload-add-button {
+    margin: 0;
+}
+
+.home-page .hero-upload-actions.has-drive {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.home-page .hero-upload-actions.has-drive .button.button-primary {
+    flex: 1 1 200px;
+}
+
+.home-page .hero-upload-actions.has-drive .drive-button {
+    min-height: 44px;
+    font-size: 14px;
+}
+
+body > .picker {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+body.is-ready:has(> .picker) {
+    transform: none;
+    transition: none;
+}
