@@ -223,7 +223,7 @@ class PatternSearchTests(unittest.TestCase):
 class RedactOptionTests(RedactTestCase):
     def test_asks_for_something_to_redact(self) -> None:
         self.write_lines(NAME)
-        self.assert_refused("Digite o que deve ser tarjado", redact_terms="  ; ", redact_patterns="none")
+        self.assert_refused("Digite o que quer esconder", redact_terms="  ; ", redact_patterns="none")
 
     def test_refuses_bad_terms(self) -> None:
         self.write_lines(NAME)

@@ -1182,24 +1182,24 @@ _TOOL_SEO = {
     "pdf-redact": ToolSeo(
         slug="pdf-redact",
         category="pdf",
-        title="Tarjar PDF: Apagar CPF, Nome e Dados | BoostConvert",
+        title="Esconder Dados do PDF: Tarja Preta em CPF e Nome | BoostConvert",
         description=(
-            "Tarje nomes, endereços, CPF e CNPJ em PDF com tarja preta que apaga o texto de "
-            "verdade, sem deixar o dado escondido por baixo."
+            "Esconda nomes, endereços, CPF e CNPJ em PDF com tarja preta (a faixa preta dos documentos). "
+            "O texto é apagado de verdade."
         ),
-        h1="Tarjar Dados do PDF Online",
+        h1="Esconder Dados do PDF com Tarja Preta",
         intro=(
             "Esconda nomes, endereços, CPF, CNPJ e contatos antes de publicar ou enviar um documento. "
-            "A ferramenta procura os dados no PDF inteiro, apaga o texto e coloca uma tarja preta no lugar."
+            "A ferramenta procura os dados no PDF inteiro, apaga o texto e coloca uma faixa preta no lugar. Isso se chama tarjar."
         ),
         how_to=(
             HowToStep(1, "Selecione o PDF", "Escolha o documento que tem dados para esconder."),
             HowToStep(
                 2,
-                "Diga o que tarjar",
-                "Digite nomes e endereços separados por ponto e vírgula e escolha se quer tarjar também CPF, CNPJ e contatos.",
+                "Diga o que esconder",
+                "Digite nomes e endereços separados por ponto e vírgula e escolha se quer esconder também CPF, CNPJ e contatos.",
             ),
-            HowToStep(3, "Baixe e confira", "Baixe o PDF tarjado e leia todas as páginas antes de publicar."),
+            HowToStep(3, "Baixe e confira", "Baixe o PDF com as faixas pretas e leia todas as páginas antes de publicar."),
         ),
         benefits=(
             "Apaga o texto do arquivo: não dá para copiar nem buscar o que está sob a tarja.",
@@ -1211,15 +1211,14 @@ _TOOL_SEO = {
             "Os termos são separados por ponto e vírgula, como Maria da Silva; Rua das Flores, 10, até 500 caracteres.",
             "A opção completa procura CPF, CNPJ, e-mail, telefone brasileiro e CEP.",
             "Campos de formulário e comentários visíveis viram parte fixa da página, e os anexos são removidos.",
-            "Depois de tarjar, a ferramenta procura os dados de novo e não entrega o arquivo se ainda achar algum.",
+            "Depois de esconder os dados, a ferramenta procura os dados de novo e não entrega o arquivo se ainda achar algum.",
         ),
         accepted_formats=("PDF",),
         output_formats=("PDF",),
         limitations=(
             "Confira todas as páginas antes de publicar: nome abreviado, apelido ou escrito de outro jeito não é encontrado.",
-            "Texto dentro de fotos, carimbos, logotipos e assinaturas em imagem não é lido nem tarjado.",
+            "Texto dentro de fotos, carimbos, logotipos e assinaturas em imagem não é lido nem escondido.",
             "Páginas escaneadas precisam passar antes pelo OCR: PDF pesquisável, e uma palavra lida errado pelo OCR pode ficar sem tarja.",
-            "Um nome que começa no fim de uma página e termina na outra não é encontrado.",
             "Se um dos termos digitados não existir no texto, o PDF não é gerado, para você corrigir a escrita.",
             "PDFs com senha precisam ser desbloqueados antes.",
         ),
@@ -1230,11 +1229,11 @@ _TOOL_SEO = {
                 "Não no arquivo baixado. O texto encontrado é apagado do PDF, e o trecho da imagem que fica sob a tarja também. O tamanho da tarja ainda mostra mais ou menos o comprimento do que foi apagado, e o PDF original no seu dispositivo continua com os dados.",
             ),
             (
-                "Como tarjar vários nomes de uma vez?",
+                "Como esconder vários nomes de uma vez?",
                 "Separe com ponto e vírgula, por exemplo: Maria da Silva; João Souza; Rua das Flores, 10. Escreva cada nome como aparece no documento e inclua também as formas abreviadas.",
             ),
             (
-                "Posso tarjar um documento escaneado?",
+                "Posso esconder dados de um documento escaneado?",
                 "Pode, depois de passar pelo OCR: PDF pesquisável. Confira página por página, porque o OCR pode ler uma palavra errado e ela ficar sem tarja.",
             ),
         ),

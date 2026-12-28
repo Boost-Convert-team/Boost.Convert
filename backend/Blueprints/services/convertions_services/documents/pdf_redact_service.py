@@ -54,8 +54,8 @@ MAX_LISTED_PAGES = 15
 MIN_UNREADABLE_CHARACTERS = 5
 BLACK = (0, 0, 0)
 ORIGINAL_SIZE_LEVEL = CompressionLevel(dpi=100_000, jpeg_quality=88)
-MISSING_DATA_MESSAGE = "Digite o que deve ser tarjado ou escolha um tipo de dado, como CPF e CNPJ."
-NOTHING_FOUND_MESSAGE = "Nenhum CPF, CNPJ ou outro dado escolhido foi encontrado no texto do PDF. Nada foi tarjado."
+MISSING_DATA_MESSAGE = "Digite o que quer esconder ou escolha um tipo de dado, como CPF e CNPJ."
+NOTHING_FOUND_MESSAGE = "Nenhum CPF, CNPJ ou outro dado escolhido foi encontrado no texto do PDF. Nada foi escondido."
 LEAK_MESSAGE = (
     "Não foi possível apagar todos os dados deste PDF com segurança, por isso o arquivo não foi entregue. "
     "Passe o PDF por PDF para JPG, JPG para PDF e OCR e tente de novo."
@@ -103,7 +103,7 @@ def get_sensitive_data(options: dict) -> SensitiveData:
     )
 
     if len(text) > MAX_TERMS_CHARACTERS:
-        raise ValueError(f"A lista do que tarjar aceita até {MAX_TERMS_CHARACTERS} caracteres.")
+        raise ValueError(f"A lista do que esconder aceita até {MAX_TERMS_CHARACTERS} caracteres.")
 
     terms = [term.strip() for term in re.split(r"[;\n]", text) if term.strip()]
 
@@ -168,7 +168,7 @@ def ensure_readable_text(document: pymupdf.Document) -> None:
     if unreadable_pages:
         raise ValueError(
             f"Não dá para ler {describe_pages(unreadable_pages)}: a fonte do PDF está incompleta. "
-            "Passe o PDF por PDF para JPG, JPG para PDF e OCR: PDF pesquisável, e tarje o resultado."
+            "Passe o PDF por PDF para JPG, JPG para PDF e OCR: PDF pesquisável, e use o resultado aqui."
         )
 
 
@@ -204,7 +204,7 @@ def ensure_everything_found(data: SensitiveData, found_terms: set[str], found_an
 
     if missing_terms:
         raise ValueError(
-            f'Não encontramos no texto do PDF: "{"; ".join(missing_terms)}". Nada foi tarjado. '
+            f'Não encontramos no texto do PDF: "{"; ".join(missing_terms)}". Nada foi escondido. '
             "Confira a escrita ou tire da lista e tente de novo."
         )
 

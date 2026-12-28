@@ -258,7 +258,7 @@ PDF_NUMBER_START_OPTION: Option = {
 }
 PDF_REDACT_TERMS_OPTION: Option = {
     "name": "redact_terms",
-    "label": "Palavras para tarjar (separe com ponto e vírgula)",
+    "label": "O que você quer esconder? (separe com ponto e vírgula)",
     "type": "text",
     "default": "",
     "placeholder": "Ex: Maria da Silva; Rua das Flores, 10",
@@ -266,7 +266,7 @@ PDF_REDACT_TERMS_OPTION: Option = {
 }
 PDF_REDACT_PATTERNS_OPTION = select_option(
     "redact_patterns",
-    "Tarjar automaticamente",
+    "Esconder automaticamente",
     "cpf_cnpj",
     [
         choice("cpf_cnpj", "CPF e CNPJ"),
