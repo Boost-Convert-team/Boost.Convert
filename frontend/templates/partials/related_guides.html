@@ -2,8 +2,8 @@
 {% if related_guide_items %}
     <section class="tool-content-section reveal" aria-labelledby="related-guides-title">
         <div class="tool-content-heading">
-            <span class="tool-content-kicker">Aprenda mais</span>
-            <h2 id="related-guides-title">Guias relacionados</h2>
+            <span class="tool-content-kicker">{{ _("Aprenda mais") }}</span>
+            <h2 id="related-guides-title">{{ _("Guias relacionados") }}</h2>
         </div>
         <ul class="tool-guide-grid">
             {% for guide in related_guide_items %}
@@ -20,10 +20,10 @@
                 {% if guide_title and guide_url %}
                     <li>
                         <a class="tool-guide-card" href="{{ guide_url }}">
-                            <span class="tool-guide-meta"><i data-lucide="book-open" aria-hidden="true"></i> Guia</span>
+                            <span class="tool-guide-meta"><i data-lucide="book-open" aria-hidden="true"></i> {{ _("Guia") }}</span>
                             <strong>{{ guide_title }}</strong>
                             {% if guide_description %}<span>{{ guide_description }}</span>{% endif %}
-                            <span class="tool-guide-link">Ler guia <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                            <span class="tool-guide-link">{{ _("Ler guia") }} <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                         </a>
                     </li>
                 {% endif %}

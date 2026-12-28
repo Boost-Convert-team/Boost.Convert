@@ -17,7 +17,9 @@ from Blueprints.services.convertions_services.documents.pdf_process import in_ow
 NUMBER_FORMATS = {
     "plain": "{number}",
     "of_total": "{number} de {total}",
+    "of_total_en": "{number} of {total}",
     "page": "Página {number}",
+    "page_en": "Page {number}",
     "sheet": "Fls. {number}",
 }
 DEFAULT_FORMAT = "plain"

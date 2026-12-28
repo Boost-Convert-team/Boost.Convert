@@ -4,101 +4,101 @@
 <main class="pricing-page">
     {% with messages = get_flashed_messages(category_filter=["plan_limit", "billing"]) %}
     {% for message in messages %}
-    <p class="pricing-notice" role="status">{{ message }}</p>
+    <p class="pricing-notice" role="status">{{ message|translated }}</p>
     {% endfor %}
     {% endwith %}
     <section class="pricing-hero" aria-labelledby="pricing-title">
         <div class="pricing-copy reveal">
             <div class="eyebrow pricing-eyebrow">
                 <i data-lucide="star" aria-hidden="true"></i>
-                Planos com limites claros
+                {{ _("Planos com limites claros") }}
             </div>
-            <h1 id="pricing-title">Converta no <span>ritmo do seu trabalho</span></h1>
-            <p>Use o Free para demandas pontuais. O BoostConvert PRO tira a trava di&aacute;ria, junta mais arquivos de uma vez e aceita uploads maiores.</p>
+            <h1 id="pricing-title">{{ _("Converta no") }} <span>{{ _("ritmo do seu trabalho") }}</span></h1>
+            <p>{{ _("Use o Free para demandas pontuais. O BoostConvert PRO tira a trava diária, junta mais arquivos de uma vez e aceita uploads maiores.") }}</p>
         </div>
 
-        <div class="pricing-stage reveal" aria-label="Planos dispon&iacute;veis">
+        <div class="pricing-stage reveal" aria-label="{{ _("Planos disponíveis") }}">
             <article class="plan-free pricing-card">
                 <span class="plan-icon plan-icon-soft"><i data-lucide="send" aria-hidden="true"></i></span>
 
                 <div class="plan-head">
                     <h2>Free</h2>
-                    <p>Para convers&otilde;es r&aacute;pidas e pontuais</p>
+                    <p>{{ _("Para conversões rápidas e pontuais") }}</p>
                 </div>
 
-                <div class="plan-price" aria-label="R$ 0 por m&ecirc;s">
+                <div class="plan-price" aria-label="{{ _("R$ 0 por mês") }}">
                     <span>R$</span>
                     <strong>0</strong>
-                    <small>/ m&ecirc;s</small>
+                    <small>{{ _("/ mês") }}</small>
                 </div>
 
-                <ul class="plan-list" aria-label="Recursos do plano Free">
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ free.daily_conversions }} convers&otilde;es em 24h</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> Juntar at&eacute; {{ free.merge_pdf_files }} PDFs</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> At&eacute; {{ free.images_to_pdf_files }} imagens em um PDF</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ free.files_per_upload }} arquivos por envio nas outras ferramentas</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> Docs at&eacute; {{ free.upload_labels.documents }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> Imagens at&eacute; {{ free.upload_labels.images }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> &Aacute;udios at&eacute; {{ free.upload_labels.audios }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> V&iacute;deos at&eacute; {{ free.upload_labels.videos }}</li>
+                <ul class="plan-list" aria-label="{{ _("Recursos do plano Free") }}">
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("{count} conversões em 24h", count=free.daily_conversions) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Juntar até {count} PDFs", count=free.merge_pdf_files) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Até {count} imagens em um PDF", count=free.images_to_pdf_files) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("{count} arquivos por envio nas outras ferramentas", count=free.files_per_upload) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Docs até {size}", size=free.upload_labels.documents) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Imagens até {size}", size=free.upload_labels.images) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Áudios até {size}", size=free.upload_labels.audios) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Vídeos até {size}", size=free.upload_labels.videos) }}</li>
                 </ul>
 
                 <div class="plan-action">
-                    <a class="button button-secondary plan-button" href="{{ url_for('home.tools') }}">Converter gr&aacute;tis</a>
+                    <a class="button button-secondary plan-button" href="{{ url_for('home.tools') }}">{{ _("Converter grátis") }}</a>
                 </div>
             </article>
 
-            <article class="plan-pro pricing-card" aria-label="BoostConvert PRO, mais escolhido">
-                <span class="plan-badge"><i data-lucide="star" aria-hidden="true"></i> Mais escolhido</span>
+            <article class="plan-pro pricing-card" aria-label="{{ _("BoostConvert PRO, mais escolhido") }}">
+                <span class="plan-badge"><i data-lucide="star" aria-hidden="true"></i> {{ _("Mais escolhido") }}</span>
                 <span class="plan-icon plan-icon-strong"><i data-lucide="rocket" aria-hidden="true"></i></span>
 
                 <div class="plan-head">
                     <h2>BoostConvert PRO</h2>
-                    <p>Para quem converte todos os dias</p>
+                    <p>{{ _("Para quem converte todos os dias") }}</p>
                 </div>
 
-                <div class="plan-price" aria-label="R$ {{ pro_price }} por m&ecirc;s">
+                <div class="plan-price" aria-label="{{ _("R$ {price} por mês", price=pro_price) }}">
                     <div class="plan-price-current">
                         <b>R$</b>
                         <strong>{{ pro_price }}</strong>
-                        <small>/ m&ecirc;s</small>
+                        <small>{{ _("/ mês") }}</small>
                     </div>
                 </div>
-                <p class="plan-annual">ou R$ {{ offers.anual.price_label }} por ano (R$ {{ offers.anual.monthly_price_label }}/m&ecirc;s)</p>
+                <p class="plan-annual">{{ _("ou R$ {price} por ano (R$ {monthly_price}/mês)", price=offers.anual.price_label, monthly_price=offers.anual.monthly_price_label) }}</p>
 
-                <ul class="plan-list" aria-label="Recursos do BoostConvert PRO">
-                    <li><i data-lucide="check" aria-hidden="true"></i> Convers&otilde;es ilimitadas para 1 pessoa</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> Juntar at&eacute; {{ pro.merge_pdf_files }} PDFs</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> At&eacute; {{ pro.images_to_pdf_files }} imagens em um PDF</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ pro.files_per_upload }} arquivos por envio nas outras ferramentas</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> Docs at&eacute; {{ pro.upload_labels.documents }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> Imagens at&eacute; {{ pro.upload_labels.images }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> &Aacute;udios at&eacute; {{ pro.upload_labels.audios }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> V&iacute;deos at&eacute; {{ pro.upload_labels.videos }}</li>
+                <ul class="plan-list" aria-label="{{ _("Recursos do BoostConvert PRO") }}">
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Conversões ilimitadas para 1 pessoa") }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Juntar até {count} PDFs", count=pro.merge_pdf_files) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Até {count} imagens em um PDF", count=pro.images_to_pdf_files) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("{count} arquivos por envio nas outras ferramentas", count=pro.files_per_upload) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Docs até {size}", size=pro.upload_labels.documents) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Imagens até {size}", size=pro.upload_labels.images) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Áudios até {size}", size=pro.upload_labels.audios) }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Vídeos até {size}", size=pro.upload_labels.videos) }}</li>
                 </ul>
 
                 <div class="plan-action">
                     {% if has_unlimited_pro %}
-                    <button class="button button-primary plan-button" type="button" disabled>Seu plano atual</button>
+                    <button class="button button-primary plan-button" type="button" disabled>{{ _("Seu plano atual") }}</button>
                     {% elif not checkout_enabled %}
-                    <button class="button button-primary plan-button" type="button" disabled>Em breve</button>
+                    <button class="button button-primary plan-button" type="button" disabled>{{ _("Em breve") }}</button>
                     {% elif current_user.is_authenticated %}
                     {% for offer in offers.values() %}
                     <form method="post" action="{{ url_for('billing.start_checkout', cycle=offer.cycle.value) }}">
                         {% include "partials/csrf_field.html" %}
                         <button class="button {{ 'button-primary' if loop.first else 'button-secondary' }} plan-button" type="submit">
-                            {{ 'Somar' if has_personal_pro else 'Pagar' }} {{ offer.period_label }}: R$ {{ offer.price_label }}
+                            {% if has_personal_pro %}{{ _("Somar {period}: R$ {price}", period=offer.period_label, price=offer.price_label) }}{% else %}{{ _("Pagar {period}: R$ {price}", period=offer.period_label, price=offer.price_label) }}{% endif %}
                         </button>
                     </form>
                     {% endfor %}
                     {% else %}
-                    <a class="button button-primary plan-button" href="{{ url_for('auth.login') }}">Entrar para assinar</a>
+                    <a class="button button-primary plan-button" href="{{ url_for('auth.login') }}">{{ _("Entrar para assinar") }}</a>
                     {% endif %}
                 </div>
                 {% if has_unlimited_pro %}
-                <p class="plan-note"><i data-lucide="zap" aria-hidden="true"></i> Voc&ecirc; j&aacute; tem todos os limites do PRO.</p>
+                <p class="plan-note"><i data-lucide="zap" aria-hidden="true"></i> {{ _("Você já tem todos os limites do PRO.") }}</p>
                 {% elif not checkout_enabled %}
-                <p class="plan-note"><i data-lucide="zap" aria-hidden="true"></i> Novas assinaturas abrem em breve.</p>
+                <p class="plan-note"><i data-lucide="zap" aria-hidden="true"></i> {{ _("Novas assinaturas abrem em breve.") }}</p>
                 {% endif %}
             </article>
 
@@ -106,80 +106,80 @@
                 <span class="plan-icon plan-icon-soft"><i data-lucide="users" aria-hidden="true"></i></span>
 
                 <div class="plan-head">
-                    <h2>PRO Equipe</h2>
-                    <p>Para escrit&oacute;rios, a partir de {{ team_min_seats }} pessoas</p>
+                    <h2>{{ _("PRO Equipe") }}</h2>
+                    <p>{{ _("Para escritórios, a partir de {count} pessoas", count=team_min_seats) }}</p>
                 </div>
 
-                <div class="plan-price" aria-label="R$ {{ team_tiers[0].price_label }} por pessoa por m&ecirc;s">
+                <div class="plan-price" aria-label="{{ _("R$ {price} por pessoa por mês", price=team_tiers[0].price_label) }}">
                     <div class="plan-price-current">
                         <b>R$</b>
                         <strong>{{ team_tiers[0].price_label }}</strong>
-                        <small>/ m&ecirc;s cada</small>
+                        <small>{{ _("/ mês cada") }}</small>
                     </div>
                 </div>
-                <p class="plan-annual">Quanto maior a equipe, menor o pre&ccedil;o</p>
+                <p class="plan-annual">{{ _("Quanto maior a equipe, menor o preço") }}</p>
 
                 <dl class="plan-team-prices">
                     {% for tier in team_tiers %}
-                    <div><dt>{{ tier.people_label }}</dt><dd>R$ {{ tier.price_label }} cada</dd></div>
+                    <div><dt>{{ _(tier.people_label) }}</dt><dd>{{ _("R$ {price} cada", price=tier.price_label) }}</dd></div>
                     {% endfor %}
                 </dl>
 
-                <ul class="plan-list" aria-label="Recursos do PRO Equipe">
-                    <li><i data-lucide="check" aria-hidden="true"></i> Todos os limites do PRO para cada pessoa</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> Cada pessoa com a pr&oacute;pria conta</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> Troque quem usa quando quiser</li>
+                <ul class="plan-list" aria-label="{{ _("Recursos do PRO Equipe") }}">
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Todos os limites do PRO para cada pessoa") }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Cada pessoa com a própria conta") }}</li>
+                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Troque quem usa quando quiser") }}</li>
                 </ul>
 
                 <div class="plan-action">
                     {% if owned_team %}
-                    <a class="button button-primary plan-button" href="{{ url_for('teams.overview') }}">Ver minha equipe</a>
+                    <a class="button button-primary plan-button" href="{{ url_for('teams.overview') }}">{{ _("Ver minha equipe") }}</a>
                     {% elif not checkout_enabled %}
-                    <button class="button button-primary plan-button" type="button" disabled>Em breve</button>
+                    <button class="button button-primary plan-button" type="button" disabled>{{ _("Em breve") }}</button>
                     {% elif current_user.is_authenticated %}
                     <form class="plan-team-form" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-team-form data-pricing='{{ team_pricing|tojson }}'>
                         {% include "partials/csrf_field.html" %}
-                        <label for="team-seats">Quantas pessoas, contando voc&ecirc;?</label>
+                        <label for="team-seats">{{ _("Quantas pessoas, contando você?") }}</label>
                         <input id="team-seats" name="seats" type="number" min="{{ team_min_seats }}" max="{{ team_max_seats }}" value="5" required>
                         {% include "partials/team_cycle.html" %}
-                        <button class="button button-primary plan-button" type="submit"><span>Pagar <span data-team-total></span></span></button>
+                        <button class="button button-primary plan-button" type="submit"><span>{{ _("Pagar") }} <span data-team-total></span></span></button>
                     </form>
                     {% else %}
-                    <a class="button button-primary plan-button" href="{{ url_for('auth.login') }}">Entrar para assinar</a>
+                    <a class="button button-primary plan-button" href="{{ url_for('auth.login') }}">{{ _("Entrar para assinar") }}</a>
                     {% endif %}
                 </div>
             </article>
         </div>
 
         {% if checkout_enabled %}
-        <ul class="plan-trust" aria-label="Como funciona o pagamento">
-            <li><i data-lucide="credit-card" aria-hidden="true"></i> Pix ou cart&atilde;o pelo Mercado Pago</li>
-            <li><i data-lucide="calendar-x" aria-hidden="true"></i> Sem renova&ccedil;&atilde;o autom&aacute;tica</li>
-            <li><i data-lucide="undo-2" aria-hidden="true"></i> <a href="{{ url_for('home.terms_page') }}">{{ refund_days }} dias para pedir reembolso (CDC)</a></li>
-            <li><i data-lucide="trash-2" aria-hidden="true"></i> Arquivos apagados em at&eacute; {{ config.CONVERSION_FILE_RETENTION_MINUTES }} min</li>
+        <ul class="plan-trust" aria-label="{{ _("Como funciona o pagamento") }}">
+            <li><i data-lucide="credit-card" aria-hidden="true"></i> {{ _("Pix ou cartão pelo Mercado Pago") }}</li>
+            <li><i data-lucide="calendar-x" aria-hidden="true"></i> {{ _("Sem renovação automática") }}</li>
+            <li><i data-lucide="undo-2" aria-hidden="true"></i> <a href="{{ url_for('home.terms_page') }}">{{ _("{days} dias para pedir reembolso (CDC)", days=refund_days) }}</a></li>
+            <li><i data-lucide="trash-2" aria-hidden="true"></i> {{ _("Arquivos apagados em até {minutes} min", minutes=config.CONVERSION_FILE_RETENTION_MINUTES) }}</li>
         </ul>
         {% endif %}
 
-        <aside class="pricing-benefits reveal" aria-label="Benef&iacute;cios dos planos">
+        <aside class="pricing-benefits reveal" aria-label="{{ _("Benefícios dos planos") }}">
             <article>
                 <span><i data-lucide="shield-check" aria-hidden="true"></i></span>
                 <div>
-                    <h2>Arquivos apagados automaticamente</h2>
-                    <p>Uploads e resultados saem do servidor em {{ config.CONVERSION_FILE_RETENTION_MINUTES }} minutos</p>
+                    <h2>{{ _("Arquivos apagados automaticamente") }}</h2>
+                    <p>{{ _("Uploads e resultados saem do servidor em {minutes} minutos", minutes=config.CONVERSION_FILE_RETENTION_MINUTES) }}</p>
                 </div>
             </article>
             <article>
                 <span><i data-lucide="mouse-pointer-click" aria-hidden="true"></i></span>
                 <div>
-                    <h2>Comece sem cadastro</h2>
-                    <p>O plano Free funciona sem criar conta</p>
+                    <h2>{{ _("Comece sem cadastro") }}</h2>
+                    <p>{{ _("O plano Free funciona sem criar conta") }}</p>
                 </div>
             </article>
             <article>
                 <span><i data-lucide="headphones" aria-hidden="true"></i></span>
                 <div>
-                    <h2>Convers&otilde;es ilimitadas no BoostConvert PRO</h2>
-                    <p>Mais volume para produzir</p>
+                    <h2>{{ _("Conversões ilimitadas no BoostConvert PRO") }}</h2>
+                    <p>{{ _("Mais volume para produzir") }}</p>
                 </div>
             </article>
         </aside>

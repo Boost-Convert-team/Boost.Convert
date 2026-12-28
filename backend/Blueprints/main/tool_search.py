@@ -2,7 +2,12 @@ import re
 
 from flask import url_for
 
+from Blueprints.main.search_aliases import build_language_aliases
+from Blueprints.main.smart_drop import format_conversion_label
 from Blueprints.main.tools_registry import TOOLS
+from i18n.languages import SOURCE_LANGUAGE, Language
+from i18n.markers import translatable
+from i18n.messages import translate
 
 
 FORMAT_ALIASES = {
@@ -48,8 +53,15 @@ ACTION_ALIASES = {
     "split": "dividir separar cortar extrair paginas",
 }
 
+CATEGORY_LABELS = {
+    "Audios": translatable("Áudio"),
+    "Documentos": "PDF",
+    "Imagens": translatable("Imagem"),
+    "Videos": translatable("Vídeo"),
+}
 
-def build_tool_search_index():
+
+def build_tool_search_index(language: Language) -> list[dict[str, str]]:
     entries = []
 
     for category, tools in TOOLS.items():
@@ -61,10 +73,12 @@ def build_tool_search_index():
             aliases = build_tool_aliases(label, slug, category, formats)
             if tool.get("aliases"):
                 aliases = f"{aliases} {tool['aliases']}"
+            if language is not SOURCE_LANGUAGE:
+                aliases = f"{aliases} {build_language_aliases(slug, language.code)}"
 
             entries.append(
                 {
-                    "label": label,
+                    "label": format_conversion_label(tool["name"]),
                     "category": format_search_category(category),
                     "url": tool.get("page_route") or url_for("home.converter_tool", slug=slug),
                     "icon": tool.get("icon") or get_tool_search_icon(category, slug),
@@ -80,13 +94,7 @@ def format_tool_search_label(name):
 
 
 def format_search_category(category):
-    labels = {
-        "Audios": "Áudio",
-        "Documentos": "PDF",
-        "Imagens": "Imagem",
-        "Videos": "Vídeo",
-    }
-    return labels.get(category, category)
+    return translate(CATEGORY_LABELS.get(category, category))
 
 
 def get_tool_search_icon(category, slug):

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}Status da conversão online - BoostConvert{% endblock %}
-{% block meta_description %}Acompanhe o status da sua conversão no BoostConvert e baixe o arquivo assim que estiver pronto, com processamento rápido e seguro no navegador.{% endblock %}
+{% block title %}{{ _("Status da conversão online - BoostConvert") }}{% endblock %}
+{% block meta_description %}{{ _("Acompanhe o status da sua conversão no BoostConvert e baixe o arquivo assim que estiver pronto, com processamento rápido e seguro no navegador.") }}{% endblock %}
 
 {% block content %}
 {% set format_labels = {
@@ -11,12 +11,12 @@
     "doc": "WORD",
     "docx": "WORD",
     "excel": "EXCEL",
-    "files": "ARQUIVOS",
+    "files": _("ARQUIVOS"),
     "flac": "FLAC",
     "gif": "GIF",
     "heic": "HEIC",
     "html": "HTML",
-    "images": "IMAGENS",
+    "images": _("IMAGENS"),
     "jpeg": "JPG",
     "jpg": "JPG",
     "json": "JSON",
@@ -47,8 +47,8 @@
 } %}
 {% set source_parts = (job.original_filename or "").rsplit(".", 1) %}
 {% set target_parts = (job.output_filename or "").rsplit(".", 1) %}
-{% set source_ext = source_parts[1]|lower if source_parts|length > 1 else "arquivo" %}
-{% set target_ext = target_parts[1]|lower if target_parts|length > 1 else "arquivo" %}
+{% set source_ext = source_parts[1]|lower if source_parts|length > 1 else _("arquivo") %}
+{% set target_ext = target_parts[1]|lower if target_parts|length > 1 else _("arquivo") %}
 {% set tool_parts = (job.tool_name or "").split("_to_", 1) %}
 {% set source_token = tool_parts[0] if tool_parts|length == 2 else source_ext %}
 {% set target_token = tool_parts[1] if tool_parts|length == 2 else target_ext %}
@@ -70,53 +70,53 @@
 
     <section class="conversion-status-panel" aria-labelledby="conversion-status-title">
         {% if is_pending %}
-            <h1 id="conversion-status-title">{% if source_format == target_format %}Processando seu arquivo {{ source_format }}...{% else %}Convertendo {{ source_format }} para {{ target_format }}...{% endif %}</h1>
+            <h1 id="conversion-status-title">{% if source_format == target_format %}{{ _("Processando seu arquivo {source_format}...", source_format=source_format) }}{% else %}{{ _("Convertendo {source_format} para {target_format}...", source_format=source_format, target_format=target_format) }}{% endif %}</h1>
             <div class="conversion-status-spinner" aria-hidden="true"></div>
-            <p class="conversion-status-text" role="status">Seu arquivo est&aacute; sendo processado. Isso normalmente leva apenas alguns segundos.</p>
+            <p class="conversion-status-text" role="status">{{ _("Seu arquivo está sendo processado. Isso normalmente leva apenas alguns segundos.") }}</p>
             <p class="conversion-status-wait-note" data-delayed-conversion-note hidden>
-                N&atilde;o feche esta p&aacute;gina. Arquivos maiores podem levar alguns minutos para ficarem prontos.
+                {{ _("Não feche esta página. Arquivos maiores podem levar alguns minutos para ficarem prontos.") }}
             </p>
         {% elif is_ready_for_download %}
             <div class="conversion-status-success" aria-hidden="true">
                 <i data-lucide="check" aria-hidden="true"></i>
             </div>
-            <h1 id="conversion-status-title">Convers&atilde;o conclu&iacute;da</h1>
-            <p class="conversion-status-text" role="status">Seu arquivo est&aacute; pronto para download.</p>
+            <h1 id="conversion-status-title">{{ _("Conversão concluída") }}</h1>
+            <p class="conversion-status-text" role="status">{{ _("Seu arquivo está pronto para download.") }}</p>
             <div class="conversion-status-actions conversion-status-download-actions">
                 <a class="button button-primary" href="{{ url_for('home.conversion_download', job_id=job.id) }}">
-                    Baixar arquivo convertido
+                    {{ _("Baixar arquivo convertido") }}
                     <i data-lucide="download" aria-hidden="true"></i>
                 </a>
-                <a class="button button-secondary" href="{{ url_for('home.tools') }}">Converter outro arquivo</a>
+                <a class="button button-secondary" href="{{ url_for('home.tools') }}">{{ _("Converter outro arquivo") }}</a>
             </div>
         {% elif job.status == "done" %}
-            <h1 id="conversion-status-title">Arquivo indispon&iacute;vel</h1>
-            <p class="conversion-status-text">Esse download expirou. Voc&ecirc; pode converter o arquivo novamente.</p>
+            <h1 id="conversion-status-title">{{ _("Arquivo indisponível") }}</h1>
+            <p class="conversion-status-text">{{ _("Esse download expirou. Você pode converter o arquivo novamente.") }}</p>
             <div class="conversion-status-actions">
-                <a class="button button-primary" href="{{ url_for('home.tools') }}">Converter outro arquivo</a>
+                <a class="button button-primary" href="{{ url_for('home.tools') }}">{{ _("Converter outro arquivo") }}</a>
             </div>
         {% elif job.status == "failed" %}
             <div class="conversion-status-error-icon" aria-hidden="true">
                 <i data-lucide="circle-alert" aria-hidden="true"></i>
             </div>
-            <h1 id="conversion-status-title">N&atilde;o foi poss&iacute;vel concluir</h1>
+            <h1 id="conversion-status-title">{{ _("Não foi possível concluir") }}</h1>
             <p class="conversion-status-text">
                 {% if job.error_message %}
-                    {{ job.error_message }}
+                    {{ job.error_message|translated }}
                 {% else %}
-                    O Boost n&atilde;o conseguiu processar este arquivo com seguran&ccedil;a.
+                    {{ _("O Boost não conseguiu processar este arquivo com segurança.") }}
                 {% endif %}
             </p>
-            <p class="conversion-status-help">Confira as op&ccedil;&otilde;es escolhidas e se o arquivo abre normalmente. Depois, tente de novo.</p>
+            <p class="conversion-status-help">{{ _("Confira as opções escolhidas e se o arquivo abre normalmente. Depois, tente de novo.") }}</p>
             <div class="conversion-status-actions">
-                <a class="button button-primary" href="{{ url_for('home.tools') }}">Converter outro arquivo</a>
+                <a class="button button-primary" href="{{ url_for('home.tools') }}">{{ _("Converter outro arquivo") }}</a>
             </div>
         {% endif %}
     </section>
     {% if is_ready_for_download and related_tools %}
         <section class="conversion-next-steps reveal" aria-labelledby="conversion-next-steps-title">
-            <span>Próximos passos</span>
-            <h2 id="conversion-next-steps-title">Continue trabalhando com seu arquivo</h2>
+            <span>{{ _("Próximos passos") }}</span>
+            <h2 id="conversion-next-steps-title">{{ _("Continue trabalhando com seu arquivo") }}</h2>
             <ul>
                 {% for related_tool in related_tools %}
                     <li><a href="{{ related_tool.page_route }}">{{ related_tool.name }} <i data-lucide="arrow-right" aria-hidden="true"></i></a></li>

@@ -4,6 +4,8 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import or_, text, update
 
 from extensions import db
+from i18n.formatting import format_date, format_short_date
+from i18n.markers import translatable
 from models import DailyUsage, Team, TeamMember, Usuario
 
 
@@ -44,8 +46,12 @@ def as_utc(value: datetime | None) -> datetime | None:
     return value.astimezone(timezone.utc)
 
 
-def brazil_date_label(moment: datetime, pattern: str = "%d/%m/%Y") -> str:
-    return as_utc(moment).astimezone(BRAZIL_TIME).strftime(pattern)
+def brazil_date_label(moment: datetime) -> str:
+    return format_date(as_utc(moment).astimezone(BRAZIL_TIME))
+
+
+def brazil_short_date_label(moment: datetime) -> str:
+    return format_short_date(as_utc(moment).astimezone(BRAZIL_TIME))
 
 
 def is_pro_user(usuario: Usuario | None, now: datetime | None = None) -> bool:
@@ -249,7 +255,7 @@ def build_usage_status(usage: DailyUsage | None, now: datetime | None = None) ->
 
 def get_usage_status(usuario: Usuario | None = None, session_id: str | None = None) -> UsageStatus:
     if is_pro_user(usuario):
-        return UsageStatus(0, None, "Ilimitado", 100, None, None)
+        return UsageStatus(0, None, translatable("Ilimitado"), 100, None, None)
 
     if usuario is None and session_id is None:
         return build_usage_status(None)
@@ -263,7 +269,7 @@ def get_limit_message(usage: DailyUsage, requested_amount: int, now: datetime | 
     now = now or utc_now()
     status = build_usage_status(usage, now)
     remaining = status.remaining if isinstance(status.remaining, int) else 0
-    reset_text = status.reset_in or "em breve"
+    reset_text = status.reset_in or translatable("em breve")
 
     if requested_amount == 1:
         return (

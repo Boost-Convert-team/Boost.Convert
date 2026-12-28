@@ -1,4 +1,5 @@
 (function () {
+    const { translate } = window.BoostI18n;
     function initTopbar() {
         const topbar = document.querySelector(".topbar");
         const updateTopbar = () => {
@@ -72,7 +73,7 @@
             topbar.classList.toggle("is-mobile-menu-open", isOpen);
             panel.hidden = !isOpen;
             toggle.setAttribute("aria-expanded", String(isOpen));
-            toggle.setAttribute("aria-label", isOpen ? "Fechar menu" : "Abrir menu");
+            toggle.setAttribute("aria-label", isOpen ? translate("Fechar menu") : translate("Abrir menu"));
         };
 
         const closeMobileMenu = () => setMobileMenuOpen(false);

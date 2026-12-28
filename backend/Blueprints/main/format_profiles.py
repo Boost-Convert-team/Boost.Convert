@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from types import MappingProxyType
 
+from i18n.messages import localize
+
 
 @dataclass(frozen=True)
 class FormatProfile:
@@ -204,4 +206,4 @@ FORMAT_PROFILES = MappingProxyType(
 
 
 def get_format_profile(format_key: str | None) -> FormatProfile:
-    return FORMAT_PROFILES.get(str(format_key or "").lower(), _GENERIC_PROFILE)
+    return localize(FORMAT_PROFILES.get(str(format_key or "").lower(), _GENERIC_PROFILE))

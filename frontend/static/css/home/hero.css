@@ -156,6 +156,12 @@
     font-weight: var(--weight-hero);
 }
 
+@media (min-width: 1321px) {
+    .ab-hero h1:lang(es) {
+        font-size: clamp(56px, 4.3vw, 72px);
+    }
+}
+
 .ab-hero h1 .headline-line {
     display: block;
     white-space: nowrap;

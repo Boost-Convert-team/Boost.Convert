@@ -15,7 +15,7 @@
 {% set editorial_points = hub_data.editorial_points|default([], true) %}
 <main class="page-section tools-page category-hub-page">
     {% if breadcrumb_items %}
-        <nav class="tools-quick-nav breadcrumbs reveal" aria-label="Navegação estrutural">
+        <nav class="tools-quick-nav breadcrumbs reveal" aria-label="{{ _("Navegação estrutural") }}">
             {% for crumb in breadcrumb_items %}
                 {% if not loop.last %}
                     {% set crumb_url = crumb.url|default(crumb.href|default("", true), true) %}
@@ -29,7 +29,7 @@
     <header class="section-heading reveal">
         <div class="eyebrow">
             <i data-lucide="{{ hub_data.icon|default('folder-open', true) }}" aria-hidden="true"></i>
-            {{ hub_data.eyebrow|default("Central de ferramentas", true) }}
+            {{ hub_data.eyebrow|default(_("Central de ferramentas"), true) }}
         </div>
         <h1>{{ hub_data.h1|default(hub_data.name|default("Ferramentas de conversão online", true), true) }}</h1>
         <p>{{ hub_data.intro|default(hub_data.description|default("Escolha uma ferramenta para trabalhar com seus arquivos diretamente no navegador.", true), true) }}</p>
@@ -39,7 +39,7 @@
         <div class="tools-content">
             <section class="tools-section" aria-labelledby="hub-tools-title">
                 <div class="tool-subsection-heading">
-                    <h2 id="hub-tools-title">{{ hub_data.tools_heading|default("Ferramentas disponíveis", true) }}</h2>
+                    <h2 id="hub-tools-title">{{ hub_data.tools_heading|default(_("Ferramentas disponíveis"), true) }}</h2>
                     {% if hub_data.tools_description|default("", true) %}
                         <p>{{ hub_data.tools_description }}</p>
                     {% endif %}
@@ -63,14 +63,14 @@
                                 </div>
                                 <h3 class="tool-title">{{ tool.name|default(tool.title|default("Abrir ferramenta", true), true) }}</h3>
                                 <p class="tool-accept">{{ tool.description|default("Abra a ferramenta para consultar os formatos aceitos e iniciar a conversão.", true) }}</p>
-                                <span class="tool-link">Usar ferramenta <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                                <span class="tool-link">{{ _("Usar ferramenta") }} <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                             </a>
                         {% endfor %}
                     </div>
                 {% else %}
                     <div class="tool-subsection-heading">
-                        <p>Consulte a biblioteca completa para encontrar a conversão de que você precisa.</p>
-                        <a class="button button-primary" href="/tools">Ver todas as ferramentas <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                        <p>{{ _("Consulte a biblioteca completa para encontrar a conversão de que você precisa.") }}</p>
+                        <a class="button button-primary" href="/tools">{{ _("Ver todas as ferramentas") }} <i data-lucide="arrow-right" aria-hidden="true"></i></a>
                     </div>
                 {% endif %}
             </section>
@@ -78,7 +78,7 @@
             {% if editorial_points %}
                 <section class="tools-section" aria-labelledby="hub-overview-title">
                     <div class="tool-subsection-heading">
-                        <h2 id="hub-overview-title">O que você encontra nesta categoria</h2>
+                        <h2 id="hub-overview-title">{{ _("O que você encontra nesta categoria") }}</h2>
                     </div>
                     <div class="tools-grid category-summary-grid">
                         {% for point in editorial_points %}
@@ -94,7 +94,7 @@
             {% for section in hub_sections %}
                 <section class="tools-section"{% if section.id|default("", true) %} id="{{ section.id }}"{% endif %}>
                     <div class="tool-subsection-heading">
-                        <h2>{{ section.heading|default(section.title|default("Sobre estas ferramentas", true), true) }}</h2>
+                        <h2>{{ section.heading|default(section.title|default(_("Sobre estas ferramentas"), true), true) }}</h2>
                         {% if section.intro|default("", true) %}<p>{{ section.intro }}</p>{% endif %}
                     </div>
                     {% if section.paragraphs|default([], true) %}
@@ -115,8 +115,8 @@
             {% if related_hubs %}
                 <section class="tools-section" aria-labelledby="related-hubs-title">
                     <div class="tool-subsection-heading">
-                        <h2 id="related-hubs-title">Outras categorias</h2>
-                        <p>Continue explorando as ferramentas do BoostConvert por tipo de arquivo.</p>
+                        <h2 id="related-hubs-title">{{ _("Outras categorias") }}</h2>
+                        <p>{{ _("Continue explorando as ferramentas do BoostConvert por tipo de arquivo.") }}</p>
                     </div>
                     <div class="tools-grid category-related-grid">
                         {% for related in related_hubs %}
@@ -124,7 +124,7 @@
                                 <div class="tool-card-top"><span class="tool-icon"><i data-lucide="{{ related.icon|default('layers', true) }}" aria-hidden="true"></i></span></div>
                                 <h3 class="tool-title">{{ related.name|default(related.title|default("Ver categoria", true), true) }}</h3>
                                 {% if related.description|default("", true) %}<p class="tool-accept">{{ related.description }}</p>{% endif %}
-                                <span class="tool-link">Explorar <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                                <span class="tool-link">{{ _("Explorar") }} <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                             </a>
                         {% endfor %}
                     </div>

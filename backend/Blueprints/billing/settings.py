@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 
 from Blueprints.billing.plans import BillingCycle, PlanOffer
+from i18n.messages import translate
 
 MERCADO_PAGO_API_URL = "https://api.mercadopago.com"
 DEFAULT_MONTHLY_PRICE = Decimal("25.90")
@@ -55,9 +56,9 @@ class MercadoPagoSettings:
 
     def offer(self, cycle: BillingCycle) -> PlanOffer:
         if cycle is BillingCycle.ANNUAL:
-            return PlanOffer(cycle, "BoostConvert PRO por 1 ano", self.annual_price, 12)
+            return PlanOffer(cycle, translate("BoostConvert PRO por 1 ano"), self.annual_price, 12)
 
-        return PlanOffer(cycle, "BoostConvert PRO por 1 mês", self.monthly_price, 1)
+        return PlanOffer(cycle, translate("BoostConvert PRO por 1 mês"), self.monthly_price, 1)
 
     def offers(self) -> dict[str, PlanOffer]:
         return {cycle.value: self.offer(cycle) for cycle in BillingCycle}

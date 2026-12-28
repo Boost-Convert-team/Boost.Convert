@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="{{ language.html_tag }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ seo.title if seo is defined and seo.title else "BoostConvert | Conversor de arquivos online" }}{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}{{ seo.meta_description if seo is defined and seo.meta_description else "Converta PDF, documentos, imagens, vídeos e áudios online no BoostConvert. Use no navegador, sem instalação e com processamento temporário protegido." }}{% endblock %}">
+    <title>{% block title %}{{ seo.title if seo is defined and seo.title else _("BoostConvert | Conversor de arquivos online") }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ seo.meta_description if seo is defined and seo.meta_description else _("Converta PDF, documentos, imagens, vídeos e áudios online no BoostConvert. Use no navegador, sem instalação e com processamento temporário protegido.") }}{% endblock %}">
     <meta name="robots" content="{% block meta_robots %}{{ seo.robots if seo is defined and seo.robots else default_robots|default('index, follow') }}{% endblock %}">
     <link rel="canonical" href="{% block canonical_url %}{{ seo.canonical_url if seo is defined and seo.canonical_url else default_canonical_url|default(request.base_url) }}{% endblock %}">
     {% set default_og_image = seo.og_image if seo is defined and seo.og_image else default_og_image_url|default(url_for('static', filename='img/boost-convert-logo-clean.png', _external=True)) %}
@@ -14,7 +14,7 @@
     <meta property="og:url" content="{% block og_url %}{{ self.canonical_url()|striptags|trim }}{% endblock %}">
     <meta property="og:type" content="{% block og_type %}website{% endblock %}">
     <meta property="og:site_name" content="BoostConvert">
-    <meta property="og:locale" content="pt_BR">
+    <meta property="og:locale" content="{{ language.open_graph_locale }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{% block twitter_title %}{{ self.title()|striptags|trim }}{% endblock %}">
     <meta name="twitter:description" content="{% block twitter_description %}{{ self.meta_description()|striptags|trim }}{% endblock %}">
@@ -44,7 +44,7 @@
         {% if renewal_notice %}
         <p class="renewal-notice{{ ' is-expired' if renewal_notice.expired else '' }}" role="status">
             {{ renewal_notice.message }}
-            <a href="{{ url_for(renewal_notice.endpoint) }}">Renovar</a>
+            <a href="{{ url_for(renewal_notice.endpoint) }}">{{ _("Renovar") }}</a>
         </p>
         {% endif %}
 
@@ -55,6 +55,10 @@
 
     <script src="{{ url_for('static', filename='js/vendor/lucide-1.94.0.min.js') }}"></script>
     <script id="tool-search-data" type="application/json">{{ tool_search_index|default([], true)|tojson }}</script>
+    {% if browser_messages_url %}
+    <script src="{{ browser_messages_url }}"></script>
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/i18n.js') }}?v={{ js_version }}"></script>
     <script src="{{ url_for('static', filename='js/utils.js') }}?v={{ js_version }}"></script>
     <script src="{{ url_for('static', filename='js/navigation.js') }}?v={{ js_version }}"></script>
     <script src="{{ url_for('static', filename='js/tool_search.js') }}?v={{ js_version }}"></script>

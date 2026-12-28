@@ -15,7 +15,7 @@
     <section class="about-story-block">
         <div class="about-story-content reveal">
             {% if breadcrumb_items %}
-                <nav class="tools-quick-nav breadcrumbs" aria-label="Navegação estrutural">
+                <nav class="tools-quick-nav breadcrumbs" aria-label="{{ _("Navegação estrutural") }}">
                     {% for crumb in breadcrumb_items %}
                         {% set crumb_url = crumb.url|default(crumb.href|default("", true), true) %}
                         {% set crumb_label = crumb.name|default(crumb.label|default(crumb.title|default("Página", true), true), true) %}
@@ -23,11 +23,11 @@
                     {% endfor %}
                 </nav>
             {% endif %}
-            <div class="eyebrow"><i data-lucide="shield-check" aria-hidden="true"></i> Segurança e privacidade</div>
+            <div class="eyebrow"><i data-lucide="shield-check" aria-hidden="true"></i> {{ _("Segurança e privacidade") }}</div>
             <h1>{{ page_data.h1|default("Como protegemos seus arquivos", true) }}</h1>
             <div class="about-text">
                 <p>{{ page_data.intro|default("Os arquivos enviados ao BoostConvert precisam existir temporariamente no ambiente de processamento para que a conversão solicitada seja executada.", true) }}</p>
-                <p>Esse armazenamento é temporário e vinculado ao fluxo da conversão. A remoção acontece pelo ciclo de download ou pela rotina automática de retenção.</p>
+                <p>{{ _("Esse armazenamento é temporário e vinculado ao fluxo da conversão. A remoção acontece pelo ciclo de download ou pela rotina automática de retenção.") }}</p>
             </div>
         </div>
     </section>
@@ -35,17 +35,17 @@
     <section class="about-mission-block" aria-labelledby="retention-title">
         <div class="about-mission-grid reveal">
             <article>
-                <span>Retenção</span>
-                <h2 id="retention-title">Arquivos temporários, com remoção prevista no fluxo.</h2>
+                <span>{{ _("Retenção") }}</span>
+                <h2 id="retention-title">{{ _("Arquivos temporários, com remoção prevista no fluxo.") }}</h2>
             </article>
             <article>
-                <p>Após a conclusão da transferência do download, os arquivos vinculados à conversão são removidos pela rotina de limpeza.</p>
+                <p>{{ _("Após a conclusão da transferência do download, os arquivos vinculados à conversão são removidos pela rotina de limpeza.") }}</p>
                 {% if retention_minutes_value %}
-                    <p>Conversões concluídas ou com falha também passam por limpeza automática depois de {{ retention_minutes_value }} minutos, conforme a configuração de retenção ativa.</p>
+                    <p>{{ _("Conversões concluídas ou com falha também passam por limpeza automática depois de {minutes} minutos, conforme a configuração de retenção ativa.", minutes=retention_minutes_value) }}</p>
                 {% elif page_data.retention_text|default("", true) %}
                     <p>{{ page_data.retention_text }}</p>
                 {% else %}
-                    <p>Conversões concluídas ou com falha também passam por limpeza automática conforme a janela definida na configuração operacional vigente.</p>
+                    <p>{{ _("Conversões concluídas ou com falha também passam por limpeza automática conforme a janela definida na configuração operacional vigente.") }}</p>
                 {% endif %}
             </article>
         </div>
@@ -53,36 +53,36 @@
 
     <section class="about-team-block" aria-labelledby="file-cycle-title">
         <div class="about-team-title reveal">
-            <h2 id="file-cycle-title">O ciclo do arquivo</h2>
-            <p>O arquivo percorre somente as etapas necessárias para executar e entregar a conversão solicitada.</p>
+            <h2 id="file-cycle-title">{{ _("O ciclo do arquivo") }}</h2>
+            <p>{{ _("O arquivo percorre somente as etapas necessárias para executar e entregar a conversão solicitada.") }}</p>
         </div>
         <div class="tools-grid reveal">
             <article class="tool-card tool-card-documentos">
                 <div class="tool-card-top"><span class="tool-icon"><i data-lucide="upload-cloud" aria-hidden="true"></i></span><span class="tool-badge">01</span></div>
-                <h3 class="tool-title">Envio e processamento</h3>
-                <p class="tool-accept">O arquivo é recebido em uma área temporária e usado para executar a ferramenta escolhida.</p>
+                <h3 class="tool-title">{{ _("Envio e processamento") }}</h3>
+                <p class="tool-accept">{{ _("O arquivo é recebido em uma área temporária e usado para executar a ferramenta escolhida.") }}</p>
             </article>
             <article class="tool-card tool-card-imagens">
                 <div class="tool-card-top"><span class="tool-icon"><i data-lucide="download" aria-hidden="true"></i></span><span class="tool-badge">02</span></div>
-                <h3 class="tool-title">Entrega do resultado</h3>
-                <p class="tool-accept">O resultado fica disponível pelo fluxo de download associado ao usuário ou à sessão que iniciou a conversão.</p>
+                <h3 class="tool-title">{{ _("Entrega do resultado") }}</h3>
+                <p class="tool-accept">{{ _("O resultado fica disponível pelo fluxo de download associado ao usuário ou à sessão que iniciou a conversão.") }}</p>
             </article>
             <article class="tool-card tool-card-extras">
                 <div class="tool-card-top"><span class="tool-icon"><i data-lucide="trash-2" aria-hidden="true"></i></span><span class="tool-badge">03</span></div>
-                <h3 class="tool-title">Remoção</h3>
-                <p class="tool-accept">A limpeza ocorre depois do download ou pela rotina automática aplicada ao fim da janela de retenção configurada.</p>
+                <h3 class="tool-title">{{ _("Remoção") }}</h3>
+                <p class="tool-accept">{{ _("A limpeza ocorre depois do download ou pela rotina automática aplicada ao fim da janela de retenção configurada.") }}</p>
             </article>
         </div>
 
         {% if safeguards %}
             <div class="about-team-title reveal">
-                <h2>{{ page_data.safeguards_heading|default("Controles aplicados", true) }}</h2>
+                <h2>{{ page_data.safeguards_heading|default(_("Controles aplicados"), true) }}</h2>
             </div>
             <div class="tools-grid reveal">
                 {% for safeguard in safeguards %}
                     <article class="tool-card tool-card-extras">
                         <div class="tool-card-top"><span class="tool-icon"><i data-lucide="{{ safeguard.icon|default('check-circle-2', true) }}" aria-hidden="true"></i></span></div>
-                        <h3 class="tool-title">{{ safeguard.title|default("Controle operacional", true) }}</h3>
+                        <h3 class="tool-title">{{ safeguard.title|default(_("Controle operacional"), true) }}</h3>
                         <p class="tool-accept">{{ safeguard.description|default(safeguard.text|default("", true), true) }}</p>
                     </article>
                 {% endfor %}
@@ -92,10 +92,10 @@
 
     <section class="about-build-block">
         <div class="about-build-content reveal">
-            <h2>Quer entender mais?</h2>
-            <p>Consulte a política de privacidade ou fale com a equipe pelos canais oficiais.</p>
-            <a class="button button-primary" href="/privacy">Ler política de privacidade <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-            <a class="button button-secondary" href="/contact">Entrar em contato</a>
+            <h2>{{ _("Quer entender mais?") }}</h2>
+            <p>{{ _("Consulte a política de privacidade ou fale com a equipe pelos canais oficiais.") }}</p>
+            <a class="button button-primary" href="/privacy">{{ _("Ler política de privacidade") }} <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <a class="button button-secondary" href="/contact">{{ _("Entrar em contato") }}</a>
         </div>
     </section>
 </main>

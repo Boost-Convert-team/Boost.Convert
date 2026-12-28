@@ -375,7 +375,7 @@ class BillingRouteTests(DatabaseTestCase):
 
         self.assertIn("Pagar 1 mês: R$ 25,90", html)
         self.assertIn("Pagar 1 ano: R$ 199,90", html)
-        self.assertIn("Pix ou cart&atilde;o pelo Mercado Pago", html)
+        self.assertIn("Pix ou cartão pelo Mercado Pago", html)
 
     def test_checkout_redirects_to_mercado_pago(self) -> None:
         token = self.login()

@@ -1,5 +1,6 @@
 (() => {
-    const currency = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    const { translate } = window.BoostI18n;
+    const amount = new Intl.NumberFormat(document.documentElement.lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     document.querySelectorAll("[data-team-form]").forEach(watchTotal);
     document.querySelectorAll("[data-copy-link]").forEach((button) => {
@@ -10,7 +11,7 @@
         const pricing = JSON.parse(form.dataset.pricing);
         const total = form.querySelector("[data-team-total]");
         const showTotal = () => {
-            total.textContent = form.checkValidity() ? `${currency.format(calculateTotal(form, pricing))}` : "";
+            total.textContent = form.checkValidity() ? `R$\u00a0${amount.format(calculateTotal(form, pricing))}` : "";
         };
 
         form.addEventListener("input", showTotal);
@@ -28,9 +29,9 @@
     async function copyLink(button) {
         try {
             await navigator.clipboard.writeText(button.dataset.copyLink);
-            button.textContent = "Link copiado";
+            button.textContent = translate("Link copiado");
         } catch {
-            window.prompt("Copie o link:", button.dataset.copyLink);
+            window.prompt(translate("Copie o link:"), button.dataset.copyLink);
         }
     }
 })();

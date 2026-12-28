@@ -1,4 +1,5 @@
 (function () {
+    const { translate } = window.BoostI18n;
     function initToolSearch() {
         const searchDataElement = document.getElementById("tool-search-data");
         const utils = window.BoostUtils;
@@ -54,7 +55,7 @@
             if (!currentSearchResults.length) {
                 const empty = document.createElement("div");
                 empty.className = "tool-search-empty";
-                empty.textContent = "Nenhuma ferramenta encontrada";
+                empty.textContent = translate("Nenhuma ferramenta encontrada");
                 searchResults.appendChild(empty);
                 searchForm.classList.add("is-open");
                 return;

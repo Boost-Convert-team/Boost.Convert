@@ -1,5 +1,5 @@
 {% set breadcrumb_items = seo_data.breadcrumbs|default([], true) %}
-<nav class="tool-breadcrumbs reveal" aria-label="Navegação estrutural">
+<nav class="tool-breadcrumbs reveal" aria-label="{{ _("Navegação estrutural") }}">
     <ol>
         {% if breadcrumb_items %}
             {% for item in breadcrumb_items %}
@@ -21,8 +21,8 @@
                 {% endif %}
             {% endfor %}
         {% else %}
-            <li><a href="/">Início</a></li>
-            <li><a href="/tools">Ferramentas</a></li>
+            <li><a href="/">{{ _("Início") }}</a></li>
+            <li><a href="/tools">{{ _("Ferramentas") }}</a></li>
             <li><span aria-current="page">{{ seo_data.h1|default(tool.name, true) }}</span></li>
         {% endif %}
     </ol>

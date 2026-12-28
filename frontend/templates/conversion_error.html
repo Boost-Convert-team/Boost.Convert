@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}{{ error_title }} - BoostConvert{% endblock %}
-{% block meta_description %}O BoostConvert encontrou um problema ao processar seu arquivo. Veja a orientação para tentar novamente com segurança e concluir a conversão online.{% endblock %}
+{% block meta_description %}{{ _("O BoostConvert encontrou um problema ao processar seu arquivo. Veja a orientação para tentar novamente com segurança e concluir a conversão online.") }}{% endblock %}
 
 {% block content %}
 <main class="conversion-status-stage conversion-status-stage--error">
@@ -17,8 +17,8 @@
         <p class="conversion-status-text">{{ error_message }}</p>
         <p class="conversion-status-help">{{ error_recovery }}</p>
         <div class="conversion-status-actions">
-            <a class="button button-primary" href="{{ action_url }}">Escolher outra convers&atilde;o</a>
-            <a class="button button-secondary" href="{{ url_for('home.home') }}#upload">Voltar para o in&iacute;cio</a>
+            <a class="button button-primary" href="{{ action_url }}">{{ _("Escolher outra conversão") }}</a>
+            <a class="button button-secondary" href="{{ url_for('home.home') }}#upload">{{ _("Voltar para o início") }}</a>
         </div>
     </section>
 </main>

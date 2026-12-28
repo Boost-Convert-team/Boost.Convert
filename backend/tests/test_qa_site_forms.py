@@ -218,7 +218,7 @@ class ConversionStatusTests(SiteTestCase):
     def test_failure_also_points_to_the_chosen_options(self) -> None:
         job_id = self.create_job("failed", "a")
 
-        self.assertIn("Confira as op&ccedil;&otilde;es escolhidas", self.get_page(f"/conversions/{job_id}"))
+        self.assertIn("Confira as opções escolhidas", self.get_page(f"/conversions/{job_id}"))
 
     def test_waiting_title_makes_sense_when_the_format_stays_the_same(self) -> None:
         titles = {
@@ -304,7 +304,7 @@ class ToolBrowserTests(SiteTestCase):
             self.skipTest("Chromium ausente")
 
         self.addCleanup(browser.close)
-        page = browser.new_page()
+        page = browser.new_page(locale="pt-BR")
         page.set_default_timeout(15000)
 
         return page

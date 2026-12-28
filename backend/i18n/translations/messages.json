@@ -1,0 +1,1350 @@
+{
+  "11 a 50 pessoas": {
+    "en": "11 to 50 people",
+    "es": "11 a 50 personas"
+  },
+  "3 a 10 pessoas": {
+    "en": "3 to 10 people",
+    "es": "3 a 10 personas"
+  },
+  "51 pessoas ou mais": {
+    "en": "51 people or more",
+    "es": "51 personas o más"
+  },
+  "A animação tem quadros demais para esta conversão. Reduza a duração ou o tamanho e envie novamente.": {
+    "en": "The animation has too many frames for this conversion. Reduce the length or the size and upload it again.",
+    "es": "La animación tiene demasiados fotogramas para esta conversión. Reduce la duración o el tamaño y súbela de nuevo."
+  },
+  "A conversão terminou sem criar um arquivo para download.": {
+    "en": "The conversion finished without creating a file to download.",
+    "es": "La conversión terminó sin crear un archivo para descargar."
+  },
+  "A estrutura interna do arquivo Office não pôde ser lida.": {
+    "en": "The internal structure of the Office file could not be read.",
+    "es": "No se pudo leer la estructura interna del archivo Office."
+  },
+  "A imagem da assinatura está em branco. Desenhe ou envie a assinatura de novo.": {
+    "en": "The signature image is blank. Draw or upload the signature again.",
+    "es": "La imagen de la firma está en blanco. Dibuja o sube la firma de nuevo."
+  },
+  "A imagem da assinatura tem dimensões grandes demais. Envie uma imagem menor.": {
+    "en": "The signature image has dimensions that are too large. Upload a smaller image.",
+    "es": "La imagen de la firma tiene dimensiones demasiado grandes. Sube una imagen más pequeña."
+  },
+  "A imagem da assinatura é grande demais. Envie uma imagem menor.": {
+    "en": "The signature image is too large. Upload a smaller image.",
+    "es": "La imagen de la firma es demasiado grande. Sube una imagen más pequeña."
+  },
+  "A imagem da página {0} é grande demais para o OCR.": {
+    "en": "The image on page {0} is too large for OCR.",
+    "es": "La imagen de la página {0} es demasiado grande para el OCR."
+  },
+  "A imagem enviada não tem dimensões ou bytes suficientes para conversão.": {
+    "en": "The image does not have enough size or data to convert.",
+    "es": "La imagen no tiene dimensiones o datos suficientes para convertirla."
+  },
+  "A imagem final passaria de {0} px. Escolha um tamanho menor.": {
+    "en": "The final image would be larger than {0} px. Choose a smaller size.",
+    "es": "La imagen final superaría los {0} px. Elige un tamaño menor."
+  },
+  "A imagem tem resolução grande demais. O limite é de {0} megapixels. Reduza a imagem e envie novamente.": {
+    "en": "The image resolution is too high. The limit is {0} megapixels. Reduce the image and upload it again.",
+    "es": "La resolución de la imagen es demasiado alta. El límite es de {0} megapíxeles. Reduce la imagen y súbela de nuevo."
+  },
+  "A imagem é grande demais para WebP sem perdas. O limite é de {0} megapixels. Reduza a imagem e envie novamente.": {
+    "en": "The image is too large for lossless WebP. The limit is {0} megapixels. Reduce the image and upload it again.",
+    "es": "La imagen es demasiado grande para WebP sin pérdida. El límite es de {0} megapíxeles. Reduce la imagen y súbela de nuevo."
+  },
+  "A lista do que esconder aceita até {0} caracteres.": {
+    "en": "The list of what to hide accepts up to {0} characters.",
+    "es": "La lista de lo que quieres ocultar acepta hasta {0} caracteres."
+  },
+  "A marca d'água aceita até {0} caracteres.": {
+    "en": "The watermark accepts up to {0} characters.",
+    "es": "La marca de agua acepta hasta {0} caracteres."
+  },
+  "A planilha não tem dados visíveis para converter.": {
+    "en": "The spreadsheet has no visible data to convert.",
+    "es": "La hoja de cálculo no tiene datos visibles para convertir."
+  },
+  "A posição da assinatura é inválida. Posicione a assinatura na página de novo.": {
+    "en": "The signature position is not valid. Place the signature on the page again.",
+    "es": "La posición de la firma no es válida. Coloca la firma en la página de nuevo."
+  },
+  "A posição está fora da página, que tem {0} de largura e {1} de altura.": {
+    "en": "The position is outside the page, which is {0} wide and {1} high.",
+    "es": "La posición está fuera de la página, que tiene {0} de ancho y {1} de alto."
+  },
+  "A página informada não existe no PDF.": {
+    "en": "The page you entered does not exist in the PDF.",
+    "es": "La página indicada no existe en el PDF."
+  },
+  "A página {0} não existe neste PDF, que vai até a página {1}. Escolha outra.": {
+    "en": "Page {0} does not exist in this PDF, which goes up to page {1}. Choose another.",
+    "es": "La página {0} no existe en este PDF, que llega hasta la página {1}. Elige otra."
+  },
+  "A página {0} sozinha tem {1} MB e passa do limite de {2} MB. Use antes a ferramenta Comprimir PDF e tente de novo.": {
+    "en": "Page {0} alone has {1} MB and goes over the {2} MB limit. Use the Compress PDF tool first and try again.",
+    "es": "La página {0} por sí sola tiene {1} MB y supera el límite de {2} MB. Usa antes la herramienta Comprimir PDF e inténtalo de nuevo."
+  },
+  "A senha do PDF aceita até {0} caracteres.": {
+    "en": "The PDF password accepts up to {0} characters.",
+    "es": "La contraseña del PDF acepta hasta {0} caracteres."
+  },
+  "A senha do PDF está incorreta.": {
+    "en": "The PDF password is incorrect.",
+    "es": "La contraseña del PDF es incorrecta."
+  },
+  "A senha precisa ter pelo menos {0} caracteres.": {
+    "en": "The password must have at least {0} characters.",
+    "es": "La contraseña debe tener al menos {0} caracteres."
+  },
+  "Abra a imagem, exporte uma nova cópia e envie novamente.": {
+    "en": "Open the image, export a new copy and upload it again.",
+    "es": "Abre la imagen, exporta una nueva copia y súbela de nuevo."
+  },
+  "Abra o arquivo no Office ou LibreOffice, salve uma nova cópia e tente novamente.": {
+    "en": "Open the file in Office or LibreOffice, save a new copy and try again.",
+    "es": "Abre el archivo en Office o LibreOffice, guarda una nueva copia e inténtalo de nuevo."
+  },
+  "Abra o arquivo no aplicativo original, exporte uma nova cópia e envie novamente.": {
+    "en": "Open the file in the original app, export a new copy and upload it again.",
+    "es": "Abre el archivo en la aplicación original, exporta una nueva copia y súbela de nuevo."
+  },
+  "Acesso nao permitido.": {
+    "en": "Access not allowed.",
+    "es": "Acceso no permitido."
+  },
+  "Acesso não permitido": {
+    "en": "Access not allowed",
+    "es": "Acceso no permitido"
+  },
+  "Adicione mais um PDF e tente iniciar a conversão novamente.": {
+    "en": "Add one more PDF and try to start the conversion again.",
+    "es": "Agrega un PDF más e intenta iniciar la conversión de nuevo."
+  },
+  "Aguarde a conclusão de todos os arquivos antes de baixar o ZIP.": {
+    "en": "Wait for all the files to finish before downloading the ZIP.",
+    "es": "Espera a que terminen todos los archivos antes de descargar el ZIP."
+  },
+  "Aguarde o prazo indicado ou use uma conta com mais conversões disponíveis.": {
+    "en": "Wait for the time shown or use an account with more conversions available.",
+    "es": "Espera el plazo indicado o usa una cuenta con más conversiones disponibles."
+  },
+  "Aguarde todas as conversoes finalizarem para baixar o lote.": {
+    "en": "Wait for all the conversions to finish to download the batch.",
+    "es": "Espera a que terminen todas las conversiones para descargar el lote."
+  },
+  "Ainda não existe arquivo finalizado para download neste lote.": {
+    "en": "There is no finished file to download in this batch yet.",
+    "es": "Todavía no hay ningún archivo terminado para descargar en este lote."
+  },
+  "Algo saiu do esperado": {
+    "en": "Something went wrong",
+    "es": "Algo salió mal"
+  },
+  "Arquivo HTML sem texto visivel.": {
+    "en": "HTML file with no visible text.",
+    "es": "Archivo HTML sin texto visible."
+  },
+  "Arquivo Office incompleto": {
+    "en": "Incomplete Office file",
+    "es": "Archivo Office incompleto"
+  },
+  "Arquivo Office inválido": {
+    "en": "Invalid Office file",
+    "es": "Archivo Office no válido"
+  },
+  "Arquivo ZIP contem caminho inseguro.": {
+    "en": "The ZIP file has an unsafe path.",
+    "es": "El archivo ZIP contiene una ruta no segura."
+  },
+  "Arquivo ZIP contem entradas demais.": {
+    "en": "The ZIP file has too many entries.",
+    "es": "El archivo ZIP contiene demasiados elementos."
+  },
+  "Arquivo ZIP expande alem do limite permitido.": {
+    "en": "The ZIP file expands beyond the allowed limit.",
+    "es": "El archivo ZIP se expande más allá del límite permitido."
+  },
+  "Arquivo ZIP possui compressao suspeita.": {
+    "en": "The ZIP file has suspicious compression.",
+    "es": "El archivo ZIP tiene una compresión sospechosa."
+  },
+  "Arquivo acima do limite": {
+    "en": "File over the limit",
+    "es": "Archivo por encima del límite"
+  },
+  "Arquivo convertido ficou vazio": {
+    "en": "The converted file is empty",
+    "es": "El archivo convertido quedó vacío"
+  },
+  "Arquivo enviado não foi encontrado": {
+    "en": "Uploaded file not found",
+    "es": "No se encontró el archivo subido"
+  },
+  "Arquivo final nao encontrado.": {
+    "en": "Final file not found.",
+    "es": "No se encontró el archivo final."
+  },
+  "Arquivo final não foi gerado": {
+    "en": "The final file was not created",
+    "es": "El archivo final no se generó"
+  },
+  "Arquivo fora da area privada de conversoes.": {
+    "en": "File outside the private conversion area.",
+    "es": "Archivo fuera del área privada de conversiones."
+  },
+  "Arquivo grande demais": {
+    "en": "File too large",
+    "es": "Archivo demasiado grande"
+  },
+  "Arquivo incompatível": {
+    "en": "Incompatible file",
+    "es": "Archivo incompatible"
+  },
+  "Arquivo maior que o limite geral.": {
+    "en": "File larger than the general limit.",
+    "es": "Archivo más grande que el límite general."
+  },
+  "Arquivo muito grande para o plano {0}. Limite para {1}: {2} MB.": {
+    "en": "File too large for the {0} plan. Limit for {1}: {2} MB.",
+    "es": "Archivo demasiado grande para el plan {0}. Límite para {1}: {2} MB."
+  },
+  "Arquivo não identificado": {
+    "en": "File not identified",
+    "es": "Archivo no identificado"
+  },
+  "Arquivo sem áudio": {
+    "en": "File without audio",
+    "es": "Archivo sin audio"
+  },
+  "Arquivo {0} da lista: {1}": {
+    "en": "File {0} in the list: {1}",
+    "es": "Archivo {0} de la lista: {1}"
+  },
+  "Arquivos muito grandes para o plano {0}. Limite para {1}: {2} MB.": {
+    "en": "Files too large for the {0} plan. Limit for {1}: {2} MB.",
+    "es": "Archivos demasiado grandes para el plan {0}. Límite para {1}: {2} MB."
+  },
+  "Arraste as páginas para a ordem certa": {
+    "en": "Drag the pages into the right order",
+    "es": "Arrastra las páginas al orden correcto"
+  },
+  "As imagens dentro do SVG passam de {0} megapixels. Reduza as imagens e tente novamente.": {
+    "en": "The images inside the SVG go over {0} megapixels. Reduce the images and try again.",
+    "es": "Las imágenes dentro del SVG superan los {0} megapíxeles. Reduce las imágenes e inténtalo de nuevo."
+  },
+  "Clique nas páginas que quer extrair": {
+    "en": "Click the pages you want to extract",
+    "es": "Haz clic en las páginas que quieres extraer"
+  },
+  "Clique nas páginas que quer girar": {
+    "en": "Click the pages you want to rotate",
+    "es": "Haz clic en las páginas que quieres rotar"
+  },
+  "Clique nas páginas que quer numerar": {
+    "en": "Click the pages you want to number",
+    "es": "Haz clic en las páginas que quieres numerar"
+  },
+  "Clique nas páginas que quer remover": {
+    "en": "Click the pages you want to remove",
+    "es": "Haz clic en las páginas que quieres eliminar"
+  },
+  "Compare o Free e o BoostConvert PRO: mais conversões, arquivos maiores e mais PDFs por envio. PRO por Pix ou cartão, sem renovação automática.": {
+    "en": "Compare Free and BoostConvert PRO: more conversions, larger files and more PDFs per upload. PRO by Pix or card, with no automatic renewal.",
+    "es": "Compara Free y BoostConvert PRO: más conversiones, archivos más grandes y más PDF por envío. PRO con Pix o tarjeta, sin renovación automática."
+  },
+  "Concluído": {
+    "en": "Done",
+    "es": "Terminado"
+  },
+  "Confira o número das páginas no PDF e tente novamente com um intervalo válido.": {
+    "en": "Check the page numbers in the PDF and try again with a valid range.",
+    "es": "Revisa el número de las páginas en el PDF e inténtalo de nuevo con un intervalo válido."
+  },
+  "Confira se o arquivo tem nome, extensão e conteúdo válidos antes de enviar novamente.": {
+    "en": "Check that the file has a valid name, extension and content before uploading again.",
+    "es": "Comprueba que el archivo tenga nombre, extensión y contenido válidos antes de subirlo de nuevo."
+  },
+  "Confira se o vídeo tem som ou escolha uma conversão de vídeo.": {
+    "en": "Check that the video has sound or choose a video conversion.",
+    "es": "Comprueba que el video tenga sonido o elige una conversión de video."
+  },
+  "Confira se os arquivos abrem normalmente, salve novas cópias e tente enviar novamente.": {
+    "en": "Check that the files open normally, save new copies and upload them again.",
+    "es": "Comprueba que los archivos se abran normalmente, guarda nuevas copias y súbelas de nuevo."
+  },
+  "Confirme a extensão do arquivo ou escolha uma conversão compatível.": {
+    "en": "Check the file extension or choose a compatible conversion.",
+    "es": "Confirma la extensión del archivo o elige una conversión compatible."
+  },
+  "Confirme se a extensão está correta ou gere uma nova cópia do arquivo.": {
+    "en": "Check that the extension is right or create a new copy of the file.",
+    "es": "Confirma que la extensión sea correcta o genera una nueva copia del archivo."
+  },
+  "Confirme se ele e DOCX, XLSX, PPTX, ODT, ODS ou ODP conforme a ferramenta.": {
+    "en": "Check that it is a DOCX, XLSX, PPTX, ODT, ODS or ODP file, depending on the tool.",
+    "es": "Confirma que sea DOCX, XLSX, PPTX, ODT, ODS u ODP según la herramienta."
+  },
+  "Confirme se o arquivo enviado é realmente um SVG.": {
+    "en": "Check that the file you uploaded is really an SVG.",
+    "es": "Confirma que el archivo subido sea realmente un SVG."
+  },
+  "Conteúdo e extensão não conferem": {
+    "en": "Content and extension do not match",
+    "es": "El contenido y la extensión no coinciden"
+  },
+  "Conversao ainda nao finalizada.": {
+    "en": "Conversion not finished yet.",
+    "es": "La conversión todavía no terminó."
+  },
+  "Conversor de arquivos Office indisponível para este documento. Tente novamente mais tarde.": {
+    "en": "The Office file converter is not available for this document. Try again later.",
+    "es": "El conversor de archivos Office no está disponible para este documento. Inténtalo más tarde."
+  },
+  "Conversão Office indisponível": {
+    "en": "Office conversion unavailable",
+    "es": "Conversión de Office no disponible"
+  },
+  "Conversão ainda em andamento": {
+    "en": "Conversion still in progress",
+    "es": "Conversión todavía en curso"
+  },
+  "Conversão de mídia indisponível": {
+    "en": "Media conversion unavailable",
+    "es": "Conversión de medios no disponible"
+  },
+  "Conversão demorou demais": {
+    "en": "The conversion took too long",
+    "es": "La conversión tardó demasiado"
+  },
+  "Conversão interrompida.": {
+    "en": "Conversion interrupted.",
+    "es": "Conversión interrumpida."
+  },
+  "Conversão para PDF/A indisponível": {
+    "en": "PDF/A conversion unavailable",
+    "es": "Conversión a PDF/A no disponible"
+  },
+  "Converta o arquivo novamente para gerar um novo link.": {
+    "en": "Convert the file again to get a new link.",
+    "es": "Convierte el archivo de nuevo para generar un nuevo enlace."
+  },
+  "Convite criado. Copie o link ao lado do nome e envie para a pessoa.": {
+    "en": "Invitation created. Copy the link next to the name and send it to the person.",
+    "es": "Invitación creada. Copia el enlace al lado del nombre y envíalo a la persona."
+  },
+  "Convite enviado por e-mail. Se não chegar, copie o link ao lado do nome.": {
+    "en": "Invitation sent by email. If it does not arrive, copy the link next to the name.",
+    "es": "Invitación enviada por correo. Si no llega, copia el enlace al lado del nombre."
+  },
+  "Convite para o BoostConvert PRO Equipe": {
+    "en": "Invitation to BoostConvert PRO Team",
+    "es": "Invitación a BoostConvert PRO Equipo"
+  },
+  "Corrija o JSON ou gere uma nova exportação antes de enviar.": {
+    "en": "Fix the JSON or export it again before uploading.",
+    "es": "Corrige el JSON o genera una nueva exportación antes de subirlo."
+  },
+  "Crie um novo ZIP e tente enviar novamente.": {
+    "en": "Create a new ZIP and upload it again.",
+    "es": "Crea un nuevo ZIP y súbelo de nuevo."
+  },
+  "Crie uma nova senha no BoostConvert": {
+    "en": "Create a new password on BoostConvert",
+    "es": "Crea una nueva contraseña en BoostConvert"
+  },
+  "Depois de selecionar, confirme se o nome do arquivo aparece na tela do Boost.": {
+    "en": "After selecting it, check that the file name appears on the BoostConvert screen.",
+    "es": "Después de seleccionarlo, confirma que el nombre del archivo aparezca en la pantalla de BoostConvert."
+  },
+  "Desenhe ou envie a imagem da sua assinatura antes de continuar.": {
+    "en": "Draw your signature or upload its image before continuing.",
+    "es": "Dibuja o sube la imagen de tu firma antes de continuar."
+  },
+  "Digite a nova ordem das páginas, como 3,1,2.": {
+    "en": "Enter the new page order, such as 3,1,2.",
+    "es": "Escribe el nuevo orden de las páginas, como 3,1,2."
+  },
+  "Digite as páginas que deseja extrair, como 1-3,7.": {
+    "en": "Enter the pages you want to extract, such as 1-3,7.",
+    "es": "Escribe las páginas que quieres extraer, como 1-3,7."
+  },
+  "Digite as páginas que deseja remover, como 2 ou 4-6,9.": {
+    "en": "Enter the pages you want to remove, such as 2 or 4-6,9.",
+    "es": "Escribe las páginas que quieres eliminar, como 2 o 4-6,9."
+  },
+  "Digite o que quer esconder ou escolha um tipo de dado, como CPF e CNPJ.": {
+    "en": "Type what you want to hide or choose a type of data, such as CPF and CNPJ (Brazilian tax IDs).",
+    "es": "Escribe lo que quieres ocultar o elige un tipo de dato, como CPF y CNPJ (documentos brasileños)."
+  },
+  "Diretorio de processamento invalido.": {
+    "en": "Invalid processing folder.",
+    "es": "Carpeta de procesamiento no válida."
+  },
+  "Download indisponível": {
+    "en": "Download unavailable",
+    "es": "Descarga no disponible"
+  },
+  "Entre na conta correta ou volte para as ferramentas disponíveis.": {
+    "en": "Sign in to the right account or go back to the available tools.",
+    "es": "Entra en la cuenta correcta o vuelve a las herramientas disponibles."
+  },
+  "Envie arquivos do mesmo formato nesta ferramenta.": {
+    "en": "Upload files of the same format in this tool.",
+    "es": "Sube archivos del mismo formato en esta herramienta."
+  },
+  "Envie o arquivo novamente para criar uma nova conversão.": {
+    "en": "Upload the file again to start a new conversion.",
+    "es": "Sube el archivo de nuevo para crear una nueva conversión."
+  },
+  "Envie pelo menos dois PDFs": {
+    "en": "Upload at least two PDFs",
+    "es": "Sube al menos dos PDF"
+  },
+  "Envie pelo menos dois PDFs para juntar.": {
+    "en": "Upload at least two PDFs to merge.",
+    "es": "Sube al menos dos PDF para unir."
+  },
+  "Envie pelo menos dois arquivos PDF.": {
+    "en": "Upload at least two PDF files.",
+    "es": "Sube al menos dos archivos PDF."
+  },
+  "Envie pelo menos um arquivo": {
+    "en": "Upload at least one file",
+    "es": "Sube al menos un archivo"
+  },
+  "Envie pelo menos um arquivo.": {
+    "en": "Upload at least one file.",
+    "es": "Sube al menos un archivo."
+  },
+  "Envie pelo menos uma imagem.": {
+    "en": "Upload at least one image.",
+    "es": "Sube al menos una imagen."
+  },
+  "Envio não entendido": {
+    "en": "We did not understand the request",
+    "es": "No entendimos el envío"
+  },
+  "Erro ao preparar os arquivos": {
+    "en": "Error preparing the files",
+    "es": "Error al preparar los archivos"
+  },
+  "Erro ao processar os arquivos.": {
+    "en": "Error processing the files.",
+    "es": "Error al procesar los archivos."
+  },
+  "Erro interno do Boost.": {
+    "en": "BoostConvert internal error.",
+    "es": "Error interno de BoostConvert."
+  },
+  "Escolha um arquivo antes de iniciar a conversão.": {
+    "en": "Choose a file before starting the conversion.",
+    "es": "Elige un archivo antes de iniciar la conversión."
+  },
+  "Escolha um arquivo compatível ou volte para a lista de ferramentas e selecione outra conversão.": {
+    "en": "Choose a compatible file or go back to the list of tools and select another conversion.",
+    "es": "Elige un archivo compatible o vuelve a la lista de herramientas y selecciona otra conversión."
+  },
+  "Essa ferramenta aceita apenas arquivos PDF.": {
+    "en": "This tool only accepts PDF files.",
+    "es": "Esta herramienta solo acepta archivos PDF."
+  },
+  "Essas pessoas já estão na sua equipe.": {
+    "en": "These people are already on your team.",
+    "es": "Estas personas ya están en tu equipo."
+  },
+  "Esta ferramenta é exclusiva do plano PRO. Assine o PRO para usar.": {
+    "en": "This tool is only for the PRO plan. Get PRO to use it.",
+    "es": "Esta herramienta es exclusiva del plan PRO. Contrata PRO para usarla."
+  },
+  "Esta página é longa demais para virar PDF. Divida o arquivo em partes menores e tente novamente.": {
+    "en": "This page is too long to become a PDF. Split the file into smaller parts and try again.",
+    "es": "Esta página es demasiado larga para convertirla en PDF. Divide el archivo en partes más pequeñas e inténtalo de nuevo."
+  },
+  "Este GIF ficaria grande demais. Escolha uma duração, uma largura ou uma quantidade de frames menor.": {
+    "en": "This GIF would be too large. Choose a shorter length, a smaller width or fewer frames.",
+    "es": "Este GIF quedaría demasiado grande. Elige una duración, un ancho o una cantidad de fotogramas menor."
+  },
+  "Este PDF demorou demais para converter. Divida o arquivo em partes menores e tente de novo.": {
+    "en": "This PDF took too long to convert. Split the file into smaller parts and try again.",
+    "es": "Este PDF tardó demasiado en convertirse. Divide el archivo en partes más pequeñas e inténtalo de nuevo."
+  },
+  "Este PDF não tem texto para extrair.": {
+    "en": "This PDF has no text to extract.",
+    "es": "Este PDF no tiene texto para extraer."
+  },
+  "Este PDF tem só 1 página.": {
+    "en": "This PDF has only 1 page.",
+    "es": "Este PDF tiene solo 1 página."
+  },
+  "Este PDF tem {0} páginas.": {
+    "en": "This PDF has {0} pages.",
+    "es": "Este PDF tiene {0} páginas."
+  },
+  "Este PDF é uma digitalização (imagem) e não tem texto para extrair. Use a ferramenta de OCR para PDF escaneado.": {
+    "en": "This PDF is a scan (image) and has no text to extract. Use the OCR tool for scanned PDFs.",
+    "es": "Este PDF es un escaneo (imagen) y no tiene texto para extraer. Usa la herramienta de OCR para PDF escaneado."
+  },
+  "Este arquivo está protegido por senha. Abra no seu computador, salve uma cópia sem senha e envie novamente.": {
+    "en": "This file is protected by a password. Open it on your computer, save a copy without the password and upload it again.",
+    "es": "Este archivo está protegido con contraseña. Ábrelo en tu computadora, guarda una copia sin contraseña y súbela de nuevo."
+  },
+  "Este conversor aceita apenas estes formatos: jpg, jpeg, png, webp.": {
+    "en": "This converter only accepts these formats: jpg, jpeg, png, webp.",
+    "es": "Este conversor solo acepta estos formatos: jpg, jpeg, png, webp."
+  },
+  "Este conversor aceita apenas estes formatos: {0}.": {
+    "en": "This converter only accepts these formats: {0}.",
+    "es": "Este conversor solo acepta estos formatos: {0}."
+  },
+  "Este convite não vale mais. Peça outro a quem convidou você.": {
+    "en": "This invitation is no longer valid. Ask the person who invited you for another one.",
+    "es": "Esta invitación ya no es válida. Pide otra a quien te invitó."
+  },
+  "Este convite é de outro e-mail. Entre com a conta que foi convidada.": {
+    "en": "This invitation is for another email. Sign in with the account that was invited.",
+    "es": "Esta invitación es de otro correo. Entra con la cuenta que fue invitada."
+  },
+  "Este e-mail não parece certo: {0}": {
+    "en": "This email does not look right: {0}",
+    "es": "Este correo no parece correcto: {0}"
+  },
+  "Este link venceu ou já foi usado. Peça um novo.": {
+    "en": "This link expired or was already used. Ask for a new one.",
+    "es": "Este enlace venció o ya se usó. Pide uno nuevo."
+  },
+  "Este pagamento foi estornado.": {
+    "en": "This payment was refunded.",
+    "es": "Este pago fue reembolsado."
+  },
+  "Este vídeo é longo demais para esta conversão. Divida o vídeo em partes menores e tente novamente.": {
+    "en": "This video is too long for this conversion. Split the video into smaller parts and try again.",
+    "es": "Este video es demasiado largo para esta conversión. Divide el video en partes más pequeñas e inténtalo de nuevo."
+  },
+  "Este áudio é longo demais para WAV: o arquivo passaria de 4 GB. Converta para MP3 ou divida o áudio em partes.": {
+    "en": "This audio is too long for WAV: the file would be over 4 GB. Convert to MP3 or split the audio into parts.",
+    "es": "Este audio es demasiado largo para WAV: el archivo superaría los 4 GB. Convierte a MP3 o divide el audio en partes."
+  },
+  "Estes caracteres não podem ser escritos no PDF: {0}": {
+    "en": "These characters cannot be written in the PDF: {0}",
+    "es": "Estos caracteres no se pueden escribir en el PDF: {0}"
+  },
+  "Exporte o SVG novamente e tente enviar a nova versão.": {
+    "en": "Export the SVG again and upload the new version.",
+    "es": "Exporta el SVG de nuevo y sube la nueva versión."
+  },
+  "Exporte uma nova cópia no formato correto e tente novamente.": {
+    "en": "Export a new copy in the right format and try again.",
+    "es": "Exporta una nueva copia en el formato correcto e inténtalo de nuevo."
+  },
+  "Falhou": {
+    "en": "Failed",
+    "es": "Falló"
+  },
+  "Formato Office diferente": {
+    "en": "Different Office format",
+    "es": "Formato Office diferente"
+  },
+  "Formato diferente no envio": {
+    "en": "Different format in the upload",
+    "es": "Formato diferente en el envío"
+  },
+  "Formato não aceito": {
+    "en": "Format not accepted",
+    "es": "Formato no aceptado"
+  },
+  "Ilimitado": {
+    "en": "Unlimited",
+    "es": "Ilimitado"
+  },
+  "Imagem": {
+    "en": "Image",
+    "es": "Imagen"
+  },
+  "Imagem sem conteúdo válido": {
+    "en": "Image with no valid content",
+    "es": "Imagen sin contenido válido"
+  },
+  "Informe a largura, a altura ou as duas.": {
+    "en": "Enter the width, the height or both.",
+    "es": "Indica el ancho, el alto o los dos."
+  },
+  "Informe a senha do PDF.": {
+    "en": "Enter the PDF password.",
+    "es": "Escribe la contraseña del PDF."
+  },
+  "Informe o tamanho em MB, como 5 ou 1,5.": {
+    "en": "Enter the size in MB, such as 5 or 1.5.",
+    "es": "Indica el tamaño en MB, como 5 o 1,5."
+  },
+  "Informe o texto da marca d'água.": {
+    "en": "Enter the watermark text.",
+    "es": "Escribe el texto de la marca de agua."
+  },
+  "Informe pelo menos um e-mail.": {
+    "en": "Enter at least one email.",
+    "es": "Indica al menos un correo."
+  },
+  "Informe quantas pessoas vão usar.": {
+    "en": "Say how many people will use it.",
+    "es": "Indica cuántas personas lo usarán."
+  },
+  "Informe quantas vagas extras você quer.": {
+    "en": "Say how many extra seats you want.",
+    "es": "Indica cuántos lugares extra quieres."
+  },
+  "Informe um email valido.": {
+    "en": "Enter a valid email.",
+    "es": "Escribe un correo válido."
+  },
+  "Informe um texto para adicionar ao PDF.": {
+    "en": "Enter text to add to the PDF.",
+    "es": "Escribe un texto para agregar al PDF."
+  },
+  "Informe uma porcentagem maior que zero.": {
+    "en": "Enter a percentage greater than zero.",
+    "es": "Indica un porcentaje mayor que cero."
+  },
+  "Informe uma senha para proteger o PDF.": {
+    "en": "Enter a password to protect the PDF.",
+    "es": "Escribe una contraseña para proteger el PDF."
+  },
+  "Intervalo inválido: {0}. Separe as páginas com vírgula e use hífen para intervalos, como 1-3,7.": {
+    "en": "Invalid range: {0}. Separate pages with commas and use a hyphen for ranges, such as 1-3,7.",
+    "es": "Intervalo no válido: {0}. Separa las páginas con comas y usa un guion para los intervalos, como 1-3,7."
+  },
+  "Isso costuma acontecer quando o arquivo está vazio, protegido ou em um formato que não pode ser lido.": {
+    "en": "This usually happens when the file is empty, protected or in a format that cannot be read.",
+    "es": "Esto suele pasar cuando el archivo está vacío, protegido o en un formato que no se puede leer."
+  },
+  "JSON inválido": {
+    "en": "Invalid JSON",
+    "es": "JSON no válido"
+  },
+  "JSON sem tabela legível": {
+    "en": "JSON without a readable table",
+    "es": "JSON sin tabla legible"
+  },
+  "Limite de uso atingido": {
+    "en": "Usage limit reached",
+    "es": "Límite de uso alcanzado"
+  },
+  "Lote ainda em processamento": {
+    "en": "Batch still processing",
+    "es": "Lote todavía en proceso"
+  },
+  "Muitas requisicoes. Tente novamente em instantes.": {
+    "en": "Too many requests. Try again in a moment.",
+    "es": "Demasiadas solicitudes. Inténtalo de nuevo en unos instantes."
+  },
+  "Mídia não processada": {
+    "en": "Media not processed",
+    "es": "No se procesó el medio"
+  },
+  "Na fila": {
+    "en": "In queue",
+    "es": "En cola"
+  },
+  "Navegador": {
+    "en": "Browser",
+    "es": "Navegador"
+  },
+  "Nem todos os arquivos do lote terminaram de converter.": {
+    "en": "Not all the files in the batch finished converting.",
+    "es": "No todos los archivos del lote terminaron de convertirse."
+  },
+  "Nenhum CPF, CNPJ ou outro dado escolhido foi encontrado no texto do PDF. Nada foi escondido.": {
+    "en": "No CPF, CNPJ (Brazilian tax IDs) or other chosen data was found in the PDF text. Nothing was hidden.",
+    "es": "No se encontró ningún CPF, CNPJ (documentos brasileños) u otro dato elegido en el texto del PDF. No se ocultó nada."
+  },
+  "Nenhum arquivo enviado": {
+    "en": "No file uploaded",
+    "es": "Ningún archivo subido"
+  },
+  "Nenhum arquivo finalizado para baixar.": {
+    "en": "No finished file to download.",
+    "es": "Ningún archivo terminado para descargar."
+  },
+  "Nenhum arquivo pronto": {
+    "en": "No file ready",
+    "es": "Ningún archivo listo"
+  },
+  "Nenhum arquivo selecionado": {
+    "en": "No file selected",
+    "es": "Ningún archivo seleccionado"
+  },
+  "Nenhuma página sobraria no PDF. Remova menos páginas.": {
+    "en": "No page would be left in the PDF. Remove fewer pages.",
+    "es": "No quedaría ninguna página en el PDF. Elimina menos páginas."
+  },
+  "Não consegui acessar o arquivo necessário para concluir a operação.": {
+    "en": "We could not access the file needed to finish.",
+    "es": "No pudimos acceder al archivo necesario para terminar la operación."
+  },
+  "Não consegui identificar o arquivo enviado.": {
+    "en": "We could not identify the file you uploaded.",
+    "es": "No pudimos identificar el archivo subido."
+  },
+  "Não consegui ler o texto deste arquivo com a codificação esperada.": {
+    "en": "We could not read the text of this file with the expected encoding.",
+    "es": "No pudimos leer el texto de este archivo con la codificación esperada."
+  },
+  "Não conseguimos confirmar este pagamento. Fale com o suporte.": {
+    "en": "We could not confirm this payment. Contact support.",
+    "es": "No pudimos confirmar este pago. Habla con soporte."
+  },
+  "Não dá para conferir {0}: só há imagem, sem texto para buscar. Passe o PDF antes na ferramenta OCR: PDF pesquisável. Se for só foto, separe com Remover páginas do PDF.": {
+    "en": "We cannot check {0}: there is only an image, with no text to search. Run the PDF through the OCR: searchable PDF tool first. If it is only a photo, separate it with Remove PDF pages.",
+    "es": "No se puede revisar {0}: solo hay imagen, sin texto para buscar. Pasa antes el PDF por la herramienta OCR: PDF con texto buscable. Si es solo una foto, sepárala con Eliminar páginas de PDF."
+  },
+  "Não dá para ler {0}: a fonte do PDF está incompleta. Passe o PDF por PDF para JPG, JPG para PDF e OCR: PDF pesquisável, e use o resultado aqui.": {
+    "en": "We cannot read {0}: the PDF font is incomplete. Run the PDF through PDF to JPG, JPG to PDF and OCR: searchable PDF, and use the result here.",
+    "es": "No se puede leer {0}: la fuente del PDF está incompleta. Pasa el PDF por PDF a JPG, JPG a PDF y OCR: PDF con texto buscable, y usa el resultado aquí."
+  },
+  "Não encontramos no texto do PDF: \"{0}\". Nada foi escondido. Confira a escrita ou tire da lista e tente de novo.": {
+    "en": "We did not find this in the PDF text: \"{0}\". Nothing was hidden. Check the spelling or take it off the list and try again.",
+    "es": "No encontramos en el texto del PDF: \"{0}\". No se ocultó nada. Revisa la escritura o quítalo de la lista e inténtalo de nuevo."
+  },
+  "Não encontrei imagens incorporadas neste PDF.": {
+    "en": "We found no embedded images in this PDF.",
+    "es": "No encontramos imágenes incluidas en este PDF."
+  },
+  "Não encontrei texto para reconhecer neste PDF.": {
+    "en": "We found no text to recognize in this PDF.",
+    "es": "No encontramos texto para reconocer en este PDF."
+  },
+  "Não foi possível apagar todos os dados deste PDF com segurança, por isso o arquivo não foi entregue. Passe o PDF por PDF para JPG, JPG para PDF e OCR e tente de novo.": {
+    "en": "We could not safely delete all the data in this PDF, so the file was not delivered. Run the PDF through PDF to JPG, JPG to PDF and OCR and try again.",
+    "es": "No se pudieron borrar todos los datos de este PDF con seguridad, por eso el archivo no se entregó. Pasa el PDF por PDF a JPG, JPG a PDF y OCR e inténtalo de nuevo."
+  },
+  "Não foi possível chegar a {0} sem prejudicar a leitura. O menor tamanho possível foi {1}. Para enviar em partes, use a ferramenta Dividir PDF por Tamanho.": {
+    "en": "We could not reach {0} without making it hard to read. The smallest possible size was {1}. To send it in parts, use the Split PDF by Size tool.",
+    "es": "No se pudo llegar a {0} sin afectar la lectura. El menor tamaño posible fue {1}. Para enviarlo en partes, usa la herramienta Dividir PDF por tamaño."
+  },
+  "Não foi possível concluir": {
+    "en": "We could not finish",
+    "es": "No se pudo completar"
+  },
+  "Não foi possível concluir esta conversão. O arquivo pode estar corrompido, protegido ou incompatível com esta ferramenta.": {
+    "en": "We could not finish this conversion. The file may be corrupted, protected or not compatible with this tool.",
+    "es": "No se pudo completar esta conversión. El archivo puede estar dañado, protegido o no ser compatible con esta herramienta."
+  },
+  "Não foi possível concluir o cadastro com estes dados.": {
+    "en": "We could not create an account with these details.",
+    "es": "No se pudo completar el registro con estos datos."
+  },
+  "Não foi possível converter este PDF. Abra o arquivo no computador, salve uma nova cópia e tente de novo.": {
+    "en": "We could not convert this PDF. Open the file on your computer, save a new copy and try again.",
+    "es": "No se pudo convertir este PDF. Abre el archivo en la computadora, guarda una nueva copia e inténtalo de nuevo."
+  },
+  "Não foi possível converter este arquivo. Verifique se ele abre normalmente e tente novamente.": {
+    "en": "We could not convert this file. Check that it opens normally and try again.",
+    "es": "No se pudo convertir este archivo. Comprueba que se abra normalmente e inténtalo de nuevo."
+  },
+  "Não foi possível entrar com o Google.": {
+    "en": "We could not sign you in with Google.",
+    "es": "No se pudo entrar con Google."
+  },
+  "Não foi possível entrar com o Google. Tente novamente.": {
+    "en": "We could not sign you in with Google. Try again.",
+    "es": "No se pudo entrar con Google. Inténtalo de nuevo."
+  },
+  "Não foi possível ler a imagem da assinatura. Desenhe de novo ou envie outra imagem.": {
+    "en": "We could not read the signature image. Draw it again or upload another image.",
+    "es": "No se pudo leer la imagen de la firma. Dibújala de nuevo o sube otra imagen."
+  },
+  "Não foi possível ler a imagem. O arquivo está incompleto ou corrompido. Abra a imagem, salve uma nova cópia e envie novamente.": {
+    "en": "We could not read the image. The file is incomplete or corrupted. Open the image, save a new copy and upload it again.",
+    "es": "No se pudo leer la imagen. El archivo está incompleto o dañado. Abre la imagen, guarda una nueva copia y súbela de nuevo."
+  },
+  "Não foi possível processar este PDF. Abra o arquivo no computador, salve uma nova cópia e tente de novo.": {
+    "en": "We could not process this PDF. Open the file on your computer, save a new copy and try again.",
+    "es": "No se pudo procesar este PDF. Abre el archivo en la computadora, guarda una nueva copia e inténtalo de nuevo."
+  },
+  "Não foi possível processar o áudio ou vídeo enviado.": {
+    "en": "We could not process the audio or video you uploaded.",
+    "es": "No se pudo procesar el audio o video subido."
+  },
+  "O Boost encontrou um erro interno enquanto processava a solicitação.": {
+    "en": "BoostConvert hit an internal error while processing your request.",
+    "es": "BoostConvert encontró un error interno mientras procesaba la solicitud."
+  },
+  "O Boost gerou um arquivo sem conteúdo aproveitável.": {
+    "en": "BoostConvert created a file with no usable content.",
+    "es": "BoostConvert generó un archivo sin contenido aprovechable."
+  },
+  "O Boost não conseguiu entender os dados enviados.": {
+    "en": "BoostConvert could not understand the data you sent.",
+    "es": "BoostConvert no pudo entender los datos enviados."
+  },
+  "O Boost não conseguiu gerar o arquivo final deste processamento.": {
+    "en": "BoostConvert could not create the final file.",
+    "es": "BoostConvert no pudo generar el archivo final de este proceso."
+  },
+  "O Boost não conseguiu preparar os arquivos enviados para conversão.": {
+    "en": "BoostConvert could not prepare the files you uploaded for conversion.",
+    "es": "BoostConvert no pudo preparar los archivos subidos para la conversión."
+  },
+  "O Boost não encontrou o processador de PDF/A.": {
+    "en": "BoostConvert did not find the PDF/A processor.",
+    "es": "BoostConvert no encontró el procesador de PDF/A."
+  },
+  "O Boost não encontrou o processador de arquivos Office.": {
+    "en": "BoostConvert did not find the Office file processor.",
+    "es": "BoostConvert no encontró el procesador de archivos Office."
+  },
+  "O Boost não encontrou o processador de áudio e vídeo.": {
+    "en": "BoostConvert did not find the audio and video processor.",
+    "es": "BoostConvert no encontró el procesador de audio y video."
+  },
+  "O Boost não recebeu nenhum arquivo para processar.": {
+    "en": "BoostConvert did not receive any file to process.",
+    "es": "BoostConvert no recibió ningún archivo para procesar."
+  },
+  "O JSON não parece ter dados tabulares para converter.": {
+    "en": "The JSON does not seem to have table data to convert.",
+    "es": "El JSON no parece tener datos en forma de tabla para convertir."
+  },
+  "O OCR aceita até {0} páginas por arquivo.": {
+    "en": "OCR accepts up to {0} pages per file.",
+    "es": "El OCR acepta hasta {0} páginas por archivo."
+  },
+  "O PDF está corrompido ou incompleto e não pôde ser lido.": {
+    "en": "The PDF is corrupted or incomplete and could not be read.",
+    "es": "El PDF está dañado o incompleto y no se pudo leer."
+  },
+  "O PDF está protegido por senha. Remova a senha na ferramenta Desbloquear PDF e envie de novo.": {
+    "en": "The PDF is protected by a password. Remove the password with the Unlock PDF tool and upload it again.",
+    "es": "El PDF está protegido con contraseña. Quita la contraseña con la herramienta Desbloquear PDF y súbelo de nuevo."
+  },
+  "O PDF não tem páginas para converter em PPTX.": {
+    "en": "The PDF has no pages to convert to PPTX.",
+    "es": "El PDF no tiene páginas para convertir a PPTX."
+  },
+  "O PDF não tem páginas para converter.": {
+    "en": "The PDF has no pages to convert.",
+    "es": "El PDF no tiene páginas para convertir."
+  },
+  "O PRO Equipe deste convite venceu. Avise quem convidou você.": {
+    "en": "The PRO Team plan of this invitation expired. Tell the person who invited you.",
+    "es": "El PRO Equipo de esta invitación venció. Avisa a quien te invitó."
+  },
+  "O PRO Equipe vale para {0} a {1} pessoas.": {
+    "en": "PRO Team is for {0} to {1} people.",
+    "es": "PRO Equipo vale para {0} a {1} personas."
+  },
+  "O SVG demorou demais para ser desenhado. Simplifique o desenho e tente novamente.": {
+    "en": "The SVG took too long to draw. Simplify the drawing and try again.",
+    "es": "El SVG tardó demasiado en dibujarse. Simplifica el dibujo e inténtalo de nuevo."
+  },
+  "O SVG está incompleto ou corrompido. Exporte o arquivo novamente e tente outra vez.": {
+    "en": "The SVG is incomplete or corrupted. Export the file again and try once more.",
+    "es": "El SVG está incompleto o dañado. Exporta el archivo de nuevo e inténtalo otra vez."
+  },
+  "O SVG não tem largura e altura válidas. Exporte o arquivo novamente e tente outra vez.": {
+    "en": "The SVG has no valid width and height. Export the file again and try once more.",
+    "es": "El SVG no tiene un ancho y alto válidos. Exporta el archivo de nuevo e inténtalo otra vez."
+  },
+  "O SVG tem elementos demais para ser convertido. Simplifique o desenho e tente novamente.": {
+    "en": "The SVG has too many elements to convert. Simplify the drawing and try again.",
+    "es": "El SVG tiene demasiados elementos para convertirlo. Simplifica el dibujo e inténtalo de nuevo."
+  },
+  "O SVG usa uma imagem externa, que não veio junto com o arquivo. Incorpore a imagem ao SVG e tente novamente.": {
+    "en": "The SVG uses an external image that did not come with the file. Embed the image in the SVG and try again.",
+    "es": "El SVG usa una imagen externa que no vino con el archivo. Incorpora la imagen al SVG e inténtalo de nuevo."
+  },
+  "O arquivo CSV está vazio.": {
+    "en": "The CSV file is empty.",
+    "es": "El archivo CSV está vacío."
+  },
+  "O arquivo JSON não tem uma estrutura válida.": {
+    "en": "The JSON file does not have a valid structure.",
+    "es": "El archivo JSON no tiene una estructura válida."
+  },
+  "O arquivo Office não tem a estrutura esperada para conversão.": {
+    "en": "The Office file does not have the structure expected for conversion.",
+    "es": "El archivo Office no tiene la estructura esperada para la conversión."
+  },
+  "O arquivo SVG não pôde ser lido como texto válido.": {
+    "en": "The SVG file could not be read as valid text.",
+    "es": "El archivo SVG no se pudo leer como texto válido."
+  },
+  "O arquivo ZIP não pôde ser aberto com segurança.": {
+    "en": "The ZIP file could not be opened safely.",
+    "es": "El archivo ZIP no se pudo abrir con seguridad."
+  },
+  "O arquivo convertido não está mais disponível para download.": {
+    "en": "The converted file is no longer available to download.",
+    "es": "El archivo convertido ya no está disponible para descargar."
+  },
+  "O arquivo de texto tem conteúdo que não pode ser lido com segurança.": {
+    "en": "The text file has content that cannot be read safely.",
+    "es": "El archivo de texto tiene contenido que no se puede leer con seguridad."
+  },
+  "O arquivo enviado está incompleto: falta parte do áudio ou do vídeo. Envie uma cópia completa do original.": {
+    "en": "The file is incomplete: part of the audio or video is missing. Upload a complete copy of the original.",
+    "es": "El archivo subido está incompleto: falta parte del audio o del video. Sube una copia completa del original."
+  },
+  "O arquivo enviado não tem imagem de vídeo para virar GIF, só áudio.": {
+    "en": "The file has no video image to turn into a GIF, only audio.",
+    "es": "El archivo subido no tiene imagen de video para convertir en GIF, solo audio."
+  },
+  "O arquivo enviado não tem uma faixa de áudio para converter.": {
+    "en": "The file has no audio track to convert.",
+    "es": "El archivo subido no tiene una pista de audio para convertir."
+  },
+  "O arquivo está protegido por senha. Remova a senha e envie novamente.": {
+    "en": "The file is protected by a password. Remove the password and upload it again.",
+    "es": "El archivo está protegido con contraseña. Quita la contraseña y súbelo de nuevo."
+  },
+  "O arquivo está vazio.": {
+    "en": "The file is empty.",
+    "es": "El archivo está vacío."
+  },
+  "O arquivo exigiu memória demais para ser convertido. Divida em partes menores e tente novamente.": {
+    "en": "The file needed too much memory to convert. Split it into smaller parts and try again.",
+    "es": "El archivo necesitó demasiada memoria para convertirse. Divídelo en partes más pequeñas e inténtalo de nuevo."
+  },
+  "O arquivo levou mais tempo do que o limite para ser convertido.": {
+    "en": "The file took longer than the limit to convert.",
+    "es": "El archivo tardó más que el límite en convertirse."
+  },
+  "O arquivo não corresponde ao formato esperado por esta ferramenta.": {
+    "en": "The file does not match the format this tool expects.",
+    "es": "El archivo no corresponde al formato que espera esta herramienta."
+  },
+  "O arquivo não corresponde ao tipo Office escolhido.": {
+    "en": "The file does not match the Office type you chose.",
+    "es": "El archivo no corresponde al tipo de Office elegido."
+  },
+  "O arquivo não possui a tag principal de um SVG.": {
+    "en": "The file does not have the main tag of an SVG.",
+    "es": "El archivo no tiene la etiqueta principal de un SVG."
+  },
+  "O arquivo passou do limite aceito pelo Boost antes de chegar ao conversor.": {
+    "en": "The file went over the limit BoostConvert accepts before reaching the converter.",
+    "es": "El archivo superó el límite que acepta BoostConvert antes de llegar al conversor."
+  },
+  "O arquivo tem mais colunas do que o Excel aceita em uma planilha (16.384).": {
+    "en": "The file has more columns than Excel accepts in a sheet (16,384).",
+    "es": "El archivo tiene más columnas de las que Excel acepta en una hoja (16.384)."
+  },
+  "O arquivo tem mais linhas do que o Excel aceita em uma planilha (1.048.576).": {
+    "en": "The file has more rows than Excel accepts in a sheet (1,048,576).",
+    "es": "El archivo tiene más filas de las que Excel acepta en una hoja (1.048.576)."
+  },
+  "O arquivo tem um texto maior do que o Excel aceita em uma célula (32.767 caracteres).": {
+    "en": "The file has text longer than Excel accepts in a cell (32,767 characters).",
+    "es": "El archivo tiene un texto más largo de lo que Excel acepta en una celda (32.767 caracteres)."
+  },
+  "O conteúdo do arquivo não parece pertencer ao formato informado no nome.": {
+    "en": "The content of the file does not seem to match the format in its name.",
+    "es": "El contenido del archivo no parece corresponder al formato indicado en el nombre."
+  },
+  "O endereço acessado não existe ou foi removido.": {
+    "en": "The address you opened does not exist or was removed.",
+    "es": "La dirección a la que entraste no existe o fue eliminada."
+  },
+  "O formato WebP aceita no máximo {0} px de lado. Reduza a imagem.": {
+    "en": "WebP accepts at most {0} px per side. Reduce the image.",
+    "es": "El formato WebP acepta como máximo {0} px por lado. Reduce la imagen."
+  },
+  "O formulário deste PDF está com defeito. Abra o arquivo, imprima escolhendo Salvar como PDF e envie a nova cópia.": {
+    "en": "The form in this PDF is faulty. Open the file, print it choosing Save as PDF and upload the new copy.",
+    "es": "El formulario de este PDF tiene un defecto. Abre el archivo, imprímelo eligiendo Guardar como PDF y sube la nueva copia."
+  },
+  "O número inicial precisa ser um número inteiro entre 1 e 999999.": {
+    "en": "The first number must be a whole number between 1 and 999999.",
+    "es": "El número inicial debe ser un número entero entre 1 y 999999."
+  },
+  "O pagamento não foi aprovado. Você pode tentar de novo pelos planos.": {
+    "en": "The payment was not approved. You can try again from the pricing page.",
+    "es": "El pago no fue aprobado. Puedes intentarlo de nuevo desde los planes."
+  },
+  "O pagamento online ainda não está disponível.": {
+    "en": "Online payment is not available yet.",
+    "es": "El pago en línea todavía no está disponible."
+  },
+  "O pagamento online está indisponível agora. Tente de novo em instantes.": {
+    "en": "Online payment is not available right now. Try again in a moment.",
+    "es": "El pago en línea no está disponible ahora. Inténtalo de nuevo en unos instantes."
+  },
+  "O reconhecimento de texto não está disponível no momento.": {
+    "en": "Text recognition is not available at the moment.",
+    "es": "El reconocimiento de texto no está disponible en este momento."
+  },
+  "O servidor está sem espaço no momento. Tente novamente em alguns minutos.": {
+    "en": "The server is out of space at the moment. Try again in a few minutes.",
+    "es": "El servidor no tiene espacio en este momento. Inténtalo de nuevo en unos minutos."
+  },
+  "O servidor reiniciou durante a conversão. Envie o arquivo novamente.": {
+    "en": "The server restarted during the conversion. Upload the file again.",
+    "es": "El servidor se reinició durante la conversión. Sube el archivo de nuevo."
+  },
+  "O tamanho precisa ficar entre 0,1 MB e 500 MB.": {
+    "en": "The size must be between 0.1 MB and 500 MB.",
+    "es": "El tamaño debe estar entre 0,1 MB y 500 MB."
+  },
+  "O termo \"{0}\" é curto demais. Use pelo menos {1} letras ou números.": {
+    "en": "The term \"{0}\" is too short. Use at least {1} letters or numbers.",
+    "es": "El término \"{0}\" es demasiado corto. Usa al menos {1} letras o números."
+  },
+  "O texto deste PDF usa uma fonte que não permite copiar as letras. Use a ferramenta de OCR para PDF escaneado.": {
+    "en": "The text in this PDF uses a font that does not allow copying the letters. Use the OCR tool for scanned PDFs.",
+    "es": "El texto de este PDF usa una fuente que no permite copiar las letras. Usa la herramienta de OCR para PDF escaneado."
+  },
+  "O texto não cabe na página nessa posição. Diminua a fonte ou mude a posição.": {
+    "en": "The text does not fit on the page in this position. Make the font smaller or change the position.",
+    "es": "El texto no cabe en la página en esa posición. Reduce la fuente o cambia la posición."
+  },
+  "O tipo interno do arquivo não combina com a extensão enviada.": {
+    "en": "The internal file type does not match the extension you uploaded.",
+    "es": "El tipo interno del archivo no coincide con la extensión subida."
+  },
+  "OCR indisponível": {
+    "en": "OCR unavailable",
+    "es": "OCR no disponible"
+  },
+  "Os intervalos repetem as mesmas páginas vezes demais. Revise a lista.": {
+    "en": "The ranges repeat the same pages too many times. Review the list.",
+    "es": "Los intervalos repiten las mismas páginas demasiadas veces. Revisa la lista."
+  },
+  "PRO Equipe": {
+    "en": "PRO Team",
+    "es": "PRO Equipo"
+  },
+  "Pagamento aprovado! Seu BoostConvert PRO já está ativo.": {
+    "en": "Payment approved! Your BoostConvert PRO is now active.",
+    "es": "¡Pago aprobado! Tu BoostConvert PRO ya está activo."
+  },
+  "Pagamento em análise. O PRO é liberado assim que o Mercado Pago confirmar.": {
+    "en": "Payment under review. PRO is unlocked as soon as Mercado Pago confirms it.",
+    "es": "Pago en revisión. PRO se activa en cuanto Mercado Pago lo confirme."
+  },
+  "Pagamento não concluído. Você pode tentar de novo quando quiser.": {
+    "en": "Payment not completed. You can try again whenever you want.",
+    "es": "Pago no completado. Puedes intentarlo de nuevo cuando quieras."
+  },
+  "Pagamento não encontrado.": {
+    "en": "Payment not found.",
+    "es": "Pago no encontrado."
+  },
+  "Pagina nao encontrada.": {
+    "en": "Page not found.",
+    "es": "Página no encontrada."
+  },
+  "Para juntar PDFs, o Boost precisa receber dois ou mais arquivos PDF.": {
+    "en": "To merge PDFs, BoostConvert needs two or more PDF files.",
+    "es": "Para unir PDF, BoostConvert necesita recibir dos o más archivos PDF."
+  },
+  "Parte deste PDF não pôde ser lida e ficaria de fora. Imprima o arquivo como um novo PDF e tente de novo.": {
+    "en": "Part of this PDF could not be read and would be left out. Print the file as a new PDF and try again.",
+    "es": "No se pudo leer una parte de este PDF y quedaría fuera. Imprime el archivo como un nuevo PDF e inténtalo de nuevo."
+  },
+  "Planilha sem dados visiveis.": {
+    "en": "Spreadsheet with no visible data.",
+    "es": "Hoja de cálculo sin datos visibles."
+  },
+  "Planos BoostConvert | Free e PRO para converter arquivos": {
+    "en": "BoostConvert Pricing | Free and PRO file conversion",
+    "es": "Planes de BoostConvert | Free y PRO para convertir archivos"
+  },
+  "Preencha email e senha para continuar.": {
+    "en": "Fill in your email and password to continue.",
+    "es": "Completa tu correo y contraseña para continuar."
+  },
+  "Problema no {0}º arquivo da lista. {1}": {
+    "en": "Problem with file {0} in the list. {1}",
+    "es": "Problema en el archivo {0} de la lista. {1}"
+  },
+  "Processando": {
+    "en": "Processing",
+    "es": "Procesando"
+  },
+  "Pronto! Você já tem o BoostConvert PRO pela equipe.": {
+    "en": "Done! You now have BoostConvert PRO through the team.",
+    "es": "¡Listo! Ya tienes BoostConvert PRO por el equipo."
+  },
+  "Página fora do intervalo": {
+    "en": "Page out of range",
+    "es": "Página fuera del intervalo"
+  },
+  "Página fora do intervalo permitido: {0}. {1}": {
+    "en": "Page out of the allowed range: {0}. {1}",
+    "es": "Página fuera del intervalo permitido: {0}. {1}"
+  },
+  "Página não encontrada": {
+    "en": "Page not found",
+    "es": "Página no encontrada"
+  },
+  "Recebemos um pedido para criar uma nova senha da sua conta no BoostConvert.\n\nAbra este link para escolher a senha:\n{link}\n\nO link funciona uma vez só e vale por {minutes} minutos. Se ele vencer, use \"Esqueci minha senha\" de novo.\nSe não foi você, ignore esta mensagem: sua senha continua a mesma.\n": {
+    "en": "We received a request to create a new password for your BoostConvert account.\n\nOpen this link to choose the password:\n{link}\n\nThe link works only once and is valid for {minutes} minutes. If it expires, use \"I forgot my password\" again.\nIf this was not you, ignore this message: your password stays the same.\n",
+    "es": "Recibimos un pedido para crear una nueva contraseña de tu cuenta en BoostConvert.\n\nAbre este enlace para elegir la contraseña:\n{link}\n\nEl enlace funciona una sola vez y vale por {minutes} minutos. Si vence, usa \"Olvidé mi contraseña\" de nuevo.\nSi no fuiste tú, ignora este mensaje: tu contraseña sigue siendo la misma.\n"
+  },
+  "Reduza o tamanho do arquivo ou divida o envio em partes menores.": {
+    "en": "Reduce the file size or split the upload into smaller parts.",
+    "es": "Reduce el tamaño del archivo o divide el envío en partes más pequeñas."
+  },
+  "Reduza o tamanho do arquivo, divida o envio ou use um plano com limite maior.": {
+    "en": "Reduce the file size, split the upload or use a plan with a higher limit.",
+    "es": "Reduce el tamaño del archivo, divide el envío o usa un plan con un límite mayor."
+  },
+  "Remova os arquivos de outro formato ou escolha uma ferramenta compatível.": {
+    "en": "Remove the files in another format or choose a compatible tool.",
+    "es": "Quita los archivos de otro formato o elige una herramienta compatible."
+  },
+  "Renove o PRO Equipe antes de comprar vagas extras.": {
+    "en": "Renew PRO Team before buying extra seats.",
+    "es": "Renueva PRO Equipo antes de comprar lugares extra."
+  },
+  "Renove o PRO Equipe para convidar pessoas.": {
+    "en": "Renew PRO Team to invite people.",
+    "es": "Renueva PRO Equipo para invitar personas."
+  },
+  "Requisicao invalida.": {
+    "en": "Invalid request.",
+    "es": "Solicitud no válida."
+  },
+  "Rotação inválida.": {
+    "en": "Invalid rotation.",
+    "es": "Rotación no válida."
+  },
+  "SVG incompleto": {
+    "en": "Incomplete SVG",
+    "es": "SVG incompleto"
+  },
+  "SVG inválido": {
+    "en": "Invalid SVG",
+    "es": "SVG no válido"
+  },
+  "Salve o arquivo como UTF-8 ou exporte uma nova cópia e tente novamente.": {
+    "en": "Save the file as UTF-8 or export a new copy and try again.",
+    "es": "Guarda el archivo como UTF-8 o exporta una nueva copia e inténtalo de nuevo."
+  },
+  "Salve o texto novamente em UTF-8 e tente enviar outra vez.": {
+    "en": "Save the text again as UTF-8 and upload it once more.",
+    "es": "Guarda el texto de nuevo en UTF-8 y súbelo otra vez."
+  },
+  "Se este e-mail tiver uma conta, o link chega em alguns minutos. Confira também o spam.": {
+    "en": "If this email has an account, the link arrives in a few minutes. Check your spam folder too.",
+    "es": "Si este correo tiene una cuenta, el enlace llega en unos minutos. Revisa también el spam."
+  },
+  "Se o PDF tem assinatura digital, ela perde a validade no arquivo novo. Guarde o original e assine depois.": {
+    "en": "If the PDF has a digital signature, it is no longer valid in the new file. Keep the original and sign afterwards.",
+    "es": "Si el PDF tiene firma digital, pierde validez en el archivo nuevo. Guarda el original y firma después."
+  },
+  "Selecione um arquivo e confirme se ele aparece na lista antes de converter.": {
+    "en": "Select a file and check that it appears in the list before converting.",
+    "es": "Selecciona un archivo y confirma que aparezca en la lista antes de convertir."
+  },
+  "Senha alterada. Pode entrar.": {
+    "en": "Password changed. You can sign in now.",
+    "es": "Contraseña cambiada. Ya puedes entrar."
+  },
+  "Seu arquivo ainda está sendo preparado pelo Boost.": {
+    "en": "BoostConvert is still preparing your file.",
+    "es": "BoostConvert todavía está preparando tu archivo."
+  },
+  "Sua conta PRO está em uso em outro aparelho agora. Espere 2 minutos e tente de novo. Para várias pessoas ao mesmo tempo, use o PRO Equipe.": {
+    "en": "Your PRO account is in use on another device right now. Wait 2 minutes and try again. For several people at the same time, use PRO Team.",
+    "es": "Tu cuenta PRO está en uso en otro dispositivo ahora. Espera 2 minutos e inténtalo de nuevo. Para varias personas al mismo tiempo, usa PRO Equipo."
+  },
+  "Sua conta agora entra pelo Google. A senha antiga foi desativada por segurança.": {
+    "en": "Your account now signs in with Google. The old password was turned off for security.",
+    "es": "Tu cuenta ahora entra con Google. La contraseña anterior se desactivó por seguridad."
+  },
+  "Sua conta entrou em outro aparelho. Cada conta fica aberta em até {0}, então este saiu. Entre de novo para continuar.": {
+    "en": "Your account signed in on another device. Each account can stay open on up to {0} devices, so this one was signed out. Sign in again to continue.",
+    "es": "Tu cuenta entró en otro dispositivo. Cada cuenta puede estar abierta en hasta {0} dispositivos, por eso se cerró en este. Entra de nuevo para continuar."
+  },
+  "Sua conta já tem o BoostConvert PRO sem prazo.": {
+    "en": "Your account already has BoostConvert PRO with no end date.",
+    "es": "Tu cuenta ya tiene BoostConvert PRO sin fecha de fin."
+  },
+  "Sua equipe tem {0} pessoas. Remova alguém antes de comprar menos vagas.": {
+    "en": "Your team has {0} people. Remove someone before buying fewer seats.",
+    "es": "Tu equipo tiene {0} personas. Quita a alguien antes de comprar menos lugares."
+  },
+  "Sua equipe tem {0} vagas. Renove com as mesmas {1} ou compre vagas extras.": {
+    "en": "Your team has {0} seats. Renew with the same {1} or buy extra seats.",
+    "es": "Tu equipo tiene {0} lugares. Renueva con los mismos {1} o compra lugares extra."
+  },
+  "Tabela DOCX sem grade de colunas.": {
+    "en": "DOCX table without a column grid.",
+    "es": "Tabla DOCX sin cuadrícula de columnas."
+  },
+  "Tente abrir o arquivo no seu computador, salve uma nova cópia e envie novamente.": {
+    "en": "Try opening the file on your computer, save a new copy and upload it again.",
+    "es": "Intenta abrir el archivo en tu computadora, guarda una nueva copia y súbela de nuevo."
+  },
+  "Tente novamente com outro arquivo ou outra qualidade.": {
+    "en": "Try again with another file or another quality.",
+    "es": "Inténtalo de nuevo con otro archivo u otra calidad."
+  },
+  "Tente novamente em alguns instantes. Se persistir, use outro arquivo ou outra ferramenta.": {
+    "en": "Try again in a moment. If it continues, use another file or another tool.",
+    "es": "Inténtalo de nuevo en unos instantes. Si continúa, usa otro archivo u otra herramienta."
+  },
+  "Tente novamente mais tarde ou fale com o suporte.": {
+    "en": "Try again later or contact support.",
+    "es": "Inténtalo más tarde o habla con soporte."
+  },
+  "Tente novamente mais tarde ou use outra ferramenta enquanto isso.": {
+    "en": "Try again later or use another tool in the meantime.",
+    "es": "Inténtalo más tarde o usa otra herramienta mientras tanto."
+  },
+  "Tente novamente mais tarde ou use outro formato de entrada.": {
+    "en": "Try again later or use another input format.",
+    "es": "Inténtalo más tarde o usa otro formato de entrada."
+  },
+  "Tente um arquivo menor, uma qualidade menor ou divida o envio em partes.": {
+    "en": "Try a smaller file, a lower quality or split the upload into parts.",
+    "es": "Prueba con un archivo más pequeño, una calidad menor o divide el envío en partes."
+  },
+  "Texto inválido": {
+    "en": "Invalid text",
+    "es": "Texto no válido"
+  },
+  "Texto não legível": {
+    "en": "Text not readable",
+    "es": "Texto no legible"
+  },
+  "Tipo do arquivo não confere": {
+    "en": "File type does not match",
+    "es": "El tipo de archivo no coincide"
+  },
+  "Tudo acontece no navegador, sem instalar programas.": {
+    "en": "Everything happens in the browser, with nothing to install.",
+    "es": "Todo ocurre en el navegador, sin instalar programas."
+  },
+  "Use a ferramenta online e gere um novo arquivo a partir de uma entrada compatível.": {
+    "en": "Use the tool online and create a new file from a compatible one.",
+    "es": "Usa la herramienta en línea y genera un nuevo archivo a partir de uno compatible."
+  },
+  "Use uma lista de objetos ou uma estrutura simples de chave e valor.": {
+    "en": "Use a list of objects or a simple key and value structure.",
+    "es": "Usa una lista de objetos o una estructura simple de clave y valor."
+  },
+  "Usuário ou senha inválidos.": {
+    "en": "Invalid username or password.",
+    "es": "Usuario o contraseña incorrectos."
+  },
+  "Verifique se o arquivo abre normalmente e tente enviar uma nova cópia.": {
+    "en": "Check that the file opens normally and upload a new copy.",
+    "es": "Comprueba que el archivo se abra normalmente y sube una nueva copia."
+  },
+  "Verifique se o arquivo original tem conteúdo visível, não está protegido e tente novamente.": {
+    "en": "Check that the original file has visible content, is not protected and try again.",
+    "es": "Comprueba que el archivo original tenga contenido visible, que no esté protegido e inténtalo de nuevo."
+  },
+  "Você atingiu o limite de {0} conversões nesta janela de 24 horas. Tente novamente em {1}.": {
+    "en": "You reached the limit of {0} conversions in this 24-hour window. Try again in {1}.",
+    "es": "Alcanzaste el límite de {0} conversiones en este período de 24 horas. Inténtalo de nuevo en {1}."
+  },
+  "Você enviou {0} arquivos. Limite do plano {1}: {2} arquivos.": {
+    "en": "You uploaded {0} files. {1} plan limit: {2} files.",
+    "es": "Subiste {0} archivos. Límite del plan {1}: {2} archivos."
+  },
+  "Você já está em outra equipe. Saia dela para aceitar este convite.": {
+    "en": "You are already on another team. Leave it to accept this invitation.",
+    "es": "Ya estás en otro equipo. Sal de él para aceptar esta invitación."
+  },
+  "Você não tem permissão para acessar este recurso.": {
+    "en": "You do not have permission to access this.",
+    "es": "No tienes permiso para acceder a este recurso."
+  },
+  "Você saiu da equipe.": {
+    "en": "You left the team.",
+    "es": "Saliste del equipo."
+  },
+  "Você tem {0} conversões disponíveis nesta janela de 24 horas, mas este envio precisa de {1}. Tente novamente em {2}.": {
+    "en": "You have {0} conversions available in this 24-hour window, but this upload needs {1}. Try again in {2}.",
+    "es": "Tienes {0} conversiones disponibles en este período de 24 horas, pero este envío necesita {1}. Inténtalo de nuevo en {2}."
+  },
+  "Você tem {0} vagas livres e informou {1} e-mails. Compre vagas extras ou remova alguém.": {
+    "en": "You have {0} free seats and entered {1} emails. Buy extra seats or remove someone.",
+    "es": "Tienes {0} lugares libres e indicaste {1} correos. Compra lugares extra o quita a alguien."
+  },
+  "Volte para a ferramenta, revise os campos e tente novamente.": {
+    "en": "Go back to the tool, review the fields and try again.",
+    "es": "Vuelve a la herramienta, revisa los campos e inténtalo de nuevo."
+  },
+  "Volte para a lista de ferramentas e escolha uma conversão disponível.": {
+    "en": "Go back to the list of tools and choose an available conversion.",
+    "es": "Vuelve a la lista de herramientas y elige una conversión disponible."
+  },
+  "Volte para a tela de status e aguarde a conclusão antes de baixar.": {
+    "en": "Go back to the status page and wait for it to finish before downloading.",
+    "es": "Vuelve a la pantalla de estado y espera a que termine antes de descargar."
+  },
+  "Volte para a tela de status e aguarde o processamento terminar.": {
+    "en": "Go back to the status page and wait for the processing to finish.",
+    "es": "Vuelve a la pantalla de estado y espera a que termine el proceso."
+  },
+  "Vídeo": {
+    "en": "Video",
+    "es": "Video"
+  },
+  "ZIP inválido": {
+    "en": "Invalid ZIP",
+    "es": "ZIP no válido"
+  },
+  "a página {pages}": {
+    "en": "page {pages}",
+    "es": "la página {pages}"
+  },
+  "aparelho desconhecido": {
+    "en": "unknown device",
+    "es": "dispositivo desconocido"
+  },
+  "arquivos": {
+    "en": "files",
+    "es": "archivos"
+  },
+  "as páginas {pages}": {
+    "en": "pages {pages}",
+    "es": "las páginas {pages}"
+  },
+  "as páginas {pages} e mais {count}": {
+    "en": "pages {pages} and {count} more",
+    "es": "las páginas {pages} y {count} más"
+  },
+  "audios": {
+    "en": "audio",
+    "es": "audios"
+  },
+  "documents": {
+    "en": "documents",
+    "es": "documentos"
+  },
+  "em breve": {
+    "en": "soon",
+    "es": "pronto"
+  },
+  "imagens": {
+    "en": "images",
+    "es": "imágenes"
+  },
+  "images": {
+    "en": "images",
+    "es": "imágenes"
+  },
+  "videos": {
+    "en": "videos",
+    "es": "videos"
+  },
+  "{0} saiu da equipe. A vaga está livre.": {
+    "en": "{0} left the team. The seat is free.",
+    "es": "{0} salió del equipo. El lugar está libre."
+  },
+  "{owner_email} convidou você para usar o BoostConvert PRO na equipe.\n\nAbra este link e entre com o e-mail {recipient}:\n{link}\n\nVocê não paga nada. Se não esperava este convite, ignore esta mensagem.\n": {
+    "en": "{owner_email} invited you to use BoostConvert PRO on their team.\n\nOpen this link and sign in with the email {recipient}:\n{link}\n\nYou pay nothing. If you were not expecting this invitation, ignore this message.\n",
+    "es": "{owner_email} te invitó a usar BoostConvert PRO en su equipo.\n\nAbre este enlace y entra con el correo {recipient}:\n{link}\n\nNo pagas nada. Si no esperabas esta invitación, ignora este mensaje.\n"
+  },
+  "Áudio": {
+    "en": "Audio",
+    "es": "Audio"
+  }
+}

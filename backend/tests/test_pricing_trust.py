@@ -29,10 +29,10 @@ class PricingTrustTests(unittest.TestCase):
         html = self.get_pricing_html(checkout_enabled=True)
 
         for fact in (
-            "Pix ou cart&atilde;o pelo Mercado Pago",
-            "Sem renova&ccedil;&atilde;o autom&aacute;tica",
+            "Pix ou cartão pelo Mercado Pago",
+            "Sem renovação automática",
             "7 dias para pedir reembolso (CDC)",
-            "Arquivos apagados em at&eacute; 15 min",
+            "Arquivos apagados em até 15 min",
         ):
             with self.subTest(fact=fact):
                 self.assertIn(fact, html)

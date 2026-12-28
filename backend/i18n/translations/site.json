@@ -1,0 +1,2634 @@
+{
+  "+90 conversões": {
+    "en": "+90 conversions",
+    "es": "+90 conversiones"
+  },
+  "/ mês": {
+    "en": "/ month",
+    "es": "/ mes"
+  },
+  "/ mês cada": {
+    "en": "/ month each",
+    "es": "/ mes cada uno"
+  },
+  "1 ano": {
+    "en": "1 year",
+    "es": "1 año"
+  },
+  "1 ano (paga {months} meses)": {
+    "en": "1 year (pay for {months} months)",
+    "es": "1 año (pagas {months} meses)"
+  },
+  "1 dia": {
+    "en": "1 day",
+    "es": "1 día"
+  },
+  "1 mês": {
+    "en": "1 month",
+    "es": "1 mes"
+  },
+  "6 min de leitura": {
+    "en": "6 min read",
+    "es": "6 min de lectura"
+  },
+  "A Equipe": {
+    "en": "The Team",
+    "es": "El equipo"
+  },
+  "A biblioteca de ferramentas pode levar você diretamente ao conversor adequado.": {
+    "en": "The tool library can take you straight to the right converter.",
+    "es": "La biblioteca de herramientas puede llevarte directo al conversor adecuado."
+  },
+  "A conversão cria um novo arquivo e não altera a cópia que permanece no dispositivo.": {
+    "en": "The conversion creates a new file and does not change the copy on your device.",
+    "es": "La conversión crea un nuevo archivo y no modifica la copia que queda en tu dispositivo."
+  },
+  "A conversão de {source} para {target} mantém tudo igual?": {
+    "en": "Does converting {source} to {target} keep everything the same?",
+    "es": "¿La conversión de {source} a {target} mantiene todo igual?"
+  },
+  "A ferramenta não corrige automaticamente problemas existentes no conteúdo original.": {
+    "en": "The tool does not automatically fix problems in the original content.",
+    "es": "La herramienta no corrige automáticamente los problemas del contenido original."
+  },
+  "A ferramenta recebe {formats} e gera uma saída {target}.": {
+    "en": "The tool takes {formats} and creates {target}.",
+    "es": "La herramienta recibe {formats} y genera una salida {target}."
+  },
+  "A gente responde.": {
+    "en": "We reply.",
+    "es": "Te respondemos."
+  },
+  "A limpeza ocorre depois do download ou pela rotina automática aplicada ao fim da janela de retenção configurada.": {
+    "en": "Cleanup happens after the download or through the automatic routine at the end of the retention window.",
+    "es": "La limpieza ocurre después de la descarga o mediante la rutina automática al final del período de retención configurado."
+  },
+  "A nossa história": {
+    "en": "Our story",
+    "es": "Nuestra historia"
+  },
+  "A troca de formato não aumenta a qualidade ou a resolução real do conteúdo original.": {
+    "en": "Changing the format does not increase the quality or the real resolution of the original content.",
+    "es": "Cambiar el formato no aumenta la calidad ni la resolución real del contenido original."
+  },
+  "AAC para MP3": {
+    "en": "AAC to MP3",
+    "es": "AAC a MP3"
+  },
+  "ARQUIVOS": {
+    "en": "FILES",
+    "es": "ARCHIVOS"
+  },
+  "Abra a ferramenta relacionada ou explore todas as conversões disponíveis.": {
+    "en": "Open the related tool or explore all the available conversions.",
+    "es": "Abre la herramienta relacionada o explora todas las conversiones disponibles."
+  },
+  "Abra os arquivos no seu computador, salve novas cópias quando necessário e envie novamente apenas os arquivos compatíveis.": {
+    "en": "Open the files on your computer, save new copies if needed and upload only the compatible files again.",
+    "es": "Abre los archivos en tu computadora, guarda nuevas copias cuando haga falta y sube de nuevo solo los archivos compatibles."
+  },
+  "Abrir conversor de PDF para Word": {
+    "en": "Open PDF to Word converter",
+    "es": "Abrir conversor de PDF a Word"
+  },
+  "Abrir conversor de Word para PDF": {
+    "en": "Open Word to PDF converter",
+    "es": "Abrir conversor de Word a PDF"
+  },
+  "Abrir conversor de imagens para PDF": {
+    "en": "Open image to PDF converter",
+    "es": "Abrir conversor de imágenes a PDF"
+  },
+  "Abrir ferramenta": {
+    "en": "Open tool",
+    "es": "Abrir herramienta"
+  },
+  "Abrir menu": {
+    "en": "Open menu",
+    "es": "Abrir menú"
+  },
+  "Abrir menu da conta": {
+    "en": "Open account menu",
+    "es": "Abrir menú de la cuenta"
+  },
+  "Abrir {name}": {
+    "en": "Open {name}",
+    "es": "Abrir {name}"
+  },
+  "Aceita {formats} · até 1 arquivo de {size}": {
+    "en": "Accepts {formats} · up to 1 file of {size}",
+    "es": "Acepta {formats} · hasta 1 archivo de {size}"
+  },
+  "Aceita {formats} · até {count} arquivos de {size}": {
+    "en": "Accepts {formats} · up to {count} files of {size}",
+    "es": "Acepta {formats} · hasta {count} archivos de {size}"
+  },
+  "Aceita {formats} · até {count} arquivos, {size} no total": {
+    "en": "Accepts {formats} · up to {count} files, {size} in total",
+    "es": "Acepta {formats} · hasta {count} archivos, {size} en total"
+  },
+  "Aceitar convite": {
+    "en": "Accept invitation",
+    "es": "Aceptar invitación"
+  },
+  "Aceite o convite para usar o BoostConvert PRO com a sua equipe.": {
+    "en": "Accept the invitation to use BoostConvert PRO with your team.",
+    "es": "Acepta la invitación para usar BoostConvert PRO con tu equipo."
+  },
+  "Acessar canal": {
+    "en": "Open channel",
+    "es": "Ir al canal"
+  },
+  "Acessar conta": {
+    "en": "Open account",
+    "es": "Ir a la cuenta"
+  },
+  "Acesse conversores para documentos de texto, planilhas, apresentações e formatos abertos. A compatibilidade final pode variar conforme fontes, recursos e estrutura presentes no arquivo original.": {
+    "en": "Find converters for text documents, spreadsheets, presentations and open formats. Final compatibility may vary with the fonts, features and structure of the original file.",
+    "es": "Encuentra conversores para documentos de texto, hojas de cálculo, presentaciones y formatos abiertos. La compatibilidad final puede variar según las fuentes, los recursos y la estructura del archivo original."
+  },
+  "Acompanhe o status da sua conversão no BoostConvert e baixe o arquivo assim que estiver pronto, com processamento rápido e seguro no navegador.": {
+    "en": "Follow the status of your conversion on BoostConvert and download the file as soon as it is ready, with fast and secure processing in the browser.",
+    "es": "Sigue el estado de tu conversión en BoostConvert y descarga el archivo en cuanto esté listo, con procesamiento rápido y seguro en el navegador."
+  },
+  "Acompanhe seu plano, uso diário e histórico de conversões no BoostConvert. Organize seus arquivos convertidos com segurança em uma área simples.": {
+    "en": "Follow your plan, daily use and conversion history on BoostConvert. Keep your converted files organized and safe in one simple place.",
+    "es": "Sigue tu plan, uso diario e historial de conversiones en BoostConvert. Organiza tus archivos convertidos con seguridad en un área simple."
+  },
+  "Adicionar mais arquivos": {
+    "en": "Add more files",
+    "es": "Agregar más archivos"
+  },
+  "Adicione um PDF para escolher onde a assinatura vai ficar.": {
+    "en": "Add a PDF to choose where the signature will go.",
+    "es": "Agrega un PDF para elegir dónde quedará la firma."
+  },
+  "Agora": {
+    "en": "Now",
+    "es": "Ahora"
+  },
+  "Aguarde o processamento e use a opção de download quando o arquivo estiver pronto.": {
+    "en": "Wait for the processing and use the download option when the file is ready.",
+    "es": "Espera el procesamiento y usa la opción de descarga cuando el archivo esté listo."
+  },
+  "Ainda estamos construindo.": {
+    "en": "We are still building.",
+    "es": "Todavía estamos construyendo."
+  },
+  "Alguns arquivos não puderam ser processados pelo Boost.": {
+    "en": "BoostConvert could not process some of the files.",
+    "es": "BoostConvert no pudo procesar algunos archivos."
+  },
+  "Alguns recursos podem exigir conta ou estar sujeitos aos limites exibidos no plano e na própria ferramenta. O usuário é responsável por manter suas credenciais sob controle.": {
+    "en": "Some features may require an account or be subject to the limits shown in the plan and in the tool itself. Users are responsible for keeping their login details under control.",
+    "es": "Algunas funciones pueden exigir una cuenta o estar sujetas a los límites mostrados en el plan y en la propia herramienta. El usuario es responsable de mantener sus credenciales bajo control."
+  },
+  "Alterações do serviço": {
+    "en": "Changes to the service",
+    "es": "Cambios en el servicio"
+  },
+  "Antes de enviar": {
+    "en": "Before uploading",
+    "es": "Antes de subir"
+  },
+  "Aparelhos": {
+    "en": "Devices",
+    "es": "Dispositivos"
+  },
+  "Aprenda a converter arquivos e a escolher formatos com os guias práticos do BoostConvert.": {
+    "en": "Learn how to convert files and choose formats with BoostConvert's practical guides.",
+    "es": "Aprende a convertir archivos y a elegir formatos con las guías prácticas de BoostConvert."
+  },
+  "Aprenda mais": {
+    "en": "Learn more",
+    "es": "Aprende más"
+  },
+  "Apresentação": {
+    "en": "Presentation",
+    "es": "Presentación"
+  },
+  "Apresentações PPT, PPTX e ODP": {
+    "en": "PPT, PPTX and ODP presentations",
+    "es": "Presentaciones PPT, PPTX y ODP"
+  },
+  "Apresentações em PDF ou no formato atual do PowerPoint.": {
+    "en": "Presentations in PDF or in the current PowerPoint format.",
+    "es": "Presentaciones en PDF o en el formato actual de PowerPoint."
+  },
+  "Após a conclusão da transferência do download, os arquivos vinculados à conversão são removidos pela rotina de limpeza.": {
+    "en": "Once the download finishes, the files linked to the conversion are removed by the cleanup routine.",
+    "es": "Al terminar la descarga, la rutina de limpieza elimina los archivos vinculados a la conversión."
+  },
+  "Arquivo indisponível": {
+    "en": "File unavailable",
+    "es": "Archivo no disponible"
+  },
+  "Arquivos": {
+    "en": "Files",
+    "es": "Archivos"
+  },
+  "Arquivos -&gt; ZIP": {
+    "en": "Files -&gt; ZIP",
+    "es": "Archivos -&gt; ZIP"
+  },
+  "Arquivos apagados automaticamente": {
+    "en": "Files deleted automatically",
+    "es": "Archivos eliminados automáticamente"
+  },
+  "Arquivos apagados em até {minutes} min": {
+    "en": "Files deleted within {minutes} min",
+    "es": "Archivos eliminados en hasta {minutes} min"
+  },
+  "Arquivos e resultados": {
+    "en": "Files and results",
+    "es": "Archivos y resultados"
+  },
+  "Arquivos indisponíveis": {
+    "en": "Files unavailable",
+    "es": "Archivos no disponibles"
+  },
+  "Arquivos protegidos, corrompidos ou com recursos não suportados podem falhar.": {
+    "en": "Files that are protected, corrupted or use unsupported features may fail.",
+    "es": "Los archivos protegidos, dañados o con funciones no compatibles pueden fallar."
+  },
+  "Arquivos recentes": {
+    "en": "Recent files",
+    "es": "Archivos recientes"
+  },
+  "Arquivos simples, HTML, Markdown, JSON e ZIP para organizar melhor.": {
+    "en": "Plain files, HTML, Markdown, JSON and ZIP to keep things organized.",
+    "es": "Archivos simples, HTML, Markdown, JSON y ZIP para organizar mejor."
+  },
+  "Arquivos temporários, com remoção prevista no fluxo.": {
+    "en": "Temporary files, with removal built in.",
+    "es": "Archivos temporales, con eliminación prevista en el proceso."
+  },
+  "Arquivos temporários, tipo de conversão e status são usados para processar e entregar o resultado solicitado.": {
+    "en": "Temporary files, conversion type and status are used to process and deliver the result you asked for.",
+    "es": "Los archivos temporales, el tipo de conversión y el estado se usan para procesar y entregar el resultado solicitado."
+  },
+  "Arraste arquivos ou clique para selecionar": {
+    "en": "Drag files or click to select",
+    "es": "Arrastra archivos o haz clic para seleccionar"
+  },
+  "Arraste o arquivo para a área de envio ou clique para selecioná-lo no seu dispositivo.": {
+    "en": "Drag the file to the upload area or click to select it on your device.",
+    "es": "Arrastra el archivo al área de subida o haz clic para seleccionarlo en tu dispositivo."
+  },
+  "Arraste seu arquivo aqui": {
+    "en": "Drag your file here",
+    "es": "Arrastra tu archivo aquí"
+  },
+  "Arthur, CEO, Founder e Backend Developer do Boost": {
+    "en": "Arthur, CEO, Founder and Backend Developer at BoostConvert",
+    "es": "Arthur, CEO, Founder y Backend Developer de BoostConvert"
+  },
+  "As ferramentas mais procuradas de todo o BoostConvert.": {
+    "en": "The most popular tools on BoostConvert.",
+    "es": "Las herramientas más buscadas de todo BoostConvert."
+  },
+  "As opções exibidas pela própria ferramenta definem o processamento disponível.": {
+    "en": "The options shown in the tool itself define the processing available.",
+    "es": "Las opciones que muestra la propia herramienta definen el procesamiento disponible."
+  },
+  "As publicações aparecerão aqui quando estiverem revisadas e prontas para leitura.": {
+    "en": "Posts will appear here once they are reviewed and ready to read.",
+    "es": "Las publicaciones aparecerán aquí cuando estén revisadas y listas para leer."
+  },
+  "Assinatura enviada": {
+    "en": "Signature uploaded",
+    "es": "Firma subida"
+  },
+  "Assinatura na página. Use as setas para mover e as teclas mais e menos para mudar o tamanho.": {
+    "en": "Signature on the page. Use the arrow keys to move it and the plus and minus keys to resize it.",
+    "es": "Firma en la página. Usa las flechas para moverla y las teclas más y menos para cambiar el tamaño."
+  },
+  "Assine aqui com o mouse ou o dedo": {
+    "en": "Sign here with your mouse or finger",
+    "es": "Firma aquí con el mouse o el dedo"
+  },
+  "Atalhos da conta": {
+    "en": "Account shortcuts",
+    "es": "Accesos rápidos de la cuenta"
+  },
+  "Atalhos de conversões": {
+    "en": "Conversion shortcuts",
+    "es": "Accesos rápidos de conversiones"
+  },
+  "Atividades de tratamento": {
+    "en": "Data processing activities",
+    "es": "Actividades de tratamiento de datos"
+  },
+  "Atualizado em {date}": {
+    "en": "Updated on {date}",
+    "es": "Actualizado el {date}"
+  },
+  "Até 3 conectados por conta": {
+    "en": "Up to 3 signed in per account",
+    "es": "Hasta 3 conectados por cuenta"
+  },
+  "Até {count} PDFs": {
+    "en": "Up to {count} PDFs",
+    "es": "Hasta {count} PDF"
+  },
+  "Até {count} imagens": {
+    "en": "Up to {count} images",
+    "es": "Hasta {count} imágenes"
+  },
+  "Até {count} imagens em um PDF": {
+    "en": "Up to {count} images in one PDF",
+    "es": "Hasta {count} imágenes en un PDF"
+  },
+  "Até {free_count} arquivos por envio no Free e {pro_count} no Pro.": {
+    "en": "Up to {free_count} files per upload on Free and {pro_count} on Pro.",
+    "es": "Hasta {free_count} archivos por envío en Free y {pro_count} en Pro."
+  },
+  "Autenticação": {
+    "en": "Authentication",
+    "es": "Autenticación"
+  },
+  "Ações do cabeçalho": {
+    "en": "Header actions",
+    "es": "Acciones del encabezado"
+  },
+  "Back-end Developer": {
+    "en": "Back-end Developer",
+    "es": "Back-end Developer"
+  },
+  "Backend Developer do Boost": {
+    "en": "Backend Developer at BoostConvert",
+    "es": "Backend Developer de BoostConvert"
+  },
+  "Baixar arquivo convertido": {
+    "en": "Download converted file",
+    "es": "Descargar archivo convertido"
+  },
+  "Baixar arquivos": {
+    "en": "Download files",
+    "es": "Descargar archivos"
+  },
+  "Baixe e continue.": {
+    "en": "Download and carry on.",
+    "es": "Descarga y continúa."
+  },
+  "Baixe o novo arquivo e confira o conteúdo no aplicativo de destino.": {
+    "en": "Download the new file and check the content in the app where you will use it.",
+    "es": "Descarga el nuevo archivo y revisa el contenido en la aplicación de destino."
+  },
+  "Bem-vindo de volta!": {
+    "en": "Welcome back!",
+    "es": "¡Hola de nuevo!"
+  },
+  "Benefícios desta conversão": {
+    "en": "Benefits of this conversion",
+    "es": "Beneficios de esta conversión"
+  },
+  "Benefícios dos planos": {
+    "en": "Plan benefits",
+    "es": "Beneficios de los planes"
+  },
+  "Biblioteca de conversões": {
+    "en": "Conversion library",
+    "es": "Biblioteca de conversiones"
+  },
+  "Blog BoostConvert": {
+    "en": "BoostConvert Blog",
+    "es": "Blog de BoostConvert"
+  },
+  "Blog BoostConvert | Arquivos, Formatos e Produtividade": {
+    "en": "BoostConvert Blog | Files, Formats and Productivity",
+    "es": "Blog de BoostConvert | Archivos, formatos y productividad"
+  },
+  "BoostConvert PRO Equipe: +{seats} vagas até {date}": {
+    "en": "BoostConvert PRO Team: +{seats} seats until {date}",
+    "es": "BoostConvert PRO Equipo: +{seats} lugares hasta el {date}"
+  },
+  "BoostConvert PRO Equipe: {seats} pessoas por {period}": {
+    "en": "BoostConvert PRO Team: {seats} people for {period}",
+    "es": "BoostConvert PRO Equipo: {seats} personas por {period}"
+  },
+  "BoostConvert PRO por 1 ano": {
+    "en": "BoostConvert PRO for 1 year",
+    "es": "BoostConvert PRO por 1 año"
+  },
+  "BoostConvert PRO por 1 mês": {
+    "en": "BoostConvert PRO for 1 month",
+    "es": "BoostConvert PRO por 1 mes"
+  },
+  "BoostConvert PRO, mais escolhido": {
+    "en": "BoostConvert PRO, most popular",
+    "es": "BoostConvert PRO, el más elegido"
+  },
+  "BoostConvert | Conversor de arquivos online": {
+    "en": "BoostConvert | Online file converter",
+    "es": "BoostConvert | Conversor de archivos en línea"
+  },
+  "BoostConvert | Conversor de arquivos online gratuito": {
+    "en": "BoostConvert | Free online file converter",
+    "es": "BoostConvert | Conversor de archivos en línea gratis"
+  },
+  "BoostConvert | Conversores de Arquivos Online": {
+    "en": "BoostConvert | Online File Converters",
+    "es": "BoostConvert | Conversores de archivos en línea"
+  },
+  "Buscar ferramenta": {
+    "en": "Search tool",
+    "es": "Buscar herramienta"
+  },
+  "CEO & Founder": {
+    "en": "CEO & Founder",
+    "es": "CEO & Founder"
+  },
+  "CTO do Boost": {
+    "en": "CTO of BoostConvert",
+    "es": "CTO de BoostConvert"
+  },
+  "Cada conta é de uma pessoa e não pode ser dividida. Ela fica conectada em até 3 aparelhos, e o PRO é usado em um aparelho por vez. Ao entrar em outro, o que está há mais tempo sem uso é desconectado.": {
+    "en": "Each account belongs to one person and cannot be shared. It can stay signed in on up to 3 devices, and PRO is used on one device at a time. When you sign in on another one, the device unused for the longest time is signed out.",
+    "es": "Cada cuenta es de una persona y no se puede compartir. Queda conectada en hasta 3 dispositivos, y el PRO se usa en un dispositivo a la vez. Al entrar en otro, se desconecta el que lleva más tiempo sin uso."
+  },
+  "Cada pagamento aprovado libera o PRO por 1 mês ou 1 ano, somado ao tempo que ainda restar. No PRO Equipe, vagas extras são cobradas pelos dias que faltam até o vencimento. Não há renovação automática: nada é cobrado de novo sem um novo pagamento.": {
+    "en": "Each approved payment unlocks PRO for 1 month or 1 year, added to any time you still have. On PRO Team, extra seats are charged for the days left until the end date. There is no automatic renewal: nothing is charged again without a new payment.",
+    "es": "Cada pago aprobado activa PRO por 1 mes o 1 año, sumado al tiempo que todavía te quede. En PRO Equipo, los lugares extra se cobran por los días que faltan hasta el vencimiento. No hay renovación automática: no se cobra nada de nuevo sin un nuevo pago."
+  },
+  "Cada pessoa com a própria conta": {
+    "en": "Each person with their own account",
+    "es": "Cada persona con su propia cuenta"
+  },
+  "Canais oficiais": {
+    "en": "Official channels",
+    "es": "Canales oficiales"
+  },
+  "Categorias": {
+    "en": "Categories",
+    "es": "Categorías"
+  },
+  "Categorias de guias": {
+    "en": "Guide categories",
+    "es": "Categorías de guías"
+  },
+  "Categorias do blog": {
+    "en": "Blog categories",
+    "es": "Categorías del blog"
+  },
+  "Central de ferramentas": {
+    "en": "Tools",
+    "es": "Centro de herramientas"
+  },
+  "Central de guias": {
+    "en": "Guides",
+    "es": "Centro de guías"
+  },
+  "Colaborador do Boost": {
+    "en": "Contributor at BoostConvert",
+    "es": "Colaborador de BoostConvert"
+  },
+  "Colaboradores": {
+    "en": "Contributors",
+    "es": "Colaboradores"
+  },
+  "Com vários arquivos, a escolha feita no primeiro vale para todos.": {
+    "en": "With several files, the choice you make on the first one applies to all.",
+    "es": "Con varios archivos, la elección hecha en el primero vale para todos."
+  },
+  "Comece sem cadastro": {
+    "en": "Start without signing up",
+    "es": "Empieza sin registrarte"
+  },
+  "Começamos melhorando tudo aquilo que incomodava: limites mais inteligentes, menos cliques, interface mais simples, ferramentas bem organizadas e um fluxo moderno. Aos poucos, essa ideia evoluiu até se tornar o BoostConvert.": {
+    "en": "We started by improving everything that bothered us: smarter limits, fewer clicks, a simpler interface, well-organized tools and a modern flow. Little by little, the idea grew into BoostConvert.",
+    "es": "Empezamos mejorando todo lo que nos molestaba: límites más inteligentes, menos clics, una interfaz más simple, herramientas bien organizadas y un flujo moderno. Poco a poco, esa idea evolucionó hasta convertirse en BoostConvert."
+  },
+  "Como converter {source} para {target} online?": {
+    "en": "How do I convert {source} to {target} online?",
+    "es": "¿Cómo convertir {source} a {target} en línea?"
+  },
+  "Como entro em contato com o suporte?": {
+    "en": "How do I contact support?",
+    "es": "¿Cómo me comunico con soporte?"
+  },
+  "Como fazer a assinatura": {
+    "en": "How to create the signature",
+    "es": "Cómo hacer la firma"
+  },
+  "Como funciona a ferramenta {action}?": {
+    "en": "How does the {action} tool work?",
+    "es": "¿Cómo funciona la herramienta {action}?"
+  },
+  "Como funciona esta conversão": {
+    "en": "How this conversion works",
+    "es": "Cómo funciona esta conversión"
+  },
+  "Como funciona o pagamento": {
+    "en": "How payment works",
+    "es": "Cómo funciona el pago"
+  },
+  "Como protegemos seus arquivos": {
+    "en": "How we protect your files",
+    "es": "Cómo protegemos tus archivos"
+  },
+  "Como usar este conversor": {
+    "en": "How to use this converter",
+    "es": "Cómo usar este conversor"
+  },
+  "Comparar planos": {
+    "en": "Compare plans",
+    "es": "Comparar planes"
+  },
+  "Compartilhe sem alterar o layout": {
+    "en": "Share without changing the layout",
+    "es": "Comparte sin cambiar el diseño"
+  },
+  "Compatibilidade para AAC, OGG e WMA": {
+    "en": "Support for AAC, OGG and WMA",
+    "es": "Compatibilidad con AAC, OGG y WMA"
+  },
+  "Compatibilidade para fotos HEIC": {
+    "en": "Support for HEIC photos",
+    "es": "Compatibilidad con fotos HEIC"
+  },
+  "Comprar vagas": {
+    "en": "Buy seats",
+    "es": "Comprar lugares"
+  },
+  "Compressão": {
+    "en": "Compression",
+    "es": "Compresión"
+  },
+  "Compressão estrutural e ferramentas de proteção": {
+    "en": "Structural compression and protection tools",
+    "es": "Compresión estructural y herramientas de protección"
+  },
+  "Condições para uso responsável das ferramentas e dos serviços do BoostConvert.": {
+    "en": "Conditions for the responsible use of BoostConvert tools and services.",
+    "es": "Condiciones para el uso responsable de las herramientas y los servicios de BoostConvert."
+  },
+  "Conectado": {
+    "en": "Signed in",
+    "es": "Conectado"
+  },
+  "Confiança": {
+    "en": "Trust",
+    "es": "Confianza"
+  },
+  "Confira as opções escolhidas e se o arquivo abre normalmente. Depois, tente de novo.": {
+    "en": "Check the options you chose and that the file opens normally. Then try again.",
+    "es": "Revisa las opciones elegidas y que el archivo se abra normalmente. Después, inténtalo de nuevo."
+  },
+  "Confira respostas sobre esta conversão antes de enviar seu arquivo.": {
+    "en": "See answers about this conversion before uploading your file.",
+    "es": "Consulta respuestas sobre esta conversión antes de subir tu archivo."
+  },
+  "Conhecer ferramentas": {
+    "en": "See the tools",
+    "es": "Conocer herramientas"
+  },
+  "Conhecer o ciclo dos arquivos": {
+    "en": "See what happens to files",
+    "es": "Conocer el ciclo de los archivos"
+  },
+  "Conheça a história, as pessoas e os princípios que orientam o BoostConvert.": {
+    "en": "Meet the story, the people and the principles behind BoostConvert.",
+    "es": "Conoce la historia, las personas y los principios que guían a BoostConvert."
+  },
+  "Conheça o BoostConvert, sua história, sua equipe e a missão de tornar tarefas com arquivos mais acessíveis.": {
+    "en": "Get to know BoostConvert, its story, its team and its mission to make working with files easier for everyone.",
+    "es": "Conoce BoostConvert, su historia, su equipo y la misión de hacer más accesibles las tareas con archivos."
+  },
+  "Conheça o fluxo de armazenamento temporário, acesso ao download e remoção dos arquivos usados nas conversões.": {
+    "en": "See how files used in conversions are stored for a short time, downloaded and removed.",
+    "es": "Conoce cómo se almacenan temporalmente, se descargan y se eliminan los archivos usados en las conversiones."
+  },
+  "Consultar termos de uso": {
+    "en": "Read the terms of use",
+    "es": "Consultar términos de uso"
+  },
+  "Consulte a biblioteca completa para encontrar a conversão de que você precisa.": {
+    "en": "Browse the full library to find the conversion you need.",
+    "es": "Consulta la biblioteca completa para encontrar la conversión que necesitas."
+  },
+  "Consulte a ferramenta": {
+    "en": "See the tool",
+    "es": "Consulta la herramienta"
+  },
+  "Consulte a política de privacidade ou fale com a equipe pelos canais oficiais.": {
+    "en": "Read the privacy policy or talk to the team through the official channels.",
+    "es": "Consulta la política de privacidad o habla con el equipo por los canales oficiales."
+  },
+  "Consulte a política de privacidade ou use o canal oficial de contato.": {
+    "en": "Read the privacy policy or use the official contact channel.",
+    "es": "Consulta la política de privacidad o usa el canal oficial de contacto."
+  },
+  "Consulte as condições de uso, responsabilidades e limites aplicáveis às ferramentas do BoostConvert.": {
+    "en": "Read the conditions of use, responsibilities and limits that apply to BoostConvert tools.",
+    "es": "Consulta las condiciones de uso, responsabilidades y límites aplicables a las herramientas de BoostConvert."
+  },
+  "Conta": {
+    "en": "Account",
+    "es": "Cuenta"
+  },
+  "Conta e sessão": {
+    "en": "Account and session",
+    "es": "Cuenta y sesión"
+  },
+  "Contas, planos e limites": {
+    "en": "Accounts, plans and limits",
+    "es": "Cuentas, planes y límites"
+  },
+  "Contato": {
+    "en": "Contact",
+    "es": "Contacto"
+  },
+  "Contato e Suporte | BoostConvert": {
+    "en": "Contact and Support | BoostConvert",
+    "es": "Contacto y soporte | BoostConvert"
+  },
+  "Conteúdo da política de privacidade": {
+    "en": "Privacy policy content",
+    "es": "Contenido de la política de privacidad"
+  },
+  "Conteúdo dos termos de uso": {
+    "en": "Terms of use content",
+    "es": "Contenido de los términos de uso"
+  },
+  "Conteúdo editorial, estudos e novidades sobre arquivos e produtividade digital.": {
+    "en": "Articles, studies and news about files and digital productivity.",
+    "es": "Contenido editorial, estudios y novedades sobre archivos y productividad digital."
+  },
+  "Conteúdo instrucional conectado diretamente às ferramentas citadas.": {
+    "en": "Practical content linked directly to the tools it mentions.",
+    "es": "Contenido instructivo conectado directamente a las herramientas citadas."
+  },
+  "Continuar com Google": {
+    "en": "Continue with Google",
+    "es": "Continuar con Google"
+  },
+  "Continue aprendendo": {
+    "en": "Keep learning",
+    "es": "Sigue aprendiendo"
+  },
+  "Continue explorando as ferramentas do BoostConvert por tipo de arquivo.": {
+    "en": "Keep exploring BoostConvert tools by file type.",
+    "es": "Sigue explorando las herramientas de BoostConvert por tipo de archivo."
+  },
+  "Continue o fluxo com conversores ligados ao tema deste guia.": {
+    "en": "Carry on with converters related to this guide.",
+    "es": "Continúa con conversores relacionados con el tema de esta guía."
+  },
+  "Continue seu trabalho": {
+    "en": "Continue your work",
+    "es": "Continúa tu trabajo"
+  },
+  "Continue trabalhando com seu arquivo": {
+    "en": "Keep working on your file",
+    "es": "Sigue trabajando con tu archivo"
+  },
+  "Continue trabalhando com seus arquivos": {
+    "en": "Keep working on your files",
+    "es": "Sigue trabajando con tus archivos"
+  },
+  "Controle operacional": {
+    "en": "Operational control",
+    "es": "Control operativo"
+  },
+  "Controles aplicados": {
+    "en": "Controls in place",
+    "es": "Controles aplicados"
+  },
+  "Conversores de Documentos Online": {
+    "en": "Online Document Converters",
+    "es": "Conversores de documentos en línea"
+  },
+  "Conversores de Documentos Online | BoostConvert": {
+    "en": "Online Document Converters | BoostConvert",
+    "es": "Conversores de documentos en línea | BoostConvert"
+  },
+  "Conversores de Imagens Online": {
+    "en": "Online Image Converters",
+    "es": "Conversores de imágenes en línea"
+  },
+  "Conversores de Imagens Online | BoostConvert": {
+    "en": "Online Image Converters | BoostConvert",
+    "es": "Conversores de imágenes en línea | BoostConvert"
+  },
+  "Conversores de Vídeo Online": {
+    "en": "Online Video Converters",
+    "es": "Conversores de video en línea"
+  },
+  "Conversores de Vídeo Online | BoostConvert": {
+    "en": "Online Video Converters | BoostConvert",
+    "es": "Conversores de video en línea | BoostConvert"
+  },
+  "Conversores de Áudio Online": {
+    "en": "Online Audio Converters",
+    "es": "Conversores de audio en línea"
+  },
+  "Conversores de Áudio Online | BoostConvert": {
+    "en": "Online Audio Converters | BoostConvert",
+    "es": "Conversores de audio en línea | BoostConvert"
+  },
+  "Conversão concluída": {
+    "en": "Conversion finished",
+    "es": "Conversión terminada"
+  },
+  "Conversões": {
+    "en": "Conversions",
+    "es": "Conversiones"
+  },
+  "Conversões concluídas ou com falha também passam por limpeza automática conforme a janela definida na configuração operacional vigente.": {
+    "en": "Finished or failed conversions also go through automatic cleanup, following the window set in the current configuration.",
+    "es": "Las conversiones terminadas o fallidas también pasan por una limpieza automática según el período definido en la configuración vigente."
+  },
+  "Conversões concluídas ou com falha também passam por limpeza automática depois de {minutes} minutos, conforme a configuração de retenção ativa.": {
+    "en": "Finished or failed conversions also go through automatic cleanup after {minutes} minutes, following the active retention setting.",
+    "es": "Las conversiones terminadas o fallidas también pasan por una limpieza automática después de {minutes} minutos, según la configuración de retención activa."
+  },
+  "Conversões de PDF para documentos e imagens": {
+    "en": "Convert PDF to documents and images",
+    "es": "Conversiones de PDF a documentos e imágenes"
+  },
+  "Conversões de arquivos com uma experiência calma, rápida e organizada.": {
+    "en": "File conversions with a calm, fast and organized experience.",
+    "es": "Conversiones de archivos con una experiencia tranquila, rápida y organizada."
+  },
+  "Conversões entre JPG, PNG e WebP": {
+    "en": "Convert between JPG, PNG and WebP",
+    "es": "Conversiones entre JPG, PNG y WebP"
+  },
+  "Conversões entre WAV e FLAC": {
+    "en": "Convert between WAV and FLAC",
+    "es": "Conversiones entre WAV y FLAC"
+  },
+  "Conversões ilimitadas": {
+    "en": "Unlimited conversions",
+    "es": "Conversiones ilimitadas"
+  },
+  "Conversões ilimitadas no BoostConvert PRO": {
+    "en": "Unlimited conversions on BoostConvert PRO",
+    "es": "Conversiones ilimitadas en BoostConvert PRO"
+  },
+  "Conversões ilimitadas para 1 pessoa": {
+    "en": "Unlimited conversions for 1 person",
+    "es": "Conversiones ilimitadas para 1 persona"
+  },
+  "Conversões para MP3": {
+    "en": "Convert to MP3",
+    "es": "Conversiones a MP3"
+  },
+  "Conversões para MP4 e WebM": {
+    "en": "Convert to MP4 and WebM",
+    "es": "Conversiones a MP4 y WebM"
+  },
+  "Converta PDF para Word, Word para PDF, vídeos para MP3, imagens para PDF e dezenas de outros formatos diretamente no navegador. Tudo online, simples e com arquivos protegidos.": {
+    "en": "Convert PDF to Word, Word to PDF, video to MP3, images to PDF and dozens of other formats right in your browser. All online, simple and with protected files.",
+    "es": "Convierte PDF a Word, Word a PDF, videos a MP3, imágenes a PDF y decenas de otros formatos directamente en el navegador. Todo en línea, simple y con archivos protegidos."
+  },
+  "Converta PDF, Word, imagens, vídeos e áudios online no BoostConvert. Use dezenas de ferramentas no navegador, sem instalar programas.": {
+    "en": "Convert PDF, Word, images, video and audio online on BoostConvert. Use dozens of tools in your browser, with nothing to install.",
+    "es": "Convierte PDF, Word, imágenes, videos y audios en línea en BoostConvert. Usa decenas de herramientas en el navegador, sin instalar programas."
+  },
+  "Converta PDF, documentos, imagens, vídeos e áudios online no BoostConvert. Use no navegador, sem instalação e com processamento temporário protegido.": {
+    "en": "Convert PDF, documents, images, video and audio online on BoostConvert. Use it in your browser, with nothing to install and protected temporary processing.",
+    "es": "Convierte PDF, documentos, imágenes, videos y audios en línea en BoostConvert. Úsalo en el navegador, sin instalación y con procesamiento temporal protegido."
+  },
+  "Converta Word, planilhas, apresentações, textos e outros documentos entre os formatos disponíveis no BoostConvert.": {
+    "en": "Convert Word, spreadsheets, presentations, text and other documents between the formats available on BoostConvert.",
+    "es": "Convierte Word, hojas de cálculo, presentaciones, textos y otros documentos entre los formatos disponibles en BoostConvert."
+  },
+  "Converta arquivos": {
+    "en": "Convert files",
+    "es": "Convierte archivos"
+  },
+  "Converta arquivos MP3, WAV, FLAC, AAC, OGG e WMA entre os formatos de áudio disponíveis no BoostConvert.": {
+    "en": "Convert MP3, WAV, FLAC, AAC, OGG and WMA files between the audio formats available on BoostConvert.",
+    "es": "Convierte archivos MP3, WAV, FLAC, AAC, OGG y WMA entre los formatos de audio disponibles en BoostConvert."
+  },
+  "Converta arquivos sem pensar no processo.": {
+    "en": "Convert files without thinking about the process.",
+    "es": "Convierte archivos sin pensar en el proceso."
+  },
+  "Converta contêineres de vídeo e prepare arquivos para diferentes players, dispositivos e fluxos de publicação. O tempo de processamento depende da duração, do tamanho e dos codecs do arquivo enviado.": {
+    "en": "Convert video containers and prepare files for different players, devices and publishing needs. Processing time depends on the length, size and codecs of the file you upload.",
+    "es": "Convierte contenedores de video y prepara archivos para diferentes reproductores, dispositivos y formas de publicación. El tiempo de procesamiento depende de la duración, el tamaño y los códecs del archivo."
+  },
+  "Converta documentos Word para PDF, texto ou formatos editáveis.": {
+    "en": "Convert Word documents to PDF, text or editable formats.",
+    "es": "Convierte documentos de Word a PDF, texto o formatos editables."
+  },
+  "Converta documentos, PDFs, imagens, vídeos e áudios online com as ferramentas disponíveis no BoostConvert.": {
+    "en": "Convert documents, PDFs, images, video and audio online with the tools available on BoostConvert.",
+    "es": "Convierte documentos, PDF, imágenes, videos y audios en línea con las herramientas disponibles en BoostConvert."
+  },
+  "Converta imagens JPG, PNG, WebP, HEIC e SVG online. Compare formatos e escolha a saída adequada para compatibilidade, transparência ou publicação.": {
+    "en": "Convert JPG, PNG, WebP, HEIC and SVG images online. Compare formats and choose the right output for compatibility, transparency or publishing.",
+    "es": "Convierte imágenes JPG, PNG, WebP, HEIC y SVG en línea. Compara formatos y elige la salida adecuada para compatibilidad, transparencia o publicación."
+  },
+  "Converta no": {
+    "en": "Convert at",
+    "es": "Convierte al"
+  },
+  "Converta seus arquivos online": {
+    "en": "Convert your files online",
+    "es": "Convierte tus archivos en línea"
+  },
+  "Converta vídeos MP4, MOV, AVI, MKV e WebM ou extraia o áudio de arquivos compatíveis usando as ferramentas do BoostConvert.": {
+    "en": "Convert MP4, MOV, AVI, MKV and WebM videos or extract the audio from compatible files with BoostConvert tools.",
+    "es": "Convierte videos MP4, MOV, AVI, MKV y WebM o extrae el audio de archivos compatibles con las herramientas de BoostConvert."
+  },
+  "Converta {source} para {target} online e grátis, direto no navegador.": {
+    "en": "Convert {source} to {target} online for free, right in your browser.",
+    "es": "Convierte {source} a {target} en línea y gratis, directo en el navegador."
+  },
+  "Converta, comprima, junte e divida arquivos PDF online. Encontre as ferramentas de PDF disponíveis no BoostConvert.": {
+    "en": "Convert, compress, merge and split PDF files online. Find the PDF tools available on BoostConvert.",
+    "es": "Convierte, comprime, une y divide archivos PDF en línea. Encuentra las herramientas de PDF disponibles en BoostConvert."
+  },
+  "Convertendo seus arquivos...": {
+    "en": "Converting your files...",
+    "es": "Convirtiendo tus archivos..."
+  },
+  "Convertendo {source_format} para {target_format}...": {
+    "en": "Converting {source_format} to {target_format}...",
+    "es": "Convirtiendo {source_format} a {target_format}..."
+  },
+  "Converter": {
+    "en": "Convert",
+    "es": "Convertir"
+  },
+  "Converter arquivos agora": {
+    "en": "Convert files now",
+    "es": "Convertir archivos ahora"
+  },
+  "Converter arquivos sem transformar o processo em um problema.": {
+    "en": "Converting files without turning it into a problem.",
+    "es": "Convertir archivos sin que el proceso sea un problema."
+  },
+  "Converter grátis": {
+    "en": "Convert for free",
+    "es": "Convertir gratis"
+  },
+  "Converter outro arquivo": {
+    "en": "Convert another file",
+    "es": "Convertir otro archivo"
+  },
+  "Converter {source} para {target} Online": {
+    "en": "Convert {source} to {target} Online",
+    "es": "Convertir {source} a {target} en línea"
+  },
+  "Convidar": {
+    "en": "Invite",
+    "es": "Invitar"
+  },
+  "Convidar pessoas": {
+    "en": "Invite people",
+    "es": "Invitar personas"
+  },
+  "Convide pessoas e administre as vagas do BoostConvert PRO Equipe.": {
+    "en": "Invite people and manage the seats of BoostConvert PRO Team.",
+    "es": "Invita personas y administra los lugares de BoostConvert PRO Equipo."
+  },
+  "Convite não encontrado": {
+    "en": "Invitation not found",
+    "es": "Invitación no encontrada"
+  },
+  "Convite para a equipe | BoostConvert": {
+    "en": "Team invitation | BoostConvert",
+    "es": "Invitación al equipo | BoostConvert"
+  },
+  "Convite pendente": {
+    "en": "Invitation pending",
+    "es": "Invitación pendiente"
+  },
+  "Copiar link": {
+    "en": "Copy link",
+    "es": "Copiar enlace"
+  },
+  "Criar conta": {
+    "en": "Create account",
+    "es": "Crear cuenta"
+  },
+  "Criar conta no BoostConvert": {
+    "en": "Create a BoostConvert account",
+    "es": "Crear cuenta en BoostConvert"
+  },
+  "Criar nova senha": {
+    "en": "Create new password",
+    "es": "Crear nueva contraseña"
+  },
+  "Criar nova senha | BoostConvert": {
+    "en": "Create new password | BoostConvert",
+    "es": "Crear nueva contraseña | BoostConvert"
+  },
+  "Criação de GIF a partir de MP4": {
+    "en": "Create GIFs from MP4",
+    "es": "Creación de GIF a partir de MP4"
+  },
+  "Crie sua conta no BoostConvert para organizar conversões, acompanhar arquivos recentes e usar ferramentas online gratuitas direto do navegador.": {
+    "en": "Create your BoostConvert account to organize conversions, follow recent files and use free online tools right in your browser.",
+    "es": "Crea tu cuenta en BoostConvert para organizar conversiones, seguir archivos recientes y usar herramientas en línea gratis directo en el navegador."
+  },
+  "Crie uma conta para organizar histórico, plano e conversões em um só lugar.": {
+    "en": "Create an account to keep your history, plan and conversions in one place.",
+    "es": "Crea una cuenta para organizar historial, plan y conversiones en un solo lugar."
+  },
+  "DOC antigo -> Word": {
+    "en": "Old DOC -> Word",
+    "es": "DOC antiguo -> Word"
+  },
+  "Dados tratados conforme o recurso usado": {
+    "en": "Data handled depending on what you use",
+    "es": "Datos tratados según el recurso usado"
+  },
+  "Dados:": {
+    "en": "Data:",
+    "es": "Datos:"
+  },
+  "Desconectar": {
+    "en": "Sign out",
+    "es": "Desconectar"
+  },
+  "Desenhar": {
+    "en": "Draw",
+    "es": "Dibujar"
+  },
+  "Detalhes operacionais estão reunidos na página <a class=\"text-link\" href=\"/security\">Como protegemos seus arquivos</a>.": {
+    "en": "Operational details are on the page <a class=\"text-link\" href=\"/security\">How we protect your files</a>.",
+    "es": "Los detalles operativos están en la página <a class=\"text-link\" href=\"/security\">Cómo protegemos tus archivos</a>."
+  },
+  "Digite o e-mail da sua conta e enviaremos um link para criar uma nova senha.": {
+    "en": "Enter the email of your account and we will send you a link to create a new password.",
+    "es": "Escribe el correo de tu cuenta y te enviaremos un enlace para crear una nueva contraseña."
+  },
+  "Dispositivo atual": {
+    "en": "Current device",
+    "es": "Dispositivo actual"
+  },
+  "Docs até {size}": {
+    "en": "Docs up to {size}",
+    "es": "Docs hasta {size}"
+  },
+  "Documento": {
+    "en": "Document",
+    "es": "Documento"
+  },
+  "Documentos": {
+    "en": "Documents",
+    "es": "Documentos"
+  },
+  "Dúvidas sobre seus dados?": {
+    "en": "Questions about your data?",
+    "es": "¿Dudas sobre tus datos?"
+  },
+  "E-mail": {
+    "en": "Email",
+    "es": "Correo"
+  },
+  "Ecossistema": {
+    "en": "Ecosystem",
+    "es": "Ecosistema"
+  },
+  "Ecossistema de ferramentas": {
+    "en": "Tool ecosystem",
+    "es": "Ecosistema de herramientas"
+  },
+  "Ecossistema moderno de conversão": {
+    "en": "A modern conversion ecosystem",
+    "es": "Ecosistema moderno de conversión"
+  },
+  "Edite documentos facilmente": {
+    "en": "Edit documents with ease",
+    "es": "Edita documentos fácilmente"
+  },
+  "Ele foi cancelado. Peça outro a quem convidou você.": {
+    "en": "It was cancelled. Ask the person who invited you for another one.",
+    "es": "Fue cancelada. Pide otra a quien te invitó."
+  },
+  "Em breve": {
+    "en": "Coming soon",
+    "es": "Próximamente"
+  },
+  "Em caso de diferença entre as traduções, vale a versão em português.": {
+    "en": "If the translations differ, the Portuguese version prevails.",
+    "es": "Si hay diferencias entre las traducciones, prevalece la versión en portugués."
+  },
+  "Em destaque": {
+    "en": "Featured",
+    "es": "Destacado"
+  },
+  "Email": {
+    "en": "Email",
+    "es": "Correo"
+  },
+  "Encontre uma ferramenta por categoria ou pelo formato que você precisa converter.": {
+    "en": "Find a tool by category or by the format you need to convert.",
+    "es": "Encuentra una herramienta por categoría o por el formato que necesitas convertir."
+  },
+  "Entenda como o BoostConvert processa, protege e remove arquivos temporários durante uma conversão.": {
+    "en": "Understand how BoostConvert processes, protects and removes temporary files during a conversion.",
+    "es": "Entiende cómo BoostConvert procesa, protege y elimina archivos temporales durante una conversión."
+  },
+  "Entrar": {
+    "en": "Sign in",
+    "es": "Entrar"
+  },
+  "Entrar com Google": {
+    "en": "Sign in with Google",
+    "es": "Entrar con Google"
+  },
+  "Entrar em contato": {
+    "en": "Contact us",
+    "es": "Contactar"
+  },
+  "Entrar no BoostConvert": {
+    "en": "Sign in to BoostConvert",
+    "es": "Entrar en BoostConvert"
+  },
+  "Entrar para assinar": {
+    "en": "Sign in to subscribe",
+    "es": "Entrar para contratar"
+  },
+  "Entre em contato": {
+    "en": "Get in touch",
+    "es": "Contáctanos"
+  },
+  "Entre em contato com o BoostConvert para suporte, dúvidas ou solicitações.": {
+    "en": "Contact BoostConvert for support, questions or requests.",
+    "es": "Contacta a BoostConvert para soporte, dudas o solicitudes."
+  },
+  "Entre na sua conta BoostConvert para acompanhar conversões, acessar seu histórico e continuar convertendo arquivos online com praticidade e segurança.": {
+    "en": "Sign in to your BoostConvert account to follow conversions, see your history and keep converting files online with ease and security.",
+    "es": "Entra en tu cuenta de BoostConvert para seguir conversiones, ver tu historial y seguir convirtiendo archivos en línea con comodidad y seguridad."
+  },
+  "Entre para continuar suas conversões e acompanhar seus arquivos recentes.": {
+    "en": "Sign in to continue your conversions and follow your recent files.",
+    "es": "Entra para continuar tus conversiones y seguir tus archivos recientes."
+  },
+  "Entre para sincronizar seu workspace": {
+    "en": "Sign in to sync your workspace",
+    "es": "Entra para sincronizar tu espacio"
+  },
+  "Entrega do resultado": {
+    "en": "Delivering the result",
+    "es": "Entrega del resultado"
+  },
+  "Enviar e-mail para o suporte da BoostConvert": {
+    "en": "Send an email to BoostConvert support",
+    "es": "Enviar correo al soporte de BoostConvert"
+  },
+  "Enviar imagem": {
+    "en": "Upload image",
+    "es": "Subir imagen"
+  },
+  "Enviar link": {
+    "en": "Send link",
+    "es": "Enviar enlace"
+  },
+  "Enviar mensagem": {
+    "en": "Send message",
+    "es": "Enviar mensaje"
+  },
+  "Envie seu arquivo e escolha o formato que deseja baixar.": {
+    "en": "Upload your file and choose the format you want to download.",
+    "es": "Sube tu archivo y elige el formato que quieres descargar."
+  },
+  "Envie seu primeiro arquivo para preencher esta lista.": {
+    "en": "Upload your first file to fill this list.",
+    "es": "Sube tu primer archivo para llenar esta lista."
+  },
+  "Envio e processamento": {
+    "en": "Upload and processing",
+    "es": "Subida y procesamiento"
+  },
+  "Equipe BoostConvert": {
+    "en": "BoostConvert Team",
+    "es": "Equipo de BoostConvert"
+  },
+  "Escolha a saída": {
+    "en": "Choose the output",
+    "es": "Elige la salida"
+  },
+  "Escolha o formato.": {
+    "en": "Choose the format.",
+    "es": "Elige el formato."
+  },
+  "Escolha um dos formatos aceitos: {formats}.": {
+    "en": "Choose one of the accepted formats: {formats}.",
+    "es": "Elige uno de los formatos aceptados: {formats}."
+  },
+  "Escolha uma ferramenta e envie seus arquivos.": {
+    "en": "Choose a tool and upload your files.",
+    "es": "Elige una herramienta y sube tus archivos."
+  },
+  "Escolha uma ferramenta, envie um formato compatível e acompanhe o processamento até o download do resultado.": {
+    "en": "Choose a tool, upload a compatible format and follow the processing until the result is ready to download.",
+    "es": "Elige una herramienta, sube un formato compatible y sigue el procesamiento hasta la descarga del resultado."
+  },
+  "Escolha uma nova senha para a sua conta BoostConvert.": {
+    "en": "Choose a new password for your BoostConvert account.",
+    "es": "Elige una nueva contraseña para tu cuenta de BoostConvert."
+  },
+  "Escolha uma senha com pelo menos 8 caracteres.": {
+    "en": "Choose a password with at least 8 characters.",
+    "es": "Elige una contraseña con al menos 8 caracteres."
+  },
+  "Escolher arquivo e conversão": {
+    "en": "Choose file and conversion",
+    "es": "Elegir archivo y conversión"
+  },
+  "Escolher conversão": {
+    "en": "Choose conversion",
+    "es": "Elegir conversión"
+  },
+  "Escolher imagem da assinatura": {
+    "en": "Choose signature image",
+    "es": "Elegir imagen de la firma"
+  },
+  "Escolher outra conversão": {
+    "en": "Choose another conversion",
+    "es": "Elegir otra conversión"
+  },
+  "Escritórios e empresas usam o PRO Equipe, com uma vaga para cada pessoa. O responsável pode trocar quem ocupa cada vaga.": {
+    "en": "Offices and companies use PRO Team, with one seat for each person. The person in charge can change who has each seat.",
+    "es": "Las oficinas y empresas usan PRO Equipo, con un lugar para cada persona. El responsable puede cambiar quién ocupa cada lugar."
+  },
+  "Esqueci minha senha": {
+    "en": "I forgot my password",
+    "es": "Olvidé mi contraseña"
+  },
+  "Esqueci minha senha | BoostConvert": {
+    "en": "I forgot my password | BoostConvert",
+    "es": "Olvidé mi contraseña | BoostConvert"
+  },
+  "Esse armazenamento é temporário e vinculado ao fluxo da conversão. A remoção acontece pelo ciclo de download ou pela rotina automática de retenção.": {
+    "en": "This storage is temporary and linked to the conversion. Files are removed after the download or by the automatic retention routine.",
+    "es": "Este almacenamiento es temporal y está vinculado a la conversión. La eliminación ocurre tras la descarga o por la rutina automática de retención."
+  },
+  "Esse download expirou. Você pode converter o arquivo novamente.": {
+    "en": "This download expired. You can convert the file again.",
+    "es": "Esta descarga venció. Puedes convertir el archivo de nuevo."
+  },
+  "Esse download expirou. Você pode converter os arquivos novamente.": {
+    "en": "This download expired. You can convert the files again.",
+    "es": "Esta descarga venció. Puedes convertir los archivos de nuevo."
+  },
+  "Esta ferramenta coloca a <strong>imagem</strong> da sua assinatura no PDF. Ela não é assinatura digital com certificado (ICP-Brasil) nem a assinatura do gov.br.": {
+    "en": "This tool places the <strong>image</strong> of your signature on the PDF. It is not a digital signature with a certificate (ICP-Brasil) or the gov.br signature.",
+    "es": "Esta herramienta coloca la <strong>imagen</strong> de tu firma en el PDF. No es una firma digital con certificado (ICP-Brasil) ni la firma de gov.br."
+  },
+  "Este aparelho": {
+    "en": "This device",
+    "es": "Este dispositivo"
+  },
+  "Excel antigo -> Excel": {
+    "en": "Old Excel -> Excel",
+    "es": "Excel antiguo -> Excel"
+  },
+  "Executa o processamento diretamente pelo fluxo online da plataforma.": {
+    "en": "Runs directly on the platform, online.",
+    "es": "Ejecuta el procesamiento directamente en la plataforma en línea."
+  },
+  "Existe limite para conversões?": {
+    "en": "Is there a limit on conversions?",
+    "es": "¿Hay un límite de conversiones?"
+  },
+  "Explorar": {
+    "en": "Explore",
+    "es": "Explorar"
+  },
+  "Explorar ferramentas": {
+    "en": "Explore tools",
+    "es": "Explorar herramientas"
+  },
+  "Exportar": {
+    "en": "Export",
+    "es": "Exportar"
+  },
+  "Exportação": {
+    "en": "Export",
+    "es": "Exportación"
+  },
+  "Extração de áudio de vídeo": {
+    "en": "Extract audio from video",
+    "es": "Extracción de audio de video"
+  },
+  "FLAC para MP3": {
+    "en": "FLAC to MP3",
+    "es": "FLAC a MP3"
+  },
+  "Fale com a equipe": {
+    "en": "Talk to the team",
+    "es": "Habla con el equipo"
+  },
+  "Feito para produtividade <strong>sem ruído.</strong>": {
+    "en": "Made for productivity <strong>without the noise.</strong>",
+    "es": "Hecho para la productividad <strong>sin ruido.</strong>"
+  },
+  "Ferramenta": {
+    "en": "Tool",
+    "es": "Herramienta"
+  },
+  "Ferramenta exclusiva do plano PRO. <a href=\"{url}\">Conheça o PRO</a>": {
+    "en": "This tool is only for the PRO plan. <a href=\"{url}\">See PRO</a>",
+    "es": "Herramienta exclusiva del plan PRO. <a href=\"{url}\">Conoce PRO</a>"
+  },
+  "Ferramenta principal deste guia": {
+    "en": "Main tool in this guide",
+    "es": "Herramienta principal de esta guía"
+  },
+  "Ferramentas": {
+    "en": "Tools",
+    "es": "Herramientas"
+  },
+  "Ferramentas de PDF Online": {
+    "en": "Online PDF Tools",
+    "es": "Herramientas de PDF en línea"
+  },
+  "Ferramentas de PDF Online | BoostConvert": {
+    "en": "Online PDF Tools | BoostConvert",
+    "es": "Herramientas de PDF en línea | BoostConvert"
+  },
+  "Ferramentas disponíveis": {
+    "en": "Available tools",
+    "es": "Herramientas disponibles"
+  },
+  "Ferramentas relacionadas": {
+    "en": "Related tools",
+    "es": "Herramientas relacionadas"
+  },
+  "Ferramentas, limites e estes termos podem ser atualizados. Quando uma data de vigência for publicada, ela indicará a versão aplicável.": {
+    "en": "Tools, limits and these terms may be updated. When an effective date is published, it shows which version applies.",
+    "es": "Las herramientas, los límites y estos términos pueden actualizarse. Cuando se publique una fecha de vigencia, indicará la versión aplicable."
+  },
+  "Ficou com alguma dúvida?<br>": {
+    "en": "Still have a question?<br>",
+    "es": "¿Te quedó alguna duda?<br>"
+  },
+  "Fluxo simples": {
+    "en": "Simple steps",
+    "es": "Flujo simple"
+  },
+  "Fluxo simples de conversão": {
+    "en": "A simple conversion flow",
+    "es": "Flujo simple de conversión"
+  },
+  "Formatação, compatibilidade e qualidade podem variar conforme o arquivo de origem e o formato de destino.": {
+    "en": "Formatting, compatibility and quality may vary with the source file and the target format.",
+    "es": "El formato, la compatibilidad y la calidad pueden variar según el archivo de origen y el formato de destino."
+  },
+  "Formatos aceitos: {formats}.": {
+    "en": "Accepted formats: {formats}.",
+    "es": "Formatos aceptados: {formats}."
+  },
+  "Formatos e recursos populares": {
+    "en": "Popular formats and features",
+    "es": "Formatos y recursos populares"
+  },
+  "Foto da sua conta Google": {
+    "en": "Photo from your Google account",
+    "es": "Foto de tu cuenta de Google"
+  },
+  "Free para demandas pontuais. BoostConvert PRO para tirar a trava diária, juntar mais arquivos de uma vez e enviar arquivos maiores.": {
+    "en": "Free for occasional needs. BoostConvert PRO to lift the daily cap, merge more files at once and upload larger files.",
+    "es": "Free para necesidades puntuales. BoostConvert PRO para quitar el tope diario, unir más archivos de una vez y subir archivos más grandes."
+  },
+  "Full Stack Developer": {
+    "en": "Full Stack Developer",
+    "es": "Full Stack Developer"
+  },
+  "Gera um novo arquivo sem alterar a cópia mantida no dispositivo.": {
+    "en": "Creates a new file without changing the copy on your device.",
+    "es": "Genera un nuevo archivo sin modificar la copia que queda en el dispositivo."
+  },
+  "Grande parte das ferramentas pode ser utilizada sem cadastro. Algumas funcionalidades do BoostConvert PRO exigem uma conta.": {
+    "en": "Many tools can be used without signing up. Some BoostConvert PRO features require an account.",
+    "es": "Gran parte de las herramientas se puede usar sin registrarse. Algunas funciones de BoostConvert PRO exigen una cuenta."
+  },
+  "Guia": {
+    "en": "Guide",
+    "es": "Guía"
+  },
+  "Guia em destaque": {
+    "en": "Featured guide",
+    "es": "Guía destacada"
+  },
+  "Guia prático": {
+    "en": "Practical guide",
+    "es": "Guía práctica"
+  },
+  "Guias": {
+    "en": "Guides",
+    "es": "Guías"
+  },
+  "Guias de Conversão de Arquivos | BoostConvert": {
+    "en": "File Conversion Guides | BoostConvert",
+    "es": "Guías de conversión de archivos | BoostConvert"
+  },
+  "Guias de conversão de arquivos": {
+    "en": "File conversion guides",
+    "es": "Guías de conversión de archivos"
+  },
+  "Guias relacionados": {
+    "en": "Related guides",
+    "es": "Guías relacionadas"
+  },
+  "HEIC para JPG": {
+    "en": "HEIC to JPG",
+    "es": "HEIC a JPG"
+  },
+  "Histórico": {
+    "en": "History",
+    "es": "Historial"
+  },
+  "IMAGENS": {
+    "en": "IMAGES",
+    "es": "IMÁGENES"
+  },
+  "Idioma do site": {
+    "en": "Site language",
+    "es": "Idioma del sitio"
+  },
+  "Imagem para PDF": {
+    "en": "Image to PDF",
+    "es": "Imagen a PDF"
+  },
+  "Imagens": {
+    "en": "Images",
+    "es": "Imágenes"
+  },
+  "Imagens -&gt; PDF": {
+    "en": "Images -&gt; PDF",
+    "es": "Imágenes -&gt; PDF"
+  },
+  "Imagens até {size}": {
+    "en": "Images up to {size}",
+    "es": "Imágenes hasta {size}"
+  },
+  "Imagens para PDF": {
+    "en": "Images to PDF",
+    "es": "Imágenes a PDF"
+  },
+  "Inclua contexto, mas preserve dados sensíveis.": {
+    "en": "Include context, but keep sensitive data out.",
+    "es": "Incluye contexto, pero protege los datos sensibles."
+  },
+  "Informa os formatos aceitos antes do envio.": {
+    "en": "Shows the accepted formats before you upload.",
+    "es": "Informa los formatos aceptados antes de subir."
+  },
+  "Informações sobre tratamento de dados, retenção, finalidades e direitos do usuário.": {
+    "en": "Information about data processing, retention, purposes and user rights.",
+    "es": "Información sobre el tratamiento de datos, la retención, las finalidades y los derechos del usuario."
+  },
+  "Informe qual ferramenta foi usada, o que aconteceu e, se houver, o identificador exibido pela plataforma.": {
+    "en": "Say which tool you used, what happened and, if there is one, the identifier shown on the site.",
+    "es": "Indica qué herramienta usaste, qué pasó y, si lo hay, el identificador que muestra la plataforma."
+  },
+  "Inicie a conversão": {
+    "en": "Start the conversion",
+    "es": "Inicia la conversión"
+  },
+  "Instagram da BoostConvert": {
+    "en": "BoostConvert on Instagram",
+    "es": "Instagram de BoostConvert"
+  },
+  "Início": {
+    "en": "Home",
+    "es": "Inicio"
+  },
+  "JPG para PNG": {
+    "en": "JPG to PNG",
+    "es": "JPG a PNG"
+  },
+  "JPG para WEBP": {
+    "en": "JPG to WEBP",
+    "es": "JPG a WEBP"
+  },
+  "Juntar até {count} PDFs": {
+    "en": "Merge up to {count} PDFs",
+    "es": "Unir hasta {count} PDF"
+  },
+  "Já tenho conta": {
+    "en": "I already have an account",
+    "es": "Ya tengo cuenta"
+  },
+  "Leia análises, novidades e conteúdos sobre formatos de arquivo, produtividade digital e conversão online.": {
+    "en": "Read articles and news about file formats, digital productivity and online conversion.",
+    "es": "Lee análisis, novedades y contenidos sobre formatos de archivo, productividad digital y conversión en línea."
+  },
+  "Ler artigo": {
+    "en": "Read article",
+    "es": "Leer artículo"
+  },
+  "Ler guia": {
+    "en": "Read guide",
+    "es": "Leer guía"
+  },
+  "Ler política de privacidade": {
+    "en": "Read the privacy policy",
+    "es": "Leer política de privacidad"
+  },
+  "Limites": {
+    "en": "Limits",
+    "es": "Límites"
+  },
+  "Limites e cuidados": {
+    "en": "Limits and things to check",
+    "es": "Límites y cuidados"
+  },
+  "Limpar e desenhar de novo": {
+    "en": "Clear and draw again",
+    "es": "Borrar y dibujar de nuevo"
+  },
+  "Lucas, Full Stack Developer e CTO do Boost": {
+    "en": "Lucas, Full Stack Developer and CTO of BoostConvert",
+    "es": "Lucas, Full Stack Developer y CTO de BoostConvert"
+  },
+  "MOV para MP4": {
+    "en": "MOV to MP4",
+    "es": "MOV a MP4"
+  },
+  "MP3 para WAV": {
+    "en": "MP3 to WAV",
+    "es": "MP3 a WAV"
+  },
+  "MP4 para GIF": {
+    "en": "MP4 to GIF",
+    "es": "MP4 a GIF"
+  },
+  "MP4 para MP3": {
+    "en": "MP4 to MP3",
+    "es": "MP4 a MP3"
+  },
+  "Maior upload": {
+    "en": "Largest upload",
+    "es": "Subida máxima"
+  },
+  "Mais escolhido": {
+    "en": "Most popular",
+    "es": "Más elegido"
+  },
+  "Mais procurados": {
+    "en": "Most popular",
+    "es": "Más buscados"
+  },
+  "Mais usado": {
+    "en": "Most used",
+    "es": "Más usado"
+  },
+  "Mais usados": {
+    "en": "Most used",
+    "es": "Más usados"
+  },
+  "Mais volume para produzir": {
+    "en": "More volume to get things done",
+    "es": "Más volumen para producir"
+  },
+  "Marketing e Crescimento": {
+    "en": "Marketing and Growth",
+    "es": "Marketing y crecimiento"
+  },
+  "Menu da conta": {
+    "en": "Account menu",
+    "es": "Menú de la cuenta"
+  },
+  "Menu de ferramentas do BoostConvert": {
+    "en": "BoostConvert tools menu",
+    "es": "Menú de herramientas de BoostConvert"
+  },
+  "Menu principal": {
+    "en": "Main menu",
+    "es": "Menú principal"
+  },
+  "Meus arquivos ficam seguros?": {
+    "en": "Are my files safe?",
+    "es": "¿Mis archivos están seguros?"
+  },
+  "Minha conta no BoostConvert": {
+    "en": "My BoostConvert account",
+    "es": "Mi cuenta en BoostConvert"
+  },
+  "Minha equipe": {
+    "en": "My team",
+    "es": "Mi equipo"
+  },
+  "Minha equipe | BoostConvert": {
+    "en": "My team | BoostConvert",
+    "es": "Mi equipo | BoostConvert"
+  },
+  "Missão": {
+    "en": "Mission",
+    "es": "Misión"
+  },
+  "Navegação estrutural": {
+    "en": "Breadcrumb",
+    "es": "Ruta de navegación"
+  },
+  "Nenhuma conversão ainda": {
+    "en": "No conversions yet",
+    "es": "Todavía no hay conversiones"
+  },
+  "Nerih, CMO de marketing e crescimento do Boost": {
+    "en": "Nerih, CMO, marketing and growth at BoostConvert",
+    "es": "Nerih, CMO de marketing y crecimiento de BoostConvert"
+  },
+  "Neste guia": {
+    "en": "In this guide",
+    "es": "En esta guía"
+  },
+  "No meio dessas conversas, começamos a observar um problema muito comum ao nosso redor. Pessoas que trabalhavam diariamente com PDFs, documentos, imagens, escritórios e arquivos importantes sempre enfrentavam as mesmas dificuldades: limites extremamente baixos, conversões lentas, ferramentas travadas, plataformas confusas e assinaturas caras demais.": {
+    "en": "Along the way, we noticed a very common problem around us. People who worked every day with PDFs, documents, images, offices and important files kept facing the same difficulties: very low limits, slow conversions, tools that froze, confusing platforms and subscriptions that cost too much.",
+    "es": "En medio de esas conversaciones, empezamos a notar un problema muy común a nuestro alrededor. Las personas que trabajaban a diario con PDF, documentos, imágenes, oficinas y archivos importantes enfrentaban siempre las mismas dificultades: límites muy bajos, conversiones lentas, herramientas trabadas, plataformas confusas y suscripciones demasiado caras."
+  },
+  "Notebook exibindo a experiência do BoostConvert": {
+    "en": "Laptop showing BoostConvert",
+    "es": "Laptop mostrando la experiencia de BoostConvert"
+  },
+  "Nova senha": {
+    "en": "New password",
+    "es": "Nueva contraseña"
+  },
+  "Novas assinaturas abrem em breve.": {
+    "en": "New subscriptions open soon.",
+    "es": "Las nuevas suscripciones abren pronto."
+  },
+  "Novo": {
+    "en": "New",
+    "es": "Nuevo"
+  },
+  "Novo por aqui?": {
+    "en": "New here?",
+    "es": "¿Eres nuevo aquí?"
+  },
+  "Novos guias serão publicados apenas quando houver conteúdo completo e uma ferramenta relacionada.": {
+    "en": "New guides are only published when the content is complete and there is a related tool.",
+    "es": "Las nuevas guías se publican solo cuando hay contenido completo y una herramienta relacionada."
+  },
+  "Não envie senhas, documentos pessoais ou arquivos sensíveis por um canal que não tenha sido indicado especificamente para esse fim.": {
+    "en": "Do not send passwords, personal documents or sensitive files through a channel that was not set up for that purpose.",
+    "es": "No envíes contraseñas, documentos personales ni archivos sensibles por un canal que no se haya indicado específicamente para ese fin."
+  },
+  "Não feche esta página. Arquivos maiores podem levar alguns minutos para ficarem prontos.": {
+    "en": "Do not close this page. Larger files may take a few minutes to be ready.",
+    "es": "No cierres esta página. Los archivos más grandes pueden tardar unos minutos en estar listos."
+  },
+  "Não foi possível processar este arquivo com segurança.": {
+    "en": "We could not process this file safely.",
+    "es": "No se pudo procesar este archivo con seguridad."
+  },
+  "Não há garantia de identidade entre formatos.": {
+    "en": "An exact match between formats is not guaranteed.",
+    "es": "No se garantiza que los formatos queden idénticos."
+  },
+  "Não há um canal de atendimento publicado nesta página no momento. Use apenas os perfis oficiais identificados no site.": {
+    "en": "There is no support channel published on this page at the moment. Use only the official profiles listed on the site.",
+    "es": "En este momento no hay un canal de atención publicado en esta página. Usa solo los perfiles oficiales identificados en el sitio."
+  },
+  "Não queremos criar apenas mais um conversor. Queremos uma plataforma moderna, leve e útil de verdade para simplificar o trabalho com arquivos, remover limitações abusivas e economizar tempo no dia a dia.": {
+    "en": "We do not want to make just another converter. We want a modern, light and truly useful platform that makes working with files simpler, removes unfair limits and saves time every day.",
+    "es": "No queremos crear solo un conversor más. Queremos una plataforma moderna, liviana y realmente útil para simplificar el trabajo con archivos, eliminar limitaciones abusivas y ahorrar tiempo en el día a día."
+  },
+  "Não utilize a plataforma para distribuir conteúdo ilegal, violar direitos de terceiros ou interferir no funcionamento do serviço.": {
+    "en": "Do not use the platform to share illegal content, violate the rights of others or interfere with how the service works.",
+    "es": "No uses la plataforma para distribuir contenido ilegal, violar derechos de terceros o interferir en el funcionamiento del servicio."
+  },
+  "Não. A plataforma cria um novo resultado; a cópia que está no seu dispositivo permanece separada.": {
+    "en": "No. The platform creates a new result; the copy on your device stays separate.",
+    "es": "No. La plataforma crea un nuevo resultado; la copia que está en tu dispositivo queda separada."
+  },
+  "O Boost não conseguiu processar este arquivo com segurança.": {
+    "en": "BoostConvert could not process this file safely.",
+    "es": "BoostConvert no pudo procesar este archivo con seguridad."
+  },
+  "O BoostConvert PRO é pago por Pix ou cartão pelo Mercado Pago, que processa o pagamento; o BoostConvert não recebe nem guarda dados de cartão.": {
+    "en": "BoostConvert PRO is paid by Pix or card through Mercado Pago, which processes the payment; BoostConvert does not receive or store card details.",
+    "es": "BoostConvert PRO se paga con Pix o tarjeta por Mercado Pago, que procesa el pago; BoostConvert no recibe ni guarda datos de tarjeta."
+  },
+  "O BoostConvert começou de forma simples. Dois jovens apaixonados por tecnologia, programação e internet passavam horas jogando juntos, conversando sobre vida, futuro, liberdade financeira e sobre como poderiam construir algo real usando programação.": {
+    "en": "BoostConvert started out simple. Two young people who loved technology, programming and the internet spent hours playing games together, talking about life, the future, financial freedom and how they could build something real with code.",
+    "es": "BoostConvert empezó de forma simple. Dos jóvenes apasionados por la tecnología, la programación e internet pasaban horas jugando juntos, conversando sobre la vida, el futuro, la libertad financiera y sobre cómo podrían construir algo real programando."
+  },
+  "O BoostConvert encontrou um problema ao processar seu arquivo. Veja a orientação para tentar novamente com segurança e concluir a conversão online.": {
+    "en": "BoostConvert had a problem processing your file. See how to try again safely and finish the conversion online.",
+    "es": "BoostConvert encontró un problema al procesar tu archivo. Mira la orientación para intentarlo de nuevo con seguridad y completar la conversión en línea."
+  },
+  "O BoostConvert reúne diversas ferramentas para converter, editar e organizar arquivos em um único lugar.": {
+    "en": "BoostConvert brings together many tools to convert, edit and organize files in one place.",
+    "es": "BoostConvert reúne diversas herramientas para convertir, editar y organizar archivos en un solo lugar."
+  },
+  "O arquivo percorre somente as etapas necessárias para executar e entregar a conversão solicitada.": {
+    "en": "The file only goes through the steps needed to run and deliver the conversion you asked for.",
+    "es": "El archivo pasa solo por las etapas necesarias para hacer y entregar la conversión solicitada."
+  },
+  "O arquivo é recebido em uma área temporária e usado para executar a ferramenta escolhida.": {
+    "en": "The file is received in a temporary area and used to run the tool you chose.",
+    "es": "El archivo se recibe en un área temporal y se usa para ejecutar la herramienta elegida."
+  },
+  "O ciclo do arquivo": {
+    "en": "What happens to the file",
+    "es": "El ciclo del archivo"
+  },
+  "O conteúdo é mantido, mas a ferramenta gera um arquivo novo. Confira o resultado antes de apagar o original.": {
+    "en": "The content is kept, but the tool creates a new file. Check the result before deleting the original.",
+    "es": "El contenido se mantiene, pero la herramienta genera un archivo nuevo. Revisa el resultado antes de borrar el original."
+  },
+  "O plano Free funciona sem criar conta": {
+    "en": "The Free plan works without an account",
+    "es": "El plan Free funciona sin crear cuenta"
+  },
+  "O plano da conta (Free ou PRO) e a contagem de uso nas últimas 24 horas são registrados para aplicar os limites de cada plano. Quando você paga o PRO, guardamos o número do pagamento no Mercado Pago, o valor, a data e o período liberado; os dados de cartão ficam só com o Mercado Pago. No PRO Equipe, guardamos os e-mails convidados pelo responsável para enviar o convite e liberar o acesso.": {
+    "en": "Your account plan (Free or PRO) and your usage over the last 24 hours are recorded to apply the limits of each plan. When you pay for PRO, we keep the Mercado Pago payment number, the amount, the date and the period unlocked; card details stay only with Mercado Pago. On PRO Team, we keep the emails invited by the person in charge to send the invitation and give access.",
+    "es": "El plan de la cuenta (Free o PRO) y el conteo de uso en las últimas 24 horas se registran para aplicar los límites de cada plan. Cuando pagas PRO, guardamos el número del pago en Mercado Pago, el valor, la fecha y el período activado; los datos de la tarjeta quedan solo con Mercado Pago. En PRO Equipo, guardamos los correos invitados por el responsable para enviar la invitación y dar acceso."
+  },
+  "O plano gratuito possui alguns limites. O BoostConvert PRO oferece maior capacidade e recursos adicionais.": {
+    "en": "The free plan has some limits. BoostConvert PRO offers more capacity and extra features.",
+    "es": "El plan gratuito tiene algunos límites. BoostConvert PRO ofrece más capacidad y recursos adicionales."
+  },
+  "O processamento cria um novo resultado e mantém separado o arquivo que permanece no seu dispositivo.": {
+    "en": "Processing creates a new result and keeps it separate from the file on your device.",
+    "es": "El proceso crea un nuevo resultado y mantiene separado el archivo que queda en tu dispositivo."
+  },
+  "O que você encontra nesta categoria": {
+    "en": "What you will find in this category",
+    "es": "Lo que encuentras en esta categoría"
+  },
+  "O que é o BoostConvert?": {
+    "en": "What is BoostConvert?",
+    "es": "¿Qué es BoostConvert?"
+  },
+  "O resultado deve ser conferido antes de substituir ou descartar o arquivo original.": {
+    "en": "Check the result before replacing or deleting the original file.",
+    "es": "El resultado debe revisarse antes de reemplazar o descartar el archivo original."
+  },
+  "O resultado fica disponível pelo fluxo de download associado ao usuário ou à sessão que iniciou a conversão.": {
+    "en": "The result is available to download for the user or session that started the conversion.",
+    "es": "El resultado queda disponible para descargar para el usuario o la sesión que inició la conversión."
+  },
+  "O resultado será idêntico ao original?": {
+    "en": "Will the result be identical to the original?",
+    "es": "¿El resultado será idéntico al original?"
+  },
+  "O tipo de dado depende da ação realizada na plataforma.": {
+    "en": "The type of data depends on what you do on the platform.",
+    "es": "El tipo de dato depende de la acción realizada en la plataforma."
+  },
+  "Opções de conversão": {
+    "en": "Conversion options",
+    "es": "Opciones de conversión"
+  },
+  "Organização de páginas com união e divisão": {
+    "en": "Organize pages by merging and splitting",
+    "es": "Organización de páginas con unión y división"
+  },
+  "Organização simples, categorias limpas e acesso rápido aos conversores.": {
+    "en": "Simple organization, clean categories and quick access to converters.",
+    "es": "Organización simple, categorías limpias y acceso rápido a los conversores."
+  },
+  "Os arquivos enviados são armazenados temporariamente durante o processamento. Depois do download, a rotina de limpeza remove os arquivos associados; também existe limpeza automática conforme a retenção configurada.": {
+    "en": "Uploaded files are stored temporarily during processing. After the download, the cleanup routine removes the related files; there is also automatic cleanup according to the retention setting.",
+    "es": "Los archivos subidos se almacenan temporalmente durante el procesamiento. Después de la descarga, la rutina de limpieza elimina los archivos asociados; también hay una limpieza automática según la retención configurada."
+  },
+  "Os arquivos ficam em uma área temporária durante a conversão e são removidos após o download ou pela rotina automática de retenção.": {
+    "en": "Files stay in a temporary area during the conversion and are removed after the download or by the automatic retention routine.",
+    "es": "Los archivos quedan en un área temporal durante la conversión y se eliminan después de la descarga o por la rutina automática de retención."
+  },
+  "Os arquivos são processados para executar a conversão solicitada e permanecem temporariamente no fluxo. Baixe o resultado dentro do período em que ele estiver disponível.": {
+    "en": "Files are processed to run the conversion you asked for and are kept temporarily. Download the result while it is available.",
+    "es": "Los archivos se procesan para hacer la conversión solicitada y permanecen de forma temporal. Descarga el resultado dentro del período en que esté disponible."
+  },
+  "Os resultados dependem da estrutura e da integridade do arquivo enviado.": {
+    "en": "Results depend on the structure and integrity of the file you upload.",
+    "es": "Los resultados dependen de la estructura y la integridad del archivo subido."
+  },
+  "Outras categorias": {
+    "en": "Other categories",
+    "es": "Otras categorías"
+  },
+  "PDF para DOCX": {
+    "en": "PDF to DOCX",
+    "es": "PDF a DOCX"
+  },
+  "PDF para JPG": {
+    "en": "PDF to JPG",
+    "es": "PDF a JPG"
+  },
+  "PDF para Word": {
+    "en": "PDF to Word",
+    "es": "PDF a Word"
+  },
+  "PDF para Word, Word para PDF, JPG para PDF e MP4 para MP3 em uma experiência limpa, rápida e sem ruído.": {
+    "en": "PDF to Word, Word to PDF, JPG to PDF and MP4 to MP3 in a clean, fast experience without the noise.",
+    "es": "PDF a Word, Word a PDF, JPG a PDF y MP4 a MP3 en una experiencia limpia, rápida y sin ruido."
+  },
+  "PDF, imagens, áudio, vídeo e mais": {
+    "en": "PDF, images, audio, video and more",
+    "es": "PDF, imágenes, audio, video y más"
+  },
+  "PNG ou JPG. Pode ser uma foto da assinatura em papel branco: o fundo é retirado.": {
+    "en": "PNG or JPG. It can be a photo of your signature on white paper: the background is removed.",
+    "es": "PNG o JPG. Puede ser una foto de la firma en papel blanco: el fondo se quita."
+  },
+  "PNG para WEBP": {
+    "en": "PNG to WEBP",
+    "es": "PNG a WEBP"
+  },
+  "Pagamento do PRO": {
+    "en": "Paying for PRO",
+    "es": "Pago del PRO"
+  },
+  "Pagar": {
+    "en": "Pay",
+    "es": "Pagar"
+  },
+  "Pagar {period}: R$ {price}": {
+    "en": "Pay for {period}: R$ {price}",
+    "es": "Pagar {period}: R$ {price}"
+  },
+  "Para conversões rápidas e pontuais": {
+    "en": "For quick, occasional conversions",
+    "es": "Para conversiones rápidas y puntuales"
+  },
+  "Para escritórios, a partir de {count} pessoas": {
+    "en": "For offices, from {count} people",
+    "es": "Para oficinas, desde {count} personas"
+  },
+  "Para quem converte arquivos todos os dias": {
+    "en": "For people who convert files every day",
+    "es": "Para quien convierte archivos todos los días"
+  },
+  "Para quem converte todos os dias": {
+    "en": "For people who convert every day",
+    "es": "Para quien convierte todos los días"
+  },
+  "Parte dos arquivos ficou pronta": {
+    "en": "Some of the files are ready",
+    "es": "Una parte de los archivos está lista"
+  },
+  "Passo a passo": {
+    "en": "Step by step",
+    "es": "Paso a paso"
+  },
+  "Percebemos que muitos sites pareciam feitos para limitar usuários ao invés de realmente ajudá-los. Então decidimos construir algo diferente: uma experiência mais limpa, rápida e organizada para trabalhar com arquivos.": {
+    "en": "We realized that many sites seemed made to limit people instead of really helping them. So we decided to build something different: a cleaner, faster and better organized way to work with files.",
+    "es": "Notamos que muchos sitios parecían hechos para limitar a los usuarios en vez de ayudarlos de verdad. Entonces decidimos construir algo diferente: una experiencia más limpia, rápida y organizada para trabajar con archivos."
+  },
+  "Perfil público do BoostConvert no Instagram.": {
+    "en": "BoostConvert's public Instagram profile.",
+    "es": "Perfil público de BoostConvert en Instagram."
+  },
+  "Período": {
+    "en": "Period",
+    "es": "Período"
+  },
+  "Pesquisar ferramentas": {
+    "en": "Search tools",
+    "es": "Buscar herramientas"
+  },
+  "Pessoas da equipe": {
+    "en": "People on the team",
+    "es": "Personas del equipo"
+  },
+  "Pix ou cartão pelo Mercado Pago": {
+    "en": "Pix or card through Mercado Pago",
+    "es": "Pix o tarjeta por Mercado Pago"
+  },
+  "Planilha": {
+    "en": "Spreadsheet",
+    "es": "Hoja de cálculo"
+  },
+  "Planilhas CSV, XLS, XLSX e ODS": {
+    "en": "CSV, XLS, XLSX and ODS spreadsheets",
+    "es": "Hojas de cálculo CSV, XLS, XLSX y ODS"
+  },
+  "Planilhas para PDF, CSV, JSON ou arquivos mais fáceis de compartilhar.": {
+    "en": "Spreadsheets to PDF, CSV, JSON or files that are easier to share.",
+    "es": "Hojas de cálculo a PDF, CSV, JSON o archivos más fáciles de compartir."
+  },
+  "Plano Pro: arquivos de até {size} nesta categoria.": {
+    "en": "Pro plan: files of up to {size} in this category.",
+    "es": "Plan Pro: archivos de hasta {size} en esta categoría."
+  },
+  "Plano atual": {
+    "en": "Current plan",
+    "es": "Plan actual"
+  },
+  "Plano da conta": {
+    "en": "Account plan",
+    "es": "Plan de la cuenta"
+  },
+  "Plano gratuito: arquivos de até {size} nesta categoria.": {
+    "en": "Free plan: files of up to {size} in this category.",
+    "es": "Plan gratuito: archivos de hasta {size} en esta categoría."
+  },
+  "Plano gratuito: até {count} conversões a cada 24 horas.": {
+    "en": "Free plan: up to {count} conversions every 24 hours.",
+    "es": "Plan gratuito: hasta {count} conversiones cada 24 horas."
+  },
+  "Planos": {
+    "en": "Pricing",
+    "es": "Planes"
+  },
+  "Planos BoostConvert": {
+    "en": "BoostConvert Pricing",
+    "es": "Planes de BoostConvert"
+  },
+  "Planos claros, limites visíveis e upgrade quando o seu volume realmente pedir.": {
+    "en": "Clear plans, visible limits and an upgrade only when your volume really asks for it.",
+    "es": "Planes claros, límites visibles y una mejora de plan cuando tu volumen realmente lo pida."
+  },
+  "Planos com limites claros": {
+    "en": "Plans with clear limits",
+    "es": "Planes con límites claros"
+  },
+  "Planos disponíveis": {
+    "en": "Available plans",
+    "es": "Planes disponibles"
+  },
+  "Planos para converter no": {
+    "en": "Plans to convert at",
+    "es": "Planes para convertir a"
+  },
+  "Política de Privacidade": {
+    "en": "Privacy Policy",
+    "es": "Política de privacidad"
+  },
+  "Política de Privacidade | BoostConvert": {
+    "en": "Privacy Policy | BoostConvert",
+    "es": "Política de privacidad | BoostConvert"
+  },
+  "Por que converter {source} para {target}?": {
+    "en": "Why convert {source} to {target}?",
+    "es": "¿Por qué convertir {source} a {target}?"
+  },
+  "Por {author}": {
+    "en": "By {author}",
+    "es": "Por {author}"
+  },
+  "PowerPoint antigo -> PowerPoint": {
+    "en": "Old PowerPoint -> PowerPoint",
+    "es": "PowerPoint antiguo -> PowerPoint"
+  },
+  "Precisa de esclarecimento?": {
+    "en": "Need something explained?",
+    "es": "¿Necesitas una aclaración?"
+  },
+  "Precisa de mais? <a href=\"{url}\">O PRO aceita arquivos maiores e mais arquivos por envio.</a>": {
+    "en": "Need more? <a href=\"{url}\">PRO accepts larger files and more files per upload.</a>",
+    "es": "¿Necesitas más? <a href=\"{url}\">PRO acepta archivos más grandes y más archivos por envío.</a>"
+  },
+  "Preciso criar uma conta?": {
+    "en": "Do I need to create an account?",
+    "es": "¿Necesito crear una cuenta?"
+  },
+  "Prepare áudios para reprodução, compartilhamento ou edição. Formatos com perdas, como MP3, priorizam arquivos menores; WAV e FLAC atendem fluxos em que a preservação do sinal tem maior importância.": {
+    "en": "Prepare audio for listening, sharing or editing. Lossy formats, such as MP3, favor smaller files; WAV and FLAC suit work where keeping the sound intact matters most.",
+    "es": "Prepara audios para reproducir, compartir o editar. Los formatos con pérdida, como MP3, priorizan archivos más pequeños; WAV y FLAC sirven cuando conservar la señal es más importante."
+  },
+  "Privacidade": {
+    "en": "Privacy",
+    "es": "Privacidad"
+  },
+  "Processando seu arquivo {source_format}...": {
+    "en": "Processing your {source_format} file...",
+    "es": "Procesando tu archivo {source_format}..."
+  },
+  "Procurando uma conversão?": {
+    "en": "Looking for a conversion?",
+    "es": "¿Buscas una conversión?"
+  },
+  "Produto": {
+    "en": "Product",
+    "es": "Producto"
+  },
+  "Pronto para trabalhar com seu arquivo?": {
+    "en": "Ready to work on your file?",
+    "es": "¿Listo para trabajar con tu archivo?"
+  },
+  "Próxima página": {
+    "en": "Next page",
+    "es": "Página siguiente"
+  },
+  "Próximos passos": {
+    "en": "Next steps",
+    "es": "Próximos pasos"
+  },
+  "Publicações recentes": {
+    "en": "Recent posts",
+    "es": "Publicaciones recientes"
+  },
+  "Página anterior": {
+    "en": "Previous page",
+    "es": "Página anterior"
+  },
+  "Páginas do PDF": {
+    "en": "PDF pages",
+    "es": "Páginas del PDF"
+  },
+  "Quais formatos são suportados?": {
+    "en": "Which formats are supported?",
+    "es": "¿Qué formatos se admiten?"
+  },
+  "Quando esses recursos são usados, dados de acesso e identificadores de sessão podem ser necessários para autenticar e manter a experiência. No login com Google, guardamos o nome, o e-mail e o endereço da foto do seu perfil Google, que aparece no menu da conta. Depois que você entra, um cookie mantém a conta aberta neste navegador por até 60 dias sem uso, ou até você clicar em Sair. Para limitar os aparelhos por conta, guardamos o navegador, o sistema e a data do último uso de cada um.": {
+    "en": "When these features are used, access data and session identifiers may be needed to authenticate you and keep things working. With Google sign-in, we keep the name, email and address of the photo in your Google profile, which appears in the account menu. After you sign in, a cookie keeps the account open in this browser for up to 60 days without use, or until you click Sign out. To limit the devices per account, we keep the browser, the system and the date each one was last used.",
+    "es": "Cuando se usan estos recursos, los datos de acceso y los identificadores de sesión pueden ser necesarios para autenticar y mantener la experiencia. Al entrar con Google, guardamos el nombre, el correo y la dirección de la foto de tu perfil de Google, que aparece en el menú de la cuenta. Después de entrar, una cookie mantiene la cuenta abierta en este navegador por hasta 60 días sin uso, o hasta que hagas clic en Salir. Para limitar los dispositivos por cuenta, guardamos el navegador, el sistema y la fecha del último uso de cada uno."
+  },
+  "Quantas pessoas, contando você?": {
+    "en": "How many people, counting you?",
+    "es": "¿Cuántas personas, contándote a ti?"
+  },
+  "Quanto maior a equipe, menor o preço": {
+    "en": "The larger the team, the lower the price",
+    "es": "Cuanto más grande el equipo, menor el precio"
+  },
+  "Quer entender mais?": {
+    "en": "Want to know more?",
+    "es": "¿Quieres saber más?"
+  },
+  "R$ 0 por mês": {
+    "en": "R$ 0 a month",
+    "es": "R$ 0 al mes"
+  },
+  "R$ {price} cada": {
+    "en": "R$ {price} each",
+    "es": "R$ {price} cada uno"
+  },
+  "R$ {price} por mês": {
+    "en": "R$ {price} a month",
+    "es": "R$ {price} al mes"
+  },
+  "R$ {price} por pessoa por mês": {
+    "en": "R$ {price} per person a month",
+    "es": "R$ {price} por persona al mes"
+  },
+  "Receba por e-mail um link para criar uma nova senha da sua conta BoostConvert.": {
+    "en": "Get a link by email to create a new password for your BoostConvert account.",
+    "es": "Recibe por correo un enlace para crear una nueva contraseña de tu cuenta de BoostConvert."
+  },
+  "Recursos do BoostConvert PRO": {
+    "en": "BoostConvert PRO features",
+    "es": "Recursos de BoostConvert PRO"
+  },
+  "Recursos do PRO Equipe": {
+    "en": "PRO Team features",
+    "es": "Recursos de PRO Equipo"
+  },
+  "Recursos do plano Free": {
+    "en": "Free plan features",
+    "es": "Recursos del plan Free"
+  },
+  "Redes sociais e contato": {
+    "en": "Social media and contact",
+    "es": "Redes sociales y contacto"
+  },
+  "Reduza o tamanho do PDF para enviar por email ou aplicativos sem pesar tanto.": {
+    "en": "Make the PDF smaller to send by email or in apps.",
+    "es": "Reduce el tamaño del PDF para enviarlo por correo o aplicaciones sin que pese tanto."
+  },
+  "Reenviar": {
+    "en": "Send again",
+    "es": "Reenviar"
+  },
+  "Regras de uso": {
+    "en": "Rules of use",
+    "es": "Reglas de uso"
+  },
+  "Remover": {
+    "en": "Remove",
+    "es": "Quitar"
+  },
+  "Remoção": {
+    "en": "Removal",
+    "es": "Eliminación"
+  },
+  "Renova em {time}": {
+    "en": "Renews in {time}",
+    "es": "Se renueva en {time}"
+  },
+  "Renovar": {
+    "en": "Renew",
+    "es": "Renovar"
+  },
+  "Requer um navegador moderno com JavaScript.": {
+    "en": "Requires a modern browser with JavaScript.",
+    "es": "Requiere un navegador moderno con JavaScript."
+  },
+  "Resultado por arquivo": {
+    "en": "Result for each file",
+    "es": "Resultado por archivo"
+  },
+  "Resultados de ferramentas": {
+    "en": "Tool results",
+    "es": "Resultados de herramientas"
+  },
+  "Resumo dos últimos arquivos": {
+    "en": "Summary of the latest files",
+    "es": "Resumen de los últimos archivos"
+  },
+  "Retenção": {
+    "en": "Retention",
+    "es": "Retención"
+  },
+  "Reunimos as perguntas mais frequentes sobre a BoostConvert para que você encontre respostas rapidamente. Se ainda precisar de ajuda, nossa equipe está pronta para atender você.": {
+    "en": "We put together the most common questions about BoostConvert so you can find answers quickly. If you still need help, our team is ready to assist you.",
+    "es": "Reunimos las preguntas más frecuentes sobre BoostConvert para que encuentres respuestas rápido. Si todavía necesitas ayuda, nuestro equipo está listo para atenderte."
+  },
+  "Reúna tarefas comuns com PDF em um só lugar: transformar documentos, gerar imagens, reduzir a estrutura do arquivo, juntar páginas ou separar intervalos. Cada ferramenta informa os formatos e as limitações do processo.": {
+    "en": "Do common PDF tasks in one place: convert documents, create images, compact the file, merge pages or separate ranges. Each tool shows its formats and limitations.",
+    "es": "Reúne tareas comunes con PDF en un solo lugar: transformar documentos, generar imágenes, reducir la estructura del archivo, unir páginas o separar intervalos. Cada herramienta informa los formatos y las limitaciones del proceso."
+  },
+  "SVG para PNG": {
+    "en": "SVG to PNG",
+    "es": "SVG a PNG"
+  },
+  "Saiba quais dados o BoostConvert trata, por que eles são usados e quais são os seus direitos de privacidade.": {
+    "en": "See which data BoostConvert handles, why it is used and what your privacy rights are.",
+    "es": "Conoce qué datos trata BoostConvert, por qué se usan y cuáles son tus derechos de privacidad."
+  },
+  "Sair": {
+    "en": "Sign out",
+    "es": "Salir"
+  },
+  "Sair da equipe": {
+    "en": "Leave team",
+    "es": "Salir del equipo"
+  },
+  "Salvar senha": {
+    "en": "Save password",
+    "es": "Guardar contraseña"
+  },
+  "Salve seu Word moderno em PDF e confira texto, imagens e layout no resultado.": {
+    "en": "Save your Word document as PDF and check text, images and layout in the result.",
+    "es": "Guarda tu Word en PDF y revisa texto, imágenes y diseño en el resultado."
+  },
+  "Saídas raster para arquivos SVG": {
+    "en": "Image versions of SVG files",
+    "es": "Salidas en imagen para archivos SVG"
+  },
+  "Se houver opções disponíveis, ajuste-as e clique em “Converter”.": {
+    "en": "If there are options, adjust them and click “Convert”.",
+    "es": "Si hay opciones disponibles, ajústalas y haz clic en “Convertir”."
+  },
+  "Segurança de Arquivos | BoostConvert": {
+    "en": "File Security | BoostConvert",
+    "es": "Seguridad de archivos | BoostConvert"
+  },
+  "Segurança de arquivos": {
+    "en": "File security",
+    "es": "Seguridad de archivos"
+  },
+  "Segurança dos seus arquivos": {
+    "en": "Security of your files",
+    "es": "Seguridad de tus archivos"
+  },
+  "Segurança e privacidade": {
+    "en": "Security and privacy",
+    "es": "Seguridad y privacidad"
+  },
+  "Selecionar arquivo": {
+    "en": "Select file",
+    "es": "Seleccionar archivo"
+  },
+  "Selecionar arquivos para converter": {
+    "en": "Select files to convert",
+    "es": "Seleccionar archivos para convertir"
+  },
+  "Selecione um arquivo aceito, inicie o processamento e baixe o resultado quando a conversão terminar.": {
+    "en": "Select an accepted file, start processing and download the result when the conversion finishes.",
+    "es": "Selecciona un archivo aceptado, inicia el proceso y descarga el resultado cuando termine la conversión."
+  },
+  "Sem limite diário no PRO": {
+    "en": "No daily limit on PRO",
+    "es": "Sin límite diario en PRO"
+  },
+  "Sem renovação automática": {
+    "en": "No automatic renewal",
+    "es": "Sin renovación automática"
+  },
+  "Sem ruído.": {
+    "en": "Without the noise.",
+    "es": "Sin ruido."
+  },
+  "Sessão local ativa": {
+    "en": "Local session active",
+    "es": "Sesión local activa"
+  },
+  "Seu BoostConvert PRO é pago por {email}.": {
+    "en": "Your BoostConvert PRO is paid for by {email}.",
+    "es": "Tu BoostConvert PRO lo paga {email}."
+  },
+  "Seu arquivo está pronto para download.": {
+    "en": "Your file is ready to download.",
+    "es": "Tu archivo está listo para descargar."
+  },
+  "Seu arquivo está sendo processado. Isso normalmente leva apenas alguns segundos.": {
+    "en": "Your file is being processed. This usually takes only a few seconds.",
+    "es": "Tu archivo se está procesando. Normalmente tarda solo unos segundos."
+  },
+  "Seu plano atual": {
+    "en": "Your current plan",
+    "es": "Tu plan actual"
+  },
+  "Seu {plan} termina em {days_left} ({date}).": {
+    "en": "Your {plan} ends in {days_left} ({date}).",
+    "es": "Tu {plan} termina en {days_left} ({date})."
+  },
+  "Seu {plan} terminou em {date}.": {
+    "en": "Your {plan} ended on {date}.",
+    "es": "Tu {plan} terminó el {date}."
+  },
+  "Seus arquivos estão prontos para download.": {
+    "en": "Your files are ready to download.",
+    "es": "Tus archivos están listos para descargar."
+  },
+  "Seus arquivos estão sendo processados. Isso normalmente leva apenas alguns segundos.": {
+    "en": "Your files are being processed. This usually takes only a few seconds.",
+    "es": "Tus archivos se están procesando. Normalmente tarda solo unos segundos."
+  },
+  "Seus arquivos ficam armazenados <strong>temporariamente</strong> apenas para processamento e são removidos automaticamente.": {
+    "en": "Your files are stored <strong>temporarily</strong>, only for processing, and are removed automatically.",
+    "es": "Tus archivos se guardan <strong>temporalmente</strong> solo para procesarlos y se eliminan automáticamente."
+  },
+  "Seus arquivos protegidos": {
+    "en": "Your files are protected",
+    "es": "Tus archivos protegidos"
+  },
+  "Simples. Rápido. Inteligente.": {
+    "en": "Simple. Fast. Smart.",
+    "es": "Simple. Rápido. Inteligente."
+  },
+  "Sobre": {
+    "en": "About",
+    "es": "Acerca de"
+  },
+  "Sobre estas ferramentas": {
+    "en": "About these tools",
+    "es": "Sobre estas herramientas"
+  },
+  "Sobre nós": {
+    "en": "About us",
+    "es": "Sobre nosotros"
+  },
+  "Sobre o BoostConvert": {
+    "en": "About BoostConvert",
+    "es": "Sobre BoostConvert"
+  },
+  "Sobre o BoostConvert | Nossa História e Missão": {
+    "en": "About BoostConvert | Our Story and Mission",
+    "es": "Sobre BoostConvert | Nuestra historia y misión"
+  },
+  "Solte seus arquivos.": {
+    "en": "Drop your files.",
+    "es": "Suelta tus archivos."
+  },
+  "Somar {period}: R$ {price}": {
+    "en": "Add {period}: R$ {price}",
+    "es": "Sumar {period}: R$ {price}"
+  },
+  "Somos desenvolvedores independentes construindo algo grande passo a passo. Cada melhoria, cada interface e cada ferramenta nasce da mesma ideia inicial: resolver problemas reais de forma simples. E isso é só o começo.": {
+    "en": "We are independent developers building something big step by step. Every improvement, every screen and every tool comes from the same first idea: solving real problems in a simple way. And this is just the beginning.",
+    "es": "Somos desarrolladores independientes construyendo algo grande paso a paso. Cada mejora, cada interfaz y cada herramienta nace de la misma idea inicial: resolver problemas reales de forma simple. Y esto es solo el comienzo."
+  },
+  "Somos uma equipe pequena, mas muito apaixonada por criar soluções reais para quem precisa trabalhar melhor com documentos, imagens e arquivos.": {
+    "en": "We are a small team that loves building real solutions for people who need to work better with documents, images and files.",
+    "es": "Somos un equipo pequeño, pero muy apasionado por crear soluciones reales para quienes necesitan trabajar mejor con documentos, imágenes y archivos."
+  },
+  "Status da conversão online - BoostConvert": {
+    "en": "Online conversion status - BoostConvert",
+    "es": "Estado de la conversión en línea - BoostConvert"
+  },
+  "Status do lote de conversões - BoostConvert": {
+    "en": "Batch conversion status - BoostConvert",
+    "es": "Estado del lote de conversiones - BoostConvert"
+  },
+  "Sua assinatura": {
+    "en": "Your signature",
+    "es": "Tu firma"
+  },
+  "Taxa de sucesso": {
+    "en": "Success rate",
+    "es": "Tasa de éxito"
+  },
+  "Termos de Uso": {
+    "en": "Terms of Use",
+    "es": "Términos de uso"
+  },
+  "Termos de Uso | BoostConvert": {
+    "en": "Terms of Use | BoostConvert",
+    "es": "Términos de uso | BoostConvert"
+  },
+  "Termos de uso": {
+    "en": "Terms of use",
+    "es": "Términos de uso"
+  },
+  "Texto": {
+    "en": "Text",
+    "es": "Texto"
+  },
+  "Texto e dados": {
+    "en": "Text and data",
+    "es": "Texto y datos"
+  },
+  "Tipos de arquivos aceitos": {
+    "en": "Accepted file types",
+    "es": "Tipos de archivos aceptados"
+  },
+  "Tire suas dúvidas": {
+    "en": "Get your questions answered",
+    "es": "Resuelve tus dudas"
+  },
+  "Todas": {
+    "en": "All",
+    "es": "Todas"
+  },
+  "Todas as Ferramentas Online | BoostConvert": {
+    "en": "All Online Tools | BoostConvert",
+    "es": "Todas las herramientas en línea | BoostConvert"
+  },
+  "Todas as ferramentas": {
+    "en": "All tools",
+    "es": "Todas las herramientas"
+  },
+  "Todos os guias": {
+    "en": "All guides",
+    "es": "Todas las guías"
+  },
+  "Todos os limites do PRO para cada pessoa": {
+    "en": "All the PRO limits for each person",
+    "es": "Todos los límites de PRO para cada persona"
+  },
+  "Total convertido": {
+    "en": "Total converted",
+    "es": "Total convertido"
+  },
+  "Transforme fotos em documentos": {
+    "en": "Turn photos into documents",
+    "es": "Convierte fotos en documentos"
+  },
+  "Transforme imagens entre formatos raster e formatos compatíveis com a web. Antes de converter, considere transparência, compressão e suporte do programa em que o arquivo será usado.": {
+    "en": "Convert images between formats, including the ones made for the web. Before converting, think about transparency, compression and whether the program you will use supports the file.",
+    "es": "Convierte imágenes entre formatos de imagen y formatos compatibles con la web. Antes de convertir, considera la transparencia, la compresión y la compatibilidad del programa donde se usará el archivo."
+  },
+  "Transforme {source} em {target} pelo navegador, sem instalar programas.": {
+    "en": "Turn {source} into {target} in your browser, with nothing to install.",
+    "es": "Convierte {source} a {target} en el navegador, sin instalar programas."
+  },
+  "Trocar de conta": {
+    "en": "Switch account",
+    "es": "Cambiar de cuenta"
+  },
+  "Troque quem usa quando quiser": {
+    "en": "Change who uses it whenever you want",
+    "es": "Cambia quién lo usa cuando quieras"
+  },
+  "Três etapas claras, sem painel complexo. Você envia, o Boost organiza o caminho.": {
+    "en": "Three clear steps, no complicated dashboard. You upload, BoostConvert takes care of the rest.",
+    "es": "Tres etapas claras, sin un panel complejo. Tú subes, BoostConvert organiza el camino."
+  },
+  "Três etapas do Boost Convert": {
+    "en": "BoostConvert in three steps",
+    "es": "Tres etapas de BoostConvert"
+  },
+  "Tudo conectado<br>em um único fluxo.": {
+    "en": "Everything connected<br>in a single flow.",
+    "es": "Todo conectado<br>en un solo flujo."
+  },
+  "Tudo para converter, juntar, dividir, proteger ou extrair conteúdo de PDFs.": {
+    "en": "Everything to convert, merge, split, protect or extract content from PDFs.",
+    "es": "Todo para convertir, unir, dividir, proteger o extraer contenido de PDF."
+  },
+  "Tutoriais objetivos sobre conversão, compatibilidade e escolha de formatos para tarefas do dia a dia.": {
+    "en": "Straightforward tutorials on converting, compatibility and choosing formats for everyday tasks.",
+    "es": "Tutoriales directos sobre conversión, compatibilidad y elección de formatos para tareas del día a día."
+  },
+  "Upload": {
+    "en": "Upload",
+    "es": "Subida"
+  },
+  "Uploads e resultados saem do servidor em {minutes} minutos": {
+    "en": "Uploads and results leave the server within {minutes} minutes",
+    "es": "Los archivos subidos y los resultados salen del servidor en {minutes} minutos"
+  },
+  "Usando o PRO": {
+    "en": "Using PRO",
+    "es": "Usando PRO"
+  },
+  "Usar ferramenta": {
+    "en": "Use tool",
+    "es": "Usar herramienta"
+  },
+  "Use apenas o que precisar.<br>": {
+    "en": "Use only what you need.<br>",
+    "es": "Usa solo lo que necesites.<br>"
+  },
+  "Use as ferramentas somente com arquivos que você tenha autorização para processar e de acordo com a legislação aplicável.": {
+    "en": "Use the tools only with files you are authorized to process and in line with the applicable law.",
+    "es": "Usa las herramientas solo con archivos que tengas autorización para procesar y de acuerdo con la legislación aplicable."
+  },
+  "Use o Free para demandas pontuais. O BoostConvert PRO tira a trava diária, junta mais arquivos de uma vez e aceita uploads maiores.": {
+    "en": "Use Free for occasional needs. BoostConvert PRO lifts the daily cap, merges more files at once and accepts larger uploads.",
+    "es": "Usa Free para necesidades puntuales. BoostConvert PRO quita el tope diario, une más archivos de una vez y acepta subidas más grandes."
+  },
+  "Use o canal oficial de contato para enviar uma solicitação relacionada à privacidade.": {
+    "en": "Use the official contact channel to send a privacy request.",
+    "es": "Usa el canal oficial de contacto para enviar una solicitud relacionada con la privacidad."
+  },
+  "Use os canais oficiais informados nesta página para falar com a equipe.": {
+    "en": "Use the official channels on this page to talk to the team.",
+    "es": "Usa los canales oficiales de esta página para hablar con el equipo."
+  },
+  "Use somente os contatos publicados nesta página.": {
+    "en": "Use only the contacts published on this page.",
+    "es": "Usa solo los contactos publicados en esta página."
+  },
+  "Uso diário": {
+    "en": "Daily use",
+    "es": "Uso diario"
+  },
+  "Uso permitido": {
+    "en": "Permitted use",
+    "es": "Uso permitido"
+  },
+  "Uso pontual.": {
+    "en": "Occasional use.",
+    "es": "Uso puntual."
+  },
+  "Uso temporário para executar a conversão.": {
+    "en": "Used temporarily to run the conversion.",
+    "es": "Uso temporal para hacer la conversión."
+  },
+  "Vagas extras": {
+    "en": "Extra seats",
+    "es": "Lugares extra"
+  },
+  "Vantagens": {
+    "en": "Advantages",
+    "es": "Ventajas"
+  },
+  "Veja a equipe que libera o BoostConvert PRO na sua conta.": {
+    "en": "See the team that gives your account BoostConvert PRO.",
+    "es": "Mira el equipo que da acceso a BoostConvert PRO en tu cuenta."
+  },
+  "Veja o andamento do seu lote de conversões no BoostConvert e baixe os arquivos quando o processamento online for concluído com segurança.": {
+    "en": "Follow the progress of your batch on BoostConvert and download the files when the online processing finishes safely.",
+    "es": "Sigue el progreso de tu lote de conversiones en BoostConvert y descarga los archivos cuando el procesamiento en línea termine con seguridad."
+  },
+  "Veja todos os conversores e utilitários de PDF, documentos, imagens, vídeos e áudios disponíveis no BoostConvert.": {
+    "en": "See all the converters and utilities for PDF, documents, images, video and audio available on BoostConvert.",
+    "es": "Mira todos los conversores y utilidades de PDF, documentos, imágenes, videos y audios disponibles en BoostConvert."
+  },
+  "Ver BoostConvert PRO": {
+    "en": "See BoostConvert PRO",
+    "es": "Ver BoostConvert PRO"
+  },
+  "Ver ferramentas": {
+    "en": "See tools",
+    "es": "Ver herramientas"
+  },
+  "Ver guias práticos": {
+    "en": "See practical guides",
+    "es": "Ver guías prácticas"
+  },
+  "Ver minha equipe": {
+    "en": "See my team",
+    "es": "Ver mi equipo"
+  },
+  "Ver planos": {
+    "en": "See pricing",
+    "es": "Ver planes"
+  },
+  "Ver todas": {
+    "en": "See all",
+    "es": "Ver todas"
+  },
+  "Ver todas as conversões disponíveis": {
+    "en": "See all available conversions",
+    "es": "Ver todas las conversiones disponibles"
+  },
+  "Ver todas as ferramentas": {
+    "en": "See all tools",
+    "es": "Ver todas las herramientas"
+  },
+  "Vigência:": {
+    "en": "Effective date:",
+    "es": "Vigencia:"
+  },
+  "Visitante": {
+    "en": "Guest",
+    "es": "Visitante"
+  },
+  "Vitor, colaborador do Boost": {
+    "en": "Vitor, contributor at BoostConvert",
+    "es": "Vitor, colaborador de BoostConvert"
+  },
+  "Você entrou como {email}. Entre com a conta convidada para aceitar.": {
+    "en": "You are signed in as {email}. Sign in with the invited account to accept.",
+    "es": "Entraste como {email}. Entra con la cuenta invitada para aceptar."
+  },
+  "Você foi convidado para uma equipe": {
+    "en": "You were invited to a team",
+    "es": "Te invitaron a un equipo"
+  },
+  "Você já tem todos os limites do PRO.": {
+    "en": "You already have all the PRO limits.",
+    "es": "Ya tienes todos los límites de PRO."
+  },
+  "Você paga só os dias que faltam até {date}.": {
+    "en": "You only pay for the days left until {date}.",
+    "es": "Pagas solo los días que faltan hasta el {date}."
+  },
+  "Você pode entrar em contato através da página de suporte ou pelo e-mail oficial da BoostConvert.": {
+    "en": "You can reach us through the support page or at BoostConvert's official email.",
+    "es": "Puedes comunicarte por la página de soporte o por el correo oficial de BoostConvert."
+  },
+  "Você pode pedir o reembolso em até 7 dias depois do pagamento (art. 49 do Código de Defesa do Consumidor). O período pago é retirado da conta quando o estorno é confirmado.": {
+    "en": "You can ask for a refund within 7 days of the payment (art. 49 of the Brazilian Consumer Protection Code). The paid period is removed from the account when the refund is confirmed.",
+    "es": "Puedes pedir el reembolso en hasta 7 días después del pago (art. 49 del Código de Defensa del Consumidor de Brasil). El período pagado se retira de la cuenta cuando se confirma el reembolso."
+  },
+  "Você pode trabalhar com PDF, Word, Excel, PowerPoint, imagens, vídeos, áudios e diversos outros formatos.": {
+    "en": "You can work with PDF, Word, Excel, PowerPoint, images, video, audio and many other formats.",
+    "es": "Puedes trabajar con PDF, Word, Excel, PowerPoint, imágenes, videos, audios y muchos otros formatos."
+  },
+  "Você, responsável pela equipe": {
+    "en": "You, in charge of the team",
+    "es": "Tú, responsable del equipo"
+  },
+  "Voltar para o início": {
+    "en": "Back to home",
+    "es": "Volver al inicio"
+  },
+  "Voltar para o login": {
+    "en": "Back to sign in",
+    "es": "Volver a iniciar sesión"
+  },
+  "Volume alto. Conversões ilimitadas.": {
+    "en": "High volume. Unlimited conversions.",
+    "es": "Volumen alto. Conversiones ilimitadas."
+  },
+  "Vídeos": {
+    "en": "Videos",
+    "es": "Videos"
+  },
+  "Vídeos até {size}": {
+    "en": "Videos up to {size}",
+    "es": "Videos hasta {size}"
+  },
+  "WAV para MP3": {
+    "en": "WAV to MP3",
+    "es": "WAV a MP3"
+  },
+  "WEBM para MP4": {
+    "en": "WEBM to MP4",
+    "es": "WEBM a MP4"
+  },
+  "Word para PDF": {
+    "en": "Word to PDF",
+    "es": "Word a PDF"
+  },
+  "Word, PDF e documentos de texto": {
+    "en": "Word, PDF and text documents",
+    "es": "Word, PDF y documentos de texto"
+  },
+  "Workspace": {
+    "en": "Workspace",
+    "es": "Espacio de trabajo"
+  },
+  "ana@escritorio.com.br, joao@escritorio.com.br": {
+    "en": "anna@office.com, john@office.com",
+    "es": "ana@oficina.com, juan@oficina.com"
+  },
+  "arquivo": {
+    "en": "file",
+    "es": "archivo"
+  },
+  "até {date}": {
+    "en": "until {date}",
+    "es": "hasta el {date}"
+  },
+  "conversões ilimitadas": {
+    "en": "unlimited conversions",
+    "es": "conversiones ilimitadas"
+  },
+  "de {limit} na janela atual": {
+    "en": "of {limit} in the current window",
+    "es": "de {limit} en el período actual"
+  },
+  "online.": {
+    "en": "online.",
+    "es": "en línea."
+  },
+  "online.|sem complicação.|sem instalar nada.|com poucos cliques.|em qualquer lugar.|com segurança.": {
+    "en": "online.|without hassle.|with no setup.|in a few clicks.|from anywhere.|securely.",
+    "es": "en línea.|sin complicaciones.|sin instalar nada.|con pocos clics.|en cualquier lugar.|con seguridad."
+  },
+  "ou R$ {price} por ano (R$ {monthly_price}/mês)": {
+    "en": "or R$ {price} a year (R$ {monthly_price}/month)",
+    "es": "o R$ {price} al año (R$ {monthly_price}/mes)"
+  },
+  "ou use seu email e senha": {
+    "en": "or use your email and password",
+    "es": "o usa tu correo y contraseña"
+  },
+  "ou use seu email para cadastro": {
+    "en": "or use your email to sign up",
+    "es": "o usa tu correo para registrarte"
+  },
+  "ritmo do seu trabalho": {
+    "en": "the pace of your work",
+    "es": "ritmo de tu trabajo"
+  },
+  "seu ritmo": {
+    "en": "your own pace",
+    "es": "tu ritmo"
+  },
+  "{action} Online": {
+    "en": "{action} Online",
+    "es": "{action} en línea"
+  },
+  "{browser} no {system}": {
+    "en": "{browser} on {system}",
+    "es": "{browser} en {system}"
+  },
+  "{count} a cada 24h": {
+    "en": "{count} every 24h",
+    "es": "{count} cada 24h"
+  },
+  "{count} arquivos por envio nas outras ferramentas": {
+    "en": "{count} files per upload in the other tools",
+    "es": "{count} archivos por envío en las demás herramientas"
+  },
+  "{count} conversões em 24h": {
+    "en": "{count} conversions in 24h",
+    "es": "{count} conversiones en 24h"
+  },
+  "{count} disponível": {
+    "en": "{count} available",
+    "es": "{count} disponible"
+  },
+  "{count} ferramentas disponíveis": {
+    "en": "{count} tools available",
+    "es": "{count} herramientas disponibles"
+  },
+  "{count} ferramentas funcionais nesta categoria.": {
+    "en": "{count} working tools in this category.",
+    "es": "{count} herramientas funcionales en esta categoría."
+  },
+  "{count} por envio": {
+    "en": "{count} per upload",
+    "es": "{count} por envío"
+  },
+  "{days} dias": {
+    "en": "{days} days",
+    "es": "{days} días"
+  },
+  "{days} dias para pedir reembolso (CDC)": {
+    "en": "{days} days to ask for a refund (Brazilian consumer law)",
+    "es": "{days} días para pedir reembolso (ley brasileña del consumidor)"
+  },
+  "{occupied} de {seats} vagas em uso. Ativo até {date}.": {
+    "en": "{occupied} of {seats} seats in use. Active until {date}.",
+    "es": "{occupied} de {seats} lugares en uso. Activo hasta el {date}."
+  },
+  "{occupied} de {seats} vagas em uso. Venceu em {date}.": {
+    "en": "{occupied} of {seats} seats in use. Expired on {date}.",
+    "es": "{occupied} de {seats} lugares en uso. Venció el {date}."
+  },
+  "{owner} paga o BoostConvert PRO para você. O convite é de <strong>{email}</strong>.": {
+    "en": "{owner} pays for your BoostConvert PRO. The invitation is for <strong>{email}</strong>.",
+    "es": "{owner} paga BoostConvert PRO por ti. La invitación es para <strong>{email}</strong>."
+  },
+  "{source} para {target}": {
+    "en": "{source} to {target}",
+    "es": "{source} a {target}"
+  },
+  "{used} de {limit} conversões usadas em 24h": {
+    "en": "{used} of {limit} conversions used in 24h",
+    "es": "{used} de {limit} conversiones usadas en 24h"
+  },
+  "© 2026 BoostConvert. Todos os direitos reservados.": {
+    "en": "© 2026 BoostConvert. All rights reserved.",
+    "es": "© 2026 BoostConvert. Todos los derechos reservados."
+  },
+  "Área para desenhar a assinatura com o mouse ou o dedo. Se preferir, use a aba Enviar imagem.": {
+    "en": "Area to draw your signature with a mouse or finger. If you prefer, use the Upload image tab.",
+    "es": "Área para dibujar la firma con el mouse o el dedo. Si prefieres, usa la pestaña Subir imagen."
+  },
+  "Áudios": {
+    "en": "Audio",
+    "es": "Audios"
+  },
+  "Áudios até {size}": {
+    "en": "Audio up to {size}",
+    "es": "Audios hasta {size}"
+  },
+  "Última atualização:": {
+    "en": "Last updated:",
+    "es": "Última actualización:"
+  },
+  "Últimas conversões do workspace": {
+    "en": "Latest conversions in your workspace",
+    "es": "Últimas conversiones del espacio de trabajo"
+  },
+  "Últimos 7 dias": {
+    "en": "Last 7 days",
+    "es": "Últimos 7 días"
+  }
+}

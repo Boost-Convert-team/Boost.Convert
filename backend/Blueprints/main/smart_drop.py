@@ -2,6 +2,7 @@ from flask import url_for
 
 from Blueprints.main.tools_registry import TOOLS
 from Blueprints.services.convertions_services.conversion_rules.conversion_options import CONVERSION_OPTIONS_BY_ROUTE
+from i18n.messages import translate
 
 
 MOST_USED_ROUTES = (
@@ -105,10 +106,17 @@ def parse_accept_extensions(accept: str) -> set[str]:
 
 
 def format_conversion_label(name: str) -> str:
-    return name.replace(" -> ", " para ")
+    source, separator, target = translate(name).partition(" -> ")
+
+    if not separator:
+        return source
+
+    return translate("{source} para {target}", source=source, target=target)
 
 
 def get_conversion_output_label(name: str, slug: str) -> str:
+    name = translate(name)
+
     if " -> " in name:
         output = name.split(" -> ", 1)[1].strip().upper()
         return add_tool_prefix(name, output)

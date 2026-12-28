@@ -2,8 +2,8 @@
 {% if related_tool_items %}
     <section class="tool-content-section reveal" aria-labelledby="related-tools-title">
         <div class="tool-content-heading">
-            <span class="tool-content-kicker">Continue seu trabalho</span>
-            <h2 id="related-tools-title">Ferramentas relacionadas</h2>
+            <span class="tool-content-kicker">{{ _("Continue seu trabalho") }}</span>
+            <h2 id="related-tools-title">{{ _("Ferramentas relacionadas") }}</h2>
         </div>
         <ul class="tool-related-grid">
             {% for related_tool in related_tool_items %}

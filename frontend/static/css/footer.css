@@ -197,6 +197,37 @@
     font-weight: 700;
 }
 
+.language-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+}
+
+.language-switcher button {
+    min-height: 26px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.language-switcher button:hover,
+.language-switcher button[aria-current="true"] {
+    color: var(--orange-deep);
+}
+
+.language-switcher button[aria-current="true"] {
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    .language-switcher button {
+        min-height: 44px;
+    }
+}
+
 @media (max-width: 980px) {
     .footer-grid {
         grid-template-columns: 1fr 1fr;

@@ -1,0 +1,1234 @@
+{
+  "1-3 gera um PDF com as páginas 1 a 3.": {
+    "en": "1-3 creates a PDF with pages 1 to 3.",
+    "es": "1-3 genera un PDF con las páginas 1 a 3."
+  },
+  "128 kbps: arquivo menor; avalie com atenção música e sons complexos.": {
+    "en": "128 kbps: smallest file; listen carefully to music and complex sounds.",
+    "es": "128 kbps: archivo más pequeño; evalúa con atención la música y los sonidos complejos."
+  },
+  "192 kbps: opção intermediária para muitos conteúdos falados e usos cotidianos.": {
+    "en": "192 kbps: a middle option for a lot of spoken content and everyday use.",
+    "es": "192 kbps: opción intermedia para mucho contenido hablado y usos cotidianos."
+  },
+  "256 kbps: mais dados por segundo, com aumento do tamanho final.": {
+    "en": "256 kbps: more data per second, with a larger final size.",
+    "es": "256 kbps: más datos por segundo, con un tamaño final mayor."
+  },
+  "320 kbps: maior bitrate oferecido pela ferramenta, sem recuperar detalhes ausentes na fonte.": {
+    "en": "320 kbps: the highest bitrate the tool offers, without bringing back detail missing from the source.",
+    "es": "320 kbps: la tasa de bits más alta que ofrece la herramienta, sin recuperar detalles ausentes en el original."
+  },
+  "5 gera um PDF só com a página 5.": {
+    "en": "5 creates a PDF with only page 5.",
+    "es": "5 genera un PDF solo con la página 5."
+  },
+  "A conversão não transforma todo PDF em uma cópia perfeita do arquivo que lhe deu origem. Um PDF pode guardar palavras em blocos separados, fontes incorporadas, imagens e coordenadas de posicionamento, enquanto o Word trabalha com parágrafos, estilos e fluxo de página. Por isso, documentos com colunas, formulários ou muitas tabelas costumam exigir uma revisão maior.": {
+    "en": "Converting does not turn every PDF into a perfect copy of the file it came from. A PDF may store words in separate blocks, embedded fonts, images and position coordinates, while Word works with paragraphs, styles and page flow. That is why documents with columns, forms or many tables usually need a closer review.",
+    "es": "La conversión no transforma todo PDF en una copia perfecta del archivo que le dio origen. Un PDF puede guardar palabras en bloques separados, fuentes incorporadas, imágenes y coordenadas de posición, mientras que Word trabaja con párrafos, estilos y flujo de página. Por eso, los documentos con columnas, formularios o muchas tablas suelen exigir una revisión más atenta."
+  },
+  "A desvantagem é que quem recebe precisa baixar o arquivo inteiro antes de assistir, o que gasta mais internet e mais espaço no celular.": {
+    "en": "The downside is that the other person has to download the whole file before watching, which uses more data and more space on the phone.",
+    "es": "La desventaja es que quien lo recibe tiene que descargar el archivo completo antes de verlo, lo que gasta más internet y más espacio en el celular."
+  },
+  "A dificuldade para abrir costuma ser uma questão de compatibilidade, não um sinal de que a foto esteja danificada. Sistemas, navegadores, editores e serviços mais antigos podem não ter o decodificador necessário. Atualizar o aplicativo ou usar um visualizador compatível pode resolver o problema sem trocar o formato.": {
+    "en": "Trouble opening the photo is usually a matter of compatibility, not a sign that it is damaged. Older systems, browsers, editors and services may not have the decoder they need. Updating the app or using a compatible viewer can solve the problem without changing the format.",
+    "es": "La dificultad para abrirla suele ser una cuestión de compatibilidad, no una señal de que la foto esté dañada. Los sistemas, navegadores, editores y servicios más antiguos pueden no tener el decodificador necesario. Actualizar la aplicación o usar un visor compatible puede resolver el problema sin cambiar el formato."
+  },
+  "A divisão copia as páginas escolhidas para novos PDFs. O documento original continua inteiro no seu dispositivo.": {
+    "en": "Splitting copies the chosen pages into new PDFs. The original document stays complete on your device.",
+    "es": "La división copia las páginas elegidas a nuevos PDF. El documento original sigue completo en tu dispositivo."
+  },
+  "A extensão, sozinha, não determina o tamanho. Dimensões em pixels, quantidade de detalhes, ruído, transparência e nível de compressão têm grande influência. Uma foto convertida de JPG já compacto para PNG pode crescer bastante; um gráfico simples convertido para WebP pode ou não reduzir, conforme o modo e a configuração de saída.": {
+    "en": "The extension alone does not decide the size. Pixel dimensions, amount of detail, noise, transparency and compression level all matter a lot. A photo converted from an already compact JPG to PNG can grow considerably; a simple graphic converted to WebP may or may not shrink, depending on the mode and output settings.",
+    "es": "La extensión, por sí sola, no determina el tamaño. Las dimensiones en píxeles, la cantidad de detalles, el ruido, la transparencia y el nivel de compresión influyen mucho. Una foto convertida de un JPG ya compacto a PNG puede crecer bastante; un gráfico simple convertido a WebP puede reducirse o no, según el modo y la configuración de salida."
+  },
+  "A ferramenta Dividir PDF aceita um campo de páginas ou intervalos. Cada grupo separado por vírgula vira um PDF próprio, e todos os arquivos gerados chegam juntos em um ZIP.": {
+    "en": "The Split PDF tool has a field for pages or ranges. Each group separated by a comma becomes its own PDF, and all the files arrive together in a ZIP.",
+    "es": "La herramienta Dividir PDF tiene un campo para páginas o intervalos. Cada grupo separado por coma se convierte en un PDF propio, y todos los archivos generados llegan juntos en un ZIP."
+  },
+  "A ferramenta HEIC para JPG gera uma imagem JPG, formato amplamente aceito por navegadores, redes, editores e serviços de envio. Ela oferece opções de qualidade 70, 85 e 95, apresentadas como menor arquivo, equilibrada e alta qualidade. A escolha afeta o compromisso entre tamanho e fidelidade visual, sem garantir um peso específico.": {
+    "en": "The HEIC to JPG tool creates a JPG image, a format widely accepted by browsers, social networks, editors and upload services. It offers quality options 70, 85 and 95, shown as smallest file, balanced and high quality. Your choice affects the balance between size and visual quality, with no specific file size guaranteed.",
+    "es": "La herramienta HEIC a JPG genera una imagen JPG, un formato ampliamente aceptado por navegadores, redes, editores y servicios de envío. Ofrece opciones de calidad 70, 85 y 95, presentadas como archivo más pequeño, equilibrada y alta calidad. La elección afecta el equilibrio entre tamaño y fidelidad visual, sin garantizar un peso específico."
+  },
+  "A ferramenta JPG para PDF converte uma imagem JPG ou JPEG em um arquivo PDF. Para um conjunto de várias fotos, use a ferramenta Imagens para PDF quando quiser montar o documento em uma única operação; outra alternativa é converter os arquivos individualmente e, depois, usar Juntar PDF para combinar as páginas.": {
+    "en": "The JPG to PDF tool converts a JPG or JPEG image into a PDF file. For a set of photos, use the Images to PDF tool to build the document in one go; you can also convert the files one by one and then use Merge PDF to combine the pages.",
+    "es": "La herramienta JPG a PDF convierte una imagen JPG o JPEG en un archivo PDF. Para un conjunto de varias fotos, usa la herramienta Imágenes a PDF cuando quieras armar el documento en una sola operación; otra alternativa es convertir los archivos uno por uno y después usar Unir PDF para combinar las páginas."
+  },
+  "A ferramenta Juntar PDF recebe vários arquivos PDF e gera um único documento. A ordem do arquivo final é a ordem da lista de envio, e você pode mover ou remover arquivos da lista antes de converter.": {
+    "en": "The Merge PDF tool takes several PDF files and creates a single document. The order of the final file is the order of the upload list, and you can move or remove files from the list before converting.",
+    "es": "La herramienta Unir PDF recibe varios archivos PDF y genera un único documento. El orden del archivo final es el orden de la lista, y puedes mover o quitar archivos antes de convertir."
+  },
+  "A ferramenta MP4 para MP3 aceita um vídeo MP4 e permite escolher 128, 192, 256 ou 320 kbps para a saída. Arquivos longos ou grandes podem exigir mais tempo de envio e processamento. Mantenha a página aberta até que o resultado esteja disponível e confira se o vídeo selecionado contém a faixa que você deseja extrair.": {
+    "en": "The MP4 to MP3 tool takes an MP4 video and lets you choose 128, 192, 256 or 320 kbps for the output. Long or large files may take longer to upload and process. Keep the page open until the result is ready, and check that the video you selected has the track you want to extract.",
+    "es": "La herramienta MP4 a MP3 acepta un video MP4 y permite elegir 128, 192, 256 o 320 kbps para la salida. Los archivos largos o grandes pueden necesitar más tiempo de subida y procesamiento. Mantén la página abierta hasta que el resultado esté disponible y comprueba que el video seleccionado tenga la pista que quieres extraer."
+  },
+  "A ferramenta PDF para DOCX recebe um arquivo PDF e gera um documento compatível com editores que aceitam o formato DOCX. O processo acontece no navegador e no serviço de conversão; não é necessário instalar um programa adicional. O tempo depende do tamanho, da quantidade de páginas e da complexidade do arquivo.": {
+    "en": "The PDF to DOCX tool takes a PDF file and creates a document that works in editors that accept DOCX. Everything happens in the browser and in the conversion service; there is no extra program to install. The time depends on the size, the number of pages and how complex the file is.",
+    "es": "La herramienta PDF a DOCX recibe un archivo PDF y genera un documento compatible con editores que aceptan el formato DOCX. El proceso ocurre en el navegador y en el servicio de conversión; no hace falta instalar un programa adicional. El tiempo depende del tamaño, la cantidad de páginas y la complejidad del archivo."
+  },
+  "A ferramenta oferece os níveis leve, equilibrado e forte. Eles permitem escolher a intensidade do processamento, mas não representam uma porcentagem fixa de redução. O resultado sempre depende do conteúdo do arquivo. Para documentos importantes, comece pelo nível equilibrado e compare o arquivo gerado com o original antes de tentar uma configuração mais intensa.": {
+    "en": "The tool offers light, balanced and strong levels. They let you choose how intense the processing is, but they do not stand for a fixed percentage. The result always depends on what is in the file. For important documents, start with the balanced level and compare the new file with the original before trying a stronger setting.",
+    "es": "La herramienta ofrece los niveles ligero, equilibrado y fuerte. Permiten elegir la intensidad del procesamiento, pero no representan un porcentaje fijo de reducción. El resultado siempre depende del contenido del archivo. Para documentos importantes, empieza por el nivel equilibrado y compara el archivo generado con el original antes de probar una configuración más intensa."
+  },
+  "A junção não muda o conteúdo das páginas. Cada página de cada PDF entra no documento final como estava, com o mesmo texto, as mesmas imagens e o mesmo tamanho de folha.": {
+    "en": "Merging does not change what is on the pages. Each page of each PDF goes into the final document as it was, with the same text, the same images and the same paper size.",
+    "es": "Unir no cambia el contenido de las páginas. Cada página de cada PDF entra en el documento final como estaba, con el mismo texto, las mismas imágenes y el mismo tamaño de hoja."
+  },
+  "A validade está no arquivo digital, e não no desenho que aparece na página. Para conferir uma assinatura, envie o PDF assinado para validar.iti.gov.br.": {
+    "en": "What is valid is the digital file, not the drawing on the page. To check a signature, upload the signed PDF to validar.iti.gov.br.",
+    "es": "La validez está en el archivo digital, no en el dibujo que aparece en la página. Para comprobar una firma, sube el PDF firmado a validar.iti.gov.br."
+  },
+  "Abra a ferramenta Comprimir PDF e envie o arquivo com a compressão equilibrada.": {
+    "en": "Open the Compress PDF tool and upload the file with balanced compression.",
+    "es": "Abre la herramienta Comprimir PDF y sube el archivo con la compresión equilibrada."
+  },
+  "Abra a ferramenta Comprimir PDF e selecione o documento.": {
+    "en": "Open the Compress PDF tool and select the document.",
+    "es": "Abre la herramienta Comprimir PDF y selecciona el documento."
+  },
+  "Abra a ferramenta Dividir PDF e selecione o arquivo.": {
+    "en": "Open the Split PDF tool and select the file.",
+    "es": "Abre la herramienta Dividir PDF y selecciona el archivo."
+  },
+  "Abra a ferramenta HEIC para JPG e selecione a foto HEIC.": {
+    "en": "Open the HEIC to JPG tool and select the HEIC photo.",
+    "es": "Abre la herramienta HEIC a JPG y selecciona la foto HEIC."
+  },
+  "Abra a ferramenta JPG para PDF e selecione a imagem preparada.": {
+    "en": "Open the JPG to PDF tool and select the image you prepared.",
+    "es": "Abre la herramienta JPG a PDF y selecciona la imagen preparada."
+  },
+  "Abra a ferramenta Juntar PDF e selecione todos os PDFs de uma vez, ou adicione um por um.": {
+    "en": "Open the Merge PDF tool and select all the PDFs at once, or add them one by one.",
+    "es": "Abre la herramienta Unir PDF y selecciona todos los PDF de una vez, o agrégalos uno por uno."
+  },
+  "Abra a ferramenta MP4 para MP3 e selecione seu arquivo MP4.": {
+    "en": "Open the MP4 to MP3 tool and select your MP4 file.",
+    "es": "Abre la herramienta MP4 a MP3 y selecciona tu archivo MP4."
+  },
+  "Abra a ferramenta PDF para DOCX e selecione o PDF que deseja converter.": {
+    "en": "Open the PDF to DOCX tool and select the PDF you want to convert.",
+    "es": "Abre la herramienta PDF a DOCX y selecciona el PDF que quieres convertir."
+  },
+  "Abra a imagem e confira se ela está na orientação correta, com bordas úteis visíveis e texto legível. Faça cortes somente em uma cópia, principalmente quando o original pode ser necessário mais tarde. Evite aplicar filtros fortes em documentos: contraste excessivo pode apagar traços finos, assinaturas e números.": {
+    "en": "Open the image and check that it is the right way up, with the useful edges visible and the text readable. Only crop a copy, especially if you may need the original later. Avoid strong filters on documents: too much contrast can erase thin strokes, signatures and numbers.",
+    "es": "Abre la imagen y comprueba que esté en la orientación correcta, con los bordes útiles visibles y el texto legible. Haz recortes solo en una copia, sobre todo si puedes necesitar el original más adelante. Evita aplicar filtros fuertes en documentos: demasiado contraste puede borrar trazos finos, firmas y números."
+  },
+  "Abra o DOCX e percorra todas as páginas, mesmo que a primeira pareça correta. Observe títulos, listas, notas de rodapé, cabeçalhos, caracteres acentuados e mudanças inesperadas de fonte. Quebras de linha podem aparecer em lugares diferentes porque o editor recalcula o texto de acordo com a fonte disponível e a configuração da página.": {
+    "en": "Open the DOCX and go through every page, even if the first one looks right. Look at headings, lists, footnotes, headers, accented characters and unexpected font changes. Line breaks may land in different places because the editor recalculates the text based on the available font and the page setup.",
+    "es": "Abre el DOCX y recorre todas las páginas, aunque la primera parezca correcta. Observa títulos, listas, notas al pie, encabezados, caracteres acentuados y cambios inesperados de fuente. Los saltos de línea pueden aparecer en lugares diferentes porque el editor recalcula el texto según la fuente disponible y la configuración de la página."
+  },
+  "Abra o vídeo na galeria e corte o começo e o fim, deixando só o trecho importante.": {
+    "en": "Open the video in your gallery and trim the start and the end, keeping only the important part.",
+    "es": "Abre el video en la galería y corta el comienzo y el final, dejando solo la parte importante."
+  },
+  "Abra páginas com texto pequeno, imagens e gráficos para confirmar que continuam legíveis.": {
+    "en": "Open pages with small text, images and charts to make sure they are still readable.",
+    "es": "Abre páginas con texto pequeño, imágenes y gráficos para confirmar que siguen siendo legibles."
+  },
+  "Acesse assinador.iti.br e entre com a sua conta gov.br.": {
+    "en": "Go to assinador.iti.br and sign in with your gov.br account.",
+    "es": "Entra en assinador.iti.br e inicia sesión con tu cuenta gov.br."
+  },
+  "Aguarde a criação do PDF sem fechar a página.": {
+    "en": "Wait for the PDF to be created without closing the page.",
+    "es": "Espera a que se cree el PDF sin cerrar la página."
+  },
+  "Aguarde o processamento sem fechar a página.": {
+    "en": "Wait for the processing without closing the page.",
+    "es": "Espera el procesamiento sin cerrar la página."
+  },
+  "Alternativas quando o arquivo continua grande": {
+    "en": "What to do when the file is still large",
+    "es": "Alternativas cuando el archivo sigue siendo grande"
+  },
+  "Anexos separados: reúna tudo com Juntar PDF, na ordem certa.": {
+    "en": "Separate attachments: put everything together with Merge PDF, in the right order.",
+    "es": "Adjuntos separados: reúne todo con Unir PDF, en el orden correcto."
+  },
+  "Ao compartilhar o MP3, considere direitos de autores, intérpretes e demais envolvidos, além de privacidade e dados pessoais que possam estar na gravação. O conversor apenas altera o formato técnico; ele não concede licença, remove obrigações de atribuição nem valida a legalidade do uso pretendido.": {
+    "en": "When you share the MP3, think about the rights of authors, performers and others involved, as well as privacy and any personal data in the recording. The converter only changes the technical format; it does not grant a license, remove attribution duties or confirm that the use you intend is legal.",
+    "es": "Al compartir el MP3, ten en cuenta los derechos de autores, intérpretes y demás involucrados, además de la privacidad y los datos personales que pueda haber en la grabación. El conversor solo cambia el formato técnico; no concede licencias, no elimina obligaciones de atribución ni valida la legalidad del uso previsto."
+  },
+  "Ao criar um documento com várias imagens, defina a sequência antes do envio. Renomear os arquivos com números — 01, 02, 03 — ajuda a identificar a ordem, embora seja importante confirmar a disposição dentro da ferramenta escolhida. Verifique se todas as páginas seguem uma orientação coerente ou se as mudanças são intencionais.": {
+    "en": "When you create a document with several images, decide the order before uploading. Renaming the files with numbers — 01, 02, 03 — helps you identify the order, but it is still important to confirm it inside the tool you choose. Check that all pages have a consistent orientation or that any changes are on purpose.",
+    "es": "Al crear un documento con varias imágenes, define la secuencia antes de subirlas. Renombrar los archivos con números — 01, 02, 03 — ayuda a identificar el orden, aunque es importante confirmarlo dentro de la herramienta elegida. Verifica que todas las páginas sigan una orientación coherente o que los cambios sean intencionales."
+  },
+  "Aprenda a dividir um PDF em vários arquivos, escolher páginas e intervalos como 1-3,5 e quando remover ou reordenar páginas no lugar.": {
+    "en": "Learn how to split a PDF into several files, choose pages and ranges such as 1-3,5, and when to remove or reorder pages instead.",
+    "es": "Aprende a dividir un PDF en varios archivos, elegir páginas e intervalos como 1-3,5 y cuándo conviene eliminar o reordenar páginas."
+  },
+  "Aprenda a extrair o áudio de um vídeo MP4 em MP3 e entenda como a taxa de bits influencia o arquivo final.": {
+    "en": "Learn how to extract the audio from an MP4 video as MP3 and how the bitrate affects the final file.",
+    "es": "Aprende a extraer el audio de un video MP4 en MP3 y entiende cómo la tasa de bits influye en el archivo final."
+  },
+  "Aprenda a transformar imagens JPG em PDF e organize fotos ou páginas para compartilhar em um único formato.": {
+    "en": "Learn how to turn JPG images into PDF and organize photos or pages to share in a single format.",
+    "es": "Aprende a convertir imágenes JPG a PDF y organiza fotos o páginas para compartirlas en un único formato."
+  },
+  "Aprenda como converter PDF para Word, quando o DOCX fica editável e quais ajustes podem ser necessários em documentos complexos.": {
+    "en": "Learn how to convert PDF to Word, when the DOCX is editable and what adjustments complex documents may need.",
+    "es": "Aprende cómo convertir PDF a Word, cuándo el DOCX queda editable y qué ajustes pueden necesitar los documentos complejos."
+  },
+  "Arquivo pesado: reduza com Comprimir PDF, já que o gov.br aceita até 100 MB.": {
+    "en": "Heavy file: reduce it with Compress PDF, since gov.br accepts up to 100 MB.",
+    "es": "Archivo pesado: redúcelo con Comprimir PDF, ya que gov.br acepta hasta 100 MB."
+  },
+  "As diferenças começam no tipo de compressão": {
+    "en": "The differences start with the type of compression",
+    "es": "Las diferencias empiezan en el tipo de compresión"
+  },
+  "Assinatura eletrônica e foto da assinatura são coisas diferentes": {
+    "en": "An electronic signature and a photo of your signature are different things",
+    "es": "La firma electrónica y la foto de la firma son cosas diferentes"
+  },
+  "Atualize o visualizador ou o sistema quando houver uma versão compatível disponível.": {
+    "en": "Update the viewer or the system when a compatible version is available.",
+    "es": "Actualiza el visor o el sistema cuando haya una versión compatible disponible."
+  },
+  "Baixe o DOCX concluído e abra-o em um editor compatível.": {
+    "en": "Download the finished DOCX and open it in a compatible editor.",
+    "es": "Descarga el DOCX terminado y ábrelo en un editor compatible."
+  },
+  "Baixe o JPG e abra-o no aplicativo em que pretende usá-lo.": {
+    "en": "Download the JPG and open it in the app where you plan to use it.",
+    "es": "Descarga el JPG y ábrelo en la aplicación donde piensas usarlo."
+  },
+  "Baixe o MP3 e escute o começo, o meio e o fim da gravação.": {
+    "en": "Download the MP3 and listen to the start, middle and end of the recording.",
+    "es": "Descarga el MP3 y escucha el comienzo, el medio y el final de la grabación."
+  },
+  "Baixe o PDF único e confira a primeira e a última página de cada parte.": {
+    "en": "Download the single PDF and check the first and last page of each part.",
+    "es": "Descarga el PDF único y revisa la primera y la última página de cada parte."
+  },
+  "Baixe o ZIP, extraia os arquivos e confira cada PDF gerado.": {
+    "en": "Download the ZIP, extract the files and check each PDF.",
+    "es": "Descarga el ZIP, extrae los archivos y revisa cada PDF generado."
+  },
+  "Baixe o arquivo assinado e guarde essa versão.": {
+    "en": "Download the signed file and keep that version.",
+    "es": "Descarga el archivo firmado y guarda esa versión."
+  },
+  "Baixe o novo PDF e compare seu tamanho com o original.": {
+    "en": "Download the new PDF and compare its size with the original.",
+    "es": "Descarga el nuevo PDF y compara su tamaño con el original."
+  },
+  "Baixe o resultado e confira a página em um leitor de PDF.": {
+    "en": "Download the result and check the page in a PDF reader.",
+    "es": "Descarga el resultado y revisa la página en un lector de PDF."
+  },
+  "Baixe o resultado e confira se o texto continua legível no zoom normal.": {
+    "en": "Download the result and check that the text is still readable at normal zoom.",
+    "es": "Descarga el resultado y comprueba que el texto siga siendo legible con el zoom normal."
+  },
+  "Bitrate é a quantidade aproximada de dados usada por segundo de áudio. Em geral, valores maiores geram arquivos maiores e dão ao codificador mais espaço para representar o sinal. Isso não significa que 320 kbps sempre produzirá uma diferença audível, nem que seja a melhor escolha para todos os usos.": {
+    "en": "Bitrate is the approximate amount of data used per second of audio. In general, higher values create larger files and give the encoder more room to represent the signal. That does not mean 320 kbps will always sound different, or that it is the best choice for every use.",
+    "es": "La tasa de bits es la cantidad aproximada de datos usada por segundo de audio. En general, los valores más altos generan archivos más grandes y dan al codificador más espacio para representar la señal. Eso no significa que 320 kbps siempre produzca una diferencia audible, ni que sea la mejor opción para todos los usos."
+  },
+  "Cada tipo de arquivo tem um jeito próprio de ficar menor. O ganho depende do conteúdo: arquivos que já são muito comprimidos reduzem pouco.": {
+    "en": "Each type of file has its own way of getting smaller. The gain depends on the content: files that are already highly compressed shrink very little.",
+    "es": "Cada tipo de archivo tiene su propia forma de reducirse. La ganancia depende del contenido: los archivos que ya están muy comprimidos se reducen poco."
+  },
+  "Campo vazio gera um PDF para cada página do documento.": {
+    "en": "An empty field creates one PDF for each page of the document.",
+    "es": "El campo vacío genera un PDF por cada página del documento."
+  },
+  "Clique em converter e aguarde o processamento sem fechar a página.": {
+    "en": "Click convert and wait for the processing without closing the page.",
+    "es": "Haz clic en convertir y espera el procesamiento sin cerrar la página."
+  },
+  "Clique em converter e aguarde o processamento.": {
+    "en": "Click convert and wait for the processing.",
+    "es": "Haz clic en convertir y espera el procesamiento."
+  },
+  "Clique no ponto da página onde a assinatura deve aparecer e confirme em Assinar digitalmente.": {
+    "en": "Click the spot on the page where the signature should appear and confirm with Assinar digitalmente.",
+    "es": "Haz clic en el punto de la página donde debe aparecer la firma y confirma en Assinar digitalmente."
+  },
+  "Colar a imagem de uma assinatura em um PDF muda só a aparência da página. A assinatura eletrônica do gov.br liga o documento à sua conta e permite que outra pessoa confira quem assinou.": {
+    "en": "Pasting the image of a signature into a PDF only changes how the page looks. The gov.br electronic signature links the document to your account and lets someone else check who signed it.",
+    "es": "Pegar la imagen de una firma en un PDF solo cambia la apariencia de la página. La firma electrónica de gov.br vincula el documento a tu cuenta y permite que otra persona compruebe quién firmó."
+  },
+  "Comece pelo conteúdo. Uma fotografia sem transparência é uma candidata natural a JPG ou WebP. Um logotipo com fundo transparente, uma captura de interface ou um gráfico com linhas nítidas costuma se beneficiar de PNG ou WebP. Depois, compare compatibilidade e tamanho usando a mesma dimensão em pixels, pois reduzir largura e altura também altera muito o peso.": {
+    "en": "Start with the content. A photo with no transparency is a natural candidate for JPG or WebP. A logo with a transparent background, a screenshot or a chart with sharp lines usually benefits from PNG or WebP. Then compare compatibility and size using the same pixel dimensions, because reducing width and height also changes the size a lot.",
+    "es": "Empieza por el contenido. Una fotografía sin transparencia es una candidata natural a JPG o WebP. Un logotipo con fondo transparente, una captura de interfaz o un gráfico con líneas nítidas suele beneficiarse de PNG o WebP. Después, compara compatibilidad y tamaño usando las mismas dimensiones en píxeles, porque reducir el ancho y el alto también cambia mucho el peso."
+  },
+  "Como Abrir Arquivo HEIC no Celular ou PC | BoostConvert": {
+    "en": "How to Open a HEIC File on Phone or PC | BoostConvert",
+    "es": "Cómo abrir un archivo HEIC en el celular o la PC | BoostConvert"
+  },
+  "Como Assinar PDF Online de Graça pelo gov.br | BoostConvert": {
+    "en": "How to Sign a PDF Online for Free with gov.br | BoostConvert",
+    "es": "Cómo firmar un PDF en línea gratis con gov.br | BoostConvert"
+  },
+  "Como Converter MP4 para MP3 | BoostConvert": {
+    "en": "How to Convert MP4 to MP3 | BoostConvert",
+    "es": "Cómo convertir MP4 a MP3 | BoostConvert"
+  },
+  "Como Converter PDF para Word: Guia Prático | BoostConvert": {
+    "en": "How to Convert PDF to Word: Practical Guide | BoostConvert",
+    "es": "Cómo convertir PDF a Word: guía práctica | BoostConvert"
+  },
+  "Como Dividir PDF e Separar Páginas | BoostConvert": {
+    "en": "How to Split a PDF and Separate Pages | BoostConvert",
+    "es": "Cómo dividir un PDF y separar páginas | BoostConvert"
+  },
+  "Como Enviar Arquivo Grande por E-mail | BoostConvert": {
+    "en": "How to Send a Large File by Email | BoostConvert",
+    "es": "Cómo enviar un archivo grande por correo | BoostConvert"
+  },
+  "Como Enviar Vídeo Grande pelo WhatsApp | BoostConvert": {
+    "en": "How to Send a Large Video on WhatsApp | BoostConvert",
+    "es": "Cómo enviar un video grande por WhatsApp | BoostConvert"
+  },
+  "Como Juntar PDF em um Único Arquivo | BoostConvert": {
+    "en": "How to Merge PDFs into One File | BoostConvert",
+    "es": "Cómo unir PDF en un solo archivo | BoostConvert"
+  },
+  "Como Reduzir o Tamanho de um PDF | BoostConvert": {
+    "en": "How to Reduce the Size of a PDF | BoostConvert",
+    "es": "Cómo reducir el tamaño de un PDF | BoostConvert"
+  },
+  "Como Transformar JPG em PDF | BoostConvert": {
+    "en": "How to Turn JPG into PDF | BoostConvert",
+    "es": "Cómo convertir JPG a PDF | BoostConvert"
+  },
+  "Como abrir HEIC em diferentes dispositivos": {
+    "en": "How to open HEIC on different devices",
+    "es": "Cómo abrir HEIC en diferentes dispositivos"
+  },
+  "Como abrir arquivo HEIC": {
+    "en": "How to open a HEIC file",
+    "es": "Cómo abrir un archivo HEIC"
+  },
+  "Como assinar PDF online de graça": {
+    "en": "How to sign a PDF online for free",
+    "es": "Cómo firmar un PDF en línea gratis"
+  },
+  "Como assinar o PDF pelo gov.br": {
+    "en": "How to sign the PDF with gov.br",
+    "es": "Cómo firmar el PDF con gov.br"
+  },
+  "Como compartilhar e arquivar o PDF criado": {
+    "en": "How to share and store the PDF you created",
+    "es": "Cómo compartir y archivar el PDF creado"
+  },
+  "Como compartilhar o PDF criado": {
+    "en": "How to share the PDF you created",
+    "es": "Cómo compartir el PDF creado"
+  },
+  "Como comprimir o arquivo": {
+    "en": "How to compress the file",
+    "es": "Cómo comprimir el archivo"
+  },
+  "Como comprimir um PDF no BoostConvert": {
+    "en": "How to compress a PDF on BoostConvert",
+    "es": "Cómo comprimir un PDF en BoostConvert"
+  },
+  "Como conferir o documento compactado": {
+    "en": "How to check the compressed document",
+    "es": "Cómo revisar el documento comprimido"
+  },
+  "Como converter HEIC para JPG": {
+    "en": "How to convert HEIC to JPG",
+    "es": "Cómo convertir HEIC a JPG"
+  },
+  "Como converter HEIC para JPG no BoostConvert": {
+    "en": "How to convert HEIC to JPG on BoostConvert",
+    "es": "Cómo convertir HEIC a JPG en BoostConvert"
+  },
+  "Como converter MP4 para MP3": {
+    "en": "How to convert MP4 to MP3",
+    "es": "Cómo convertir MP4 a MP3"
+  },
+  "Como converter PDF para Word": {
+    "en": "How to convert PDF to Word",
+    "es": "Cómo convertir PDF a Word"
+  },
+  "Como deixar o vídeo menor antes de enviar": {
+    "en": "How to make the video smaller before sending",
+    "es": "Cómo achicar el video antes de enviarlo"
+  },
+  "Como deixar o vídeo menor antes de enviar, quando mandar como documento e o que fazer quando o vídeo não abre no outro celular.": {
+    "en": "How to make the video smaller before sending, when to send it as a document and what to do when it will not open on the other phone.",
+    "es": "Cómo achicar el video antes de enviarlo, cuándo mandarlo como documento y qué hacer cuando no se abre en el otro celular."
+  },
+  "Como diminuir cada tipo de arquivo": {
+    "en": "How to make each type of file smaller",
+    "es": "Cómo reducir cada tipo de archivo"
+  },
+  "Como dividir PDF e separar páginas": {
+    "en": "How to split a PDF and separate pages",
+    "es": "Cómo dividir un PDF y separar páginas"
+  },
+  "Como dividir PDF no BoostConvert": {
+    "en": "How to split a PDF on BoostConvert",
+    "es": "Cómo dividir un PDF en BoostConvert"
+  },
+  "Como documento: qualidade original, com download maior para quem recebe.": {
+    "en": "As a document: original quality, with a larger download for the other person.",
+    "es": "Como documento: calidad original, con una descarga más grande para quien lo recibe."
+  },
+  "Como enviar arquivo grande por e-mail": {
+    "en": "How to send a large file by email",
+    "es": "Cómo enviar un archivo grande por correo"
+  },
+  "Como enviar o vídeo sem perder qualidade": {
+    "en": "How to send the video without losing quality",
+    "es": "Cómo enviar el video sin perder calidad"
+  },
+  "Como enviar vídeo grande pelo WhatsApp": {
+    "en": "How to send a large video on WhatsApp",
+    "es": "Cómo enviar un video grande por WhatsApp"
+  },
+  "Como escolher a taxa de bits do MP3": {
+    "en": "How to choose the MP3 bitrate",
+    "es": "Cómo elegir la tasa de bits del MP3"
+  },
+  "Como escolher o bitrate do MP3": {
+    "en": "How to choose the MP3 bitrate",
+    "es": "Cómo elegir la tasa de bits del MP3"
+  },
+  "Como escolher o formato na prática": {
+    "en": "How to choose the format in practice",
+    "es": "Cómo elegir el formato en la práctica"
+  },
+  "Como escolher o nível de compressão": {
+    "en": "How to choose the compression level",
+    "es": "Cómo elegir el nivel de compresión"
+  },
+  "Como escrever páginas e intervalos": {
+    "en": "How to write pages and ranges",
+    "es": "Cómo escribir páginas e intervalos"
+  },
+  "Como fazer a conversão no BoostConvert": {
+    "en": "How to convert on BoostConvert",
+    "es": "Cómo hacer la conversión en BoostConvert"
+  },
+  "Como funciona a compressão em cada formato": {
+    "en": "How compression works in each format",
+    "es": "Cómo funciona la compresión en cada formato"
+  },
+  "Como juntar PDF em um único arquivo": {
+    "en": "How to merge PDFs into one file",
+    "es": "Cómo unir PDF en un solo archivo"
+  },
+  "Como juntar PDF no BoostConvert": {
+    "en": "How to merge PDFs on BoostConvert",
+    "es": "Cómo unir PDF en BoostConvert"
+  },
+  "Como obter um resultado mais fácil de editar": {
+    "en": "How to get a result that is easier to edit",
+    "es": "Cómo obtener un resultado más fácil de editar"
+  },
+  "Como preparar as imagens JPG": {
+    "en": "How to prepare your JPG images",
+    "es": "Cómo preparar las imágenes JPG"
+  },
+  "Como preparar o JPG antes da conversão": {
+    "en": "How to prepare the JPG before converting",
+    "es": "Cómo preparar el JPG antes de la conversión"
+  },
+  "Como reduzir o tamanho de um PDF": {
+    "en": "How to reduce the size of a PDF",
+    "es": "Cómo reducir el tamaño de un PDF"
+  },
+  "Como revisar fontes, tabelas e quebras de página": {
+    "en": "How to review fonts, tables and page breaks",
+    "es": "Cómo revisar fuentes, tablas y saltos de página"
+  },
+  "Como tentar abrir HEIC no celular ou computador": {
+    "en": "How to try opening HEIC on your phone or computer",
+    "es": "Cómo intentar abrir HEIC en el celular o la computadora"
+  },
+  "Como transformar JPG em PDF": {
+    "en": "How to turn JPG into PDF",
+    "es": "Cómo convertir JPG a PDF"
+  },
+  "Compare JPG, PNG e WebP em transparência, compressão, compatibilidade e usos comuns antes de converter suas imagens.": {
+    "en": "Compare JPG, PNG and WebP on transparency, compression, compatibility and common uses before converting your images.",
+    "es": "Compara JPG, PNG y WebP en transparencia, compresión, compatibilidad y usos comunes antes de convertir tus imágenes."
+  },
+  "Compare enquadramento, orientação, cores e detalhes com o HEIC original.": {
+    "en": "Compare framing, orientation, colors and detail with the original HEIC.",
+    "es": "Compara encuadre, orientación, colores y detalles con el HEIC original."
+  },
+  "Compare o resultado com o PDF original antes de compartilhar ou substituir qualquer versão.": {
+    "en": "Compare the result with the original PDF before sharing or replacing any version.",
+    "es": "Compara el resultado con el PDF original antes de compartir o reemplazar cualquier versión."
+  },
+  "Compatibilidade com navegadores e aplicativos": {
+    "en": "Compatibility with browsers and apps",
+    "es": "Compatibilidad con navegadores y aplicaciones"
+  },
+  "Compatibilidade e contexto de uso": {
+    "en": "Compatibility and where you will use it",
+    "es": "Compatibilidad y contexto de uso"
+  },
+  "Comprima o resultado quando o site ou o e-mail tiver limite de tamanho.": {
+    "en": "Compress the result when the website or email has a size limit.",
+    "es": "Comprime el resultado cuando el sitio o el correo tenga un límite de tamaño."
+  },
+  "Confira a lista e mova os arquivos até ficarem na ordem que você quer no documento final.": {
+    "en": "Check the list and move the files until they are in the order you want in the final document.",
+    "es": "Revisa la lista y mueve los archivos hasta que queden en el orden que quieres en el documento final."
+  },
+  "Confira se o arquivo escolhido é o correto e inicie a conversão.": {
+    "en": "Check that you chose the right file and start the conversion.",
+    "es": "Comprueba que el archivo elegido sea el correcto e inicia la conversión."
+  },
+  "Confirme duração, volume, sincronismo do conteúdo falado e ausência de cortes inesperados.": {
+    "en": "Check the length, volume, timing of the speech and that there are no unexpected cuts.",
+    "es": "Confirma la duración, el volumen, la sincronía del contenido hablado y que no haya cortes inesperados."
+  },
+  "Confirme foco e legibilidade ampliando as áreas com texto.": {
+    "en": "Zoom in on areas with text to check focus and readability.",
+    "es": "Confirma el enfoque y la legibilidad ampliando las áreas con texto."
+  },
+  "Confirme quais formatos o destino aceita.": {
+    "en": "Check which formats the destination accepts.",
+    "es": "Confirma qué formatos acepta el destino."
+  },
+  "Confirme que o arquivo enviado é o correto e inicie a conversão.": {
+    "en": "Check that you uploaded the right file and start the conversion.",
+    "es": "Confirma que el archivo subido sea el correcto e inicia la conversión."
+  },
+  "Confirme que o arquivo terminou de ser transferido antes de tentar abri-lo.": {
+    "en": "Make sure the file has finished transferring before you try to open it.",
+    "es": "Confirma que el archivo haya terminado de transferirse antes de intentar abrirlo."
+  },
+  "Confirme que você tem permissão para modificar o documento antes de convertê-lo.": {
+    "en": "Make sure you are allowed to change the document before converting it.",
+    "es": "Confirma que tienes permiso para modificar el documento antes de convertirlo."
+  },
+  "Contrato em Word: converta com DOCX para PDF e revise as páginas.": {
+    "en": "Contract in Word: convert it with DOCX to PDF and review the pages.",
+    "es": "Contrato en Word: conviértelo con DOCX a PDF y revisa las páginas."
+  },
+  "Converta uma cópia e compare tamanho, nitidez e fundo transparente.": {
+    "en": "Convert a copy and compare size, sharpness and transparent background.",
+    "es": "Convierte una copia y compara tamaño, nitidez y fondo transparente."
+  },
+  "Converta uma cópia quando o destino exigir JPG ou PNG.": {
+    "en": "Convert a copy when the destination requires JPG or PNG.",
+    "es": "Convierte una copia cuando el destino exija JPG o PNG."
+  },
+  "Converter não melhora a resolução da foto nem recupera detalhes ausentes. O PDF passa a conter a imagem já existente, portanto uma fotografia desfocada, pequena ou excessivamente comprimida continuará com essas características. Se você pretende enviar um comprovante, exercício ou registro fotografado, prepare o JPG antes de criar o documento.": {
+    "en": "Converting does not improve the photo's resolution or bring back missing detail. The PDF simply holds the existing image, so a photo that is blurry, small or too compressed will stay that way. If you plan to send a receipt, an exercise or a photographed record, prepare the JPG before creating the document.",
+    "es": "Convertir no mejora la resolución de la foto ni recupera detalles ausentes. El PDF pasa a contener la imagen ya existente, por lo que una fotografía desenfocada, pequeña o demasiado comprimida seguirá igual. Si piensas enviar un comprobante, un ejercicio o un registro fotografiado, prepara el JPG antes de crear el documento."
+  },
+  "Deixe o arquivo pronto antes, porque qualquer mudança depois da assinatura pode invalidá-la. O BoostConvert não faz assinatura eletrônica: a ferramenta Assinar PDF coloca só a imagem da assinatura. Mas ajuda nesta etapa.": {
+    "en": "Get the file ready first, because any change after signing may invalidate the signature. BoostConvert does not create electronic signatures: the Sign PDF tool only places the image of your signature. But it helps at this stage.",
+    "es": "Deja el archivo listo antes, porque cualquier cambio después de la firma puede invalidarla. BoostConvert no hace firmas electrónicas: la herramienta Firmar PDF coloca solo la imagen de la firma. Pero ayuda en esta etapa."
+  },
+  "Depois de gerar o PDF, percorra o arquivo página por página. Confirme se nenhuma foto foi repetida, omitida ou inserida de cabeça para baixo. Amplie textos pequenos e observe se as bordas não esconderam informações. Para materiais que serão impressos, faça um teste em uma página quando escala, margens ou fidelidade de cor forem importantes.": {
+    "en": "After creating the PDF, go through it page by page. Check that no photo was repeated, left out or placed upside down. Zoom in on small text and see whether the edges hid anything. For material that will be printed, test one page first when scale, margins or color accuracy matter.",
+    "es": "Después de generar el PDF, recorre el archivo página por página. Confirma que ninguna foto se haya repetido, omitido o puesto al revés. Amplía los textos pequeños y observa si los bordes no escondieron información. Para materiales que se van a imprimir, haz una prueba con una página cuando la escala, los márgenes o la fidelidad del color sean importantes."
+  },
+  "Desbloqueie PDFs com senha antes de juntar.": {
+    "en": "Unlock PDFs with a password before merging.",
+    "es": "Desbloquea los PDF con contraseña antes de unirlos."
+  },
+  "Digite o código de confirmação que você receber.": {
+    "en": "Enter the confirmation code you receive.",
+    "es": "Escribe el código de confirmación que recibas."
+  },
+  "Direitos autorais e uso responsável": {
+    "en": "Copyright and responsible use",
+    "es": "Derechos de autor y uso responsable"
+  },
+  "Dividir PDF é a melhor opção quando você precisa de vários arquivos separados. Se cada parte precisa caber em um limite de tamanho, use Dividir PDF por Tamanho. Se você quer um único PDF só com algumas páginas, use Extrair Páginas do PDF; para tirar as que sobram, Remover Páginas do PDF. Para mudar a sequência, use Reordenar Páginas do PDF. E se o objetivo é aproveitar fotos que estão dentro do documento, use Extrair Imagens do PDF.": {
+    "en": "Split PDF is the best option when you need several separate files. If each part has to fit a size limit, use Split PDF by Size. If you want a single PDF with only some pages, use Extract PDF Pages; to take out the ones you do not need, Remove PDF Pages. To change the sequence, use Reorder PDF Pages. And to reuse photos inside the document, use Extract Images from PDF.",
+    "es": "Dividir PDF es la mejor opción cuando necesitas varios archivos separados. Si cada parte tiene que caber en un límite de tamaño, usa Dividir PDF por tamaño. Si quieres un único PDF solo con algunas páginas, usa Extraer páginas de PDF; para quitar las que sobran, Eliminar páginas de PDF. Para cambiar la secuencia, usa Reordenar páginas de PDF. Y si el objetivo es aprovechar fotos que están dentro del documento, usa Extraer imágenes de PDF."
+  },
+  "Dividir um PDF é o caminho mais rápido para enviar só a parte que importa: uma página de um contrato, um capítulo de uma apostila ou o comprovante que ficou no meio de um extrato. Também ajuda quando um site recusa o arquivo por ser grande demais e aceita o documento em partes.": {
+    "en": "Splitting a PDF is the quickest way to send only the part that matters: one page of a contract, a chapter of a handout or the receipt in the middle of a statement. It also helps when a website rejects the file for being too large and accepts the document in parts.",
+    "es": "Dividir un PDF es el camino más rápido para enviar solo la parte que importa: una página de un contrato, un capítulo de un apunte o el comprobante que quedó en medio de un extracto. También ayuda cuando un sitio rechaza el archivo por ser demasiado grande y acepta el documento en partes."
+  },
+  "Dividir, remover ou reordenar: qual ferramenta usar": {
+    "en": "Split, remove or reorder: which tool to use",
+    "es": "Dividir, eliminar o reordenar: qué herramienta usar"
+  },
+  "Dê ao arquivo um nome que explique o conteúdo sem expor dados pessoais desnecessários. Antes de enviar, confira o tamanho final e abra o documento fora do navegador usado na conversão. Se houver uma exigência de portal, escola ou empresa, verifique também o limite de tamanho, o número de páginas e as regras de formato daquele serviço.": {
+    "en": "Give the file a name that explains the content without exposing personal data you do not need to share. Before sending, check the final size and open the document outside the browser you used to convert it. If a portal, school or company has requirements, also check its size limit, number of pages and format rules.",
+    "es": "Ponle al archivo un nombre que explique el contenido sin exponer datos personales innecesarios. Antes de enviarlo, revisa el tamaño final y abre el documento fuera del navegador usado en la conversión. Si hay requisitos de un portal, una escuela o una empresa, verifica también el límite de tamaño, el número de páginas y las reglas de formato de ese servicio."
+  },
+  "E se pedirem assinatura à mão?": {
+    "en": "What if they ask for a handwritten signature?",
+    "es": "¿Y si piden la firma a mano?"
+  },
+  "Em um PDF com texto real, normalmente é possível selecionar palavras e pesquisar termos no leitor de PDF. Esse tipo de arquivo oferece à conversão elementos textuais que podem ser reconstruídos no DOCX, embora a diagramação ainda possa mudar.": {
+    "en": "In a PDF with real text, you can usually select words and search for terms in the PDF reader. This kind of file gives the conversion text that can be rebuilt in the DOCX, although the layout may still change.",
+    "es": "En un PDF con texto real, normalmente se pueden seleccionar palabras y buscar términos en el lector de PDF. Ese tipo de archivo ofrece a la conversión elementos de texto que se pueden reconstruir en el DOCX, aunque el diseño todavía puede cambiar."
+  },
+  "Entenda o formato HEIC e veja como convertê-lo para JPG quando um dispositivo ou aplicativo não consegue abrir a foto.": {
+    "en": "Understand the HEIC format and see how to convert it to JPG when a device or app cannot open the photo.",
+    "es": "Entiende el formato HEIC y mira cómo convertirlo a JPG cuando un dispositivo o una aplicación no puede abrir la foto."
+  },
+  "Entenda o que pode ocupar espaço em um PDF e como usar a compressão sem assumir uma redução fixa para todos os arquivos.": {
+    "en": "Understand what takes up space in a PDF and how to use compression without expecting the same reduction for every file.",
+    "es": "Entiende qué puede ocupar espacio en un PDF y cómo usar la compresión sin suponer una reducción fija para todos los archivos."
+  },
+  "Envie de novo pelo WhatsApp e confira se o vídeo foi inteiro.": {
+    "en": "Send it again on WhatsApp and check that the whole video went through.",
+    "es": "Envíalo de nuevo por WhatsApp y comprueba que el video haya llegado entero."
+  },
+  "Equilibrado: experimente primeiro em documentos de uso cotidiano.": {
+    "en": "Balanced: try this first for everyday documents.",
+    "es": "Equilibrado: pruébalo primero en documentos de uso cotidiano."
+  },
+  "Escolha a qualidade JPEG de acordo com o destino da imagem.": {
+    "en": "Choose the JPEG quality based on where the image will be used.",
+    "es": "Elige la calidad JPEG según el destino de la imagen."
+  },
+  "Escolha a qualidade de saída entre as opções de bitrate disponíveis.": {
+    "en": "Choose the output quality from the bitrates available.",
+    "es": "Elige la calidad de salida entre las tasas de bits disponibles."
+  },
+  "Escolha o arquivo no computador ou no celular.": {
+    "en": "Choose the file on your computer or phone.",
+    "es": "Elige el archivo en la computadora o en el celular."
+  },
+  "Escolha o nível leve, equilibrado ou forte conforme a finalidade do arquivo.": {
+    "en": "Choose the light, balanced or strong level depending on what the file is for.",
+    "es": "Elige el nivel ligero, equilibrado o fuerte según la finalidad del archivo."
+  },
+  "Escreva as páginas ou intervalos, por exemplo 1-3,5,8-10, ou deixe o campo vazio para separar todas as páginas.": {
+    "en": "Write the pages or ranges, for example 1-3,5,8-10, or leave the field empty to separate every page.",
+    "es": "Escribe las páginas o intervalos, por ejemplo 1-3,5,8-10, o deja el campo vacío para separar todas las páginas."
+  },
+  "Escute passagens com fala, música intensa e transições. Ruídos, distorção ou clipping presentes no vídeo não desaparecem ao gerar MP3. Se a prioridade for edição posterior, uma conversão para WAV pode ser mais apropriada em alguns fluxos, embora produza um arquivo maior; ainda assim, ela também não melhora a fonte. Preserve o MP4 enquanto o trabalho não estiver concluído.": {
+    "en": "Listen to parts with speech, loud music and transitions. Noise, distortion or clipping in the video does not disappear when you create an MP3. If you plan to edit later, converting to WAV may suit you better, although the file is larger; even so, it does not improve the source either. Keep the MP4 until the work is done.",
+    "es": "Escucha partes con voz, música intensa y transiciones. El ruido, la distorsión o los cortes de señal presentes en el video no desaparecen al generar el MP3. Si la prioridad es editar después, una conversión a WAV puede ser más apropiada en algunos casos, aunque produce un archivo más grande; aun así, tampoco mejora el original. Conserva el MP4 hasta que el trabajo esté terminado."
+  },
+  "Esse PDF é uma cópia do papel assinado. Guarde o original, porque quem recebeu pode pedir para ver.": {
+    "en": "This PDF is a copy of the signed paper. Keep the original, because whoever received it may ask to see it.",
+    "es": "Ese PDF es una copia del papel firmado. Guarda el original, porque quien lo recibió puede pedir verlo."
+  },
+  "Evite ciclos repetidos entre formatos com perdas, porque cada recodificação pode introduzir novas alterações sem benefício proporcional. Compare arquivos equivalentes e use uma inspeção visual, não apenas o peso. Quando a imagem continua grande, redimensionar para as dimensões realmente necessárias pode ser mais efetivo do que trocar apenas a extensão, desde que você preserve uma cópia em resolução original.": {
+    "en": "Avoid going back and forth between lossy formats, because each new encoding can add changes with little benefit. Compare equivalent files and look at the image, not only the size. When it is still large, resizing to the dimensions you really need may work better than only changing the extension, as long as you keep a copy at the original resolution.",
+    "es": "Evita ciclos repetidos entre formatos con pérdida, porque cada recodificación puede introducir nuevos cambios sin un beneficio proporcional. Compara archivos equivalentes y haz una inspección visual, no solo del peso. Cuando la imagen sigue siendo grande, redimensionarla a las dimensiones realmente necesarias puede ser más efectivo que cambiar solo la extensión, siempre que guardes una copia en la resolución original."
+  },
+  "Evite instalar pacotes de origem desconhecida apenas para abrir uma foto.": {
+    "en": "Avoid installing packages from unknown sources just to open a photo.",
+    "es": "Evita instalar paquetes de origen desconocido solo para abrir una foto."
+  },
+  "Forte: use quando há uma restrição relevante de tamanho e faça uma revisão visual completa.": {
+    "en": "Strong: use it when size really matters, and look over the whole document afterwards.",
+    "es": "Fuerte: úsalo cuando haya una restricción importante de tamaño y haz una revisión visual completa."
+  },
+  "Fotos: use Comprimir Imagem ou Redimensionar Imagem; uma foto de celular raramente precisa da resolução original para ser vista na tela.": {
+    "en": "Photos: use Compress Image or Resize Image; a phone photo rarely needs its original resolution to be seen on a screen.",
+    "es": "Fotos: usa Comprimir imagen o Redimensionar imagen; una foto de celular rara vez necesita la resolución original para verse en pantalla."
+  },
+  "Gire a imagem antes de enviar, se necessário.": {
+    "en": "Rotate the image before uploading, if needed.",
+    "es": "Rota la imagen antes de subirla, si hace falta."
+  },
+  "Gire páginas fora de posição para o documento ficar fácil de ler.": {
+    "en": "Rotate pages that are the wrong way round so the document is easy to read.",
+    "es": "Rota las páginas fuera de posición para que el documento sea fácil de leer."
+  },
+  "Guardar o JPG original é útil porque futuras edições e novos formatos podem partir da melhor fonte disponível. O PDF criado não substitui automaticamente o original e não adiciona assinatura digital, autenticação ou validade jurídica. Para conteúdo confidencial, compartilhe somente com destinatários autorizados e use o canal apropriado à sensibilidade do documento.": {
+    "en": "Keeping the original JPG is useful because future edits and new formats can start from the best source available. The PDF you create does not replace the original and does not add a digital signature, authentication or legal validity. For confidential content, share it only with authorized people and use a channel that suits how sensitive the document is.",
+    "es": "Guardar el JPG original es útil porque las futuras ediciones y nuevos formatos pueden partir de la mejor fuente disponible. El PDF creado no reemplaza automáticamente al original y no agrega firma digital, autenticación ni validez jurídica. Para contenido confidencial, compártelo solo con destinatarios autorizados y usa el canal apropiado a la sensibilidad del documento."
+  },
+  "Guia para extrair uma faixa de áudio de um MP4 e escolher uma taxa de bits compatível com o uso pretendido.": {
+    "en": "A guide to extracting an audio track from an MP4 and choosing a bitrate that suits how you will use it.",
+    "es": "Guía para extraer una pista de audio de un MP4 y elegir una tasa de bits adecuada para el uso previsto."
+  },
+  "HEIC pode armazenar recursos que não têm equivalente direto em um JPG simples, como transparência, múltiplas imagens, profundidade ou informações auxiliares. Metadados de câmera, localização, data e orientação também podem não ser transferidos integralmente. Se esses dados forem importantes para seu arquivo, mantenha o original e confirme as propriedades do JPG gerado antes de organizar ou publicar a foto.": {
+    "en": "HEIC can store features with no direct equivalent in a simple JPG, such as transparency, multiple images, depth or extra information. Camera, location, date and orientation metadata may also not be carried over in full. If that data matters to you, keep the original and check the properties of the JPG before organizing or publishing the photo.",
+    "es": "HEIC puede guardar recursos que no tienen un equivalente directo en un JPG simple, como transparencia, varias imágenes, profundidad o información auxiliar. Los metadatos de cámara, ubicación, fecha y orientación también pueden no transferirse por completo. Si esos datos son importantes para ti, conserva el original y comprueba las propiedades del JPG generado antes de organizar o publicar la foto."
+  },
+  "HEIC é uma extensão associada a imagens armazenadas no formato HEIF, usado por aparelhos e aplicativos para representar fotos com compressão eficiente e recursos adicionais. Ele ficou conhecido por ser adotado em dispositivos Apple, mas um arquivo HEIC não é exclusivo de um único modelo de celular.": {
+    "en": "HEIC is an extension for images stored in the HEIF format, used by devices and apps to keep photos with efficient compression and extra features. It became known when Apple devices adopted it, but a HEIC file is not limited to a single phone model.",
+    "es": "HEIC es una extensión asociada a imágenes guardadas en el formato HEIF, usado por dispositivos y aplicaciones para representar fotos con compresión eficiente y recursos adicionales. Se hizo conocido por adoptarse en dispositivos Apple, pero un archivo HEIC no es exclusivo de un único modelo de celular."
+  },
+  "Identifique se a imagem é foto, gráfico, captura de tela ou elemento com transparência.": {
+    "en": "Work out whether the image is a photo, a graphic, a screenshot or something with transparency.",
+    "es": "Identifica si la imagen es una foto, un gráfico, una captura de pantalla o un elemento con transparencia."
+  },
+  "Imprima o documento, assine com caneta e fotografe cada página com boa luz e sem cortar as bordas. Depois, transforme as fotos em um único arquivo com a ferramenta JPG para PDF e confira se tudo está legível.": {
+    "en": "Print the document, sign it with a pen and photograph each page in good light without cutting off the edges. Then turn the photos into a single file with the JPG to PDF tool and check that everything is readable.",
+    "es": "Imprime el documento, fírmalo con bolígrafo y fotografía cada página con buena luz y sin cortar los bordes. Después, convierte las fotos en un único archivo con la herramienta JPG a PDF y comprueba que todo sea legible."
+  },
+  "Inicie a conversão e aguarde a conclusão do processamento.": {
+    "en": "Start the conversion and wait for it to finish.",
+    "es": "Inicia la conversión y espera a que termine el procesamiento."
+  },
+  "Inicie a conversão e aguarde o processamento.": {
+    "en": "Start the conversion and wait for the processing.",
+    "es": "Inicia la conversión y espera el procesamiento."
+  },
+  "Inicie o processamento e aguarde a conclusão.": {
+    "en": "Start processing and wait for it to finish.",
+    "es": "Inicia el proceso y espera a que termine."
+  },
+  "JPG e PNG são reconhecidos por uma grande variedade de editores, sistemas e serviços. WebP tem suporte amplo em navegadores atuais, mas fluxos antigos, equipamentos específicos e alguns programas podem exigir JPG ou PNG. A decisão deve considerar onde a imagem será aberta, editada, enviada e arquivada — não apenas o menor tamanho obtido.": {
+    "en": "JPG and PNG are recognized by a wide range of editors, systems and services. WebP is well supported in current browsers, but older workflows, specific equipment and some programs may require JPG or PNG. Decide based on where the image will be opened, edited, sent and stored — not only on the smallest size.",
+    "es": "JPG y PNG son reconocidos por una gran variedad de editores, sistemas y servicios. WebP tiene amplio soporte en los navegadores actuales, pero los flujos antiguos, algunos equipos específicos y ciertos programas pueden exigir JPG o PNG. La decisión debe considerar dónde se abrirá, editará, enviará y archivará la imagen — no solo el menor tamaño obtenido."
+  },
+  "JPG ou PNG: qual saída usar": {
+    "en": "JPG or PNG: which output to use",
+    "es": "JPG o PNG: qué salida usar"
+  },
+  "JPG utiliza compressão com perdas. Uma configuração mais alta costuma preservar melhor os detalhes visuais, mas também tende a produzir um arquivo maior. Mesmo assim, a conversão não aumenta a resolução real nem recupera informações que não estejam disponíveis no HEIC. Amplie rostos, textos e áreas com linhas finas ao revisar.": {
+    "en": "JPG uses lossy compression. A higher setting usually keeps more visual detail, but also tends to create a larger file. Even so, converting does not increase the real resolution or bring back information that is not in the HEIC. Zoom in on faces, text and thin lines when you review.",
+    "es": "JPG usa compresión con pérdida. Una configuración más alta suele conservar mejor los detalles visuales, pero también tiende a producir un archivo más grande. Aun así, la conversión no aumenta la resolución real ni recupera información que no esté en el HEIC. Amplía rostros, textos y áreas con líneas finas al revisar."
+  },
+  "JPG vs PNG vs WebP": {
+    "en": "JPG vs PNG vs WebP",
+    "es": "JPG vs PNG vs WebP"
+  },
+  "JPG vs PNG vs WebP: Qual Formato Usar? | BoostConvert": {
+    "en": "JPG vs PNG vs WebP: Which Format to Use? | BoostConvert",
+    "es": "JPG vs PNG vs WebP: ¿qué formato usar? | BoostConvert"
+  },
+  "JPG é uma escolha prática para fotografias, compartilhamento e serviços que priorizam compatibilidade. PNG pode ser útil quando a imagem precisa de transparência ou quando o conteúdo tem texto e bordas definidas, mas fotografias em PNG podem ocupar mais espaço. O melhor formato depende das exigências do destino e dos recursos presentes no original.": {
+    "en": "JPG is a practical choice for photos, sharing and services where compatibility comes first. PNG can be useful when the image needs transparency or has text and sharp edges, but photos in PNG may take more space. The best format depends on what the destination requires and what the original contains.",
+    "es": "JPG es una opción práctica para fotografías, para compartir y para servicios que priorizan la compatibilidad. PNG puede ser útil cuando la imagen necesita transparencia o cuando el contenido tiene texto y bordes definidos, pero las fotografías en PNG pueden ocupar más espacio. El mejor formato depende de las exigencias del destino y de los recursos presentes en el original."
+  },
+  "JPG, PNG e WebP armazenam imagens de maneiras diferentes. O JPG usa compressão com perdas e costuma funcionar bem para fotografias, nas quais pequenas variações entre pixels são menos perceptíveis. A cada nova edição e salvamento com perdas, porém, podem surgir blocos, halos e perda de detalhe, principalmente perto de texto e linhas bem definidas.": {
+    "en": "JPG, PNG and WebP store images in different ways. JPG uses lossy compression and usually works well for photos, where small differences between pixels are harder to notice. With each new edit and lossy save, however, blocks, halos and loss of detail may appear, especially near text and sharp lines.",
+    "es": "JPG, PNG y WebP guardan las imágenes de maneras diferentes. JPG usa compresión con pérdida y suele funcionar bien para fotografías, en las que las pequeñas variaciones entre píxeles se notan menos. Sin embargo, con cada nueva edición y guardado con pérdida pueden aparecer bloques, halos y pérdida de detalle, sobre todo cerca de texto y líneas bien definidas."
+  },
+  "JPG: fotografias e ampla compatibilidade, sem transparência.": {
+    "en": "JPG: photos and wide compatibility, with no transparency.",
+    "es": "JPG: fotografías y amplia compatibilidad, sin transparencia."
+  },
+  "Juntar PDFs é útil quando um processo pede um único arquivo: inscrições, processos seletivos, prestação de contas, envio de documentos para um contador ou para um cartório. Em vez de anexar cinco arquivos soltos, você manda um PDF só, na ordem certa, e quem recebe não precisa abrir e organizar nada.": {
+    "en": "Merging PDFs is useful when someone asks for a single file: applications, job openings, expense reports, documents for an accountant or a notary. Instead of attaching five loose files, you send one PDF in the right order, and the other person does not need to open and organize anything.",
+    "es": "Unir PDF es útil cuando un trámite pide un único archivo: inscripciones, procesos de selección, rendición de cuentas, envío de documentos a un contador o a una notaría. En vez de adjuntar cinco archivos sueltos, envías un solo PDF, en el orden correcto, y quien lo recibe no tiene que abrir ni organizar nada."
+  },
+  "Juntar e separar arquivos muda a organização, não garante redução. Converter páginas para imagem e remontar o documento pode eliminar recursos como texto pesquisável e acessibilidade, por isso não deve ser a primeira opção. A melhor estratégia é ajustar a fonte do problema e preservar uma versão integral quando o conteúdo ou a qualidade tiver valor documental.": {
+    "en": "Merging and splitting files changes how they are organized; it does not guarantee a smaller size. Turning pages into images and rebuilding the document can remove features such as searchable text and accessibility, so it should not be the first option. The best approach is to fix the source of the problem and keep a complete version when the content or quality matters as a record.",
+    "es": "Unir y separar archivos cambia la organización, no garantiza una reducción. Convertir páginas a imagen y volver a armar el documento puede eliminar recursos como el texto buscable y la accesibilidad, por eso no debe ser la primera opción. La mejor estrategia es corregir la fuente del problema y conservar una versión completa cuando el contenido o la calidad tengan valor documental."
+  },
+  "Junte várias faturas ou notas em um só arquivo para arquivar.": {
+    "en": "Put several bills or invoices in one file to keep.",
+    "es": "Junta varias facturas o notas en un solo archivo para archivar."
+  },
+  "Já um PDF escaneado pode conter somente fotografias das páginas. A conversão PDF para DOCX não faz OCR, portanto não reconhece letras dentro dessas imagens. Se você não consegue selecionar uma palavra no PDF de origem, o DOCX pode preservar páginas como conteúdo visual. Nesse caso, use a ferramenta OCR de PDF para Word, do plano PRO, que reconhece o texto das páginas escaneadas e gera um DOCX editável; depois revise o resultado, porque nenhum OCR é perfeito.": {
+    "en": "A scanned PDF, on the other hand, may contain only photos of the pages. The PDF to DOCX conversion does not use OCR, so it does not recognize letters inside those images. If you cannot select a word in the source PDF, the DOCX may keep pages as images. In that case, use the PDF to Word OCR tool on the PRO plan, which recognizes the text on scanned pages and creates an editable DOCX; then review the result, because no OCR is perfect.",
+    "es": "En cambio, un PDF escaneado puede contener solo fotografías de las páginas. La conversión PDF a DOCX no hace OCR, por lo que no reconoce letras dentro de esas imágenes. Si no puedes seleccionar una palabra en el PDF de origen, el DOCX puede conservar páginas como contenido visual. En ese caso, usa la herramienta OCR de PDF a Word, del plan PRO, que reconoce el texto de las páginas escaneadas y genera un DOCX editable; después revisa el resultado, porque ningún OCR es perfecto."
+  },
+  "Leve: priorize quando detalhes finos precisam ser preservados.": {
+    "en": "Light: choose it when fine detail has to be kept.",
+    "es": "Ligero: priorízalo cuando haya que conservar detalles finos."
+  },
+  "Limites da fonte e revisão do resultado": {
+    "en": "Limits of the source and reviewing the result",
+    "es": "Límites del original y revisión del resultado"
+  },
+  "Limites de anexo do Gmail e do Outlook e o jeito certo de diminuir cada tipo de arquivo antes de enviar.": {
+    "en": "Attachment limits in Gmail and Outlook and the right way to make each type of file smaller before sending.",
+    "es": "Límites de adjuntos de Gmail y Outlook y la forma correcta de reducir cada tipo de archivo antes de enviarlo."
+  },
+  "Limites de qualidade da fonte": {
+    "en": "Limits of the source quality",
+    "es": "Límites de calidad del original"
+  },
+  "MP4 é um contêiner que pode reunir vídeo, áudio, legendas e outros dados. Ao converter para MP3, a ferramenta seleciona uma faixa de áudio compatível e gera um arquivo somente de som; as imagens do vídeo não fazem parte da saída. Esse processo é útil para materiais próprios, gravações autorizadas e conteúdos cujo uso permita a extração.": {
+    "en": "MP4 is a container that can hold video, audio, subtitles and other data. When converting to MP3, the tool selects a compatible audio track and creates a sound-only file; the video images are not part of the output. This is useful for your own material, authorized recordings and content whose use allows extraction.",
+    "es": "MP4 es un contenedor que puede reunir video, audio, subtítulos y otros datos. Al convertir a MP3, la herramienta selecciona una pista de audio compatible y genera un archivo solo de sonido; las imágenes del video no forman parte de la salida. Este proceso es útil para materiales propios, grabaciones autorizadas y contenidos cuyo uso permita la extracción."
+  },
+  "Mantenha o PDF original para comparação e para preservar uma versão de referência.": {
+    "en": "Keep the original PDF to compare and as a reference version.",
+    "es": "Conserva el PDF original para comparar y como versión de referencia."
+  },
+  "Melhores usos para JPG, PNG e WebP": {
+    "en": "Best uses for JPG, PNG and WebP",
+    "es": "Mejores usos para JPG, PNG y WebP"
+  },
+  "Metadados, transparência e qualidade": {
+    "en": "Metadata, transparency and quality",
+    "es": "Metadatos, transparencia y calidad"
+  },
+  "Monte um portfólio ou trabalho escolar a partir de partes separadas.": {
+    "en": "Build a portfolio or school project from separate parts.",
+    "es": "Arma un portafolio o trabajo escolar a partir de partes separadas."
+  },
+  "Navegue pelo PDF inteiro e amplie áreas críticas. Confira números em tabelas, legendas, códigos, carimbos, assinaturas, imagens médicas ou técnicas e qualquer texto incorporado em fotografias. Teste a pesquisa e a seleção de palavras se esses recursos já existiam no original, além de verificar links e marcadores que façam parte do fluxo de leitura.": {
+    "en": "Browse the whole PDF and zoom in on critical areas. Check numbers in tables, captions, codes, stamps, signatures, medical or technical images and any text inside photos. Test searching and selecting words if the original allowed it, and check the links and bookmarks people use to read it.",
+    "es": "Recorre el PDF completo y amplía las áreas críticas. Revisa números en tablas, leyendas, códigos, sellos, firmas, imágenes médicas o técnicas y cualquier texto dentro de fotografías. Prueba la búsqueda y la selección de palabras si ya existían en el original, y verifica los enlaces y marcadores que formen parte de la lectura."
+  },
+  "Nem todo arquivo tem a mesma margem para redução. Se as imagens e os dados internos já estiverem comprimidos, uma nova compactação pode produzir pouca diferença. Em contrapartida, um documento criado a partir de fotos grandes costuma oferecer mais oportunidades de economia, possivelmente com alguma mudança visual conforme o nível escolhido.": {
+    "en": "Not every file has the same room to shrink. If the images and internal data are already compressed, compressing again may make little difference. On the other hand, a document made from large photos usually offers more room to save space, possibly with some visual change depending on the level you choose.",
+    "es": "No todos los archivos tienen el mismo margen de reducción. Si las imágenes y los datos internos ya están comprimidos, una nueva compresión puede producir poca diferencia. En cambio, un documento creado a partir de fotos grandes suele ofrecer más oportunidades de ahorro, posiblemente con algún cambio visual según el nivel elegido."
+  },
+  "Não junte, comprima, gire ou edite o PDF depois de assinado.": {
+    "en": "Do not merge, compress, rotate or edit the PDF after signing it.",
+    "es": "No unas, comprimas, rotes ni edites el PDF después de firmarlo."
+  },
+  "Não mande uma foto ou captura de tela no lugar do arquivo.": {
+    "en": "Do not send a photo or screenshot instead of the file.",
+    "es": "No envíes una foto o captura de pantalla en lugar del archivo."
+  },
+  "Não use a opção de imprimir para salvar o PDF, porque a nova cópia perde a assinatura.": {
+    "en": "Do not use the print option to save the PDF, because the new copy loses the signature.",
+    "es": "No uses la opción de imprimir para guardar el PDF, porque la nueva copia pierde la firma."
+  },
+  "O BoostConvert oferece ferramentas como JPG para WebP, JPG para PNG, PNG para JPG e WebP para JPG. Na conversão JPG para WebP, a saída parte de uma fonte que já pode ter perdas; mudar o formato não recupera detalhes descartados anteriormente. Guarde o original e avalie visualmente o arquivo produzido no tamanho em que ele será usado.": {
+    "en": "BoostConvert offers tools such as JPG to WebP, JPG to PNG, PNG to JPG and WebP to JPG. When converting JPG to WebP, the source may already have losses; changing the format does not bring back detail discarded earlier. Keep the original and look at the new file in the size it will be used.",
+    "es": "BoostConvert ofrece herramientas como JPG a WebP, JPG a PNG, PNG a JPG y WebP a JPG. En la conversión de JPG a WebP, la salida parte de una fuente que ya puede tener pérdidas; cambiar el formato no recupera detalles descartados antes. Guarda el original y evalúa visualmente el archivo en el tamaño en que se usará."
+  },
+  "O Gmail aceita anexos de até 25 MB. Veja como diminuir PDF, fotos e áudios para caber no e-mail e quando é melhor mandar um link.": {
+    "en": "Gmail accepts attachments of up to 25 MB. See how to make PDFs, photos and audio fit in an email and when it is better to send a link.",
+    "es": "Gmail acepta adjuntos de hasta 25 MB. Mira cómo reducir PDF, fotos y audios para que quepan en el correo y cuándo es mejor enviar un enlace."
+  },
+  "O JPG é adequado para fotografias e é aceito por muitos aplicativos, mas o PDF é mais conveniente quando o conteúdo precisa se comportar como uma página. Ele pode facilitar a impressão, manter uma imagem dentro de um documento e evitar que o destinatário tenha de lidar com formatos separados em determinadas plataformas.": {
+    "en": "JPG suits photos and is accepted by many apps, but PDF is more convenient when the content has to behave like a page. It can make printing easier, keep an image inside a document and save the other person from handling separate formats on some platforms.",
+    "es": "JPG es adecuado para fotografías y muchas aplicaciones lo aceptan, pero PDF es más conveniente cuando el contenido tiene que comportarse como una página. Puede facilitar la impresión, mantener una imagen dentro de un documento y evitar que el destinatario tenga que lidiar con formatos separados en ciertas plataformas."
+  },
+  "O MP3 usa compressão com perdas. A conversão não melhora uma gravação ruidosa nem cria frequências que não existem na fonte. Se o áudio do MP4 já estiver comprimido, ele será decodificado e codificado novamente, portanto escolher um bitrate alto pode evitar uma limitação adicional mais agressiva, mas não restaura a qualidade original.": {
+    "en": "MP3 uses lossy compression. Converting does not improve a noisy recording or create frequencies that are not in the source. If the MP4 audio is already compressed, it will be decoded and encoded again, so a high bitrate may avoid further heavy loss, but it does not restore the original quality.",
+    "es": "MP3 usa compresión con pérdida. La conversión no mejora una grabación ruidosa ni crea frecuencias que no existen en el original. Si el audio del MP4 ya está comprimido, se decodificará y codificará de nuevo, así que elegir una tasa de bits alta puede evitar una pérdida adicional más agresiva, pero no restaura la calidad original."
+  },
+  "O MP4 pode ter mais de uma faixa de áudio, silêncio no início, volume baixo ou som em um formato pouco comum. O comportamento depende do que realmente está armazenado no arquivo. Depois da conversão, verifique se a faixa esperada foi usada e se a duração corresponde ao conteúdo necessário.": {
+    "en": "An MP4 may have more than one audio track, silence at the start, low volume or sound in an unusual format. What happens depends on what is really stored in the file. After converting, check that the track you expected was used and that the length matches what you need.",
+    "es": "El MP4 puede tener más de una pista de audio, silencio al inicio, volumen bajo o sonido en un formato poco común. El resultado depende de lo que realmente está guardado en el archivo. Después de la conversión, verifica que se haya usado la pista esperada y que la duración corresponda al contenido que necesitas."
+  },
+  "O PDF foi criado para manter a aparência de uma página em diferentes telas e impressoras. O DOCX, por outro lado, é voltado à edição. Converter faz sentido quando você precisa corrigir um texto, reaproveitar trechos, atualizar um contrato próprio ou reorganizar um documento cujo arquivo original não está mais disponível.": {
+    "en": "PDF was created to keep a page looking the same on different screens and printers. DOCX, on the other hand, is made for editing. Converting makes sense when you need to fix some text, reuse passages, update your own contract or reorganize a document whose original file is gone.",
+    "es": "El PDF se creó para mantener la apariencia de una página en diferentes pantallas e impresoras. El DOCX, en cambio, está pensado para editar. Convertir tiene sentido cuando necesitas corregir un texto, reutilizar fragmentos, actualizar un contrato propio o reorganizar un documento cuyo archivo original ya no está disponible."
+  },
+  "O PNG é conhecido pela compressão sem perdas: ao salvar, os valores visuais podem ser preservados sem os artefatos típicos do JPG. Isso costuma favorecer capturas de tela, diagramas e interfaces, embora fotografias em PNG possam ocupar bastante espaço. O WebP aceita modos com e sem perdas, e o resultado depende das configurações usadas pelo conversor ou editor.": {
+    "en": "PNG is known for lossless compression: when you save, the visual values can be kept without the marks typical of JPG. That usually suits screenshots, diagrams and interfaces, although photos in PNG can take a lot of space. WebP has lossy and lossless modes, and the result depends on the settings of the converter or editor.",
+    "es": "PNG es conocido por la compresión sin pérdida: al guardar, los valores visuales pueden conservarse sin las marcas típicas de JPG. Eso suele favorecer capturas de pantalla, diagramas e interfaces, aunque las fotografías en PNG pueden ocupar bastante espacio. WebP admite modos con y sin pérdida, y el resultado depende de la configuración del conversor o editor."
+  },
+  "O caso mais comum é um PDF escaneado que passou do limite. A sequência abaixo resolve a maioria dos envios sem perder a legibilidade.": {
+    "en": "The most common case is a scanned PDF that went over the limit. These steps solve most cases and keep the file readable.",
+    "es": "El caso más común es un PDF escaneado que pasó del límite. La secuencia de abajo resuelve la mayoría de los envíos sin perder la legibilidad."
+  },
+  "O iPhone costuma salvar vídeos em MOV, e alguns aparelhos e programas não abrem esse formato quando ele chega como documento. A ferramenta MOV para MP4 do BoostConvert gera um MP4, que é aceito em mais lugares. AVI e MKV também têm ferramentas próprias para virar MP4.": {
+    "en": "The iPhone usually saves videos as MOV, and some devices and programs cannot open that format when it arrives as a document. The BoostConvert MOV to MP4 tool creates an MP4, which is accepted in more places. AVI and MKV also have their own tools to become MP4.",
+    "es": "El iPhone suele guardar los videos en MOV, y algunos dispositivos y programas no abren ese formato cuando llega como documento. La herramienta MOV a MP4 de BoostConvert genera un MP4, que se acepta en más lugares. AVI y MKV también tienen herramientas propias para convertirse a MP4."
+  },
+  "O jeito que mais diminui o arquivo é cortar o que não precisa ir. O segundo é baixar a resolução. Os dois podem ser feitos no próprio celular, sem instalar nada.": {
+    "en": "What shrinks the file most is cutting what does not need to go. Next comes lowering the resolution. You can do both on your phone, with nothing to install.",
+    "es": "Lo que más reduce el archivo es cortar lo que no hace falta enviar. Lo segundo es bajar la resolución. Las dos cosas se pueden hacer en el propio celular, sin instalar nada."
+  },
+  "O nível leve é um ponto de partida para arquivos que já têm boa otimização ou que precisam conservar detalhes visuais. O equilibrado busca um meio-termo prático para leitura em tela e compartilhamento. O forte pode ser útil quando o limite de tamanho é mais importante, mas merece uma inspeção cuidadosa porque elementos visuais podem apresentar maior perda.": {
+    "en": "The light level is a starting point for files that are already well optimized or need to keep visual detail. The balanced level is a practical middle ground for reading on screen and sharing. The strong level can help when the size limit matters most, but deserves a careful look because images may lose more quality.",
+    "es": "El nivel ligero es un punto de partida para archivos que ya están bien optimizados o que necesitan conservar detalles visuales. El equilibrado busca un término medio práctico para leer en pantalla y compartir. El fuerte puede ser útil cuando el límite de tamaño es más importante, pero merece una inspección cuidadosa porque los elementos visuales pueden perder más calidad."
+  },
+  "O número de arquivos por envio e o tamanho máximo de cada um dependem do plano. O plano Free atende a maioria dos envios do dia a dia, e o PRO aceita muito mais arquivos e uploads maiores. Os limites atualizados ficam na página de planos e também aparecem na própria ferramenta, antes do envio.": {
+    "en": "The number of files per upload and the maximum size of each depend on your plan. The Free plan covers most everyday uploads, and PRO accepts many more files and larger uploads. Current limits are on the pricing page and also in the tool itself, before you upload.",
+    "es": "El número de archivos por envío y el tamaño máximo de cada uno dependen del plan. El plan Free cubre la mayoría de los envíos del día a día, y el PRO acepta muchos más archivos y subidas más grandes. Los límites actualizados están en la página de planes y también aparecen en la propia herramienta, antes de subir."
+  },
+  "O passo a passo da assinatura eletrônica do gov.br, como deixar o PDF pronto antes e os erros que invalidam um documento assinado.": {
+    "en": "Step by step for the gov.br electronic signature (Brazil), how to prepare the PDF first and the mistakes that invalidate a signed document.",
+    "es": "El paso a paso de la firma electrónica de gov.br (Brasil), cómo preparar el PDF antes y los errores que invalidan un documento firmado."
+  },
+  "O que acontece ao converter vídeo em áudio": {
+    "en": "What happens when you convert video to audio",
+    "es": "Qué pasa al convertir video a audio"
+  },
+  "O que acontece ao transformar vídeo em áudio": {
+    "en": "What happens when you turn video into audio",
+    "es": "Qué pasa al transformar video en audio"
+  },
+  "O que aumenta o tamanho de um PDF": {
+    "en": "What makes a PDF larger",
+    "es": "Qué aumenta el tamaño de un PDF"
+  },
+  "O que conferir depois da compactação": {
+    "en": "What to check after compressing",
+    "es": "Qué revisar después de comprimir"
+  },
+  "O que fazer quando o PDF continua grande": {
+    "en": "What to do when the PDF is still large",
+    "es": "Qué hacer cuando el PDF sigue siendo grande"
+  },
+  "O que não fazer depois de assinar": {
+    "en": "What not to do after signing",
+    "es": "Qué no hacer después de firmar"
+  },
+  "O que revisar no documento convertido": {
+    "en": "What to review in the converted document",
+    "es": "Qué revisar en el documento convertido"
+  },
+  "O que é um arquivo HEIC": {
+    "en": "What a HEIC file is",
+    "es": "Qué es un archivo HEIC"
+  },
+  "O serviço do gov.br é gratuito. Segundo o governo federal, o documento assinado por ele tem a mesma validade de um documento com assinatura física, conforme o Decreto nº 10.543, de 2020. Alguns documentos seguem regras próprias, então confirme com quem pediu qual tipo de assinatura é aceito.": {
+    "en": "The gov.br service is free. According to the Brazilian federal government, a document signed with it has the same validity as one with a physical signature, under Decree No. 10,543 of 2020. Some documents follow their own rules, so ask whoever requested it which kind of signature is accepted.",
+    "es": "El servicio de gov.br es gratuito. Según el gobierno federal de Brasil, el documento firmado con él tiene la misma validez que uno con firma física, conforme al Decreto n.º 10.543 de 2020. Algunos documentos siguen reglas propias, así que confirma con quien lo pidió qué tipo de firma se acepta."
+  },
+  "O tamanho de um PDF depende do que há dentro dele. Fotografias em alta resolução, páginas escaneadas, gráficos detalhados e fontes incorporadas podem ocupar muito mais espaço do que texto simples. Um único PDF também pode carregar imagens maiores do que o necessário para a leitura em tela ou manter recursos repetidos gerados pelo programa de origem.": {
+    "en": "The size of a PDF depends on what is inside it. High-resolution photos, scanned pages, detailed charts and embedded fonts can take far more space than plain text. A single PDF may also hold images larger than needed for reading on screen, or repeated resources created by the source program.",
+    "es": "El tamaño de un PDF depende de lo que tiene dentro. Las fotografías en alta resolución, las páginas escaneadas, los gráficos detallados y las fuentes incorporadas pueden ocupar mucho más espacio que el texto simple. Un mismo PDF también puede tener imágenes más grandes de lo necesario para leer en pantalla o mantener recursos repetidos generados por el programa de origen."
+  },
+  "O tamanho de um vídeo depende de três coisas: a duração, a resolução e a qualidade da gravação. Um minuto em 4K ocupa várias vezes mais espaço do que o mesmo minuto em Full HD, e na tela do celular a diferença quase não aparece.": {
+    "en": "The size of a video depends on three things: length, resolution and recording quality. One minute in 4K takes several times more space than the same minute in Full HD, and on a phone screen the difference is hard to see.",
+    "es": "El tamaño de un video depende de tres cosas: la duración, la resolución y la calidad de la grabación. Un minuto en 4K ocupa varias veces más espacio que el mismo minuto en Full HD, y en la pantalla del celular la diferencia casi no se nota."
+  },
+  "O vídeo não vai no WhatsApp? Veja como diminuir o tamanho, enviar como documento sem perder qualidade e resolver vídeos MOV que não abrem.": {
+    "en": "Video will not go through on WhatsApp? See how to reduce its size, send it as a document without losing quality and fix MOV videos that will not open.",
+    "es": "¿El video no se envía por WhatsApp? Mira cómo reducir el tamaño, enviarlo como documento sin perder calidad y resolver videos MOV que no se abren."
+  },
+  "Observe também a proporção da imagem. Uma foto muito horizontal colocada em uma página vertical pode gerar margens amplas ou ficar menor para caber. Se o objetivo for impressão, considere a orientação e o tamanho de papel desejados antes de converter. A ferramenta não deve ser tratada como um editor de conteúdo ou como garantia de conformidade documental.": {
+    "en": "Also look at the proportions of the image. A very wide photo on a portrait page may leave large margins or get smaller to fit. If you plan to print, think about the orientation and paper size before converting. The tool should not be treated as a content editor or as a guarantee that the document meets formal requirements.",
+    "es": "Observa también la proporción de la imagen. Una foto muy horizontal en una página vertical puede dejar márgenes amplios o quedar más pequeña para caber. Si el objetivo es imprimir, considera la orientación y el tamaño de papel deseados antes de convertir. La herramienta no debe tratarse como un editor de contenido ni como garantía de conformidad documental."
+  },
+  "Onde o formato é usado": {
+    "en": "Where the format is used",
+    "es": "Dónde se usa el formato"
+  },
+  "Ordem, orientação e legibilidade": {
+    "en": "Order, orientation and readability",
+    "es": "Orden, orientación y legibilidad"
+  },
+  "Ordem, orientação e legibilidade em várias páginas": {
+    "en": "Order, orientation and readability across several pages",
+    "es": "Orden, orientación y legibilidad en varias páginas"
+  },
+  "Os serviços de e-mail limitam o tamanho dos anexos. No Gmail, o limite é de 25 MB por mensagem; no Outlook.com, de 20 MB. Esse limite vale para a soma de todos os anexos, e a codificação usada no envio deixa o anexo um pouco maior do que o arquivo no seu computador.": {
+    "en": "Email services limit the size of attachments. In Gmail the limit is 25 MB per message; in Outlook.com, 20 MB. That limit covers all the attachments together, and the encoding used to send them makes each one slightly larger than the file on your computer.",
+    "es": "Los servicios de correo limitan el tamaño de los adjuntos. En Gmail, el límite es de 25 MB por mensaje; en Outlook.com, de 20 MB. Ese límite vale para la suma de todos los adjuntos, y la codificación usada en el envío deja el adjunto un poco más grande que el archivo en tu computadora."
+  },
+  "PDF com senha, páginas de lado e arquivo final grande": {
+    "en": "PDFs with a password, sideways pages and a large final file",
+    "es": "PDF con contraseña, páginas de lado y archivo final grande"
+  },
+  "PDF com texto e PDF escaneado não são a mesma coisa": {
+    "en": "A PDF with text and a scanned PDF are not the same thing",
+    "es": "Un PDF con texto y un PDF escaneado no son lo mismo"
+  },
+  "PDF com texto versus PDF escaneado": {
+    "en": "PDF with text versus scanned PDF",
+    "es": "PDF con texto frente a PDF escaneado"
+  },
+  "PDF: use Comprimir PDF, começando pela compressão equilibrada e passando para a forte se ainda estiver grande.": {
+    "en": "PDF: use Compress PDF, starting with balanced compression and moving to strong if it is still large.",
+    "es": "PDF: usa Comprimir PDF, empezando por la compresión equilibrada y pasando a la fuerte si todavía es grande."
+  },
+  "PDFs protegidos por senha precisam ser desbloqueados antes da junção, porque o conteúdo de um arquivo trancado não pode ser lido. Se você conhece a senha e tem autorização, use a ferramenta Desbloquear PDF primeiro.": {
+    "en": "Password-protected PDFs must be unlocked before merging, because the content of a locked file cannot be read. If you know the password and are allowed to, use the Unlock PDF tool first.",
+    "es": "Los PDF protegidos con contraseña deben desbloquearse antes de unirlos, porque el contenido de un archivo bloqueado no se puede leer. Si conoces la contraseña y tienes autorización, usa primero la herramienta Desbloquear PDF."
+  },
+  "PNG com foto: converta para JPG ou WebP, que ficam bem menores para fotografias.": {
+    "en": "Photo in PNG: convert it to JPG or WebP, which are much smaller for photos.",
+    "es": "Foto en PNG: conviértela a JPG o WebP, que quedan mucho más pequeños para fotografías."
+  },
+  "PNG e WebP podem representar transparência, inclusive áreas parcialmente transparentes. O JPG não tem canal alfa; ao converter uma imagem transparente para JPG, um fundo precisa substituir essas áreas. A cor desse fundo depende do fluxo de conversão, por isso o resultado deve ser conferido antes de publicar um logotipo ou elemento de interface.": {
+    "en": "PNG and WebP can show transparency, including partly transparent areas. JPG has no alpha channel; when you convert a transparent image to JPG, a background has to replace those areas. The color of that background depends on the conversion, so check the result before publishing a logo or interface element.",
+    "es": "PNG y WebP pueden representar transparencia, incluso áreas parcialmente transparentes. JPG no tiene canal alfa; al convertir una imagen transparente a JPG, un fondo debe reemplazar esas áreas. El color de ese fondo depende de la conversión, por eso conviene revisar el resultado antes de publicar un logotipo o un elemento de interfaz."
+  },
+  "PNG: gráficos, capturas de tela e transparência, com possível aumento de tamanho em fotos.": {
+    "en": "PNG: graphics, screenshots and transparency, with possibly larger files for photos.",
+    "es": "PNG: gráficos, capturas de pantalla y transparencia, con posible aumento de tamaño en fotos."
+  },
+  "Para capturas de tela com letras pequenas, ícones e regiões de cor uniforme, PNG tende a evitar as bordas borradas que podem aparecer no JPG. Para fotos, JPG ou WebP com perdas frequentemente produzem arquivos mais adequados à web. Nenhum formato garante cores idênticas em todos os dispositivos: perfis de cor, navegador, tela e aplicativo também influenciam a exibição.": {
+    "en": "For screenshots with small letters, icons and areas of solid color, PNG tends to avoid the blurry edges that JPG can show. For photos, lossy JPG or WebP often gives files better suited to the web. No format guarantees identical colors on every device: color profiles, browser, screen and app also affect what you see.",
+    "es": "Para capturas de pantalla con letras pequeñas, íconos y zonas de color uniforme, PNG tiende a evitar los bordes borrosos que pueden aparecer en JPG. Para fotos, JPG o WebP con pérdida suelen producir archivos más adecuados para la web. Ningún formato garantiza colores idénticos en todos los dispositivos: los perfiles de color, el navegador, la pantalla y la aplicación también influyen."
+  },
+  "Para fala, aulas e entrevistas, 128 ou 192 kbps podem atender muitos cenários, desde que o resultado seja escutado. Para música ou material com mais detalhes, 256 ou 320 kbps podem ser preferíveis quando o tamanho não é a principal restrição. Considere também o limite da plataforma de destino e compare uma amostra em fones ou caixas semelhantes às que serão usadas.": {
+    "en": "For speech, classes and interviews, 128 or 192 kbps is often enough, as long as you listen to the result. For music or more detailed material, 256 or 320 kbps may be better when size is not the main concern. Also consider the limit of the platform you will use, and compare a sample on headphones or speakers similar to the ones people will use.",
+    "es": "Para voz, clases y entrevistas, 128 o 192 kbps pueden servir en muchos casos, siempre que escuches el resultado. Para música o material con más detalles, 256 o 320 kbps pueden ser preferibles cuando el tamaño no es la principal restricción. Considera también el límite de la plataforma de destino y compara una muestra en audífonos o parlantes parecidos a los que se usarán."
+  },
+  "Para o vídeo chegar igual ao original, mande como documento. Na conversa, toque em anexar, escolha Documento e selecione o vídeo nos arquivos do aparelho. O WhatsApp aceita documentos de até 2 GB e não comprime o conteúdo.": {
+    "en": "For the video to arrive just like the original, send it as a document. In the chat, tap attach, choose Document and select the video from the files on your device. WhatsApp accepts documents of up to 2 GB and does not compress them.",
+    "es": "Para que el video llegue igual al original, envíalo como documento. En la conversación, toca adjuntar, elige Documento y selecciona el video en los archivos del dispositivo. WhatsApp acepta documentos de hasta 2 GB y no comprime el contenido."
+  },
+  "Para que serve dividir um PDF": {
+    "en": "Why split a PDF",
+    "es": "Para qué sirve dividir un PDF"
+  },
+  "Para um site, confirme os formatos aceitos pelo gerenciador de conteúdo e mantenha largura e altura adequadas à área de exibição. Para impressão ou entrega a terceiros, siga a especificação recebida. Se você precisa continuar editando camadas, texto ou vetores, preserve também o arquivo de origem do programa; JPG, PNG e WebP normalmente representam a imagem já renderizada.": {
+    "en": "For a website, check which formats your content manager accepts and keep the width and height suited to where the image appears. For print or delivery to others, follow the specification you received. If you still need to edit layers, text or vectors, keep the source file of the program too; JPG, PNG and WebP usually hold the finished image.",
+    "es": "Para un sitio web, confirma los formatos aceptados por el gestor de contenido y mantén un ancho y alto adecuados al área donde se mostrará. Para imprimir o entregar a terceros, sigue la especificación recibida. Si necesitas seguir editando capas, texto o vectores, conserva también el archivo de origen del programa; JPG, PNG y WebP normalmente representan la imagen ya terminada."
+  },
+  "Passo a passo da conversão": {
+    "en": "Converting step by step",
+    "es": "Paso a paso de la conversión"
+  },
+  "Passo a passo no BoostConvert": {
+    "en": "Step by step on BoostConvert",
+    "es": "Paso a paso en BoostConvert"
+  },
+  "Passo a passo para criar um PDF a partir de imagens JPG e revisar o arquivo final.": {
+    "en": "Step by step for creating a PDF from JPG images and reviewing the final file.",
+    "es": "Paso a paso para crear un PDF a partir de imágenes JPG y revisar el archivo final."
+  },
+  "Passo a passo para mandar um PDF grande por e-mail": {
+    "en": "Step by step for sending a large PDF by email",
+    "es": "Paso a paso para enviar un PDF grande por correo"
+  },
+  "Passo a passo para transformar JPG em PDF": {
+    "en": "Step by step for turning JPG into PDF",
+    "es": "Paso a paso para convertir JPG a PDF"
+  },
+  "Pela galeria: envio mais rápido e arquivo menor, com menos qualidade.": {
+    "en": "From the gallery: faster to send and a smaller file, with less quality.",
+    "es": "Desde la galería: envío más rápido y archivo más pequeño, con menos calidad."
+  },
+  "Perguntas frequentes": {
+    "en": "Frequently asked questions",
+    "es": "Preguntas frecuentes"
+  },
+  "Por que alguns PDFs reduzem mais que outros": {
+    "en": "Why some PDFs shrink more than others",
+    "es": "Por qué algunos PDF se reducen más que otros"
+  },
+  "Por que alguns arquivos PDF ficam tão grandes": {
+    "en": "Why some PDF files get so large",
+    "es": "Por qué algunos archivos PDF quedan tan grandes"
+  },
+  "Por que converter nem sempre deixa o arquivo menor": {
+    "en": "Why converting does not always make the file smaller",
+    "es": "Por qué convertir no siempre reduce el archivo"
+  },
+  "Por que o e-mail recusa arquivos grandes": {
+    "en": "Why email rejects large files",
+    "es": "Por qué el correo rechaza archivos grandes"
+  },
+  "Por que o vídeo não vai ou chega com qualidade ruim": {
+    "en": "Why the video will not send or arrives in poor quality",
+    "es": "Por qué el video no se envía o llega con mala calidad"
+  },
+  "Prefira o PDF mais próximo da origem: arquivos exportados diretamente de um editor tendem a carregar uma estrutura mais útil do que cópias impressas e escaneadas várias vezes. Evite recomprimir ou converter o mesmo documento repetidamente antes de gerar o DOCX, pois cada etapa pode simplificar fontes, imagens ou posicionamentos.": {
+    "en": "Use the PDF closest to the source: files exported straight from an editor tend to have a more useful structure than copies printed and scanned several times. Avoid compressing or converting the same document again and again before creating the DOCX, because each step may simplify fonts, images or positions.",
+    "es": "Prefiere el PDF más cercano al original: los archivos exportados directamente desde un editor suelen tener una estructura más útil que las copias impresas y escaneadas varias veces. Evita comprimir o convertir el mismo documento repetidamente antes de generar el DOCX, porque cada etapa puede simplificar fuentes, imágenes o posiciones."
+  },
+  "Prepare o PDF antes de assinar": {
+    "en": "Prepare the PDF before signing",
+    "es": "Prepara el PDF antes de firmar"
+  },
+  "Primeiro, teste a foto no aplicativo padrão de imagens e verifique se o sistema está atualizado. Em um dispositivo que criou ou recebeu o arquivo, o suporte pode já estar disponível. No computador, a compatibilidade varia conforme a versão do sistema e os componentes instalados; aplicativos confiáveis do próprio sistema ou de um fornecedor conhecido podem acrescentar suporte.": {
+    "en": "First, try the photo in the default image app and check that the system is up to date. A device that created or received the file may already support it. On a computer, compatibility varies with the system version and installed components; trusted apps from the system itself or a known vendor can add support.",
+    "es": "Primero, prueba la foto en la aplicación de imágenes predeterminada y verifica que el sistema esté actualizado. En un dispositivo que creó o recibió el archivo, el soporte puede ya estar disponible. En la computadora, la compatibilidad varía según la versión del sistema y los componentes instalados; las aplicaciones confiables del propio sistema o de un proveedor conocido pueden agregar soporte."
+  },
+  "Procure fontes substituídas, símbolos ausentes e imagens deslocadas.": {
+    "en": "Look for replaced fonts, missing symbols and images out of place.",
+    "es": "Busca fuentes reemplazadas, símbolos ausentes e imágenes desplazadas."
+  },
+  "Páginas de lado continuam de lado no arquivo final. Gire essas páginas com a ferramenta Girar PDF antes ou depois de juntar. Se o PDF final ficou grande demais para enviar, passe o resultado pela ferramenta Comprimir PDF.": {
+    "en": "Sideways pages stay sideways in the final file. Rotate them with the Rotate PDF tool before or after merging. If the final PDF is too large to send, run it through the Compress PDF tool.",
+    "es": "Las páginas de lado siguen de lado en el archivo final. Rótalas con la herramienta Rotar PDF antes o después de unir. Si el PDF final quedó demasiado grande para enviarlo, pásalo por la herramienta Comprimir PDF."
+  },
+  "Páginas sobrando: tire com Remover Páginas do PDF. Fora de ordem: ajuste com Reordenar Páginas do PDF.": {
+    "en": "Extra pages: take them out with Remove PDF Pages. Out of order: fix it with Reorder PDF Pages.",
+    "es": "Páginas de más: quítalas con Eliminar páginas de PDF. Fuera de orden: ajústalas con Reordenar páginas de PDF."
+  },
+  "Qualidade, transparência e metadados": {
+    "en": "Quality, transparency and metadata",
+    "es": "Calidad, transparencia y metadatos"
+  },
+  "Quando converter PDF para Word": {
+    "en": "When to convert PDF to Word",
+    "es": "Cuándo convertir PDF a Word"
+  },
+  "Quando faz sentido juntar PDFs": {
+    "en": "When it makes sense to merge PDFs",
+    "es": "Cuándo tiene sentido unir PDF"
+  },
+  "Quando mandar só o áudio": {
+    "en": "When to send only the audio",
+    "es": "Cuándo enviar solo el audio"
+  },
+  "Quando o anexo passa do limite, há dois caminhos: diminuir o arquivo ou enviar um link de uma nuvem. Para documentos, fotos e áudios do dia a dia, diminuir o arquivo costuma ser mais rápido e não obriga quem recebe a criar conta em nenhum serviço.": {
+    "en": "When an attachment goes over the limit, there are two ways out: make the file smaller or send a cloud link. For everyday documents, photos and audio, making the file smaller is usually faster and does not force the other person to create an account anywhere.",
+    "es": "Cuando el adjunto pasa del límite, hay dos caminos: reducir el archivo o enviar un enlace de una nube. Para documentos, fotos y audios del día a día, reducir el archivo suele ser más rápido y no obliga a quien lo recibe a crear una cuenta en ningún servicio."
+  },
+  "Quando reunir uma imagem em PDF": {
+    "en": "When to put an image in a PDF",
+    "es": "Cuándo pasar una imagen a PDF"
+  },
+  "Quando uma conversão não reduz o arquivo": {
+    "en": "When a conversion does not make the file smaller",
+    "es": "Cuando una conversión no reduce el archivo"
+  },
+  "Quando usar PDF em vez de imagens separadas": {
+    "en": "When to use PDF instead of separate images",
+    "es": "Cuándo usar PDF en vez de imágenes separadas"
+  },
+  "Quando vale a pena converter PDF para Word": {
+    "en": "When it is worth converting PDF to Word",
+    "es": "Cuándo vale la pena convertir PDF a Word"
+  },
+  "Quando você manda um vídeo pela galeria, o WhatsApp comprime o arquivo para o envio ficar rápido. Por isso ele chega com menos definição do que o original. Se o vídeo for longo demais, o aplicativo pode pedir para cortar um trecho ou recusar o envio.": {
+    "en": "When you send a video from the gallery, WhatsApp compresses it so it goes quickly. That is why it arrives less sharp than the original. If the video is too long, the app may ask you to trim it or refuse to send it.",
+    "es": "Cuando envías un video desde la galería, WhatsApp comprime el archivo para que el envío sea rápido. Por eso llega con menos definición que el original. Si el video es demasiado largo, la aplicación puede pedirte que lo recortes o rechazar el envío."
+  },
+  "Quando você precisa apenas de um trecho curto, também pode considerar extrair o texto e refazer a formatação no Word. Para documentos longos, trabalhe em uma cópia, aplique estilos de título e parágrafo de forma consistente e salve versões intermediárias. Isso torna a revisão mais previsível sem pressupor que a conversão reconstrua o arquivo original.": {
+    "en": "When you only need a short passage, you can also extract the text and format it again in Word. For long documents, work on a copy, apply heading and paragraph styles consistently and save versions along the way. That makes the review more predictable without assuming the conversion will rebuild the original file.",
+    "es": "Cuando solo necesitas un fragmento corto, también puedes extraer el texto y rehacer el formato en Word. Para documentos largos, trabaja en una copia, aplica estilos de título y párrafo de forma consistente y guarda versiones intermedias. Eso hace la revisión más previsible sin suponer que la conversión reconstruirá el archivo original."
+  },
+  "Quando é melhor usar um link": {
+    "en": "When it is better to use a link",
+    "es": "Cuándo es mejor usar un enlace"
+  },
+  "Quantos PDFs dá para juntar de uma vez?": {
+    "en": "How many PDFs can I merge at once?",
+    "es": "¿Cuántos PDF se pueden unir a la vez?"
+  },
+  "Remova apenas bordas que não façam parte do conteúdo relevante.": {
+    "en": "Only remove edges that are not part of the important content.",
+    "es": "Quita solo los bordes que no formen parte del contenido importante."
+  },
+  "Revise tabelas célula por célula e confirme a ordem de leitura das colunas.": {
+    "en": "Review tables cell by cell and check the reading order of the columns.",
+    "es": "Revisa las tablas celda por celda y confirma el orden de lectura de las columnas."
+  },
+  "Reúna RG, CPF e comprovante de residência em um único envio.": {
+    "en": "Send your ID and proof of address together in one file.",
+    "es": "Reúne documento de identidad y comprobante de domicilio en un único envío."
+  },
+  "Se ainda não for, divida o vídeo em partes ou envie como documento.": {
+    "en": "If it still will not go, split the video into parts or send it as a document.",
+    "es": "Si todavía no se envía, divide el video en partes o mándalo como documento."
+  },
+  "Se ainda passar do limite, repita a partir do original com a compressão forte.": {
+    "en": "If it is still over the limit, start again from the original with strong compression.",
+    "es": "Si todavía pasa del límite, repite a partir del original con la compresión fuerte."
+  },
+  "Se continuar grande, divida o PDF em partes com a ferramenta Dividir PDF e envie em mensagens separadas.": {
+    "en": "If it is still large, split the PDF into parts with the Split PDF tool and send them in separate messages.",
+    "es": "Si sigue siendo grande, divide el PDF en partes con la herramienta Dividir PDF y envíalas en mensajes separados."
+  },
+  "Se houver outros PDFs, organize-os com a ferramenta de junção somente após revisar cada parte.": {
+    "en": "If there are other PDFs, put them together with the merge tool only after reviewing each part.",
+    "es": "Si hay otros PDF, júntalos con la herramienta de unión solo después de revisar cada parte."
+  },
+  "Se o arquivo será apenas visualizado, tente primeiro um aplicativo compatível com HEIC para evitar uma conversão desnecessária. Se precisar de uma versão universal, gere uma cópia em JPG ou PNG e teste-a onde será usada. Preserve o HEIC como fonte, porque conversões futuras devem partir do arquivo com mais informações disponível, e não de uma cópia já recomprimida.": {
+    "en": "If the file will only be viewed, first try an app that supports HEIC and avoid a conversion you do not need. If you need a version that works anywhere, create a JPG or PNG copy and test it where it will be used. Keep the HEIC as the source, because future conversions should start from the file with the most information, not from a copy that is already compressed.",
+    "es": "Si el archivo solo se va a ver, prueba primero una aplicación compatible con HEIC para evitar una conversión innecesaria. Si necesitas una versión universal, genera una copia en JPG o PNG y pruébala donde se usará. Conserva el HEIC como fuente, porque las futuras conversiones deben partir del archivo con más información disponible, y no de una copia ya recomprimida."
+  },
+  "Se o editor do celular permitir, exporte em 720p ou 1080p em vez de 4K.": {
+    "en": "If your phone's editor allows it, export in 720p or 1080p instead of 4K.",
+    "es": "Si el editor del celular lo permite, exporta en 720p o 1080p en vez de 4K."
+  },
+  "Se o objetivo for apenas enviar a imagem a um site ou pessoa que não aceita HEIC, converter uma cópia para JPG costuma ser o caminho mais simples. Não renomeie apenas a extensão de .heic para .jpg: isso não altera os dados internos e pode fazer com que o aplicativo continue rejeitando o arquivo.": {
+    "en": "If you only want to send the image to a website or person that does not accept HEIC, converting a copy to JPG is usually the simplest way. Do not just rename the extension from .heic to .jpg: that does not change the data inside, and the app may keep rejecting the file.",
+    "es": "Si el objetivo es solo enviar la imagen a un sitio o a una persona que no acepta HEIC, convertir una copia a JPG suele ser el camino más simple. No cambies solo la extensión de .heic a .jpg: eso no modifica los datos internos y puede hacer que la aplicación siga rechazando el archivo."
+  },
+  "Se o que importa é a fala, como em uma aula, uma reunião ou um recado, extraia o áudio com a ferramenta MP4 para MP3. O MP3 ocupa uma fração do espaço do vídeo e pode ser ouvido com a tela desligada.": {
+    "en": "If what matters is the speech, as in a class, a meeting or a message, extract the audio with the MP4 to MP3 tool. An MP3 takes a fraction of the space of the video and can be heard with the screen off.",
+    "es": "Si lo que importa es la voz, como en una clase, una reunión o un recado, extrae el audio con la herramienta MP4 a MP3. El MP3 ocupa una fracción del espacio del video y se puede escuchar con la pantalla apagada."
+  },
+  "Se outra compactação não trouxer ganho útil, procure a origem do volume. Um PDF com muitas páginas pode ser dividido em partes quando o destinatário aceita vários arquivos. Também é possível remover páginas desnecessárias no documento de origem, redimensionar fotografias antes de montar o PDF ou exportá-lo novamente com configurações adequadas ao uso em tela.": {
+    "en": "If compressing again does not help, look for what is taking up the space. A PDF with many pages can be split into parts when the other side accepts several files. You can also remove pages you do not need in the source document, resize photos before building the PDF or export it again with settings suited to screens.",
+    "es": "Si otra compresión no aporta una mejora útil, busca el origen del volumen. Un PDF con muchas páginas se puede dividir en partes cuando el destinatario acepta varios archivos. También puedes eliminar páginas innecesarias en el documento de origen, redimensionar las fotografías antes de armar el PDF o exportarlo de nuevo con una configuración adecuada para pantalla."
+  },
+  "Se precisar corrigir algo, volte ao arquivo original, corrija e assine de novo.": {
+    "en": "If you need to fix something, go back to the original file, fix it and sign again.",
+    "es": "Si necesitas corregir algo, vuelve al archivo original, corrígelo y firma de nuevo."
+  },
+  "Tabelas, caixas de texto, gráficos e documentos em várias colunas merecem atenção especial. Confira também números, datas e cláusulas importantes diretamente no PDF original. Se a aparência final for indispensável, faça as edições no DOCX e gere um novo PDF apenas depois da conferência.": {
+    "en": "Tables, text boxes, charts and documents with several columns deserve special attention. Also check numbers, dates and important clauses directly in the original PDF. If the final look is essential, edit the DOCX and only create a new PDF after checking it.",
+    "es": "Las tablas, los cuadros de texto, los gráficos y los documentos en varias columnas merecen especial atención. Revisa también números, fechas y cláusulas importantes directamente en el PDF original. Si la apariencia final es indispensable, haz las ediciones en el DOCX y genera un nuevo PDF solo después de la revisión."
+  },
+  "Também vale abrir o resultado no aplicativo ou dispositivo em que ele será usado. Um arquivo pode parecer adequado no computador, mas exigir outra escolha para impressão ou projeção. Compare a contagem de páginas e não apague a cópia original até ter certeza de que a nova versão cumpre sua finalidade.": {
+    "en": "It is also worth opening the result in the app or device where it will be used. A file may look fine on a computer but need another choice for printing or projecting. Compare the page count and do not delete the original until you are sure the new version does its job.",
+    "es": "También conviene abrir el resultado en la aplicación o el dispositivo donde se usará. Un archivo puede parecer adecuado en la computadora, pero exigir otra opción para imprimir o proyectar. Compara la cantidad de páginas y no borres la copia original hasta estar seguro de que la nueva versión cumple su finalidad."
+  },
+  "Ter acesso a um vídeo não significa automaticamente ter permissão para copiar, extrair ou redistribuir seu áudio. Use a ferramenta em gravações próprias, materiais licenciados para essa finalidade, obras em domínio público ou situações autorizadas pelo titular. Regras de plataformas e contratos também podem estabelecer restrições adicionais.": {
+    "en": "Having access to a video does not automatically mean you may copy, extract or share its audio. Use the tool on your own recordings, material licensed for this purpose, works in the public domain or situations authorized by the rights holder. Platform rules and contracts may add further restrictions.",
+    "es": "Tener acceso a un video no significa automáticamente tener permiso para copiar, extraer o redistribuir su audio. Usa la herramienta en grabaciones propias, materiales con licencia para ese fin, obras de dominio público o situaciones autorizadas por el titular. Las reglas de las plataformas y los contratos también pueden establecer restricciones adicionales."
+  },
+  "Teste a imagem no site, aplicativo ou dispositivo de destino antes de substituir o original.": {
+    "en": "Test the image on the website, app or device where it will be used before replacing the original.",
+    "es": "Prueba la imagen en el sitio, la aplicación o el dispositivo de destino antes de reemplazar el original."
+  },
+  "Textos gerados digitalmente tendem a permanecer nítidos, enquanto fotografias, assinaturas digitalizadas e letras que já fazem parte de uma imagem podem reagir de outro modo. Não escolha apenas pelo número de megabytes: a menor versão não é necessariamente a mais adequada ao uso. Para impressão, arquivo legal ou acessibilidade, mantenha também a versão de origem.": {
+    "en": "Digitally created text tends to stay sharp, while photos, scanned signatures and letters that are already part of an image may react differently. Do not choose by megabytes alone: the smallest version is not always the best one for your use. For printing, legal records or accessibility, keep the source version too.",
+    "es": "Los textos generados digitalmente suelen mantenerse nítidos, mientras que las fotografías, las firmas escaneadas y las letras que ya forman parte de una imagen pueden reaccionar de otro modo. No elijas solo por la cantidad de megabytes: la versión más pequeña no es necesariamente la más adecuada para el uso. Para impresión, archivo legal o accesibilidad, conserva también la versión de origen."
+  },
+  "Transparência e cores": {
+    "en": "Transparency and colors",
+    "es": "Transparencia y colores"
+  },
+  "Transparência, texto e cores": {
+    "en": "Transparency, text and colors",
+    "es": "Transparencia, texto y colores"
+  },
+  "Trocar o formato resolve a compatibilidade, mas não é um jeito de comprimir: quando o conteúdo do vídeo já serve para MP4, ele é mantido como estava e o tamanho fica parecido. Para diminuir, corte o vídeo ou reduza a resolução.": {
+    "en": "Changing the format solves compatibility, but it is not a way to compress: when the video content already fits MP4, it is kept as it was and the size stays about the same. To make it smaller, trim the video or lower the resolution.",
+    "es": "Cambiar el formato resuelve la compatibilidad, pero no es una forma de comprimir: cuando el contenido del video ya sirve para MP4, se mantiene como estaba y el tamaño queda parecido. Para reducirlo, corta el video o baja la resolución."
+  },
+  "Um guia para separar só as páginas que importam, escrever intervalos de páginas e escolher a ferramenta certa para cada caso.": {
+    "en": "A guide to separating only the pages that matter, writing page ranges and choosing the right tool for each case.",
+    "es": "Una guía para separar solo las páginas que importan, escribir intervalos de páginas y elegir la herramienta correcta para cada caso."
+  },
+  "Um guia para transformar PDF em DOCX e revisar o resultado de acordo com o tipo de conteúdo do documento.": {
+    "en": "A guide to turning PDF into DOCX and reviewing the result based on what the document contains.",
+    "es": "Una guía para convertir PDF a DOCX y revisar el resultado según el tipo de contenido del documento."
+  },
+  "Um guia sobre compatibilidade HEIC e conversão para formatos mais amplamente aceitos, como JPG e PNG.": {
+    "en": "A guide to HEIC compatibility and converting to more widely accepted formats, such as JPG and PNG.",
+    "es": "Una guía sobre la compatibilidad de HEIC y la conversión a formatos más aceptados, como JPG y PNG."
+  },
+  "Um passo a passo para unir documentos em um PDF só, escolher a ordem das partes e resolver os problemas mais comuns antes de enviar.": {
+    "en": "A step-by-step guide to putting documents in a single PDF, choosing the order of the parts and solving the most common problems before sending.",
+    "es": "Un paso a paso para unir documentos en un solo PDF, elegir el orden de las partes y resolver los problemas más comunes antes de enviar."
+  },
+  "Uma comparação prática entre três formatos de imagem para escolher a melhor saída para fotos, interfaces e páginas web.": {
+    "en": "A practical comparison of three image formats to help you choose the best one for photos, interfaces and web pages.",
+    "es": "Una comparación práctica entre tres formatos de imagen para elegir la mejor salida para fotos, interfaces y páginas web."
+  },
+  "Use DOCX quando a prioridade for editar e reorganizar o conteúdo.": {
+    "en": "Use DOCX when you mainly want to edit and reorganize the content.",
+    "es": "Usa DOCX cuando la prioridad sea editar y reorganizar el contenido."
+  },
+  "Use o arquivo com resolução suficiente para o destino, sem ampliar artificialmente uma foto pequena.": {
+    "en": "Use a file with enough resolution for its purpose, without artificially enlarging a small photo.",
+    "es": "Usa un archivo con resolución suficiente para el destino, sin ampliar artificialmente una foto pequeña."
+  },
+  "Use o corretor do editor como apoio, não como substituto da comparação com o original.": {
+    "en": "Use the editor's spell checker as support, not instead of comparing with the original.",
+    "es": "Usa el corrector del editor como apoyo, no como sustituto de la comparación con el original."
+  },
+  "Use um hífen para um intervalo e vírgulas para separar grupos. No exemplo 1-3,5,8-10, o resultado são três PDFs: o primeiro com as páginas 1, 2 e 3, o segundo só com a página 5 e o terceiro com as páginas 8, 9 e 10.": {
+    "en": "Use a hyphen for a range and commas to separate groups. In the example 1-3,5,8-10, the result is three PDFs: the first with pages 1, 2 and 3, the second with only page 5 and the third with pages 8, 9 and 10.",
+    "es": "Usa un guion para un intervalo y comas para separar grupos. En el ejemplo 1-3,5,8-10, el resultado son tres PDF: el primero con las páginas 1, 2 y 3, el segundo solo con la página 5 y el tercero con las páginas 8, 9 y 10."
+  },
+  "Uso responsável de conteúdo protegido": {
+    "en": "Responsible use of protected content",
+    "es": "Uso responsable de contenido protegido"
+  },
+  "Veja como assinar um PDF de graça pelo gov.br, como preparar o arquivo antes e o que não fazer depois para a assinatura continuar válida.": {
+    "en": "See how to sign a PDF for free with gov.br (Brazil), how to prepare the file first and what not to do afterwards so the signature stays valid.",
+    "es": "Mira cómo firmar un PDF gratis con gov.br (Brasil), cómo preparar el archivo antes y qué no hacer después para que la firma siga siendo válida."
+  },
+  "Veja como juntar vários PDFs em um só arquivo, na ordem certa, e o que fazer com PDFs com senha, páginas de lado ou resultado grande demais.": {
+    "en": "See how to merge several PDFs into one file, in the right order, and what to do with password-protected PDFs, sideways pages or a result that is too large.",
+    "es": "Mira cómo unir varios PDF en un solo archivo, en el orden correcto, y qué hacer con PDF con contraseña, páginas de lado o un resultado demasiado grande."
+  },
+  "Veja como reduzir um PDF, por que o resultado varia e o que conferir antes de enviar ou arquivar o documento.": {
+    "en": "See how to reduce a PDF, why the result varies and what to check before sending or storing the document.",
+    "es": "Mira cómo reducir un PDF, por qué el resultado varía y qué revisar antes de enviar o archivar el documento."
+  },
+  "Verifique margens, orientação e tamanho do papel.": {
+    "en": "Check margins, orientation and paper size.",
+    "es": "Verifica márgenes, orientación y tamaño del papel."
+  },
+  "Você precisa de uma conta gov.br de nível prata ou ouro. Contas de nível bronze não podem assinar, mas dá para aumentar o nível pelo aplicativo gov.br, com reconhecimento facial.": {
+    "en": "You need a silver or gold level gov.br account. Bronze accounts cannot sign, but you can raise your level in the gov.br app with facial recognition.",
+    "es": "Necesitas una cuenta gov.br de nivel plata u oro. Las cuentas de nivel bronce no pueden firmar, pero puedes subir de nivel en la aplicación gov.br, con reconocimiento facial."
+  },
+  "Vários arquivos: junte tudo em um ZIP para mandar um anexo só.": {
+    "en": "Several files: put everything in a ZIP to send a single attachment.",
+    "es": "Varios archivos: junta todo en un ZIP para enviar un solo adjunto."
+  },
+  "Vídeo do iPhone em MOV que não abre": {
+    "en": "iPhone MOV video that will not open",
+    "es": "Video MOV del iPhone que no se abre"
+  },
+  "Vídeos longos e pastas com centenas de fotos dificilmente cabem em um e-mail, mesmo depois de comprimidos. Nesses casos, envie o arquivo para uma nuvem de sua confiança e mande só o link. Para documentos, fotos e áudios, diminuir o arquivo continua sendo o caminho mais simples.": {
+    "en": "Long videos and folders with hundreds of photos hardly ever fit in an email, even after compressing. In those cases, upload the file to a cloud service you trust and send only the link. For documents, photos and audio, making the file smaller is still the simplest way.",
+    "es": "Los videos largos y las carpetas con cientos de fotos difícilmente caben en un correo, incluso después de comprimirlos. En esos casos, sube el archivo a una nube de tu confianza y envía solo el enlace. Para documentos, fotos y audios, reducir el archivo sigue siendo el camino más simple."
+  },
+  "WebP: imagens para web com opções de compressão e transparência, dependendo do arquivo gerado.": {
+    "en": "WebP: web images with compression and transparency options, depending on the file.",
+    "es": "WebP: imágenes para la web con opciones de compresión y transparencia, según el archivo generado."
+  },
+  "Áudio: converta WAV ou FLAC para MP3, que ocupa uma fração do espaço.": {
+    "en": "Audio: convert WAV or FLAC to MP3, which takes a fraction of the space.",
+    "es": "Audio: convierte WAV o FLAC a MP3, que ocupa una fracción del espacio."
+  }
+}

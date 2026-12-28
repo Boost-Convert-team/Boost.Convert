@@ -1,0 +1,6 @@
+<form class="language-switcher" action="{{ url_for('languages.choose') }}" method="get" aria-label="{{ _("Idioma do site") }}">
+    <input type="hidden" name="voltar" value="{{ language_return_path() }}">
+    {% for option in languages %}
+    <button type="submit" name="idioma" value="{{ option.code }}" lang="{{ option.html_tag }}"{% if option == language %} aria-current="true"{% endif %}>{{ option.name }}</button>
+    {% endfor %}
+</form>

@@ -1,0 +1,270 @@
+{
+  "1 página marcada de {total}": {
+    "en": "1 of {total} pages selected",
+    "es": "1 página marcada de {total}"
+  },
+  "A conexão caiu durante o envio. Verifique sua internet e tente de novo.": {
+    "en": "The connection dropped during the upload. Check your internet and try again.",
+    "es": "La conexión se cortó durante la subida. Revisa tu internet e inténtalo de nuevo."
+  },
+  "A mesma página e posição valem para os {count} arquivos.": {
+    "en": "The same page and position apply to all {count} files.",
+    "es": "La misma página y posición valen para los {count} archivos."
+  },
+  "Abrindo a página...": {
+    "en": "Opening the page...",
+    "es": "Abriendo la página..."
+  },
+  "Abrir menu": {
+    "en": "Open menu",
+    "es": "Abrir menú"
+  },
+  "Adicione apenas arquivos .{extension}. {count} arquivo(s) ignorado(s).": {
+    "en": "Add only .{extension} files. {count} file(s) skipped.",
+    "es": "Agrega solo archivos .{extension}. {count} archivo(s) ignorado(s)."
+  },
+  "Adicione pelo menos {count} arquivos para continuar.": {
+    "en": "Add at least {count} files to continue.",
+    "es": "Agrega al menos {count} archivos para continuar."
+  },
+  "Adicione um PDF para escolher onde a assinatura vai ficar.": {
+    "en": "Add a PDF to choose where the signature will go.",
+    "es": "Agrega un PDF para elegir dónde quedará la firma."
+  },
+  "Ainda não convertemos .{extension}.": {
+    "en": "We do not convert .{extension} yet.",
+    "es": "Todavía no convertimos .{extension}."
+  },
+  "Ajustar opções na página": {
+    "en": "Adjust options on the tool page",
+    "es": "Ajustar opciones en la página"
+  },
+  "Arquivo pronto para converter": {
+    "en": "File ready to convert",
+    "es": "Archivo listo para convertir"
+  },
+  "Arraste a assinatura até o lugar certo. Puxe a bolinha laranja para mudar o tamanho.": {
+    "en": "Drag the signature to the right place. Pull the orange dot to resize it.",
+    "es": "Arrastra la firma hasta el lugar correcto. Tira del punto naranja para cambiar el tamaño."
+  },
+  "Arraste seu arquivo aqui": {
+    "en": "Drag your file here",
+    "es": "Arrastra tu archivo aquí"
+  },
+  "Buscando conversões disponíveis...": {
+    "en": "Looking for available conversions...",
+    "es": "Buscando conversiones disponibles..."
+  },
+  "Conversão não encontrada": {
+    "en": "Conversion not found",
+    "es": "Conversión no encontrada"
+  },
+  "Converter agora": {
+    "en": "Convert now",
+    "es": "Convertir ahora"
+  },
+  "Copie o link:": {
+    "en": "Copy the link:",
+    "es": "Copia el enlace:"
+  },
+  "Desenhe ou envie sua assinatura para colocá-la na página.": {
+    "en": "Draw or upload your signature to place it on the page.",
+    "es": "Dibuja o sube tu firma para colocarla en la página."
+  },
+  "Enviando": {
+    "en": "Uploading",
+    "es": "Subiendo"
+  },
+  "Enviando {percent}%": {
+    "en": "Uploading {percent}%",
+    "es": "Subiendo {percent}%"
+  },
+  "Enviar de novo": {
+    "en": "Upload again",
+    "es": "Subir de nuevo"
+  },
+  "Escolha uma saída antes de converter.": {
+    "en": "Choose an output before converting.",
+    "es": "Elige una salida antes de convertir."
+  },
+  "Escolha uma saída para converter agora.": {
+    "en": "Choose an output to convert now.",
+    "es": "Elige una salida para convertir ahora."
+  },
+  "Escolher imagem da assinatura": {
+    "en": "Choose signature image",
+    "es": "Elegir imagen de la firma"
+  },
+  "Esta ferramenta aceita {formats}. {count} arquivo(s) ignorado(s).": {
+    "en": "This tool accepts {formats}. {count} file(s) skipped.",
+    "es": "Esta herramienta acepta {formats}. {count} archivo(s) ignorado(s)."
+  },
+  "Exclusivo PRO: ver na página": {
+    "en": "PRO only: see on the page",
+    "es": "Exclusivo PRO: ver en la página"
+  },
+  "Falta a assinatura. Desenhe no quadro ou envie uma imagem antes de continuar.": {
+    "en": "The signature is missing. Draw it in the box or upload an image before continuing.",
+    "es": "Falta la firma. Dibújala en el cuadro o sube una imagen antes de continuar."
+  },
+  "Falta a assinatura. Escolha a imagem ou desenhe no quadro antes de continuar.": {
+    "en": "The signature is missing. Choose the image or draw it in the box before continuing.",
+    "es": "Falta la firma. Elige la imagen o dibújala en el cuadro antes de continuar."
+  },
+  "Fechar menu": {
+    "en": "Close menu",
+    "es": "Cerrar menú"
+  },
+  "Levando seu arquivo para a ferramenta": {
+    "en": "Taking your file to the tool",
+    "es": "Llevando tu archivo a la herramienta"
+  },
+  "Link copiado": {
+    "en": "Link copied",
+    "es": "Enlace copiado"
+  },
+  "Mover página {page} para frente": {
+    "en": "Move page {page} forward",
+    "es": "Mover la página {page} hacia adelante"
+  },
+  "Mover página {page} para trás": {
+    "en": "Move page {page} back",
+    "es": "Mover la página {page} hacia atrás"
+  },
+  "Mover {name} para frente": {
+    "en": "Move {name} forward",
+    "es": "Mover {name} hacia adelante"
+  },
+  "Mover {name} para trás": {
+    "en": "Move {name} back",
+    "es": "Mover {name} hacia atrás"
+  },
+  "Nenhuma ferramenta encontrada": {
+    "en": "No tools found",
+    "es": "No se encontró ninguna herramienta"
+  },
+  "Nenhuma página marcada": {
+    "en": "No pages selected",
+    "es": "Ninguna página marcada"
+  },
+  "Não consegui identificar o formato do arquivo.": {
+    "en": "We could not identify the file format.",
+    "es": "No pudimos identificar el formato del archivo."
+  },
+  "Não encontramos a assinatura nesta imagem. Use uma foto mais nítida, em papel branco.": {
+    "en": "We could not find a signature in this image. Use a sharper photo, on white paper.",
+    "es": "No encontramos la firma en esta imagen. Usa una foto más nítida, en papel blanco."
+  },
+  "Não foi possível abrir esta imagem. Tente outra em PNG ou JPG.": {
+    "en": "We could not open this image. Try another one in PNG or JPG.",
+    "es": "No se pudo abrir esta imagen. Prueba con otra en PNG o JPG."
+  },
+  "Não foi possível carregar as conversões agora.": {
+    "en": "We could not load the conversions right now.",
+    "es": "No se pudieron cargar las conversiones ahora."
+  },
+  "Não foi possível enviar agora. Tente de novo em instantes.": {
+    "en": "We could not upload it right now. Try again in a moment.",
+    "es": "No se pudo subir ahora. Inténtalo de nuevo en unos instantes."
+  },
+  "Não foi possível identificar a extensão do arquivo.": {
+    "en": "We could not identify the file extension.",
+    "es": "No se pudo identificar la extensión del archivo."
+  },
+  "Não foi possível mostrar este PDF aqui. A assinatura vai ficar na parte de baixo da página {page}.": {
+    "en": "We could not show this PDF here. The signature will go at the bottom of page {page}.",
+    "es": "No se pudo mostrar este PDF aquí. La firma quedará en la parte de abajo de la página {page}."
+  },
+  "O envio passou do limite de tamanho aceito.": {
+    "en": "The upload is over the size limit.",
+    "es": "El envío superó el límite de tamaño permitido."
+  },
+  "O plano {plan} aceita até {limit} arquivo(s) por envio; {count} ficaram de fora.": {
+    "en": "The {plan} plan accepts up to {limit} file(s) per upload; {count} left out.",
+    "es": "El plan {plan} acepta hasta {limit} archivo(s) por envío; {count} quedaron fuera."
+  },
+  "O plano {plan} aceita até {limit} arquivo(s) por envio; {count} não podem ser enviados.": {
+    "en": "The {plan} plan accepts up to {limit} file(s) per upload; {count} cannot be sent.",
+    "es": "El plan {plan} acepta hasta {limit} archivo(s) por envío; {count} no se pueden enviar."
+  },
+  "Os arquivos juntos passam de {size}, o limite do plano {plan}; {count} ficaram de fora.": {
+    "en": "Together the files go over {size}, the {plan} plan limit; {count} left out.",
+    "es": "Los archivos juntos superan {size}, el límite del plan {plan}; {count} quedaron fuera."
+  },
+  "Os arquivos juntos passam de {size}, o limite do plano {plan}; {count} não podem ser enviados.": {
+    "en": "Together the files go over {size}, the {plan} plan limit; {count} cannot be sent.",
+    "es": "Los archivos juntos superan {size}, el límite del plan {plan}; {count} no se pueden enviar."
+  },
+  "Processando": {
+    "en": "Processing",
+    "es": "Procesando"
+  },
+  "Página {page}": {
+    "en": "Page {page}",
+    "es": "Página {page}"
+  },
+  "Remover {name}": {
+    "en": "Remove {name}",
+    "es": "Quitar {name}"
+  },
+  "Selecionar arquivo": {
+    "en": "Select file",
+    "es": "Seleccionar archivo"
+  },
+  "Selecione um arquivo primeiro.": {
+    "en": "Select a file first.",
+    "es": "Selecciona un archivo primero."
+  },
+  "Sem conexão com o Boost. Vamos continuar tentando.": {
+    "en": "No connection to BoostConvert. We will keep trying.",
+    "es": "Sin conexión con BoostConvert. Seguiremos intentando."
+  },
+  "Sua sessão expirou ou o arquivo já foi removido.": {
+    "en": "Your session expired or the file was already removed.",
+    "es": "Tu sesión expiró o el archivo ya fue eliminado."
+  },
+  "Trocar arquivo": {
+    "en": "Change file",
+    "es": "Cambiar archivo"
+  },
+  "Trocar imagem": {
+    "en": "Change image",
+    "es": "Cambiar imagen"
+  },
+  "Use uma imagem PNG ou JPG.": {
+    "en": "Use a PNG or JPG image.",
+    "es": "Usa una imagen PNG o JPG."
+  },
+  "Vale para todas as {total} páginas": {
+    "en": "Applies to all {total} pages",
+    "es": "Vale para las {total} páginas"
+  },
+  "Ver todas as ferramentas": {
+    "en": "See all tools",
+    "es": "Ver todas las herramientas"
+  },
+  "{count} arquivo(s) passam de {size}, o limite do plano {plan}, e ficaram de fora.": {
+    "en": "{count} file(s) over {size}, the {plan} plan limit, left out.",
+    "es": "{count} archivo(s) superan {size}, el límite del plan {plan}, y quedaron fuera."
+  },
+  "{count} arquivo(s) passam de {size}, o limite do plano {plan}, e não podem ser enviados.": {
+    "en": "{count} file(s) over {size}, the {plan} plan limit, cannot be sent.",
+    "es": "{count} archivo(s) superan {size}, el límite del plan {plan}, y no se pueden enviar."
+  },
+  "{count} arquivo(s) pronto(s) para converter": {
+    "en": "{count} file(s) ready to convert",
+    "es": "{count} archivo(s) listo(s) para convertir"
+  },
+  "{count} arquivo(s) vazio(s) ignorado(s).": {
+    "en": "{count} empty file(s) skipped.",
+    "es": "{count} archivo(s) vacío(s) ignorado(s)."
+  },
+  "{count} arquivos selecionados - {size}": {
+    "en": "{count} files selected - {size}",
+    "es": "{count} archivos seleccionados - {size}"
+  },
+  "{count} páginas marcadas de {total}": {
+    "en": "{count} of {total} pages selected",
+    "es": "{count} páginas marcadas de {total}"
+  }
+}

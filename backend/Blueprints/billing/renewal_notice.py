@@ -1,7 +1,9 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 
-from Blueprints.services.access.access_service import as_utc, brazil_date_label, utc_now
+from Blueprints.services.access.access_service import as_utc, brazil_short_date_label, utc_now
+from i18n.markers import translatable
+from i18n.messages import translate
 
 NOTICE_BEFORE_END = timedelta(days=5)
 NOTICE_AFTER_END = timedelta(days=7)
@@ -22,7 +24,7 @@ def renewal_notice(user, now: datetime | None = None) -> RenewalNotice | None:
 
 
 def team_renewal_notice(team, now: datetime | None = None) -> RenewalNotice | None:
-    return build_notice("PRO Equipe", team.paid_until, "teams.overview", now)
+    return build_notice(translatable("PRO Equipe"), team.paid_until, "teams.overview", now)
 
 
 def build_notice(
@@ -38,23 +40,30 @@ def build_notice(
         return None
 
     now = now or utc_now()
-    end_label = brazil_date_label(pro_until, "%d/%m")
+    end_label = brazil_short_date_label(pro_until)
 
     if pro_until <= now:
         if now - pro_until > NOTICE_AFTER_END:
             return None
 
-        return RenewalNotice(f"Seu {plan_name} terminou em {end_label}.", True, endpoint)
+        message = translate("Seu {plan} terminou em {date}.", plan=translate(plan_name), date=end_label)
+
+        return RenewalNotice(message, True, endpoint)
 
     if pro_until - now > NOTICE_BEFORE_END:
         return None
 
-    days_left = days_left_label(pro_until - now)
+    message = translate(
+        "Seu {plan} termina em {days_left} ({date}).",
+        plan=translate(plan_name),
+        days_left=days_left_label(pro_until - now),
+        date=end_label,
+    )
 
-    return RenewalNotice(f"Seu {plan_name} termina em {days_left} ({end_label}).", False, endpoint)
+    return RenewalNotice(message, False, endpoint)
 
 
 def days_left_label(remaining: timedelta) -> str:
     days = max(1, remaining.days + (1 if remaining.seconds else 0))
 
-    return "1 dia" if days == 1 else f"{days} dias"
+    return translate("1 dia") if days == 1 else translate("{days} dias", days=days)

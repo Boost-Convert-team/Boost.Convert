@@ -3,9 +3,9 @@ import re
 
 SEPARATORS = re.compile(r"[,;\n]")
 DASHES = re.compile(r"[-\u2010-\u2015\u2212]+")
-PAGE_WORDS = re.compile(r"p[áa]g(?:ina)?s?\b\.?", re.IGNORECASE)
-RANGE_WORDS = re.compile(r"(?<=[0-9])\s*(?:at[ée]|ao|a|à)\s*(?=[0-9])", re.IGNORECASE)
-AND_WORD = re.compile(r"(?<=[0-9])\s*e\s*(?=[0-9])", re.IGNORECASE)
+PAGE_WORDS = re.compile(r"p[áa]g(?:ina|e)?s?\b\.?", re.IGNORECASE)
+RANGE_WORDS = re.compile(r"(?<=[0-9])\s*(?:at[ée]|ao|a|à|to|through|hasta|al)\s*(?=[0-9])", re.IGNORECASE)
+AND_WORD = re.compile(r"(?<=[0-9])\s*(?:e|y|and)\s*(?=[0-9])", re.IGNORECASE)
 PAGE_NUMBER = re.compile(r"[0-9]{1,9}")
 
 

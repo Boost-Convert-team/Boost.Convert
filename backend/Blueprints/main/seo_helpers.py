@@ -5,6 +5,9 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
+from i18n.messages import translate
+from i18n.request_language import current_language
+
 
 PUBLIC_ORIGIN = "https://boostconvert.com.br"
 SITE_NAME = "BoostConvert"
@@ -134,7 +137,7 @@ def website_schema() -> dict[str, Any]:
         "@id": WEBSITE_ID,
         "name": SITE_NAME,
         "url": public_url("/"),
-        "inLanguage": "pt-BR",
+        "inLanguage": current_language().html_tag,
         "publisher": organization_reference(),
     }
 
@@ -185,8 +188,8 @@ def web_application_schema(
         "url": seo.get("canonical_url") or public_url("/tools"),
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
-        "browserRequirements": "Requer um navegador moderno com JavaScript.",
-        "inLanguage": "pt-BR",
+        "browserRequirements": translate("Requer um navegador moderno com JavaScript."),
+        "inLanguage": current_language().html_tag,
         "isAccessibleForFree": is_free,
         "offers": list(offers),
         "publisher": organization_reference(),
@@ -203,7 +206,7 @@ def collection_page_schema(
         "name": seo.get("h1") or seo.get("title"),
         "description": seo.get("meta_description"),
         "url": seo.get("canonical_url"),
-        "inLanguage": "pt-BR",
+        "inLanguage": current_language().html_tag,
         "isPartOf": {"@id": WEBSITE_ID},
         "mainEntity": {
             "@type": "ItemList",
@@ -267,7 +270,7 @@ def article_schema(guide: Mapping[str, Any], canonical_url: str) -> dict[str, An
         "description": guide.get("meta_description"),
         "url": canonical_url,
         "mainEntityOfPage": canonical_url,
-        "inLanguage": "pt-BR",
+        "inLanguage": current_language().html_tag,
         "datePublished": published_at,
         "dateModified": updated_at,
         "image": public_url(LOGO_PATH),

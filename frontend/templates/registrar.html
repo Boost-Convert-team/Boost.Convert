@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}Criar conta no BoostConvert{% endblock %}
-{% block meta_description %}Crie sua conta no BoostConvert para organizar conversões, acompanhar arquivos recentes e usar ferramentas online gratuitas direto do navegador.{% endblock %}
+{% block title %}{{ _("Criar conta no BoostConvert") }}{% endblock %}
+{% block meta_description %}{{ _("Crie sua conta no BoostConvert para organizar conversões, acompanhar arquivos recentes e usar ferramentas online gratuitas direto do navegador.") }}{% endblock %}
 {% block canonical_url %}{{ default_canonical_url }}{% endblock %}
 
 {% block content %}
 <main class="auth-page">
-    <section class="auth-container active reveal" id="auth-container" aria-label="Autentica&ccedil;&atilde;o">
+    <section class="auth-container active reveal" id="auth-container" aria-label="{{ _("Autenticação") }}">
         {% with messages = get_flashed_messages() %}
             {% if messages %}
                 <ul class="flash-list auth-flash" role="alert">
                     {% for message in messages %}
-                        <li>{{ message }}</li>
+                        <li>{{ message|translated }}</li>
                     {% endfor %}
                 </ul>
             {% endif %}
@@ -21,15 +21,15 @@
             <form class="auth-form" action="{{ url_for('auth.registrar') }}" method="post" data-loading-form>
                 {% include "partials/csrf_field.html" %}
                 <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-400.webp') }}" width="400" height="80" alt="BoostConvert">
-                <h1>Criar conta</h1>
+                <h1>{{ _("Criar conta") }}</h1>
                 <a class="google-button" href="{{ url_for('auth.google_login') }}" rel="nofollow">
                     <span class="google-mark" aria-hidden="true">G</span>
-                    Continuar com Google
+                    {{ _("Continuar com Google") }}
                 </a>
-                <span>ou use seu email para cadastro</span>
-                <input type="email" name="nomeForm" autocomplete="email" placeholder="Email" aria-label="Email" required>
-                <input type="password" name="senhaForm" autocomplete="new-password" placeholder="Senha" aria-label="Senha" minlength="8" required>
-                <button type="submit">Criar conta</button>
+                <span>{{ _("ou use seu email para cadastro") }}</span>
+                <input type="email" name="nomeForm" autocomplete="email" placeholder="{{ _("Email") }}" aria-label="{{ _("Email") }}" required>
+                <input type="password" name="senhaForm" autocomplete="new-password" placeholder="{{ _("Senha") }}" aria-label="{{ _("Senha") }}" minlength="8" required>
+                <button type="submit">{{ _("Criar conta") }}</button>
             </form>
         </div>
 
@@ -37,17 +37,17 @@
             <form class="auth-form" action="{{ url_for('auth.login') }}" method="post" data-loading-form>
                 {% include "partials/csrf_field.html" %}
                 <img class="auth-logo" src="{{ url_for('static', filename='img/boost-convert-logo-400.webp') }}" width="400" height="80" alt="BoostConvert">
-                <h2>Entrar</h2>
+                <h2>{{ _("Entrar") }}</h2>
                 <a class="google-button" href="{{ url_for('auth.google_login') }}" rel="nofollow">
                     <span class="google-mark" aria-hidden="true">G</span>
-                    Entrar com Google
+                    {{ _("Entrar com Google") }}
                 </a>
-                <span>ou use seu email e senha</span>
-                <input type="email" name="nomeForm" autocomplete="email" placeholder="Email" aria-label="Email" required>
-                <input type="password" name="senhaForm" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required>
-                <button type="submit">Entrar</button>
+                <span>{{ _("ou use seu email e senha") }}</span>
+                <input type="email" name="nomeForm" autocomplete="email" placeholder="{{ _("Email") }}" aria-label="{{ _("Email") }}" required>
+                <input type="password" name="senhaForm" autocomplete="current-password" placeholder="{{ _("Senha") }}" aria-label="{{ _("Senha") }}" required>
+                <button type="submit">{{ _("Entrar") }}</button>
                 {% if config.MAIL.enabled %}
-                <a class="auth-link" href="{{ url_for('password_reset.request_link') }}">Esqueci minha senha</a>
+                <a class="auth-link" href="{{ url_for('password_reset.request_link') }}">{{ _("Esqueci minha senha") }}</a>
                 {% endif %}
             </form>
         </div>
@@ -55,14 +55,14 @@
         <div class="toggle-container">
             <div class="toggle">
                 <div class="toggle-panel toggle-left">
-                    <h2>Bem-vindo de volta!</h2>
-                    <p>Entre para continuar suas convers&otilde;es e acompanhar seus arquivos recentes.</p>
-                    <button class="hidden" type="button" id="login">Entrar</button>
+                    <h2>{{ _("Bem-vindo de volta!") }}</h2>
+                    <p>{{ _("Entre para continuar suas conversões e acompanhar seus arquivos recentes.") }}</p>
+                    <button class="hidden" type="button" id="login">{{ _("Entrar") }}</button>
                 </div>
                 <div class="toggle-panel toggle-right">
-                    <h2>Novo por aqui?</h2>
-                    <p>Crie uma conta para organizar hist&oacute;rico, plano e convers&otilde;es em um s&oacute; lugar.</p>
-                    <button class="hidden" type="button" id="register">Criar conta</button>
+                    <h2>{{ _("Novo por aqui?") }}</h2>
+                    <p>{{ _("Crie uma conta para organizar histórico, plano e conversões em um só lugar.") }}</p>
+                    <button class="hidden" type="button" id="register">{{ _("Criar conta") }}</button>
                 </div>
             </div>
         </div>

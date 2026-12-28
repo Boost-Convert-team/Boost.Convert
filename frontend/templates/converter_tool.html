@@ -21,34 +21,34 @@
             {% if tool.pro_only %}
                 <p class="tool-pro-notice">
                     <i data-lucide="crown" aria-hidden="true"></i>
-                    <span>Ferramenta exclusiva do plano PRO. <a href="{{ url_for('main.planos') }}">Conhe&ccedil;a o PRO</a></span>
+                    <span>{{ _('Ferramenta exclusiva do plano PRO. <a href="{url}">Conheça o PRO</a>', url=url_for('main.planos')) }}</span>
                 </p>
             {% endif %}
             <form class="converter-form" action="{{ tool.route }}" method="POST" enctype="multipart/form-data">
                 {% include "partials/csrf_field.html" %}
                 {% set upload_limits = upload_limits_for(tool.route) %}
                 <div class="upload-zone" data-plan="{{ upload_limits.plan }}" data-max-files="{{ upload_limits.max_files }}" data-max-bytes="{{ upload_limits.max_bytes }}" data-max-size-label="{{ upload_limits.max_size_label }}" data-min-files="{{ tool.min_files|default(1) }}"{% if tool.same_format %} data-same-format{% endif %}{% if tool.total_size_limit %} data-total-size-limit{% endif %}>
-                    <input id="files" type="file" name="files" accept="{{ tool.accept }}" multiple required aria-label="Selecionar arquivos para converter">
+                    <input id="files" type="file" name="files" accept="{{ tool.accept }}" multiple required aria-label="{{ _("Selecionar arquivos para converter") }}">
                     <span class="upload-content">
                         <span class="mini-icon"><i data-lucide="cloud-upload" aria-hidden="true"></i></span>
-                        <strong>Arraste arquivos ou clique para selecionar</strong>
-                        <span class="upload-note" role="status">Aceita {{ tool.accept }} &middot; at&eacute; {{ upload_limits.max_files }} {{ "arquivo" if upload_limits.max_files == 1 else "arquivos" }}{% if tool.total_size_limit %}, {{ upload_limits.max_size_label }} no total{% else %} de {{ upload_limits.max_size_label }}{% endif %}</span>
+                        <strong>{{ _("Arraste arquivos ou clique para selecionar") }}</strong>
+                        <span class="upload-note" role="status">{% if tool.total_size_limit %}{{ _("Aceita {formats} · até {count} arquivos, {size} no total", formats=tool.accept, count=upload_limits.max_files, size=upload_limits.max_size_label) }}{% elif upload_limits.max_files == 1 %}{{ _("Aceita {formats} · até 1 arquivo de {size}", formats=tool.accept, size=upload_limits.max_size_label) }}{% else %}{{ _("Aceita {formats} · até {count} arquivos de {size}", formats=tool.accept, count=upload_limits.max_files, size=upload_limits.max_size_label) }}{% endif %}</span>
                     </span>
                     <button class="upload-add-button" type="button" data-upload-add-button>
                         <i data-lucide="plus" aria-hidden="true"></i>
-                        <span>Adicionar mais arquivos</span>
+                        <span>{{ _("Adicionar mais arquivos") }}</span>
                     </button>
                     <ul class="file-preview-list" aria-live="polite"></ul>
-                    <p class="upload-limit-hint" data-upload-upgrade hidden>Precisa de mais? <a href="{{ url_for('main.planos') }}">O PRO aceita arquivos maiores e mais arquivos por envio.</a></p>
+                    <p class="upload-limit-hint" data-upload-upgrade hidden>{{ _('Precisa de mais? <a href="{url}">O PRO aceita arquivos maiores e mais arquivos por envio.</a>', url=url_for('main.planos')) }}</p>
                 </div>
 
                 {% if page_picker %}
-                    <section class="page-picker" data-page-picker="{{ page_picker.mode }}" data-page-field="{{ page_picker.field }}" aria-label="Páginas do PDF" hidden>
+                    <section class="page-picker" data-page-picker="{{ page_picker.mode }}" data-page-field="{{ page_picker.field }}" aria-label="{{ _("Páginas do PDF") }}" hidden>
                         <div class="page-picker-heading">
                             <strong>{{ page_picker.hint }}</strong>
                             <span data-page-status role="status"></span>
                         </div>
-                        <p class="page-picker-note">Com vários arquivos, a escolha feita no primeiro vale para todos.</p>
+                        <p class="page-picker-note">{{ _("Com vários arquivos, a escolha feita no primeiro vale para todos.") }}</p>
                         <ol class="page-picker-grid" data-page-grid></ol>
                     </section>
                 {% endif %}
@@ -57,7 +57,7 @@
                     {% include "partials/signature_field.html" %}
                 {% elif conversion_options %}
                     <fieldset class="converter-options">
-                        <legend>Op&ccedil;&otilde;es de convers&atilde;o</legend>
+                        <legend>{{ _("Opções de conversão") }}</legend>
                         {% for option in conversion_options %}
                             <div class="converter-option-field"{% if option.name in option_visibility %} data-visible-when="{{ option_visibility[option.name] }}"{% endif %}>
                                 <label for="{{ option.name }}">{{ option.label }}</label>
@@ -82,7 +82,7 @@
                 {% endif %}
 
                 <button class="button button-primary converter-button" type="submit">
-                    Converter
+                    {{ _("Converter") }}
                     <i data-lucide="arrow-right" aria-hidden="true"></i>
                 </button>
             </form>
@@ -98,8 +98,8 @@
         {% if intro_rest %}
             <section class="tool-content-section tool-about reveal" aria-labelledby="tool-about-title">
                 <div class="tool-content-heading">
-                    <span class="tool-content-kicker">Sobre</span>
-                    <h2 id="tool-about-title">Como funciona esta conversão</h2>
+                    <span class="tool-content-kicker">{{ _("Sobre") }}</span>
+                    <h2 id="tool-about-title">{{ _("Como funciona esta conversão") }}</h2>
                 </div>
                 <p>{{ intro_rest }}</p>
             </section>
@@ -107,8 +107,8 @@
 
         <section class="tool-content-section tool-how-to reveal" aria-labelledby="tool-how-to-title">
             <div class="tool-content-heading">
-                <span class="tool-content-kicker">Passo a passo</span>
-                <h2 id="tool-how-to-title">Como usar este conversor</h2>
+                <span class="tool-content-kicker">{{ _("Passo a passo") }}</span>
+                <h2 id="tool-how-to-title">{{ _("Como usar este conversor") }}</h2>
             </div>
             <ol class="tool-step-list">
                 {% if how_to %}
@@ -130,15 +130,15 @@
                 {% else %}
                     <li class="tool-step-item">
                         <span class="tool-step-number" aria-hidden="true">1</span>
-                        <div><h3>Selecione o arquivo</h3><p>Arraste o arquivo para a área de envio ou clique para selecioná-lo no seu dispositivo.</p></div>
+                        <div><h3>{{ _("Selecione o arquivo") }}</h3><p>{{ _("Arraste o arquivo para a área de envio ou clique para selecioná-lo no seu dispositivo.") }}</p></div>
                     </li>
                     <li class="tool-step-item">
                         <span class="tool-step-number" aria-hidden="true">2</span>
-                        <div><h3>Inicie a conversão</h3><p>Se houver opções disponíveis, ajuste-as e clique em “Converter”.</p></div>
+                        <div><h3>{{ _("Inicie a conversão") }}</h3><p>{{ _("Se houver opções disponíveis, ajuste-as e clique em “Converter”.") }}</p></div>
                     </li>
                     <li class="tool-step-item">
                         <span class="tool-step-number" aria-hidden="true">3</span>
-                        <div><h3>Baixe o resultado</h3><p>Aguarde o processamento e use a opção de download quando o arquivo estiver pronto.</p></div>
+                        <div><h3>{{ _("Baixe o resultado") }}</h3><p>{{ _("Aguarde o processamento e use a opção de download quando o arquivo estiver pronto.") }}</p></div>
                     </li>
                 {% endif %}
             </ol>
@@ -147,8 +147,8 @@
         {% if benefits %}
             <section class="tool-content-section reveal" aria-labelledby="tool-benefits-title">
                 <div class="tool-content-heading">
-                    <span class="tool-content-kicker">Vantagens</span>
-                    <h2 id="tool-benefits-title">Benefícios desta conversão</h2>
+                    <span class="tool-content-kicker">{{ _("Vantagens") }}</span>
+                    <h2 id="tool-benefits-title">{{ _("Benefícios desta conversão") }}</h2>
                 </div>
                 <ul class="tool-benefit-grid">
                     {% if benefits is string %}
@@ -177,8 +177,8 @@
         {% if limitations %}
             <section class="tool-content-section reveal" aria-labelledby="tool-limits-title">
                 <div class="tool-content-heading">
-                    <span class="tool-content-kicker">Limites</span>
-                    <h2 id="tool-limits-title">Limites e cuidados</h2>
+                    <span class="tool-content-kicker">{{ _("Limites") }}</span>
+                    <h2 id="tool-limits-title">{{ _("Limites e cuidados") }}</h2>
                 </div>
                 <ul class="tool-benefit-grid">
                     {% for limitation in limitations %}
@@ -192,8 +192,8 @@
             <section class="tool-content-section tool-security-section reveal" aria-labelledby="tool-security-title">
                 <div class="tool-security-icon"><i data-lucide="shield-check" aria-hidden="true"></i></div>
                 <div>
-                    <span class="tool-content-kicker">Privacidade</span>
-                    <h2 id="tool-security-title">Segurança dos seus arquivos</h2>
+                    <span class="tool-content-kicker">{{ _("Privacidade") }}</span>
+                    <h2 id="tool-security-title">{{ _("Segurança dos seus arquivos") }}</h2>
                     {% if security_text is string %}
                         <p>{{ security_text }}</p>
                     {% elif security_text is sequence %}

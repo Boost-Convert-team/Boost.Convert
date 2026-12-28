@@ -1,4 +1,5 @@
 (function () {
+    const { translatable, translate } = window.BoostI18n;
     const MAX_DATA_URL_LENGTH = 400000;
     const EXPORT_PAD_WIDTH = 1200;
     const PEN_WIDTH = 0.008;
@@ -27,16 +28,16 @@
     };
     const RESIZES_BY_KEY = { "+": RESIZE_STEP, "=": RESIZE_STEP, "-": -RESIZE_STEP };
     const MESSAGES = {
-        noFile: "Adicione um PDF para escolher onde a assinatura vai ficar.",
-        loading: "Abrindo a página...",
-        noSignature: "Desenhe ou envie sua assinatura para colocá-la na página.",
-        ready: "Arraste a assinatura até o lugar certo. Puxe a bolinha laranja para mudar o tamanho.",
-        noPreview: "Não foi possível mostrar este PDF aqui. A assinatura vai ficar na parte de baixo da página",
-        missingDrawing: "Falta a assinatura. Desenhe no quadro ou envie uma imagem antes de continuar.",
-        missingImage: "Falta a assinatura. Escolha a imagem ou desenhe no quadro antes de continuar.",
-        wrongType: "Use uma imagem PNG ou JPG.",
-        brokenImage: "Não foi possível abrir esta imagem. Tente outra em PNG ou JPG.",
-        blankImage: "Não encontramos a assinatura nesta imagem. Use uma foto mais nítida, em papel branco."
+        noFile: translate("Adicione um PDF para escolher onde a assinatura vai ficar."),
+        loading: translate("Abrindo a página..."),
+        noSignature: translate("Desenhe ou envie sua assinatura para colocá-la na página."),
+        ready: translate("Arraste a assinatura até o lugar certo. Puxe a bolinha laranja para mudar o tamanho."),
+        noPreview: translatable("Não foi possível mostrar este PDF aqui. A assinatura vai ficar na parte de baixo da página {page}."),
+        missingDrawing: translate("Falta a assinatura. Desenhe no quadro ou envie uma imagem antes de continuar."),
+        missingImage: translate("Falta a assinatura. Escolha a imagem ou desenhe no quadro antes de continuar."),
+        wrongType: translate("Use uma imagem PNG ou JPG."),
+        brokenImage: translate("Não foi possível abrir esta imagem. Tente outra em PNG ou JPG."),
+        blankImage: translate("Não encontramos a assinatura nesta imagem. Use uma foto mais nítida, em papel branco.")
     };
 
     function initSignatureField(field) {
@@ -279,7 +280,7 @@
 
         const showSignature = (signature) => {
             image.hidden = !signature;
-            label.textContent = signature ? "Trocar imagem" : "Escolher imagem da assinatura";
+            label.textContent = signature ? translate("Trocar imagem") : translate("Escolher imagem da assinatura");
 
             if (signature) image.src = signature.dataUrl;
 
@@ -512,7 +513,7 @@
             }
 
             const manyFiles = state.files.length > 1
-                ? ` A mesma página e posição valem para os ${state.files.length} arquivos.`
+                ? ` ${translate("A mesma página e posição valem para os {count} arquivos.", { count: state.files.length })}`
                 : "";
 
             hint.textContent = `${state.signature ? MESSAGES.ready : MESSAGES.noSignature}${manyFiles}`;
@@ -543,7 +544,7 @@
             stage.hidden = true;
             pages.hidden = true;
             renderSignature();
-            hint.textContent = `${MESSAGES.noPreview} ${state.pageNumber}.`;
+            hint.textContent = translate(MESSAGES.noPreview, { page: state.pageNumber });
         };
 
         const renderPage = async () => {

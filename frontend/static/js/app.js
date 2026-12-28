@@ -254,7 +254,7 @@ function showConnectionNote(root, isOffline) {
     if (!text) return;
 
     text.dataset.defaultText = text.dataset.defaultText || text.textContent;
-    const message = isOffline ? "Sem conexão com o Boost. Vamos continuar tentando." : text.dataset.defaultText;
+    const message = isOffline ? window.BoostI18n.translate("Sem conexão com o Boost. Vamos continuar tentando.") : text.dataset.defaultText;
     if (text.textContent !== message) text.textContent = message;
 }
 
@@ -264,9 +264,9 @@ function showMissingConversion(root) {
     const link = document.createElement("a");
 
     link.href = "/tools";
-    link.textContent = "Enviar de novo";
+    link.textContent = window.BoostI18n.translate("Enviar de novo");
     root.querySelector(".conversion-status-spinner")?.remove();
     root.querySelector("[data-delayed-conversion-note]")?.remove();
-    if (title) title.textContent = "Conversão não encontrada";
-    if (text) text.replaceChildren("Sua sessão expirou ou o arquivo já foi removido. ", link);
+    if (title) title.textContent = window.BoostI18n.translate("Conversão não encontrada");
+    if (text) text.replaceChildren(`${window.BoostI18n.translate("Sua sessão expirou ou o arquivo já foi removido.")} `, link);
 }

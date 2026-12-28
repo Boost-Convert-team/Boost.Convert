@@ -26,6 +26,10 @@ from config import Config
 from error_pages import register_error_handlers
 from extensions import db, lm, oauth
 from flask_migrate import Migrate
+from i18n.cache import cached_by_language
+from i18n.languages import LANGUAGES
+from i18n.request_language import current_language
+from i18n.setup import init_i18n
 from models import utc_now
 from register_blueprints import register_blueprints
 from security import init_security
@@ -50,6 +54,7 @@ def create_app() -> Flask:
     migrate.init_app(app, db)
     lm.init_app(app)
     init_security(app)
+    init_i18n(app)
     init_assets(app)
     init_trailing_slash_redirect(app)
 
@@ -66,9 +71,9 @@ def create_app() -> Flask:
     def user_loader(user_id: str):
         return load_session_user(user_id)
 
-    @lru_cache(maxsize=1)
+    @cached_by_language(maxsize=len(LANGUAGES))
     def get_cached_tool_search_index():
-        return build_tool_search_index()
+        return build_tool_search_index(current_language())
 
     @lru_cache(maxsize=1)
     def get_asset_versions():

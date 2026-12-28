@@ -46,6 +46,7 @@ from Blueprints.services.convertions_services.documents.pdf_redact_text import (
     list_letter_places,
     read_text_lines,
 )
+from i18n.markers import translatable
 
 
 DEFAULT_PATTERNS = "cpf_cnpj"
@@ -54,6 +55,9 @@ MAX_LISTED_PAGES = 15
 MIN_UNREADABLE_CHARACTERS = 5
 BLACK = (0, 0, 0)
 ORIGINAL_SIZE_LEVEL = CompressionLevel(dpi=100_000, jpeg_quality=88)
+ONE_PAGE_LABEL = translatable("a página {pages}")
+MANY_PAGES_LABEL = translatable("as páginas {pages}")
+MORE_PAGES_LABEL = translatable("as páginas {pages} e mais {count}")
 MISSING_DATA_MESSAGE = "Digite o que quer esconder ou escolha um tipo de dado, como CPF e CNPJ."
 NOTHING_FOUND_MESSAGE = "Nenhum CPF, CNPJ ou outro dado escolhido foi encontrado no texto do PDF. Nada foi escondido."
 LEAK_MESSAGE = (
@@ -149,12 +153,12 @@ def describe_pages(page_numbers: list[int]) -> str:
     listed_pages = ", ".join(str(number) for number in page_numbers[:MAX_LISTED_PAGES])
 
     if len(page_numbers) == 1:
-        return f"a página {listed_pages}"
+        return ONE_PAGE_LABEL.format(pages=listed_pages)
 
     if len(page_numbers) > MAX_LISTED_PAGES:
-        return f"as páginas {listed_pages} e mais {len(page_numbers) - MAX_LISTED_PAGES}"
+        return MORE_PAGES_LABEL.format(pages=listed_pages, count=len(page_numbers) - MAX_LISTED_PAGES)
 
-    return f"as páginas {listed_pages}"
+    return MANY_PAGES_LABEL.format(pages=listed_pages)
 
 
 def ensure_readable_text(document: pymupdf.Document) -> None:

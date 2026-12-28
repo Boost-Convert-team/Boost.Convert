@@ -1,4 +1,5 @@
 (function () {
+    const { translate } = window.BoostI18n;
     const PAGE_WIDTH = 260;
     const DRAG_TYPE = "text/x-boost-page";
 
@@ -153,7 +154,7 @@
 
         button.type = "button";
         button.className = "page-card-toggle";
-        button.setAttribute("aria-label", `Página ${page}`);
+        button.setAttribute("aria-label", translate("Página {page}", { page }));
         button.setAttribute("aria-pressed", "false");
         button.append(thumbnail, label);
         button.addEventListener("click", onToggle);
@@ -168,9 +169,9 @@
 
         controls.className = "page-card-controls";
         controls.append(
-            createMoveButton("chevron-left", `Mover página ${page} para trás`, () => onMove(-1)),
+            createMoveButton("chevron-left", translate("Mover página {page} para trás", { page }), () => onMove(-1)),
             label,
-            createMoveButton("chevron-right", `Mover página ${page} para frente`, () => onMove(1))
+            createMoveButton("chevron-right", translate("Mover página {page} para frente", { page }), () => onMove(1))
         );
         card.draggable = true;
         card.append(thumbnail, controls);
@@ -224,12 +225,12 @@
 
     function replaceTypedWords(text) {
         return text
-            .replace(/p[áa]g(?:ina)?s?(?![a-zà-ú])\.?/gi, " ")
+            .replace(/p[áa]g(?:ina|e)?s?(?![a-zà-ú])\.?/gi, " ")
             .trim()
             .replace(/\.$/, "")
             .replace(/[-\u2010-\u2015\u2212]+/g, "-")
-            .replace(/(\d)\s*(?:at[ée]|ao|a|à)\s*(?=\d)/gi, "$1-")
-            .replace(/(\d)\s*e\s*(?=\d)/gi, "$1,");
+            .replace(/(\d)\s*(?:at[ée]|ao|a|à|to|through|hasta|al)\s*(?=\d)/gi, "$1-")
+            .replace(/(\d)\s*(?:e|y|and)\s*(?=\d)/gi, "$1,");
     }
 
     function parsePages(text, pageCount, keepDirection) {
@@ -281,11 +282,11 @@
     }
 
     function describeSelection(mode, selectedCount, pageCount) {
-        if (!selectedCount) return mode === "apply" ? `Vale para todas as ${pageCount} páginas` : "Nenhuma página marcada";
+        if (!selectedCount && mode === "apply") return translate("Vale para todas as {total} páginas", { total: pageCount });
+        if (!selectedCount) return translate("Nenhuma página marcada");
+        if (selectedCount === 1) return translate("1 página marcada de {total}", { total: pageCount });
 
-        const marked = selectedCount === 1 ? "1 página marcada" : `${selectedCount} páginas marcadas`;
-
-        return `${marked} de ${pageCount}`;
+        return translate("{count} páginas marcadas de {total}", { count: selectedCount, total: pageCount });
     }
 
     initPagePickers();

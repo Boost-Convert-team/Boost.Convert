@@ -1,5 +1,5 @@
 <fieldset class="team-cycle">
-    <legend>Período</legend>
-    <label><input type="radio" name="cycle" value="mensal" checked> 1 mês</label>
-    <label><input type="radio" name="cycle" value="anual"> 1 ano (paga {{ team_pricing.monthsPerYear }} meses)</label>
+    <legend>{{ _("Período") }}</legend>
+    <label><input type="radio" name="cycle" value="mensal" checked> {{ _("1 mês") }}</label>
+    <label><input type="radio" name="cycle" value="anual"> {{ _("1 ano (paga {months} meses)", months=team_pricing.monthsPerYear) }}</label>
 </fieldset>

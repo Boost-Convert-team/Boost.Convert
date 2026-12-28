@@ -7,25 +7,27 @@ from threading import Thread
 
 from Blueprints.auth.mail_settings import MailSettings
 from Blueprints.main.seo_helpers import SITE_NAME
+from i18n.markers import translatable
+from i18n.messages import translate
 
-PASSWORD_RESET_SUBJECT = "Crie uma nova senha no BoostConvert"
-PASSWORD_RESET_TEXT = """Recebemos um pedido para criar uma nova senha da sua conta no BoostConvert.
+PASSWORD_RESET_SUBJECT = translatable("Crie uma nova senha no BoostConvert")
+PASSWORD_RESET_TEXT = translatable("""Recebemos um pedido para criar uma nova senha da sua conta no BoostConvert.
 
 Abra este link para escolher a senha:
 {link}
 
 O link funciona uma vez só e vale por {minutes} minutos. Se ele vencer, use "Esqueci minha senha" de novo.
 Se não foi você, ignore esta mensagem: sua senha continua a mesma.
-"""
+""")
 
-TEAM_INVITE_SUBJECT = "Convite para o BoostConvert PRO Equipe"
-TEAM_INVITE_TEXT = """{owner_email} convidou você para usar o BoostConvert PRO na equipe.
+TEAM_INVITE_SUBJECT = translatable("Convite para o BoostConvert PRO Equipe")
+TEAM_INVITE_TEXT = translatable("""{owner_email} convidou você para usar o BoostConvert PRO na equipe.
 
 Abra este link e entre com o e-mail {recipient}:
 {link}
 
 Você não paga nada. Se não esperava este convite, ignore esta mensagem.
-"""
+""")
 
 logger = logging.getLogger(__name__)
 
@@ -39,8 +41,8 @@ def build_password_reset_email(
     message = EmailMessage()
     message["From"] = formataddr((SITE_NAME, settings.username))
     message["To"] = recipient
-    message["Subject"] = PASSWORD_RESET_SUBJECT
-    message.set_content(PASSWORD_RESET_TEXT.format(link=link, minutes=minutes))
+    message["Subject"] = translate(PASSWORD_RESET_SUBJECT)
+    message.set_content(translate(PASSWORD_RESET_TEXT, link=link, minutes=minutes))
 
     return message
 
@@ -54,9 +56,10 @@ def build_team_invite_email(
     message = EmailMessage()
     message["From"] = formataddr((SITE_NAME, settings.username))
     message["To"] = recipient
-    message["Subject"] = TEAM_INVITE_SUBJECT
+    message["Subject"] = translate(TEAM_INVITE_SUBJECT)
     message.set_content(
-        TEAM_INVITE_TEXT.format(
+        translate(
+            TEAM_INVITE_TEXT,
             owner_email=owner_email,
             recipient=recipient,
             link=link,

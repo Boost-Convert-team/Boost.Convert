@@ -3,6 +3,7 @@ from flask.typing import ResponseReturnValue
 from werkzeug.exceptions import HTTPException
 
 from Blueprints.handlers.conversion_error_pages import render_conversion_error_response
+from i18n.messages import translate_message
 
 
 HTTP_ERROR_MESSAGES: dict[int, str] = {
@@ -26,7 +27,7 @@ def _handle_http_error(error: HTTPException) -> ResponseReturnValue:
     message = HTTP_ERROR_MESSAGES.get(status_code, HTTP_ERROR_MESSAGES[500])
 
     if _wants_json_error():
-        response = make_response(jsonify({"ok": False, "error": message}), status_code)
+        response = make_response(jsonify({"ok": False, "error": translate_message(message)}), status_code)
     else:
         response = make_response(
             render_conversion_error_response(ValueError(message), status_code)

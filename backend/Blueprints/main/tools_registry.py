@@ -1,3 +1,7 @@
+from i18n.cache import cached_by_language
+from i18n.languages import LANGUAGES
+from i18n.messages import translate
+
 ToolRecord = dict[str, object]
 ToolRegistry = dict[str, list[ToolRecord]]
 
@@ -229,6 +233,64 @@ def attach_tool_descriptions(
 
 
 attach_tool_descriptions(TOOLS, TOOL_DESCRIPTIONS)
+
+
+@cached_by_language(maxsize=len(LANGUAGES))
+def get_localized_tools() -> ToolRegistry:
+    return {
+        category: [add_friendly_name(localize_tool(tool)) for tool in tools]
+        for category, tools in TOOLS.items()
+    }
+
+
+def add_friendly_name(tool: ToolRecord) -> ToolRecord:
+    return {**tool, "friendly_name": get_friendly_name(tool)}
+
+
+def get_friendly_name(tool: ToolRecord) -> str:
+    renamed = get_renamed_tools().get(str(tool["route"]))
+
+    if renamed:
+        return renamed
+
+    name = str(tool["name"])
+
+    for extension, format_name in get_format_names():
+        name = name.replace(extension, format_name)
+
+    return name
+
+
+def get_renamed_tools() -> dict[str, str]:
+    return {
+        "/convert/doc-to-docx": translate("DOC antigo -> Word"),
+        "/convert/ppt-to-pptx": translate("PowerPoint antigo -> PowerPoint"),
+        "/convert/xls-to-xlsx": translate("Excel antigo -> Excel"),
+    }
+
+
+def get_format_names() -> tuple[tuple[str, str], ...]:
+    return (
+        ("DOCX", "Word"),
+        ("DOC", "Word"),
+        ("PPTX", "PowerPoint"),
+        ("PPT", "PowerPoint"),
+        ("XLSX", "Excel"),
+        ("XLS", "Excel"),
+        ("TXT", translate("Texto")),
+        ("MD", "Markdown"),
+        ("ODT", translate("Documento")),
+        ("ODS", translate("Planilha")),
+        ("ODP", translate("Apresentação")),
+    )
+
+
+def localize_tool(tool: ToolRecord) -> ToolRecord:
+    return {
+        **tool,
+        "name": translate(str(tool["name"])),
+        "description": translate(str(tool["description"])),
+    }
 
 
 def get_pdf_tool_count():

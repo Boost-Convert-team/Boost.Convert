@@ -15,7 +15,7 @@
     <section class="about-story-block">
         <div class="about-story-content reveal">
             {% if breadcrumb_items %}
-                <nav class="tools-quick-nav breadcrumbs" aria-label="Navegação estrutural">
+                <nav class="tools-quick-nav breadcrumbs" aria-label="{{ _("Navegação estrutural") }}">
                     {% for crumb in breadcrumb_items %}
                         {% set crumb_url = crumb.url|default(crumb.href|default("", true), true) %}
                         {% set crumb_label = crumb.name|default(crumb.label|default(crumb.title|default("Página", true), true), true) %}
@@ -23,7 +23,7 @@
                     {% endfor %}
                 </nav>
             {% endif %}
-            <div class="eyebrow"><i data-lucide="messages-square" aria-hidden="true"></i> Fale com a equipe</div>
+            <div class="eyebrow"><i data-lucide="messages-square" aria-hidden="true"></i> {{ _("Fale com a equipe") }}</div>
             <h1>{{ page_data.h1|default("Contato e suporte", true) }}</h1>
             <div class="about-text"><p>{{ page_data.intro|default("Escolha um canal oficial para falar sobre o uso do BoostConvert, privacidade, parcerias ou outro assunto relacionado à plataforma.", true) }}</p></div>
         </div>
@@ -31,17 +31,17 @@
 
     <section class="about-team-block" aria-labelledby="contact-channels-title">
         <div class="about-team-title reveal">
-            <h2 id="contact-channels-title">Canais oficiais</h2>
-            <p>Use somente os contatos publicados nesta página.</p>
+            <h2 id="contact-channels-title">{{ _("Canais oficiais") }}</h2>
+            <p>{{ _("Use somente os contatos publicados nesta página.") }}</p>
         </div>
         {% if channels or support_email_value %}
             <div class="tools-grid reveal">
                 {% if support_email_value %}
                     <a class="tool-card tool-card-extras" href="mailto:{{ support_email_value }}">
                         <div class="tool-card-top"><span class="tool-icon"><i data-lucide="mail" aria-hidden="true"></i></span></div>
-                        <h3 class="tool-title">E-mail</h3>
+                        <h3 class="tool-title">{{ _("E-mail") }}</h3>
                         <p class="tool-accept">{{ support_email_value }}</p>
-                        <span class="tool-link">Enviar mensagem <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                        <span class="tool-link">{{ _("Enviar mensagem") }} <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                     </a>
                 {% endif %}
                 {% for channel in channels %}
@@ -49,33 +49,33 @@
                         <div class="tool-card-top"><span class="tool-icon"><i data-lucide="{{ channel.icon|default('message-circle', true) }}" aria-hidden="true"></i></span></div>
                         <h3 class="tool-title">{{ channel.name|default(channel.title|default("Atendimento", true), true) }}</h3>
                         {% if channel.description|default("", true) %}<p class="tool-accept">{{ channel.description }}</p>{% endif %}
-                        <span class="tool-link">Acessar canal <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                        <span class="tool-link">{{ _("Acessar canal") }} <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                     </a>
                 {% endfor %}
             </div>
         {% else %}
             <div class="about-text reveal">
-                <p>Não há um canal de atendimento publicado nesta página no momento. Use apenas os perfis oficiais identificados no site.</p>
+                <p>{{ _("Não há um canal de atendimento publicado nesta página no momento. Use apenas os perfis oficiais identificados no site.") }}</p>
             </div>
         {% endif %}
     </section>
 
     <section class="about-mission-block" aria-labelledby="contact-preparation-title">
         <div class="about-mission-grid reveal">
-            <article><span>Antes de enviar</span><h2 id="contact-preparation-title">Inclua contexto, mas preserve dados sensíveis.</h2></article>
+            <article><span>{{ _("Antes de enviar") }}</span><h2 id="contact-preparation-title">{{ _("Inclua contexto, mas preserve dados sensíveis.") }}</h2></article>
             <article>
-                <p>Informe qual ferramenta foi usada, o que aconteceu e, se houver, o identificador exibido pela plataforma.</p>
-                <p>Não envie senhas, documentos pessoais ou arquivos sensíveis por um canal que não tenha sido indicado especificamente para esse fim.</p>
+                <p>{{ _("Informe qual ferramenta foi usada, o que aconteceu e, se houver, o identificador exibido pela plataforma.") }}</p>
+                <p>{{ _("Não envie senhas, documentos pessoais ou arquivos sensíveis por um canal que não tenha sido indicado especificamente para esse fim.") }}</p>
             </article>
         </div>
     </section>
 
     <section class="about-build-block">
         <div class="about-build-content reveal">
-            <h2>Procurando uma conversão?</h2>
-            <p>A biblioteca de ferramentas pode levar você diretamente ao conversor adequado.</p>
-            <a class="button button-primary" href="/tools">Ver ferramentas <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-            <a class="button button-secondary" href="/security">Conhecer o ciclo dos arquivos</a>
+            <h2>{{ _("Procurando uma conversão?") }}</h2>
+            <p>{{ _("A biblioteca de ferramentas pode levar você diretamente ao conversor adequado.") }}</p>
+            <a class="button button-primary" href="/tools">{{ _("Ver ferramentas") }} <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+            <a class="button button-secondary" href="/security">{{ _("Conhecer o ciclo dos arquivos") }}</a>
         </div>
     </section>
 </main>

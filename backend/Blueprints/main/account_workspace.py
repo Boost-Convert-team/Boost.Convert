@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from flask import session
 from flask_login import current_user
 
-from Blueprints.auth.devices import current_device_id, list_devices
+from Blueprints.auth.devices import current_device_id, list_devices, localize_device_label
 from Blueprints.services.access.access_service import (
     FREE_PLAN,
     PRO_PLAN,
@@ -21,6 +21,8 @@ from Blueprints.services.access.access_service import (
 )
 from Blueprints.services.access.session_service import ANONYMOUS_SESSION_KEY
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_plan_limits
+from i18n.markers import translatable
+from i18n.messages import localize, translate
 from models import ConversionJob, Team, Usuario
 
 RECENT_JOBS_LIMIT = 60
@@ -29,10 +31,10 @@ FAVORITE_FORMATS_SHOWN = 3
 DEFAULT_FAVORITE_FORMATS = ["PDF", "WEBP", "DOCX"]
 
 STATUS_LABELS = {
-    "queued": "Na fila",
-    "processing": "Processando",
-    "done": "Concluído",
-    "failed": "Falhou",
+    "queued": translatable("Na fila"),
+    "processing": translatable("Processando"),
+    "done": translatable("Concluído"),
+    "failed": translatable("Falhou"),
 }
 
 
@@ -47,7 +49,7 @@ def get_account_workspace() -> dict[str, object]:
     return {
         **profile,
         **build_workspace_stats(jobs),
-        "status_labels": STATUS_LABELS,
+        "status_labels": localize(STATUS_LABELS),
     }
 
 
@@ -66,6 +68,7 @@ def authenticated_workspace():
 
     profile["team"] = team
     profile["devices"] = list_devices(current_user.id)
+    profile["device_labels"] = {device.id: localize_device_label(device.label) for device in profile["devices"]}
     profile["current_device_id"] = current_device_id()
 
     return ConversionJob.query.filter_by(user_id=current_user.id), profile
@@ -92,8 +95,8 @@ def anonymous_workspace():
         else ConversionJob.query.filter(False)
     )
     profile = build_profile(
-        display_name="Visitante",
-        email="Entre para sincronizar seu workspace",
+        display_name=translate("Visitante"),
+        email=translate("Entre para sincronizar seu workspace"),
         is_pro=False,
         usage_status=usage_status,
         google_connected=False,
@@ -123,7 +126,7 @@ def build_profile(
         "limits": limits,
         "daily_used": usage_status.used,
         "daily_limit": limits["daily_conversions"],
-        "daily_remaining": usage_status.remaining,
+        "daily_remaining": localize(usage_status.remaining),
         "daily_percent": usage_status.percent,
         "daily_reset_in": usage_status.reset_in,
         "google_connected": google_connected,

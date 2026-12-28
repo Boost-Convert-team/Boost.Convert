@@ -5,33 +5,12 @@
 
 {% macro tool_card(tool, category, category_id, is_featured=False, badge_text=None) -%}
     {%- set tool_page_route = tool.page_route if tool.page_route is defined else "/tools" ~ tool.route|replace("/convert", "") %}
-    {%- if tool.route == "/convert/doc-to-docx" %}
-        {%- set friendly_tool_name = "DOC antigo -> Word" %}
-    {%- elif tool.route == "/convert/ppt-to-pptx" %}
-        {%- set friendly_tool_name = "PowerPoint antigo -> PowerPoint" %}
-    {%- elif tool.route == "/convert/xls-to-xlsx" %}
-        {%- set friendly_tool_name = "Excel antigo -> Excel" %}
-    {%- else %}
-        {%- set friendly_tool_name = tool.name
-            |replace("DOCX", "Word")
-            |replace("DOC", "Word")
-            |replace("PPTX", "PowerPoint")
-            |replace("PPT", "PowerPoint")
-            |replace("XLSX", "Excel")
-            |replace("XLS", "Excel")
-            |replace("TXT", "Texto")
-            |replace("MD", "Markdown")
-            |replace("ODT", "Documento")
-            |replace("ODS", "Planilha")
-            |replace("ODP", "Apresentação")
-        %}
-    {%- endif %}
     <a
         class="tool-card tool-card-{{ category_id }} {% if is_featured %}is-featured{% endif %}"
         href="{{ tool_page_route }}"
         data-convert-route="{{ tool.route }}"
         data-accept="{{ tool.accept }}"
-        aria-label="Abrir {{ friendly_tool_name }}"
+        aria-label="{{ _("Abrir {name}", name=tool.friendly_name) }}"
     >
         <div class="tool-card-top">
             <span class="tool-icon">
@@ -53,7 +32,7 @@
                 <span class="tool-badge">{{ tool.badge }}</span>
             {% endif %}
         </div>
-        <h3 class="tool-title">{{ friendly_tool_name }}</h3>
+        <h3 class="tool-title">{{ tool.friendly_name }}</h3>
         <p class="tool-accept">{{ tool.description }}</p>
     </a>
 {%- endmacro %}
@@ -61,16 +40,16 @@
 {% block content %}
 <main class="page-section tools-page">
     {% set category_order = ["Documentos", "Audios", "Imagens", "Videos"] %}
-    {% set category_names = {"Audios": "Áudios", "Videos": "Vídeos"} %}
+    {% set category_names = {"Documentos": _("Documentos"), "Audios": _("Áudios"), "Imagens": _("Imagens"), "Videos": _("Vídeos")} %}
     <div class="section-heading reveal">
-        <div class="eyebrow"><i data-lucide="wand-sparkles" aria-hidden="true"></i> Biblioteca de convers&otilde;es</div>
-        <h1>Escolha uma ferramenta e envie seus arquivos.</h1>
-        <p>Organiza&ccedil;&atilde;o simples, categorias limpas e acesso r&aacute;pido aos conversores.</p>
+        <div class="eyebrow"><i data-lucide="wand-sparkles" aria-hidden="true"></i> {{ _("Biblioteca de conversões") }}</div>
+        <h1>{{ _("Escolha uma ferramenta e envie seus arquivos.") }}</h1>
+        <p>{{ _("Organização simples, categorias limpas e acesso rápido aos conversores.") }}</p>
     </div>
 
     <div class="tools-layout">
         <div class="tools-navigation-block">
-            <aside class="tools-sidebar" aria-label="Categorias">
+            <aside class="tools-sidebar" aria-label="{{ _("Categorias") }}">
                 {% for category in category_order if category in tools %}
                     {% set category_tools = tools[category] %}
                     {% set category_id = category|lower|replace(' ', '-') %}
@@ -81,23 +60,23 @@
                 {% endfor %}
             </aside>
 
-            <nav class="tools-quick-nav" aria-label="Atalhos de convers&otilde;es">
-                <a href="#ferramentas" class="is-active">Todas</a>
-                <a href="#mais-usados">Mais usados</a>
+            <nav class="tools-quick-nav" aria-label="{{ _("Atalhos de conversões") }}">
+                <a href="#ferramentas" class="is-active">{{ _("Todas") }}</a>
+                <a href="#mais-usados">{{ _("Mais usados") }}</a>
                 <a href="#documentos-pdf">PDF</a>
                 <a href="#documentos-word">Word</a>
                 <a href="#documentos-excel">Excel</a>
-                <a href="#imagens">Imagens</a>
-                <a href="#videos">V&iacute;deos</a>
-                <a href="#audios">&Aacute;udios</a>
+                <a href="#imagens">{{ _("Imagens") }}</a>
+                <a href="#videos">{{ _("Vídeos") }}</a>
+                <a href="#audios">{{ _("Áudios") }}</a>
             </nav>
         </div>
 
         <div class="tools-content" id="ferramentas">
             <section class="tools-section most-used-section" id="mais-usados">
                 <div class="tool-subsection-heading">
-                    <h2>Mais usados</h2>
-                    <p>As ferramentas mais procuradas de todo o BoostConvert.</p>
+                    <h2>{{ _("Mais usados") }}</h2>
+                    <p>{{ _("As ferramentas mais procuradas de todo o BoostConvert.") }}</p>
                 </div>
                 <div class="tools-grid">
                     {% set most_used_tools = [
@@ -116,7 +95,7 @@
                     {% for most_used_category, most_used_route in most_used_tools %}
                         {% set most_used_category_id = most_used_category|lower|replace(' ', '-') %}
                         {%- for tool in tools[most_used_category] if tool.route == most_used_route %}
-                            {{ tool_card(tool, most_used_category, most_used_category_id, false, "Mais usado") }}
+                            {{ tool_card(tool, most_used_category, most_used_category_id, false, _("Mais usado")) }}
                         {%- endfor %}
                     {% endfor %}
                 </div>
@@ -129,7 +108,7 @@
                     <div class="section-header">
                         <div>
                             <h2>{{ category_names.get(category, category) }}</h2>
-                            <p>{{ category_tools|length }} ferramentas dispon&iacute;veis</p>
+                            <p>{{ _("{count} ferramentas disponíveis", count=category_tools|length) }}</p>
                         </div>
                         <span class="mini-icon">
                             {% if 'Imagem' in category or 'image' in category|lower %}
@@ -146,11 +125,11 @@
 
                     {% if category == "Documentos" %}
                         {% set document_groups = [
-                            ("documentos-pdf", "PDF", "Tudo para converter, juntar, dividir, proteger ou extrair conteúdo de PDFs.", ["pdf"], ["/convert/pdf-to-docx", "/convert/pdf-to-xlsx", "/convert/pdf-to-pptx", "/convert/pdf-compress", "/convert/pdf-merge", "/convert/pdf-split", "/convert/pdf-to-jpg", "/convert/pdf-to-png"]),
-                            ("documentos-word", "Word", "Converta documentos Word para PDF, texto ou formatos editáveis.", ["doc", "docx", "odt"], ["/convert/docx-to-pdf", "/convert/doc-to-pdf", "/convert/doc-to-docx", "/convert/odt-to-docx", "/convert/odt-to-pdf", "/convert/docx-to-txt", "/convert/docx-to-xlsx"]),
-                            ("documentos-excel", "Excel", "Planilhas para PDF, CSV, JSON ou arquivos mais fáceis de compartilhar.", ["xls", "xlsx", "csv", "ods"], ["/convert/xlsx-to-pdf", "/convert/pdf-to-xlsx", "/convert/xlsx-to-csv", "/convert/csv-to-xlsx", "/convert/xls-to-xlsx", "/convert/xls-to-pdf", "/convert/xlsx-to-json"]),
-                            ("documentos-powerpoint", "PowerPoint", "Apresentações em PDF ou no formato atual do PowerPoint.", ["ppt", "pptx", "odp"], ["/convert/pptx-to-pdf", "/convert/pdf-to-pptx", "/convert/ppt-to-pdf", "/convert/ppt-to-pptx", "/convert/odp-to-pptx", "/convert/odp-to-pdf"]),
-                            ("documentos-dados", "Texto e dados", "Arquivos simples, HTML, Markdown, JSON e ZIP para organizar melhor.", ["txt", "html", "md", "json", "zip"], ["/convert/files-to-zip", "/convert/txt-to-pdf", "/convert/txt-to-docx", "/convert/html-to-pdf", "/convert/html-to-docx", "/convert/md-to-pdf", "/convert/json-to-csv", "/convert/json-to-xlsx"])
+                            ("documentos-pdf", "PDF", _("Tudo para converter, juntar, dividir, proteger ou extrair conteúdo de PDFs."), ["pdf"], ["/convert/pdf-to-docx", "/convert/pdf-to-xlsx", "/convert/pdf-to-pptx", "/convert/pdf-compress", "/convert/pdf-merge", "/convert/pdf-split", "/convert/pdf-to-jpg", "/convert/pdf-to-png"]),
+                            ("documentos-word", "Word", _("Converta documentos Word para PDF, texto ou formatos editáveis."), ["doc", "docx", "odt"], ["/convert/docx-to-pdf", "/convert/doc-to-pdf", "/convert/doc-to-docx", "/convert/odt-to-docx", "/convert/odt-to-pdf", "/convert/docx-to-txt", "/convert/docx-to-xlsx"]),
+                            ("documentos-excel", "Excel", _("Planilhas para PDF, CSV, JSON ou arquivos mais fáceis de compartilhar."), ["xls", "xlsx", "csv", "ods"], ["/convert/xlsx-to-pdf", "/convert/pdf-to-xlsx", "/convert/xlsx-to-csv", "/convert/csv-to-xlsx", "/convert/xls-to-xlsx", "/convert/xls-to-pdf", "/convert/xlsx-to-json"]),
+                            ("documentos-powerpoint", "PowerPoint", _("Apresentações em PDF ou no formato atual do PowerPoint."), ["ppt", "pptx", "odp"], ["/convert/pptx-to-pdf", "/convert/pdf-to-pptx", "/convert/ppt-to-pdf", "/convert/ppt-to-pptx", "/convert/odp-to-pptx", "/convert/odp-to-pdf"]),
+                            ("documentos-dados", _("Texto e dados"), _("Arquivos simples, HTML, Markdown, JSON e ZIP para organizar melhor."), ["txt", "html", "md", "json", "zip"], ["/convert/files-to-zip", "/convert/txt-to-pdf", "/convert/txt-to-docx", "/convert/html-to-pdf", "/convert/html-to-docx", "/convert/md-to-pdf", "/convert/json-to-csv", "/convert/json-to-xlsx"])
                         ] %}
                         {% for group_id, group_title, group_description, group_terms, priority_routes in document_groups %}
                             <div class="tool-subsection" id="{{ group_id }}">
@@ -180,7 +159,7 @@
                     {% else %}
                         <div class="tools-grid">
                             {% for tool in category_tools %}
-                                {{ tool_card(tool, category, category_id, loop.index <= 2, "Mais usado" if loop.index == 1 else ("Novo" if loop.index == 2 else none)) }}
+                                {{ tool_card(tool, category, category_id, loop.index <= 2, _("Mais usado") if loop.index == 1 else (_("Novo") if loop.index == 2 else none)) }}
                             {% endfor %}
                         </div>
                     {% endif %}

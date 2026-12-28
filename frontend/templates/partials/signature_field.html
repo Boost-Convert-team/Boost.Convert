@@ -1,5 +1,5 @@
 <fieldset class="converter-options signature-field" data-signature-field>
-    <legend>Sua assinatura</legend>
+    <legend>{{ _("Sua assinatura") }}</legend>
 
     <input type="hidden" name="signature_image" value="" autocomplete="off">
     <input type="hidden" name="signature_page" value="1" autocomplete="off">
@@ -7,53 +7,53 @@
     <input type="hidden" name="signature_y" value="780" autocomplete="off">
     <input type="hidden" name="signature_width" value="300" autocomplete="off">
 
-    <p class="signature-notice">Esta ferramenta coloca a <strong>imagem</strong> da sua assinatura no PDF. Ela não é assinatura digital com certificado (ICP-Brasil) nem a assinatura do gov.br.</p>
+    <p class="signature-notice">{{ _("Esta ferramenta coloca a <strong>imagem</strong> da sua assinatura no PDF. Ela não é assinatura digital com certificado (ICP-Brasil) nem a assinatura do gov.br.") }}</p>
 
     <div class="signature-layout">
         <div class="signature-source">
-            <div class="signature-tabs" role="tablist" aria-label="Como fazer a assinatura">
-                <button id="signature-draw-tab" class="signature-tab" type="button" role="tab" aria-selected="true" aria-controls="signature-draw-panel" data-signature-tab="draw">Desenhar</button>
-                <button id="signature-upload-tab" class="signature-tab" type="button" role="tab" aria-selected="false" aria-controls="signature-upload-panel" tabindex="-1" data-signature-tab="upload">Enviar imagem</button>
+            <div class="signature-tabs" role="tablist" aria-label="{{ _("Como fazer a assinatura") }}">
+                <button id="signature-draw-tab" class="signature-tab" type="button" role="tab" aria-selected="true" aria-controls="signature-draw-panel" data-signature-tab="draw">{{ _("Desenhar") }}</button>
+                <button id="signature-upload-tab" class="signature-tab" type="button" role="tab" aria-selected="false" aria-controls="signature-upload-panel" tabindex="-1" data-signature-tab="upload">{{ _("Enviar imagem") }}</button>
             </div>
 
             <div id="signature-draw-panel" class="signature-panel" role="tabpanel" aria-labelledby="signature-draw-tab" data-signature-panel="draw">
                 <div class="signature-pad">
-                    <canvas class="signature-pad-canvas" role="img" aria-label="Área para desenhar a assinatura com o mouse ou o dedo. Se preferir, use a aba Enviar imagem." data-signature-canvas></canvas>
-                    <span class="signature-pad-hint" aria-hidden="true" data-signature-pad-hint>Assine aqui com o mouse ou o dedo</span>
+                    <canvas class="signature-pad-canvas" role="img" aria-label="{{ _("Área para desenhar a assinatura com o mouse ou o dedo. Se preferir, use a aba Enviar imagem.") }}" data-signature-canvas></canvas>
+                    <span class="signature-pad-hint" aria-hidden="true" data-signature-pad-hint>{{ _("Assine aqui com o mouse ou o dedo") }}</span>
                 </div>
-                <button class="signature-text-button" type="button" data-signature-clear hidden>Limpar e desenhar de novo</button>
+                <button class="signature-text-button" type="button" data-signature-clear hidden>{{ _("Limpar e desenhar de novo") }}</button>
             </div>
 
             <div id="signature-upload-panel" class="signature-panel" role="tabpanel" aria-labelledby="signature-upload-tab" data-signature-panel="upload" hidden>
                 <label class="signature-upload" for="signature-file">
                     <input id="signature-file" type="file" accept="image/png,image/jpeg" aria-describedby="signature-upload-help" data-signature-file>
-                    <img class="signature-upload-image" alt="Assinatura enviada" data-signature-upload-image hidden>
-                    <span class="signature-upload-label" data-signature-upload-label>Escolher imagem da assinatura</span>
+                    <img class="signature-upload-image" alt="{{ _("Assinatura enviada") }}" data-signature-upload-image hidden>
+                    <span class="signature-upload-label" data-signature-upload-label>{{ _("Escolher imagem da assinatura") }}</span>
                 </label>
-                <p id="signature-upload-help" class="signature-help">PNG ou JPG. Pode ser uma foto da assinatura em papel branco: o fundo é retirado.</p>
+                <p id="signature-upload-help" class="signature-help">{{ _("PNG ou JPG. Pode ser uma foto da assinatura em papel branco: o fundo é retirado.") }}</p>
             </div>
         </div>
 
         <div class="signature-placement">
-            <p class="signature-help" role="status" data-signature-hint>Adicione um PDF para escolher onde a assinatura vai ficar.</p>
+            <p class="signature-help" role="status" data-signature-hint>{{ _("Adicione um PDF para escolher onde a assinatura vai ficar.") }}</p>
 
             <div class="signature-pages" data-signature-pages hidden>
-                <button class="signature-page-button" type="button" aria-label="Página anterior" data-signature-previous>
+                <button class="signature-page-button" type="button" aria-label="{{ _("Página anterior") }}" data-signature-previous>
                     <i data-lucide="chevron-left" aria-hidden="true"></i>
                 </button>
                 <label class="signature-page-label">
-                    Página
+                    {{ _("Página") }}
                     <input class="signature-page-input" type="number" inputmode="numeric" min="1" value="1" autocomplete="off" data-signature-page-input>
                     <span data-signature-page-total></span>
                 </label>
-                <button class="signature-page-button" type="button" aria-label="Próxima página" data-signature-next>
+                <button class="signature-page-button" type="button" aria-label="{{ _("Próxima página") }}" data-signature-next>
                     <i data-lucide="chevron-right" aria-hidden="true"></i>
                 </button>
             </div>
 
             <div class="signature-stage" data-signature-stage hidden>
                 <div class="signature-stage-page" data-signature-stage-page></div>
-                <div class="signature-box" role="group" tabindex="0" aria-label="Assinatura na página. Use as setas para mover e as teclas mais e menos para mudar o tamanho." data-signature-box hidden>
+                <div class="signature-box" role="group" tabindex="0" aria-label="{{ _("Assinatura na página. Use as setas para mover e as teclas mais e menos para mudar o tamanho.") }}" data-signature-box hidden>
                     <img class="signature-box-image" alt="" draggable="false" data-signature-box-image>
                     <span class="signature-box-handle" aria-hidden="true" data-signature-handle></span>
                 </div>

@@ -4,119 +4,119 @@
         <img class="brand-logo" src="{{ url_for('static', filename='img/boost-convert-logo-400.webp') }}" width="400" height="80" alt="BoostConvert" decoding="async">
     </a>
 
-    <nav class="topnav mega-nav" aria-label="Ecossistema de ferramentas">
+    <nav class="topnav mega-nav" aria-label="{{ _("Ecossistema de ferramentas") }}">
         <div class="mega-dropdown">
             <a class="mega-trigger mega-trigger-all" href="{{ url_for('home.tools') }}" aria-haspopup="true">
-                <span>Ferramentas</span>
+                <span>{{ _("Ferramentas") }}</span>
                 <i class="nav-caret" data-lucide="chevron-down" aria-hidden="true"></i>
             </a>
 
-            <div class="mega-menu" role="region" aria-label="Menu de ferramentas do BoostConvert">
+            <div class="mega-menu" role="region" aria-label="{{ _("Menu de ferramentas do BoostConvert") }}">
                 <div class="mega-menu-inner">
                     <div class="mega-columns">
                         <section class="mega-column">
                             <h3><i data-lucide="file-text" aria-hidden="true"></i> PDF</h3>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='pdf-merge') }}">
                                 <span class="mega-icon"><i data-lucide="combine" aria-hidden="true"></i></span>
-                                <strong>Juntar PDF</strong>
+                                <strong>{{ _("Juntar PDF") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='pdf-split') }}">
                                 <span class="mega-icon"><i data-lucide="scissors" aria-hidden="true"></i></span>
-                                <strong>Dividir PDF</strong>
+                                <strong>{{ _("Dividir PDF") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='pdf-compress') }}">
                                 <span class="mega-icon"><i data-lucide="minimize-2" aria-hidden="true"></i></span>
-                                <strong>Comprimir PDF</strong>
+                                <strong>{{ _("Comprimir PDF") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='pdf-to-docx') }}">
                                 <span class="mega-icon"><i data-lucide="file-type" aria-hidden="true"></i></span>
-                                <strong>PDF para DOCX</strong>
+                                <strong>{{ _("PDF para DOCX") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='pdf-to-jpg') }}">
                                 <span class="mega-icon"><i data-lucide="image" aria-hidden="true"></i></span>
-                                <strong>PDF para JPG</strong>
+                                <strong>{{ _("PDF para JPG") }}</strong>
                             </a>
                             <a class="mega-view-all" href="{{ url_for('home.pdf_tools') }}">
-                                <span>Ver todas</span>
+                                <span>{{ _("Ver todas") }}</span>
                                 <em>+{{ tool_counts.mega_remaining.pdf }}</em>
                                 <i data-lucide="arrow-right" aria-hidden="true"></i>
                             </a>
                         </section>
 
                         <section class="mega-column">
-                            <h3><i data-lucide="image" aria-hidden="true"></i> Imagem</h3>
+                            <h3><i data-lucide="image" aria-hidden="true"></i> {{ _("Imagem") }}</h3>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='png-to-webp') }}">
                                 <span class="mega-icon"><i data-lucide="image" aria-hidden="true"></i></span>
-                                <strong>PNG para WEBP</strong>
+                                <strong>{{ _("PNG para WEBP") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='jpg-to-png') }}">
                                 <span class="mega-icon"><i data-lucide="image" aria-hidden="true"></i></span>
-                                <strong>JPG para PNG</strong>
+                                <strong>{{ _("JPG para PNG") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='jpg-to-webp') }}">
                                 <span class="mega-icon"><i data-lucide="image" aria-hidden="true"></i></span>
-                                <strong>JPG para WEBP</strong>
+                                <strong>{{ _("JPG para WEBP") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='heic-to-jpg') }}">
                                 <span class="mega-icon"><i data-lucide="smartphone" aria-hidden="true"></i></span>
-                                <strong>HEIC para JPG</strong>
+                                <strong>{{ _("HEIC para JPG") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='svg-to-png') }}">
                                 <span class="mega-icon"><i data-lucide="shapes" aria-hidden="true"></i></span>
-                                <strong>SVG para PNG</strong>
+                                <strong>{{ _("SVG para PNG") }}</strong>
                             </a>
                             <a class="mega-view-all" href="{{ url_for('home.image_tools') }}">
-                                <span>Ver todas</span>
+                                <span>{{ _("Ver todas") }}</span>
                                 <em>+{{ tool_counts.mega_remaining["Imagens"] }}</em>
                                 <i data-lucide="arrow-right" aria-hidden="true"></i>
                             </a>
                         </section>
 
                         <section class="mega-column">
-                            <h3><i data-lucide="play-circle" aria-hidden="true"></i> V&iacute;deo</h3>
+                            <h3><i data-lucide="play-circle" aria-hidden="true"></i> {{ _("Vídeo") }}</h3>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='mp4-to-mp3') }}">
                                 <span class="mega-icon"><i data-lucide="music" aria-hidden="true"></i></span>
-                                <strong>MP4 para MP3</strong>
+                                <strong>{{ _("MP4 para MP3") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='mov-to-mp4') }}">
                                 <span class="mega-icon"><i data-lucide="video" aria-hidden="true"></i></span>
-                                <strong>MOV para MP4</strong>
+                                <strong>{{ _("MOV para MP4") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='webm-to-mp4') }}">
                                 <span class="mega-icon"><i data-lucide="clapperboard" aria-hidden="true"></i></span>
-                                <strong>WEBM para MP4</strong>
+                                <strong>{{ _("WEBM para MP4") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='mp4-to-gif') }}">
                                 <span class="mega-icon"><i data-lucide="film" aria-hidden="true"></i></span>
-                                <strong>MP4 para GIF</strong>
+                                <strong>{{ _("MP4 para GIF") }}</strong>
                             </a>
                             <a class="mega-view-all" href="{{ url_for('home.video_tools') }}">
-                                <span>Ver todas</span>
+                                <span>{{ _("Ver todas") }}</span>
                                 <em>+{{ tool_counts.mega_remaining["Videos"] }}</em>
                                 <i data-lucide="arrow-right" aria-hidden="true"></i>
                             </a>
                         </section>
 
                         <section class="mega-column">
-                            <h3><i data-lucide="audio-lines" aria-hidden="true"></i> &Aacute;udio</h3>
+                            <h3><i data-lucide="audio-lines" aria-hidden="true"></i> {{ _("Áudio") }}</h3>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='wav-to-mp3') }}">
                                 <span class="mega-icon"><i data-lucide="music" aria-hidden="true"></i></span>
-                                <strong>WAV para MP3</strong>
+                                <strong>{{ _("WAV para MP3") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='mp3-to-wav') }}">
                                 <span class="mega-icon"><i data-lucide="audio-waveform" aria-hidden="true"></i></span>
-                                <strong>MP3 para WAV</strong>
+                                <strong>{{ _("MP3 para WAV") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='flac-to-mp3') }}">
                                 <span class="mega-icon"><i data-lucide="disc-3" aria-hidden="true"></i></span>
-                                <strong>FLAC para MP3</strong>
+                                <strong>{{ _("FLAC para MP3") }}</strong>
                             </a>
                             <a class="mega-tool" href="{{ url_for('home.converter_tool', slug='aac-to-mp3') }}">
                                 <span class="mega-icon"><i data-lucide="headphones" aria-hidden="true"></i></span>
-                                <strong>AAC para MP3</strong>
+                                <strong>{{ _("AAC para MP3") }}</strong>
                             </a>
                             <a class="mega-view-all" href="{{ url_for('home.audio_tools') }}">
-                                <span>Ver todas</span>
+                                <span>{{ _("Ver todas") }}</span>
                                 <em>+{{ tool_counts.mega_remaining["Audios"] }}</em>
                                 <i data-lucide="arrow-right" aria-hidden="true"></i>
                             </a>
@@ -126,32 +126,32 @@
             </div>
         </div>
 
-        <a class="nav-link" href="{{ url_for('home.conta') }}">Conta</a>
-        <a class="nav-link" href="{{ url_for('main.planos') }}">Planos</a>
+        <a class="nav-link" href="{{ url_for('home.conta') }}">{{ _("Conta") }}</a>
+        <a class="nav-link" href="{{ url_for('main.planos') }}">{{ _("Planos") }}</a>
         {% if current_user.is_authenticated and current_user.is_admin %}
         <a class="nav-link" href="{{ url_for('admin.overview') }}">Admin</a>
         {% endif %}
     </nav>
 
-    <div class="header-utilities" aria-label="A&ccedil;&otilde;es do cabe&ccedil;alho">
+    <div class="header-utilities" aria-label="{{ _("Ações do cabeçalho") }}">
         <form class="header-search" role="search" data-tool-search autocomplete="off">
-            <label class="sr-only" for="tool-search-input">Pesquisar ferramentas</label>
+            <label class="sr-only" for="tool-search-input">{{ _("Pesquisar ferramentas") }}</label>
             <i data-lucide="search" aria-hidden="true"></i>
-            <input id="tool-search-input" type="search" placeholder="Buscar ferramenta" aria-label="Pesquisar ferramentas" data-tool-search-input>
-            <div class="tool-search-results" data-tool-search-results role="listbox" aria-label="Resultados de ferramentas"></div>
+            <input id="tool-search-input" type="search" placeholder="{{ _("Buscar ferramenta") }}" aria-label="{{ _("Pesquisar ferramentas") }}" data-tool-search-input>
+            <div class="tool-search-results" data-tool-search-results role="listbox" aria-label="{{ _("Resultados de ferramentas") }}"></div>
         </form>
 
         <div class="top-actions">
             {% if current_user.is_authenticated %}
                 <details class="profile-menu">
-                    <summary class="profile-trigger" aria-label="Abrir menu da conta">
+                    <summary class="profile-trigger" aria-label="{{ _("Abrir menu da conta") }}">
                         <span class="profile-avatar" aria-hidden="true">
                             <i data-lucide="user-round"></i>
                             {{ user_picture(current_user) }}
                         </span>
                         <i class="profile-caret" data-lucide="chevron-down" aria-hidden="true"></i>
                     </summary>
-                    <div class="profile-panel" role="menu" aria-label="Menu da conta">
+                    <div class="profile-panel" role="menu" aria-label="{{ _("Menu da conta") }}">
                         <div class="profile-summary">
                             <span class="profile-summary-avatar" aria-hidden="true">
                                 <i data-lucide="user-round"></i>
@@ -162,37 +162,37 @@
                                 <small>{{ current_user.email }}</small>
                             </span>
                         </div>
-                        <nav class="profile-menu-list" aria-label="Atalhos da conta">
+                        <nav class="profile-menu-list" aria-label="{{ _("Atalhos da conta") }}">
                             <a class="profile-menu-item" role="menuitem" href="{{ url_for('main.planos') }}">
                                 <i data-lucide="star" aria-hidden="true"></i>
-                                <span>Planos</span>
+                                <span>{{ _("Planos") }}</span>
                             </a>
                             <a class="profile-menu-item" role="menuitem" href="{{ url_for('home.conta') }}">
                                 <i data-lucide="settings" aria-hidden="true"></i>
-                                <span>Conta</span>
+                                <span>{{ _("Conta") }}</span>
                             </a>
                             <a class="profile-menu-item" role="menuitem" href="{{ url_for('home.tools') }}">
                                 <i data-lucide="wrench" aria-hidden="true"></i>
-                                <span>Ferramentas</span>
+                                <span>{{ _("Ferramentas") }}</span>
                             </a>
                             <a class="profile-menu-item" role="menuitem" href="{{ url_for('home.sobre') }}">
                                 <i data-lucide="info" aria-hidden="true"></i>
-                                <span>Sobre n&oacute;s</span>
+                                <span>{{ _("Sobre nós") }}</span>
                             </a>
                             <a class="profile-menu-item profile-menu-logout" role="menuitem" href="{{ url_for('auth.logout') }}">
                                 <i data-lucide="log-out" aria-hidden="true"></i>
-                                <span>Sair</span>
+                                <span>{{ _("Sair") }}</span>
                             </a>
                         </nav>
                     </div>
                 </details>
             {% else %}
-                <a class="text-link header-login" href="{{ url_for('auth.login') }}">Entrar</a>
+                <a class="text-link header-login" href="{{ url_for('auth.login') }}">{{ _("Entrar") }}</a>
             {% endif %}
         </div>
     </div>
 
-    <button class="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu-panel" data-mobile-menu-toggle>
+    <button class="mobile-menu-toggle" type="button" aria-label="{{ _("Abrir menu") }}" aria-expanded="false" aria-controls="mobile-menu-panel" data-mobile-menu-toggle>
         <i class="mobile-menu-icon mobile-menu-icon-open" data-lucide="menu" aria-hidden="true"></i>
         <i class="mobile-menu-icon mobile-menu-icon-close" data-lucide="x" aria-hidden="true"></i>
     </button>
@@ -200,32 +200,32 @@
     <div class="mobile-menu-panel" id="mobile-menu-panel" data-mobile-menu hidden>
         <div class="mobile-menu-content">
             <form class="header-search mobile-header-search" role="search" data-tool-search autocomplete="off">
-                <label class="sr-only" for="mobile-tool-search-input">Pesquisar ferramentas</label>
+                <label class="sr-only" for="mobile-tool-search-input">{{ _("Pesquisar ferramentas") }}</label>
                 <i data-lucide="search" aria-hidden="true"></i>
-                <input id="mobile-tool-search-input" type="search" placeholder="Buscar ferramenta" aria-label="Pesquisar ferramentas" data-tool-search-input>
-                <div class="tool-search-results" data-tool-search-results role="listbox" aria-label="Resultados de ferramentas"></div>
+                <input id="mobile-tool-search-input" type="search" placeholder="{{ _("Buscar ferramenta") }}" aria-label="{{ _("Pesquisar ferramentas") }}" data-tool-search-input>
+                <div class="tool-search-results" data-tool-search-results role="listbox" aria-label="{{ _("Resultados de ferramentas") }}"></div>
             </form>
 
-            <nav class="mobile-menu-list" aria-label="Menu principal">
+            <nav class="mobile-menu-list" aria-label="{{ _("Menu principal") }}">
                 <a class="mobile-menu-link" href="{{ url_for('home.tools') }}">
                     <i data-lucide="wrench" aria-hidden="true"></i>
-                    <span>Ferramentas</span>
+                    <span>{{ _("Ferramentas") }}</span>
                 </a>
                 <a class="mobile-menu-link" href="{{ url_for('home.guides_index') }}">
                     <i data-lucide="book-open" aria-hidden="true"></i>
-                    <span>Guias</span>
+                    <span>{{ _("Guias") }}</span>
                 </a>
                 <a class="mobile-menu-link" href="{{ url_for('home.conta') }}">
                     <i data-lucide="user-round" aria-hidden="true"></i>
-                    <span>Conta</span>
+                    <span>{{ _("Conta") }}</span>
                 </a>
                 <a class="mobile-menu-link" href="{{ url_for('main.planos') }}">
                     <i data-lucide="star" aria-hidden="true"></i>
-                    <span>Planos</span>
+                    <span>{{ _("Planos") }}</span>
                 </a>
                 <a class="mobile-menu-link" href="{{ url_for('home.sobre') }}">
                     <i data-lucide="info" aria-hidden="true"></i>
-                    <span>Sobre n&oacute;s</span>
+                    <span>{{ _("Sobre nós") }}</span>
                 </a>
                 {% if current_user.is_authenticated and current_user.is_admin %}
                 <a class="mobile-menu-link" href="{{ url_for('admin.overview') }}">
@@ -239,16 +239,16 @@
                 {% if current_user.is_authenticated %}
                     <a class="mobile-menu-primary" href="{{ url_for('home.conta') }}">
                         <i data-lucide="settings" aria-hidden="true"></i>
-                        <span>Acessar conta</span>
+                        <span>{{ _("Acessar conta") }}</span>
                     </a>
                     <a class="mobile-menu-secondary" href="{{ url_for('auth.logout') }}">
                         <i data-lucide="log-out" aria-hidden="true"></i>
-                        <span>Sair</span>
+                        <span>{{ _("Sair") }}</span>
                     </a>
                 {% else %}
                     <a class="mobile-menu-primary" href="{{ url_for('auth.login') }}">
                         <i data-lucide="log-in" aria-hidden="true"></i>
-                        <span>Entrar</span>
+                        <span>{{ _("Entrar") }}</span>
                     </a>
                 {% endif %}
             </div>

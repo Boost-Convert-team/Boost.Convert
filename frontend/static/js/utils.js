@@ -1,5 +1,13 @@
 (function () {
-    const IGNORED_SEARCH_WORDS = new Set(["a", "o", "as", "os", "um", "uma", "de", "do", "da", "dos", "das", "em", "no", "na", "meu", "minha"]);
+    const PORTUGUESE_IGNORED_WORDS = ["a", "o", "as", "os", "um", "uma", "de", "do", "da", "dos", "das", "em", "no", "na", "meu", "minha"];
+    const IGNORED_WORDS_BY_LANGUAGE = {
+        en: ["an", "the", "of", "in", "into", "my", "from", "how"],
+        es: ["el", "la", "los", "las", "un", "una", "del", "en", "mi", "mis", "como"]
+    };
+    const IGNORED_SEARCH_WORDS = new Set([
+        ...PORTUGUESE_IGNORED_WORDS,
+        ...(IGNORED_WORDS_BY_LANGUAGE[document.documentElement.lang] || [])
+    ]);
 
     function normalizeSearch(value) {
         return String(value || "")

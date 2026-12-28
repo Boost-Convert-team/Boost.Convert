@@ -7,6 +7,8 @@ from flask_login import current_user, login_required, logout_user
 
 from Blueprints.services.access.access_service import UpgradeRequiredError, as_utc, is_pro_user, utc_now
 from extensions import db
+from i18n.markers import translatable
+from i18n.messages import translate
 from models import AccountDevice, ConversionJob, Usuario, new_public_id
 from security import CSRF_SESSION_KEY
 
@@ -18,7 +20,17 @@ LAST_SEEN_PRECISION = timedelta(minutes=5)
 IN_USE_WINDOW = timedelta(minutes=2)
 LONGEST_CONVERSION = timedelta(hours=2)
 PENDING_STATUSES = ("queued", "processing")
-UNGUARDED_ENDPOINTS = frozenset({"static", "stylesheet", "favicon", "health", "auth.logout"})
+UNGUARDED_ENDPOINTS = frozenset(
+    {
+        "static",
+        "stylesheet",
+        "favicon",
+        "health",
+        "auth.logout",
+        "languages.browser_messages",
+        "languages.choose",
+    }
+)
 DEVICE_REMOVED_MESSAGE = (
     f"Sua conta entrou em outro aparelho. Cada conta fica aberta em até {MAX_DEVICES}, "
     "então este saiu. Entre de novo para continuar."
@@ -27,6 +39,9 @@ ACCOUNT_IN_USE_MESSAGE = (
     "Sua conta PRO está em uso em outro aparelho agora. Espere 2 minutos e tente de novo. "
     "Para várias pessoas ao mesmo tempo, use o PRO Equipe."
 )
+UNKNOWN_BROWSER = translatable("Navegador")
+UNKNOWN_SYSTEM = translatable("aparelho desconhecido")
+DEVICE_LABEL_SEPARATOR = " no "
 BROWSERS = (
     ("Edg", "Edge"),
     ("OPR/", "Opera"),
@@ -173,10 +188,23 @@ def is_used_elsewhere(user_id: int, device_id: str | None, now: datetime) -> boo
 
 
 def describe_device(user_agent: str) -> str:
-    browser = first_match(user_agent, BROWSERS, "Navegador")
-    system = first_match(user_agent, SYSTEMS, "aparelho desconhecido")
+    browser = first_match(user_agent, BROWSERS, UNKNOWN_BROWSER)
+    system = first_match(user_agent, SYSTEMS, UNKNOWN_SYSTEM)
 
-    return f"{browser} no {system}"
+    return f"{browser}{DEVICE_LABEL_SEPARATOR}{system}"
+
+
+def localize_device_label(label: str) -> str:
+    browser, separator, system = label.partition(DEVICE_LABEL_SEPARATOR)
+
+    if not separator:
+        return label
+
+    return translate(
+        "{browser} no {system}",
+        browser=translate(browser),
+        system=translate(system),
+    )
 
 
 def first_match(text: str, names: tuple[tuple[str, str], ...], default: str) -> str:

@@ -1,19 +1,26 @@
+from i18n.messages import localize
+from i18n.request_language import current_language
+
 Option = dict[str, object]
+Choice = dict[str, str]
 
 DEFAULT_TEXT_LENGTH = 500
 PAGE_LIST_LENGTH = 5000
 SIGNATURE_IMAGE_LENGTH = 400_001
 
 
-def choice(value: str, label: str) -> dict[str, str]:
-    return {"value": value, "label": label}
+def choice(value: str, label: str, language: str | None = None) -> Choice:
+    if language is None:
+        return {"value": value, "label": label}
+
+    return {"value": value, "label": label, "language": language}
 
 
 def select_option(
     name: str,
     label: str,
     default: str,
-    choices: list[dict[str, str]],
+    choices: list[Choice],
 ) -> Option:
     return {
         "name": name,
@@ -230,7 +237,9 @@ PDF_NUMBER_FORMAT_OPTION = select_option(
     [
         choice("plain", "1"),
         choice("of_total", "1 de 10"),
+        choice("of_total_en", "1 of 10", "en"),
         choice("page", "Página 1"),
+        choice("page_en", "Page 1", "en"),
         choice("sheet", "Fls. 1"),
     ],
 )
@@ -492,6 +501,29 @@ CONVERSION_OPTIONS_BY_ROUTE = {
 
 def get_conversion_options(route: str) -> list[Option]:
     return list(CONVERSION_OPTIONS_BY_ROUTE.get(route, ()))
+
+
+def get_displayed_conversion_options(route: str) -> list[Option]:
+    return [localize(show_choices_for_language(option)) for option in get_conversion_options(route)]
+
+
+def show_choices_for_language(option: Option) -> Option:
+    if "choices" not in option:
+        return option
+
+    language = current_language().code
+    replaced_values = {
+        choice["value"].removesuffix(f"_{language}")
+        for choice in option["choices"]
+        if choice.get("language") == language
+    }
+    choices = [
+        choice
+        for choice in option["choices"]
+        if choice.get("language", language) == language and choice["value"] not in replaced_values
+    ]
+
+    return {**option, "choices": choices}
 
 
 def sanitize_conversion_options(route: str, form) -> dict[str, object]:

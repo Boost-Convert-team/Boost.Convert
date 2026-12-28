@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% from "partials/user_picture.html" import user_picture %}
 
-{% block title %}Minha conta no BoostConvert{% endblock %}
-{% block meta_description %}Acompanhe seu plano, uso diário e histórico de conversões no BoostConvert. Organize seus arquivos convertidos com segurança em uma área simples.{% endblock %}
+{% block title %}{{ _("Minha conta no BoostConvert") }}{% endblock %}
+{% block meta_description %}{{ _("Acompanhe seu plano, uso diário e histórico de conversões no BoostConvert. Organize seus arquivos convertidos com segurança em uma área simples.") }}{% endblock %}
 
 {% block content %}
 <main class="account-page">
     {% with messages = get_flashed_messages(category_filter=["billing"]) %}
     {% for message in messages %}
-    <p class="pricing-notice" role="status">{{ message }}</p>
+    <p class="pricing-notice" role="status">{{ message|translated }}</p>
     {% endfor %}
     {% endwith %}
     <section class="account-workspace" id="conta">
@@ -20,11 +20,11 @@
                         {{ user_picture(current_user) }}
                     </div>
                     <div>
-                        <span class="eyebrow">Workspace</span>
+                        <span class="eyebrow">{{ _("Workspace") }}</span>
                         <h1>{{ account_workspace.display_name }}</h1>
                         <p>{{ account_workspace.email }}</p>
                         {% if current_user.is_authenticated and current_user.picture_url %}
-                        <small class="account-google-note">Foto da sua conta Google</small>
+                        <small class="account-google-note">{{ _("Foto da sua conta Google") }}</small>
                         {% endif %}
                     </div>
                 </div>
@@ -36,14 +36,14 @@
                     <div class="account-usage-pill">
                         {% if account_workspace.is_pro %}
                         <strong>&infin;</strong>
-                        <span>convers&otilde;es ilimitadas</span>
+                        <span>{{ _("conversões ilimitadas") }}</span>
                         {% else %}
                         <strong>{{ account_workspace.daily_used }}</strong>
-                        <span>de {{ account_workspace.daily_limit }} na janela atual</span>
+                        <span>{{ _("de {limit} na janela atual", limit=account_workspace.daily_limit) }}</span>
                         {% endif %}
                     </div>
                     <a class="button {{ 'button-secondary' if account_workspace.is_pro else 'button-primary' }}" href="{{ url_for('main.planos') }}">
-                        Ver planos
+                        {{ _("Ver planos") }}
                         <i data-lucide="arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
@@ -54,16 +54,16 @@
                     <div class="account-card-heading">
                         <span><i data-lucide="activity" aria-hidden="true"></i></span>
                         <div>
-                            <h2>Uso di&aacute;rio</h2>
-                            <p>{% if account_workspace.is_pro %}Sem limite di&aacute;rio no PRO{% else %}{{ account_workspace.daily_used }} de {{ account_workspace.daily_limit }} convers&otilde;es usadas em 24h{% endif %}</p>
+                            <h2>{{ _("Uso diário") }}</h2>
+                            <p>{% if account_workspace.is_pro %}{{ _("Sem limite diário no PRO") }}{% else %}{{ _("{used} de {limit} conversões usadas em 24h", used=account_workspace.daily_used, limit=account_workspace.daily_limit) }}{% endif %}</p>
                         </div>
                     </div>
                     <div class="usage-meter" aria-hidden="true">
                         <span style="width: {{ account_workspace.daily_percent }}%;"></span>
                     </div>
-                    <strong>{{ account_workspace.daily_remaining }} dispon&iacute;vel</strong>
+                    <strong>{{ _("{count} disponível", count=account_workspace.daily_remaining) }}</strong>
                     {% if account_workspace.daily_reset_in %}
-                        <small>Renova em {{ account_workspace.daily_reset_in }}</small>
+                        <small>{{ _("Renova em {time}", time=account_workspace.daily_reset_in) }}</small>
                     {% endif %}
                 </article>
 
@@ -71,20 +71,20 @@
                     <div class="account-card-heading">
                         <span><i data-lucide="badge-check" aria-hidden="true"></i></span>
                         <div>
-                            <h2>Plano atual</h2>
-                            <p>{{ account_workspace.plan }}{% if account_workspace.pro_until_label %} at&eacute; {{ account_workspace.pro_until_label }}{% endif %}</p>
+                            <h2>{{ _("Plano atual") }}</h2>
+                            <p>{{ account_workspace.plan }}{% if account_workspace.pro_until_label %} {{ _("até {date}", date=account_workspace.pro_until_label) }}{% endif %}</p>
                         </div>
                     </div>
                     <dl class="plan-mini-list">
                         {% set limits = account_workspace.limits %}
-                        <div><dt>Limites</dt><dd>{% if limits.daily_conversions %}{{ limits.daily_conversions }} a cada 24h{% else %}Convers&otilde;es ilimitadas{% endif %}</dd></div>
-                        <div><dt>Maior upload</dt><dd>V&iacute;deos at&eacute; {{ limits.upload_labels.videos }}</dd></div>
-                        <div><dt>Arquivos</dt><dd>{{ limits.files_per_upload }} por envio</dd></div>
-                        <div><dt>Juntar PDF</dt><dd>At&eacute; {{ limits.merge_pdf_files }} PDFs</dd></div>
-                        <div><dt>Imagens para PDF</dt><dd>At&eacute; {{ limits.images_to_pdf_files }} imagens</dd></div>
+                        <div><dt>{{ _("Limites") }}</dt><dd>{% if limits.daily_conversions %}{{ _("{count} a cada 24h", count=limits.daily_conversions) }}{% else %}{{ _("Conversões ilimitadas") }}{% endif %}</dd></div>
+                        <div><dt>{{ _("Maior upload") }}</dt><dd>{{ _("Vídeos até {size}", size=limits.upload_labels.videos) }}</dd></div>
+                        <div><dt>{{ _("Arquivos") }}</dt><dd>{{ _("{count} por envio", count=limits.files_per_upload) }}</dd></div>
+                        <div><dt>{{ _("Juntar PDF") }}</dt><dd>{{ _("Até {count} PDFs", count=limits.merge_pdf_files) }}</dd></div>
+                        <div><dt>{{ _("Imagens para PDF") }}</dt><dd>{{ _("Até {count} imagens", count=limits.images_to_pdf_files) }}</dd></div>
                     </dl>
                     {% if account_workspace.team %}
-                    <a class="account-team-link" href="{{ url_for('teams.overview') }}">Ver minha equipe</a>
+                    <a class="account-team-link" href="{{ url_for('teams.overview') }}">{{ _("Ver minha equipe") }}</a>
                     {% endif %}
                 </article>
 
@@ -92,8 +92,8 @@
                     <div class="account-card-heading">
                         <span><i data-lucide="files" aria-hidden="true"></i></span>
                         <div>
-                            <h2>Arquivos recentes</h2>
-                            <p>&Uacute;ltimas convers&otilde;es do workspace</p>
+                            <h2>{{ _("Arquivos recentes") }}</h2>
+                            <p>{{ _("Últimas conversões do workspace") }}</p>
                         </div>
                     </div>
 
@@ -105,13 +105,13 @@
                                     <small class="file-name-safe file-name-truncated" title="{{ job.output_filename }}">{{ job.output_filename|truncate(35, True, '...', 0) }}</small>
                                 </span>
                                 <em>{{ account_workspace.status_labels.get(job.status, job.status) }}</em>
-                                <small>{{ job.created_at.strftime('%H:%M') if job.created_at else 'Agora' }}</small>
+                                <small>{{ job.created_at.strftime('%H:%M') if job.created_at else _("Agora") }}</small>
                             </a>
                         {% else %}
                             <div class="empty-recent">
                                 <i data-lucide="file-up" aria-hidden="true"></i>
-                                <strong>Nenhuma convers&atilde;o ainda</strong>
-                                <small>Envie seu primeiro arquivo para preencher esta lista.</small>
+                                <strong>{{ _("Nenhuma conversão ainda") }}</strong>
+                                <small>{{ _("Envie seu primeiro arquivo para preencher esta lista.") }}</small>
                             </div>
                         {% endfor %}
                     </div>
@@ -121,14 +121,14 @@
                     <div class="account-card-heading">
                         <span><i data-lucide="line-chart" aria-hidden="true"></i></span>
                         <div>
-                            <h2>Hist&oacute;rico</h2>
-                            <p>Resumo dos &uacute;ltimos arquivos</p>
+                            <h2>{{ _("Histórico") }}</h2>
+                            <p>{{ _("Resumo dos últimos arquivos") }}</p>
                         </div>
                     </div>
                     <div class="history-stats">
-                        <div><strong>{{ account_workspace.total_jobs }}</strong><span>Total convertido</span></div>
-                        <div><strong>{{ account_workspace.last_week_count }}</strong><span>&Uacute;ltimos 7 dias</span></div>
-                        <div><strong>{{ account_workspace.success_rate }}%</strong><span>Taxa de sucesso</span></div>
+                        <div><strong>{{ account_workspace.total_jobs }}</strong><span>{{ _("Total convertido") }}</span></div>
+                        <div><strong>{{ account_workspace.last_week_count }}</strong><span>{{ _("Últimos 7 dias") }}</span></div>
+                        <div><strong>{{ account_workspace.success_rate }}%</strong><span>{{ _("Taxa de sucesso") }}</span></div>
                     </div>
                     <div class="format-tags">
                         {% for format in account_workspace.favorite_formats %}
@@ -141,28 +141,28 @@
                     <div class="account-card-heading">
                         <span><i data-lucide="shield-check" aria-hidden="true"></i></span>
                         <div>
-                            <h2>Aparelhos</h2>
-                            <p>At&eacute; 3 conectados por conta</p>
+                            <h2>{{ _("Aparelhos") }}</h2>
+                            <p>{{ _("Até 3 conectados por conta") }}</p>
                         </div>
                     </div>
                     {% for device in account_workspace.devices %}
                     <div class="session-device">
                         <i data-lucide="monitor" aria-hidden="true"></i>
                         <div>
-                            <strong>{{ device.label }}</strong>
-                            <small>{{ 'Este aparelho' if device.id == account_workspace.current_device_id else 'Conectado' }}</small>
+                            <strong>{{ account_workspace.device_labels[device.id] }}</strong>
+                            <small>{{ _("Este aparelho") if device.id == account_workspace.current_device_id else _("Conectado") }}</small>
                         </div>
                         {% if device.id != account_workspace.current_device_id %}
                         <form method="post" action="{{ url_for('devices.sign_out_device', device_id=device.id) }}">
                             {% include "partials/csrf_field.html" %}
-                            <button class="team-action" type="submit">Desconectar</button>
+                            <button class="team-action" type="submit">{{ _("Desconectar") }}</button>
                         </form>
                         {% endif %}
                     </div>
                     {% else %}
                     <div class="session-device">
                         <i data-lucide="monitor" aria-hidden="true"></i>
-                        <div><strong>Dispositivo atual</strong><small>Sess&atilde;o local ativa</small></div>
+                        <div><strong>{{ _("Dispositivo atual") }}</strong><small>{{ _("Sessão local ativa") }}</small></div>
                     </div>
                     {% endfor %}
                 </article>

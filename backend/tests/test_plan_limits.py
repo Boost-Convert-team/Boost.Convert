@@ -100,8 +100,8 @@ class PricingPageTests(unittest.TestCase):
     def test_pricing_page_has_limits_and_no_checkout(self) -> None:
         html = self.client.get("/planos").get_data(as_text=True)
 
-        for text in ("Juntar at&eacute; 32 PDFs", "Juntar at&eacute; 650 PDFs",
-                     "At&eacute; 25 imagens em um PDF", "At&eacute; 100 imagens em um PDF"):
+        for text in ("Juntar até 32 PDFs", "Juntar até 650 PDFs",
+                     "Até 25 imagens em um PDF", "Até 100 imagens em um PDF"):
             self.assertIn(text, html)
         self.assertIn("Em breve", html)
         for payment_word in ("Mercado Pago", "checkout", "Pagamento"):

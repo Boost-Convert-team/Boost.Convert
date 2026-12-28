@@ -5,6 +5,8 @@ from decimal import ROUND_HALF_UP, Decimal
 from Blueprints.billing.errors import CheckoutNotAllowedError
 from Blueprints.billing.plans import BillingCycle, add_months, format_brl
 from Blueprints.services.access.access_service import brazil_date_label
+from i18n.markers import translatable
+from i18n.messages import translate
 
 MIN_TEAM_SEATS = 3
 MAX_TEAM_SEATS = 300
@@ -27,9 +29,9 @@ class TeamTier:
 
 
 TEAM_TIERS = (
-    TeamTier(3, Decimal("19.90"), "3 a 10 pessoas"),
-    TeamTier(11, Decimal("15.90"), "11 a 50 pessoas"),
-    TeamTier(51, Decimal("11.90"), "51 pessoas ou mais"),
+    TeamTier(3, Decimal("19.90"), translatable("3 a 10 pessoas")),
+    TeamTier(11, Decimal("15.90"), translatable("11 a 50 pessoas")),
+    TeamTier(51, Decimal("11.90"), translatable("51 pessoas ou mais")),
 )
 
 
@@ -69,11 +71,15 @@ def period_offer(seats: int, cycle: BillingCycle, now: datetime) -> TeamOffer:
     is_annual = cycle is BillingCycle.ANNUAL
     months_charged = MONTHS_CHARGED_PER_YEAR if is_annual else 1
     period_end = add_months(now, 12 if is_annual else 1)
-    period_label = "1 ano" if is_annual else "1 mês"
+    period_label = translate("1 ano") if is_annual else translate("1 mês")
 
     return TeamOffer(
         cycle=cycle,
-        title=f"BoostConvert PRO Equipe: {seats} pessoas por {period_label}",
+        title=translate(
+            "BoostConvert PRO Equipe: {seats} pessoas por {period}",
+            seats=seats,
+            period=period_label,
+        ),
         price=monthly_seat_price(seats) * seats * months_charged,
         seats=seats,
         seconds=int((period_end - now).total_seconds()),
@@ -99,7 +105,11 @@ def extra_seats_offer(
 
     return TeamOffer(
         cycle=BillingCycle.MONTHLY,
-        title=f"BoostConvert PRO Equipe: +{extra_seats} vagas até {brazil_date_label(paid_until)}",
+        title=translate(
+            "BoostConvert PRO Equipe: +{seats} vagas até {date}",
+            seats=extra_seats,
+            date=brazil_date_label(paid_until),
+        ),
         price=max(price, SMALLEST_CHARGE),
         seats=extra_seats,
         seconds=seconds,

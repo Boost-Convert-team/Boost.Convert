@@ -1,9 +1,10 @@
 (function () {
+    const { translate } = window.BoostI18n;
     const UPLOAD_HEADER = "X-Boost-Upload";
     const CSRF_SELECTOR = 'input[name="_csrf_token"]';
-    const CONNECTION_MESSAGE = "A conexão caiu durante o envio. Verifique sua internet e tente de novo.";
-    const TOO_LARGE_MESSAGE = "O envio passou do limite de tamanho aceito.";
-    const SERVER_MESSAGE = "Não foi possível enviar agora. Tente de novo em instantes.";
+    const CONNECTION_MESSAGE = translate("A conexão caiu durante o envio. Verifique sua internet e tente de novo.");
+    const TOO_LARGE_MESSAGE = translate("O envio passou do limite de tamanho aceito.");
+    const SERVER_MESSAGE = translate("Não foi possível enviar agora. Tente de novo em instantes.");
 
     async function submitUpload(form, action, onProgress) {
         await refreshCsrfToken(form);
@@ -88,7 +89,7 @@
     }
 
     function getProgressLabel(percent) {
-        return percent < 100 ? `Enviando ${percent}%` : "Processando";
+        return percent < 100 ? translate("Enviando {percent}%", { percent }) : translate("Processando");
     }
 
     window.BoostUpload = {

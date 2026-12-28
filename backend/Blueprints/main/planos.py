@@ -15,14 +15,16 @@ from Blueprints.main.upload_requests import is_upload_request
 from Blueprints.services.access.access_service import FREE_PLAN, PRO_PLAN, has_personal_pro, has_unlimited_pro
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_plan_limits
 from Blueprints.billing.team_time import find_owned_team
+from i18n.markers import translatable
+from i18n.messages import translate
 
 planos_bp = Blueprint("main", __name__)
 
 
 CDC_WITHDRAWAL_DAYS = 7
 PLANOS_PATH = "/planos"
-PLANOS_TITLE = "Planos BoostConvert | Free e PRO para converter arquivos"
-PLANOS_DESCRIPTION = (
+PLANOS_TITLE = translatable("Planos BoostConvert | Free e PRO para converter arquivos")
+PLANOS_DESCRIPTION = translatable(
     "Compare o Free e o BoostConvert PRO: mais conversões, arquivos maiores e mais PDFs "
     "por envio. PRO por Pix ou cartão, sem renovação automática."
 )
@@ -44,14 +46,14 @@ def build_plan_offer_schemas() -> list[dict[str, object]]:
 
 def build_planos_seo() -> dict[str, object]:
     breadcrumbs = [
-        {"name": "Início", "url": public_url("/")},
-        {"name": "Planos", "url": public_url(PLANOS_PATH)},
+        {"name": translate("Início"), "url": public_url("/")},
+        {"name": translate("Planos"), "url": public_url(PLANOS_PATH)},
     ]
     seo = build_seo(
-        title=PLANOS_TITLE,
-        meta_description=PLANOS_DESCRIPTION,
+        title=translate(PLANOS_TITLE),
+        meta_description=translate(PLANOS_DESCRIPTION),
         path=PLANOS_PATH,
-        h1="Planos BoostConvert",
+        h1=translate("Planos BoostConvert"),
     )
     seo["schemas"] = [
         web_application_schema(

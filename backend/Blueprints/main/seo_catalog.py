@@ -21,6 +21,9 @@ from typing import Any, Literal, Mapping
 
 from Blueprints.main.format_profiles import get_format_profile
 from Blueprints.main.seo_helpers import public_url
+from i18n.cache import cached_by_language
+from i18n.markers import translatable
+from i18n.messages import localize, translate
 
 
 SeoStatus = Literal["draft", "indexable", "noindex", "retired"]
@@ -1885,12 +1888,12 @@ _FORMAT_LABELS = MappingProxyType(
         "csv": "CSV",
         "doc": "DOC",
         "docx": "DOCX",
-        "files": "arquivos",
+        "files": translatable("arquivos"),
         "flac": "FLAC",
         "gif": "GIF",
         "heic": "HEIC",
         "html": "HTML",
-        "images": "imagens",
+        "images": translatable("imagens"),
         "jpg": "JPG",
         "jpeg": "JPEG",
         "json": "JSON",
@@ -2031,7 +2034,7 @@ _TOOLS_THAT_REWRITE_PDF = frozenset(
         "pdf-watermark",
     }
 )
-_DIGITAL_SIGNATURE_NOTICE = (
+_DIGITAL_SIGNATURE_NOTICE = translatable(
     "Se o PDF tem assinatura digital, ela perde a validade no arquivo novo. Guarde o original e assine depois."
 )
 
@@ -2057,7 +2060,7 @@ def normalize_slug(value: str) -> str:
 def _format_label(value: str) -> str:
     key = value.strip().lower()
 
-    return _FORMAT_LABELS.get(key, key.replace("-", " ").upper())
+    return translate(_FORMAT_LABELS.get(key, key.replace("-", " ").upper()))
 
 
 def _infer_category(slug: str, source: str | None, target: str | None) -> str:
@@ -2097,7 +2100,7 @@ def _parse_accept(accept: str | None, source: str | None) -> tuple[str, ...]:
         if formats:
             return formats
 
-    return (_format_label(source),) if source else ("Consulte a ferramenta",)
+    return (_format_label(source),) if source else (translate("Consulte a ferramenta"),)
 
 
 def _fallback_related(slug: str, category: str) -> tuple[str, ...]:
@@ -2131,70 +2134,79 @@ def build_fallback_tool_seo(
         target_label = _format_label(target)
         source_profile = get_format_profile(source)
         target_profile = get_format_profile(target)
-        h1 = f"Converter {source_label} para {target_label} Online"
+        labels = {"source": source_label, "target": target_label}
+        h1 = translate("Converter {source} para {target} Online", **labels)
         title = f"{h1} | BoostConvert"
-        description = (
-            f"Converta {source_label} para {target_label} online e grátis, direto no navegador. "
-            f"{target_profile.use}"
+        lead = translate(
+            "Converta {source} para {target} online e grátis, direto no navegador.",
+            **labels,
         )
-        intro = (
-            f"Transforme {source_label} em {target_label} pelo navegador, sem instalar programas. "
-            f"{source_profile.what} {target_profile.what}"
+        description = f"{lead} {target_profile.use}"
+        opening = translate(
+            "Transforme {source} em {target} pelo navegador, sem instalar programas.",
+            **labels,
         )
+        intro = f"{opening} {source_profile.what} {target_profile.what}"
         output_formats = (target_label,)
-        how_to_question = f"Como converter {source_label} para {target_label} online?"
+        how_to_question = translate("Como converter {source} para {target} online?", **labels)
         technical_notes = (
-            f"A ferramenta recebe {', '.join(accepted_formats)} e gera uma saída {target_label}.",
+            translate(
+                "A ferramenta recebe {formats} e gera uma saída {target}.",
+                formats=", ".join(accepted_formats),
+                target=target_label,
+            ),
             target_profile.caution,
-            "A conversão cria um novo arquivo e não altera a cópia que permanece no dispositivo.",
+            translate("A conversão cria um novo arquivo e não altera a cópia que permanece no dispositivo."),
         )
         limitations = (
             source_profile.caution,
-            "Arquivos protegidos, corrompidos ou com recursos não suportados podem falhar.",
-            "A troca de formato não aumenta a qualidade ou a resolução real do conteúdo original.",
+            translate("Arquivos protegidos, corrompidos ou com recursos não suportados podem falhar."),
+            translate("A troca de formato não aumenta a qualidade ou a resolução real do conteúdo original."),
         )
         extra_faq = (
             (
-                f"Por que converter {source_label} para {target_label}?",
+                translate("Por que converter {source} para {target}?", **labels),
                 f"{target_profile.use} {source_profile.use}",
             ),
             (
-                f"A conversão de {source_label} para {target_label} mantém tudo igual?",
-                f"Não há garantia de identidade entre formatos. {target_profile.caution}",
+                translate("A conversão de {source} para {target} mantém tudo igual?", **labels),
+                f"{translate('Não há garantia de identidade entre formatos.')} {target_profile.caution}",
             ),
         )
     else:
-        action_name, action_description, action_use = _SPECIAL_ACTIONS.get(
-            normalized,
-            (
-                str(name or normalized.replace("-", " ")).replace("->", " para ").strip().title(),
-                "Use a ferramenta online e gere um novo arquivo a partir de uma entrada compatível.",
-                "Tudo acontece no navegador, sem instalar programas.",
-            ),
+        action_name, action_description, action_use = localize(
+            _SPECIAL_ACTIONS.get(
+                normalized,
+                (
+                    str(name or normalized.replace("-", " ")).replace("->", " para ").strip().title(),
+                    translatable("Use a ferramenta online e gere um novo arquivo a partir de uma entrada compatível."),
+                    translatable("Tudo acontece no navegador, sem instalar programas."),
+                ),
+            )
         )
-        h1 = f"{action_name} Online"
+        h1 = translate("{action} Online", action=action_name)
         title = f"{h1} | BoostConvert"
         description = f"{action_description} {action_use}"
-        intro = (
-            f"{action_description} O processamento cria um novo resultado e mantém separado "
-            f"o arquivo que permanece no seu dispositivo. {action_use}"
+        separate_copy = translate(
+            "O processamento cria um novo resultado e mantém separado o arquivo que permanece no seu dispositivo."
         )
-        output_formats = ("Consulte a ferramenta",)
-        how_to_question = f"Como funciona a ferramenta {action_name}?"
+        intro = f"{action_description} {separate_copy} {action_use}"
+        output_formats = (translate("Consulte a ferramenta"),)
+        how_to_question = translate("Como funciona a ferramenta {action}?", action=action_name)
         technical_notes = (
-            f"Formatos aceitos: {', '.join(accepted_formats)}.",
-            "As opções exibidas pela própria ferramenta definem o processamento disponível.",
-            "O resultado deve ser conferido antes de substituir ou descartar o arquivo original.",
+            translate("Formatos aceitos: {formats}.", formats=", ".join(accepted_formats)),
+            translate("As opções exibidas pela própria ferramenta definem o processamento disponível."),
+            translate("O resultado deve ser conferido antes de substituir ou descartar o arquivo original."),
         )
         limitations = (
-            "Arquivos protegidos, corrompidos ou com recursos não suportados podem falhar.",
-            "Os resultados dependem da estrutura e da integridade do arquivo enviado.",
-            "A ferramenta não corrige automaticamente problemas existentes no conteúdo original.",
+            translate("Arquivos protegidos, corrompidos ou com recursos não suportados podem falhar."),
+            translate("Os resultados dependem da estrutura e da integridade do arquivo enviado."),
+            translate("A ferramenta não corrige automaticamente problemas existentes no conteúdo original."),
         )
         extra_faq = (
             (
-                "O resultado será idêntico ao original?",
-                "O conteúdo é mantido, mas a ferramenta gera um arquivo novo. Confira o resultado antes de apagar o original.",
+                translate("O resultado será idêntico ao original?"),
+                translate("O conteúdo é mantido, mas a ferramenta gera um arquivo novo. Confira o resultado antes de apagar o original."),
             ),
         )
 
@@ -2205,29 +2217,31 @@ def build_fallback_tool_seo(
         description=description,
         h1=h1,
         intro=intro,
-        how_to=_steps(
-            f"Escolha um dos formatos aceitos: {', '.join(accepted_formats)}.",
-            "Baixe o novo arquivo e confira o conteúdo no aplicativo de destino.",
+        how_to=localize(
+            _steps(
+                translate("Escolha um dos formatos aceitos: {formats}.", formats=", ".join(accepted_formats)),
+                translate("Baixe o novo arquivo e confira o conteúdo no aplicativo de destino."),
+            )
         ),
         benefits=(
-            "Executa o processamento diretamente pelo fluxo online da plataforma.",
-            "Gera um novo arquivo sem alterar a cópia mantida no dispositivo.",
-            "Informa os formatos aceitos antes do envio.",
+            translate("Executa o processamento diretamente pelo fluxo online da plataforma."),
+            translate("Gera um novo arquivo sem alterar a cópia mantida no dispositivo."),
+            translate("Informa os formatos aceitos antes do envio."),
         ),
         technical_notes=technical_notes,
         accepted_formats=accepted_formats,
         output_formats=output_formats,
         limitations=limitations,
-        security=_COMMON_SECURITY,
+        security=localize(_COMMON_SECURITY),
         faq=_faq(
             (
                 how_to_question,
-                "Selecione um arquivo aceito, inicie o processamento e baixe o resultado quando a conversão terminar.",
+                translate("Selecione um arquivo aceito, inicie o processamento e baixe o resultado quando a conversão terminar."),
             ),
             *extra_faq,
             (
-                "O arquivo original é alterado?",
-                "Não. A plataforma cria um novo resultado; a cópia que está no seu dispositivo permanece separada.",
+                translate("O arquivo original é alterado?"),
+                translate("Não. A plataforma cria um novo resultado; a cópia que está no seu dispositivo permanece separada."),
             ),
         ),
         related_tools=_fallback_related(normalized, category),
@@ -2241,9 +2255,10 @@ def warn_about_digital_signature(record: ToolSeo) -> ToolSeo:
     if record.slug not in _TOOLS_THAT_REWRITE_PDF:
         return record
 
-    return replace(record, limitations=(_DIGITAL_SIGNATURE_NOTICE, *record.limitations))
+    return replace(record, limitations=(translate(_DIGITAL_SIGNATURE_NOTICE), *record.limitations))
 
 
+@cached_by_language(maxsize=512)
 def get_tool_seo(
     slug: str,
     *,
@@ -2254,25 +2269,39 @@ def get_tool_seo(
 
     normalized = normalize_slug(slug)
 
-    record = TOOL_SEO.get(normalized) or build_fallback_tool_seo(
-        normalized,
-        name=name,
-        accept=accept,
-    )
+    record = TOOL_SEO.get(normalized)
 
-    return warn_about_digital_signature(record)
+    if record is not None:
+        return warn_about_digital_signature(localize(record))
+
+    return warn_about_digital_signature(
+        build_fallback_tool_seo(
+            normalized,
+            name=name,
+            accept=accept,
+        )
+    )
 
 
 def get_hub_seo(key: str) -> CategorySeo:
     """Return hub metadata by category key."""
 
-    return CATEGORIES[str(key).strip().lower()]
+    record = CATEGORIES[str(key).strip().lower()]
+
+    return replace(localize(record), name=translate(record.name))
 
 
 def get_page_seo(key: str) -> PageSeo:
     """Return institutional or collection-page metadata by key."""
 
-    return PAGES[str(key).strip().lower()]
+    return localize(PAGES[str(key).strip().lower()])
+
+
+@cached_by_language(maxsize=128)
+def get_guide_seo(slug: str) -> GuideSeo | None:
+    """Return an evergreen guide record by slug, or None when it does not exist."""
+
+    return localize(GUIDES.get(slug))
 
 
 def as_serializable_dict(record: Any) -> dict[str, Any]:
@@ -2325,6 +2354,7 @@ __all__ = (
     "ToolSeo",
     "as_serializable_dict",
     "build_fallback_tool_seo",
+    "get_guide_seo",
     "get_hub_seo",
     "get_page_seo",
     "get_tool_seo",

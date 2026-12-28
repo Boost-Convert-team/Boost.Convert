@@ -2,7 +2,7 @@
     {% if messages %}
         <ul class="flash-list auth-flash" role="alert">
             {% for message in messages %}
-                <li>{{ message }}</li>
+                <li>{{ message|translated }}</li>
             {% endfor %}
         </ul>
     {% endif %}

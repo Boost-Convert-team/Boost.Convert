@@ -22,6 +22,7 @@ from Blueprints.main.seo_catalog import (
     GUIDES,
     UPDATED_AT,
     as_serializable_dict,
+    get_guide_seo,
     get_hub_seo,
     get_page_seo,
     get_tool_seo,
@@ -37,14 +38,16 @@ from Blueprints.main.seo_helpers import (
     website_schema,
 )
 from Blueprints.main.smart_drop import format_conversion_label, get_tools_for_extension
-from Blueprints.main.tools_registry import TOOLS
+from Blueprints.main.tools_registry import TOOLS, get_localized_tools, localize_tool
 from Blueprints.main.upload_requests import is_upload_request
 from Blueprints.services.access.access_service import PRO_PLAN, is_pro_user
 from Blueprints.services.access.upload_limits import upload_limits_for
 from Blueprints.services.convertions_services.conversion_rules.conversion_options import (
-    get_conversion_options,
+    get_displayed_conversion_options,
 )
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_tool_limit_info
+from i18n.markers import translatable
+from i18n.messages import localize, translate, translate_message
 
 home_bp = Blueprint("home", __name__)
 
@@ -59,27 +62,27 @@ PAGE_PICKERS = {
     "/convert/pdf-remove-pages": {
         "mode": "remove",
         "field": "pages_to_delete",
-        "hint": "Clique nas páginas que quer remover",
+        "hint": translatable("Clique nas páginas que quer remover"),
     },
     "/convert/pdf-extract-pages": {
         "mode": "extract",
         "field": "pages_to_extract",
-        "hint": "Clique nas páginas que quer extrair",
+        "hint": translatable("Clique nas páginas que quer extrair"),
     },
     "/convert/pdf-organize": {
         "mode": "order",
         "field": "page_order",
-        "hint": "Arraste as páginas para a ordem certa",
+        "hint": translatable("Arraste as páginas para a ordem certa"),
     },
     "/convert/pdf-rotate": {
         "mode": "apply",
         "field": "page_ranges",
-        "hint": "Clique nas páginas que quer girar",
+        "hint": translatable("Clique nas páginas que quer girar"),
     },
     "/convert/pdf-number-pages": {
         "mode": "apply",
         "field": "page_ranges",
-        "hint": "Clique nas páginas que quer numerar",
+        "hint": translatable("Clique nas páginas que quer numerar"),
     },
 }
 TOOL_NAME_ALIASES = {"excel": "xlsx", "text": "txt"}
@@ -205,7 +208,7 @@ def resolve_tool_card(slug, functional_index=None):
 
 
 def resolve_guide_card(slug):
-    guide = GUIDES.get(slug)
+    guide = get_guide_seo(slug)
 
     if guide is None or guide.status != "indexable":
         return None
@@ -215,7 +218,7 @@ def resolve_guide_card(slug):
         {
             "meta_description": guide.description,
             "excerpt": guide.summary,
-            "read_time": "6 min de leitura",
+            "read_time": translate("6 min de leitura"),
         }
     )
 
@@ -230,17 +233,29 @@ def build_tool_page_seo(tool, slug):
     related_guides = [resolve_guide_card(item) for item in record.related_guides]
     category = get_hub_seo(record.category)
     breadcrumbs = breadcrumb_items(
-        ("Início", "/"),
+        (translate("Início"), "/"),
         (category.h1, category.path),
         (record.h1, record.path),
     )
     limit_info = get_tool_limit_info(tool)
     real_limits = [
-        f"Até {limit_info['free_file_count_limit']} arquivos por envio no Free e "
-        f"{limit_info['pro_file_count_limit']} no Pro.",
-        f"Plano gratuito: arquivos de até {limit_info['free_upload_limit_label']} nesta categoria.",
-        f"Plano Pro: arquivos de até {limit_info['pro_upload_limit_label']} nesta categoria.",
-        f"Plano gratuito: até {limit_info['free_daily_limit']} conversões a cada 24 horas.",
+        translate(
+            "Até {free_count} arquivos por envio no Free e {pro_count} no Pro.",
+            free_count=limit_info["free_file_count_limit"],
+            pro_count=limit_info["pro_file_count_limit"],
+        ),
+        translate(
+            "Plano gratuito: arquivos de até {size} nesta categoria.",
+            size=limit_info["free_upload_limit_label"],
+        ),
+        translate(
+            "Plano Pro: arquivos de até {size} nesta categoria.",
+            size=limit_info["pro_upload_limit_label"],
+        ),
+        translate(
+            "Plano gratuito: até {count} conversões a cada 24 horas.",
+            count=limit_info["free_daily_limit"],
+        ),
     ]
 
     seo = build_seo(
@@ -287,7 +302,7 @@ def build_tool_application_schema(seo, tool):
 
 def build_page_seo(page_key, *, robots=None, schemas=()):
     page = get_page_seo(page_key)
-    breadcrumbs = breadcrumb_items(("Início", "/"), (page.h1, page.path))
+    breadcrumbs = breadcrumb_items((translate("Início"), "/"), (page.h1, page.path))
     page_data = as_serializable_dict(page)
     page_data.update(
         {
@@ -330,7 +345,7 @@ def build_hub_page(hub_key):
             if card:
                 cards.append(card)
 
-    breadcrumbs = breadcrumb_items(("Início", "/"), (hub.h1, hub.path))
+    breadcrumbs = breadcrumb_items((translate("Início"), "/"), (hub.h1, hub.path))
     related_hubs = [
         {
             "name": item.name,
@@ -340,8 +355,9 @@ def build_hub_page(hub_key):
             "icon": HUB_ICONS[key],
             "card_class": HUB_CARD_CLASSES[key],
         }
-        for key, item in CATEGORIES.items()
+        for key in CATEGORIES
         if key != hub_key
+        for item in [get_hub_seo(key)]
     ]
     hub_data = as_serializable_dict(hub)
     hub_data.update(
@@ -352,7 +368,7 @@ def build_hub_page(hub_key):
             "tools": cards,
             "breadcrumbs": breadcrumbs,
             "related_hubs": related_hubs,
-            "tools_description": f"{len(cards)} ferramentas funcionais nesta categoria.",
+            "tools_description": translate("{count} ferramentas funcionais nesta categoria.", count=len(cards)),
         }
     )
     seo = build_seo(
@@ -379,7 +395,16 @@ def home():
         schemas=(website_schema(),),
     )
 
-    return render_template("home.html", page=page, seo=seo, **build_pricing_context())
+    hero_phrases = translate("online.|sem complicação.|sem instalar nada.|com poucos cliques.|em qualquer lugar.|com segurança.")
+
+    return render_template(
+        "home.html",
+        page=page,
+        seo=seo,
+        hero_phrases=hero_phrases,
+        longest_hero_phrase=max(hero_phrases.split("|"), key=len),
+        **build_pricing_context(),
+    )
 
 
 @home_bp.route("/robots.txt")
@@ -520,7 +545,7 @@ def contact_page():
     page["channels"] = [
         {
             "name": "Instagram",
-            "description": "Perfil público do BoostConvert no Instagram.",
+            "description": translate("Perfil público do BoostConvert no Instagram."),
             "url": "https://www.instagram.com/boost.convert/",
             "icon": "camera",
             "external": True,
@@ -547,7 +572,7 @@ def conta():
 def tools():
     _, seo = build_page_seo("tools")
 
-    return render_template("tools.html", tools=TOOLS, seo=seo)
+    return render_template("tools.html", tools=get_localized_tools(), seo=seo)
 
 
 def render_category_hub(hub_key):
@@ -599,8 +624,8 @@ def guides_index():
 
 @home_bp.route("/guides/<slug>")
 def guide_detail(slug):
-    guide = GUIDES.get(slug)
-    sections = GUIDE_CONTENT.get(slug)
+    guide = get_guide_seo(slug)
+    sections = localize(GUIDE_CONTENT.get(slug))
 
     if guide is None or sections is None or guide.status != "indexable":
         abort(404)
@@ -614,8 +639,8 @@ def guide_detail(slug):
         if item.slug != slug and item.status == "indexable"
     ][:3]
     breadcrumbs = breadcrumb_items(
-        ("Início", "/"),
-        ("Guias", "/guides"),
+        (translate("Início"), "/"),
+        (translate("Guias"), "/guides"),
         (guide.h1, guide.path),
     )
     guide_data = as_serializable_dict(guide)
@@ -626,8 +651,8 @@ def guide_detail(slug):
             "excerpt": guide.summary,
             "sections": sections,
             "breadcrumbs": breadcrumbs,
-            "author": "Equipe BoostConvert",
-            "read_time": "6 min de leitura",
+            "author": translate("Equipe BoostConvert"),
+            "read_time": translate("6 min de leitura"),
         }
     )
     seo = build_seo(
@@ -673,12 +698,12 @@ def converter_tool(slug):
 
     return render_template(
         "converter_tool.html",
-        tool=tool,
-        conversion_options=get_conversion_options(tool["route"]),
+        tool=localize_tool(tool),
+        conversion_options=get_displayed_conversion_options(tool["route"]),
         required_options=REQUIRED_OPTIONS,
         option_visibility=OPTION_VISIBILITY,
         has_signature=tool["route"] in SIGNATURE_ROUTES,
-        page_picker=PAGE_PICKERS.get(tool["route"]),
+        page_picker=localize(PAGE_PICKERS.get(tool["route"])),
         seo=build_tool_page_seo(tool, slug),
     )
 
@@ -731,7 +756,7 @@ def conversion_status_json(job_id):
             "original_filename": job.original_filename,
             "output_filename": job.output_filename,
             "options": job.options,
-            "error_message": job.error_message,
+            "error_message": translate_message(job.error_message or "") or None,
             "download_url": f"/conversions/{job.id}/download" if is_job_downloadable(job) else None,
         }
     )

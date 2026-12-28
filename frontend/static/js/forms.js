@@ -1,4 +1,15 @@
 (function () {
+    const { translatable, translate } = window.BoostI18n;
+    const REMOVED_FILES_MESSAGES = {
+        oversized: translatable("{count} arquivo(s) passam de {size}, o limite do plano {plan}, e ficaram de fora."),
+        overflow: translatable("O plano {plan} aceita até {limit} arquivo(s) por envio; {count} ficaram de fora."),
+        overTotal: translatable("Os arquivos juntos passam de {size}, o limite do plano {plan}; {count} ficaram de fora.")
+    };
+    const REFUSED_FILES_MESSAGES = {
+        oversized: translatable("{count} arquivo(s) passam de {size}, o limite do plano {plan}, e não podem ser enviados."),
+        overflow: translatable("O plano {plan} aceita até {limit} arquivo(s) por envio; {count} não podem ser enviados."),
+        overTotal: translatable("Os arquivos juntos passam de {size}, o limite do plano {plan}; {count} não podem ser enviados.")
+    };
     const MAX_HERO_THUMBNAILS = 3;
 
     function initUploadZones() {
@@ -109,7 +120,7 @@
         if (form && submitButton) initUploadSubmit(form, submitButton, () => {
             if (state.files.length >= rules.minFiles) return true;
 
-            showError(`Adicione pelo menos ${rules.minFiles} arquivos para continuar.`);
+            showError(translate("Adicione pelo menos {count} arquivos para continuar.", { count: rules.minFiles }));
             return false;
         }, showError);
     }
@@ -126,7 +137,7 @@
         const setSending = (sending) => {
             isSending = sending;
             setButtonLoading(button, sending);
-            label.textContent = sending ? "Enviando" : defaultLabel;
+            label.textContent = sending ? translate("Enviando") : defaultLabel;
         };
 
         form.addEventListener("submit", async (event) => {
@@ -176,10 +187,10 @@
 
         if (unsupportedCount) {
             const formats = accepted.map((extension) => `.${extension}`).join(", ");
-            messages.push(`Esta ferramenta aceita ${formats}. ${unsupportedCount} arquivo(s) ignorado(s).`);
+            messages.push(translate("Esta ferramenta aceita {formats}. {count} arquivo(s) ignorado(s).", { formats, count: unsupportedCount }));
         }
 
-        if (emptyCount) messages.push(`${emptyCount} arquivo(s) vazio(s) ignorado(s).`);
+        if (emptyCount) messages.push(translate("{count} arquivo(s) vazio(s) ignorado(s).", { count: emptyCount }));
 
         return { files: filled, message: messages.join(" ") };
     }
@@ -200,7 +211,7 @@
         };
     }
 
-    function applyPlanLimits(files, limits) {
+    function applyPlanLimits(files, limits, texts = REMOVED_FILES_MESSAGES) {
         if (!limits) return { files, message: "", blocked: false };
 
         const fitting = files.filter((file) => file.size <= limits.maxBytes);
@@ -209,19 +220,12 @@
         const oversized = files.length - fitting.length;
         const overflow = fitting.length - counted.length;
         const overTotal = counted.length - kept.length;
+        const values = { size: limits.maxSizeLabel, plan: limits.planLabel, limit: limits.maxFiles };
         const messages = [];
 
-        if (oversized) {
-            messages.push(`${oversized} arquivo(s) passam de ${limits.maxSizeLabel}, o limite do plano ${limits.planLabel}, e ficaram de fora.`);
-        }
-
-        if (overflow) {
-            messages.push(`O plano ${limits.planLabel} aceita até ${limits.maxFiles} arquivo(s) por envio; ${overflow} ficaram de fora.`);
-        }
-
-        if (overTotal) {
-            messages.push(`Os arquivos juntos passam de ${limits.maxSizeLabel}, o limite do plano ${limits.planLabel}; ${overTotal} ficaram de fora.`);
-        }
+        if (oversized) messages.push(translate(texts.oversized, { ...values, count: oversized }));
+        if (overflow) messages.push(translate(texts.overflow, { ...values, count: overflow }));
+        if (overTotal) messages.push(translate(texts.overTotal, { ...values, count: overTotal }));
 
         return { files: kept, message: messages.join(" "), blocked: messages.length > 0 };
     }
@@ -259,7 +263,7 @@
         }
 
         note.textContent = fileCount
-            ? `${fileCount} arquivo(s) pronto(s) para converter`
+            ? translate("{count} arquivo(s) pronto(s) para converter", { count: fileCount })
             : note.dataset.defaultText || "";
     }
 
@@ -271,7 +275,7 @@
 
         const requiredExtension = getFileExtension(existingFiles[0] || incomingFiles[0]);
         if (!requiredExtension) {
-            return { files: existingFiles, message: "Não foi possível identificar a extensão do arquivo." };
+            return { files: existingFiles, message: translate("Não foi possível identificar a extensão do arquivo.") };
         }
 
         const acceptedFiles = incomingFiles.filter((file) => getFileExtension(file) === requiredExtension);
@@ -279,7 +283,7 @@
         return {
             files: existingFiles.concat(acceptedFiles),
             message: rejectedCount
-                ? `Adicione apenas arquivos .${requiredExtension.toUpperCase()}. ${rejectedCount} arquivo(s) ignorado(s).`
+                ? translate("Adicione apenas arquivos .{extension}. {count} arquivo(s) ignorado(s).", { extension: requiredExtension.toUpperCase(), count: rejectedCount })
                 : ""
         };
     }
@@ -362,7 +366,7 @@
             item.appendChild(createMoveControls(file, index, total, actions));
         }
 
-        const removeButton = createFileAction("x", `Remover ${file.name}`, () => {
+        const removeButton = createFileAction("x", translate("Remover {name}", { name: file.name }), () => {
             actions.remove(index);
             return () => actions.focusFile(index, ".file-remove");
         });
@@ -384,9 +388,9 @@
             actions.move(index, target);
             return () => actions.focusFile(target, selector);
         };
-        const backButton = createFileAction("chevron-left", `Mover ${file.name} para trás`, moveTo(index - 1, ".file-move-back"));
+        const backButton = createFileAction("chevron-left", translate("Mover {name} para trás", { name: file.name }), moveTo(index - 1, ".file-move-back"));
         const position = document.createElement("span");
-        const forwardButton = createFileAction("chevron-right", `Mover ${file.name} para frente`, moveTo(index + 1, ".file-move-forward"));
+        const forwardButton = createFileAction("chevron-right", translate("Mover {name} para frente", { name: file.name }), moveTo(index + 1, ".file-move-forward"));
 
         controls.className = "file-move-controls";
         position.textContent = String(index + 1);
@@ -532,8 +536,8 @@
                 selectedFile.hidden = true;
                 selectedFile.textContent = "";
                 selectedFile.removeAttribute("title");
-                if (uploadTitle) uploadTitle.textContent = "Arraste seu arquivo aqui";
-                if (uploadButtonLabel) uploadButtonLabel.textContent = "Selecionar arquivo";
+                if (uploadTitle) uploadTitle.textContent = translate("Arraste seu arquivo aqui");
+                if (uploadButtonLabel) uploadButtonLabel.textContent = translate("Selecionar arquivo");
                 return;
             }
 
@@ -542,10 +546,10 @@
             selectedFile.hidden = false;
             selectedFile.textContent = fileList.length === 1
                 ? `${firstFile.name} - ${window.BoostUtils.formatBytes(firstFile.size)}`
-                : `${fileList.length} arquivos selecionados - ${window.BoostUtils.formatBytes(totalSize)}`;
+                : translate("{count} arquivos selecionados - {size}", { count: fileList.length, size: window.BoostUtils.formatBytes(totalSize) });
             selectedFile.title = fileList.map((currentFile) => currentFile.name).join(", ");
-            if (uploadTitle) uploadTitle.textContent = "Arquivo pronto para converter";
-            if (uploadButtonLabel) uploadButtonLabel.textContent = "Trocar arquivo";
+            if (uploadTitle) uploadTitle.textContent = translate("Arquivo pronto para converter");
+            if (uploadButtonLabel) uploadButtonLabel.textContent = translate("Trocar arquivo");
         };
 
         const setHeroFiles = (files, shouldAppend = false) => {
@@ -568,8 +572,8 @@
             if (!message) return;
             const link = document.createElement("a");
             link.href = toolsUrl || "/tools";
-            link.textContent = "Ver todas as ferramentas";
-            message.replaceChildren(`Ainda não convertemos .${extension}. `, link);
+            link.textContent = translate("Ver todas as ferramentas");
+            message.replaceChildren(`${translate("Ainda não convertemos .{extension}.", { extension })} `, link);
         };
 
         const createSubmitOption = (tool) => {
@@ -599,15 +603,15 @@
             if (isSending) return;
 
             setSending(true);
-            setMessage("Levando seu arquivo para a ferramenta");
+            setMessage(translate("Levando seu arquivo para a ferramenta"));
             await window.BoostFileHandoff.sendFiles(heroFiles, pageUrl);
             window.location.assign(pageUrl);
         };
 
         const getOptionHint = (tool) => {
-            if (tool.submit_directly) return tool.output === tool.name ? "Converter agora" : tool.name;
-            if (tool.pro_only && !tool.needs_options) return "Exclusivo PRO: ver na página";
-            return "Ajustar opções na página";
+            if (tool.submit_directly) return tool.output === tool.name ? translate("Converter agora") : tool.name;
+            if (tool.pro_only && !tool.needs_options) return translate("Exclusivo PRO: ver na página");
+            return translate("Ajustar opções na página");
         };
 
         const createOption = (tool) => {
@@ -641,7 +645,7 @@
             form.classList.add("has-conversions");
             panel.hidden = false;
             optionsList.replaceChildren(...tools.map(createOption));
-            setMessage("Escolha uma saída para converter agora.");
+            setMessage(translate("Escolha uma saída para converter agora."));
         };
 
         const loadConversions = async (validationMessage = "") => {
@@ -656,11 +660,11 @@
 
             const extension = getFileExtension(file);
             if (!extension) {
-                setMessage("Não consegui identificar o formato do arquivo.");
+                setMessage(translate("Não consegui identificar o formato do arquivo."));
                 return;
             }
 
-            setMessage("Buscando conversões disponíveis...");
+            setMessage(translate("Buscando conversões disponíveis..."));
 
             try {
                 const response = await fetch(`/api/conversion-options?extension=${encodeURIComponent(extension)}`);
@@ -670,7 +674,7 @@
                 if (validationMessage) setMessage(validationMessage);
             } catch {
                 resetOptions();
-                setMessage("Não foi possível carregar as conversões agora.");
+                setMessage(translate("Não foi possível carregar as conversões agora."));
             }
         };
 
@@ -734,24 +738,24 @@
             if (isSending) return;
 
             if (!input.files?.length) {
-                setMessage("Selecione um arquivo primeiro.");
+                setMessage(translate("Selecione um arquivo primeiro."));
                 return;
             }
 
             if (!selectedTool) {
-                setMessage("Escolha uma saída antes de converter.");
+                setMessage(translate("Escolha uma saída antes de converter."));
                 return;
             }
 
-            const withinPlan = applyPlanLimits(heroFiles, selectedTool.limits);
+            const withinPlan = applyPlanLimits(heroFiles, selectedTool.limits, REFUSED_FILES_MESSAGES);
 
             if (withinPlan.blocked) {
-                setMessage(withinPlan.message.replaceAll("ficaram de fora", "não podem ser enviados"));
+                setMessage(withinPlan.message);
                 return;
             }
 
             setSending(true);
-            setMessage("Enviando");
+            setMessage(translate("Enviando"));
 
             try {
                 await window.BoostUpload.submitUpload(form, selectedTool.route, (percent) => {
@@ -764,7 +768,7 @@
         });
         onPageRestored(() => {
             setSending(false);
-            if (!panel.hidden) setMessage("Escolha uma saída para converter agora.");
+            if (!panel.hidden) setMessage(translate("Escolha uma saída para converter agora."));
         });
     }
 

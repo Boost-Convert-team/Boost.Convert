@@ -15,7 +15,7 @@
 {% set post_categories = index_data.categories|default(categories|default([], true), true) %}
 <main class="page-section tools-page editorial-index blog-index-page">
     {% if breadcrumb_items %}
-        <nav class="tools-quick-nav breadcrumbs reveal" aria-label="Navegação estrutural">
+        <nav class="tools-quick-nav breadcrumbs reveal" aria-label="{{ _("Navegação estrutural") }}">
             {% for crumb in breadcrumb_items %}
                 {% set crumb_url = crumb.url|default(crumb.href|default("", true), true) %}
                 {% set crumb_label = crumb.name|default(crumb.label|default(crumb.title|default("Página", true), true), true) %}
@@ -25,13 +25,13 @@
     {% endif %}
 
     <header class="section-heading reveal">
-        <div class="eyebrow"><i data-lucide="newspaper" aria-hidden="true"></i> Blog BoostConvert</div>
+        <div class="eyebrow"><i data-lucide="newspaper" aria-hidden="true"></i> {{ _("Blog BoostConvert") }}</div>
         <h1>{{ index_data.h1|default("Conteúdo sobre formatos e produtividade", true) }}</h1>
         <p>{{ index_data.intro|default("Análises, pesquisas e novidades para entender melhor os arquivos usados no trabalho digital.", true) }}</p>
     </header>
 
     {% if post_categories %}
-        <nav class="tools-quick-nav reveal" aria-label="Categorias do blog">
+        <nav class="tools-quick-nav reveal" aria-label="{{ _("Categorias do blog") }}">
             {% for category in post_categories %}<a href="{{ category.url|default(category.href|default('/blog', true), true) }}">{{ category.name|default(category.title|default("Categoria", true), true) }}</a>{% endfor %}
         </nav>
     {% endif %}
@@ -42,18 +42,18 @@
                 {% set featured_url = featured.url|default(featured.href|default(featured.path|default("", true), true), true) %}
                 {% if not featured_url and featured.slug|default("", true) %}{% set featured_url = "/blog/" ~ featured.slug %}{% endif %}
                 <section class="tools-section" aria-labelledby="featured-post-title">
-                    <div class="tool-subsection-heading"><p>Em destaque</p></div>
+                    <div class="tool-subsection-heading"><p>{{ _("Em destaque") }}</p></div>
                     <a class="tool-card tool-card-imagens is-featured" href="{{ featured_url|default('/blog', true) }}">
                         <div class="tool-card-top"><span class="tool-icon"><i data-lucide="{{ featured.icon|default('newspaper', true) }}" aria-hidden="true"></i></span>{% if featured.category|default("", true) %}<span class="tool-badge">{{ featured.category }}</span>{% endif %}</div>
                         <h2 class="tool-title" id="featured-post-title">{{ featured.title|default("Abrir artigo", true) }}</h2>
                         <p class="tool-accept">{{ featured.excerpt|default(featured.description|default("Leia o artigo completo.", true), true) }}</p>
-                        <span class="tool-link">Ler artigo <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                        <span class="tool-link">{{ _("Ler artigo") }} <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                     </a>
                 </section>
             {% endif %}
 
             <section class="tools-section" aria-labelledby="latest-posts-title">
-                <div class="tool-subsection-heading"><h2 id="latest-posts-title">Publicações recentes</h2></div>
+                <div class="tool-subsection-heading"><h2 id="latest-posts-title">{{ _("Publicações recentes") }}</h2></div>
                 {% if post_items %}
                     <div class="tools-grid">
                         {% for post_item in post_items %}
@@ -66,12 +66,12 @@
                                 {% if post_item.published_at|default("", true) or post_item.read_time|default("", true) %}
                                     <p class="tool-accept">{% if post_item.published_at|default("", true) %}<time datetime="{{ post_item.published_at }}">{{ post_item.published_at }}</time>{% endif %}{% if post_item.published_at|default("", true) and post_item.read_time|default("", true) %} &middot; {% endif %}{% if post_item.read_time|default("", true) %}{{ post_item.read_time }}{% endif %}</p>
                                 {% endif %}
-                                <span class="tool-link">Ler artigo <i data-lucide="arrow-right" aria-hidden="true"></i></span>
+                                <span class="tool-link">{{ _("Ler artigo") }} <i data-lucide="arrow-right" aria-hidden="true"></i></span>
                             </a>
                         {% endfor %}
                     </div>
                 {% else %}
-                    <div class="tool-subsection-heading"><p>As publicações aparecerão aqui quando estiverem revisadas e prontas para leitura.</p><a class="button button-primary" href="/guides">Ver guias práticos <i data-lucide="arrow-right" aria-hidden="true"></i></a></div>
+                    <div class="tool-subsection-heading"><p>{{ _("As publicações aparecerão aqui quando estiverem revisadas e prontas para leitura.") }}</p><a class="button button-primary" href="/guides">{{ _("Ver guias práticos") }} <i data-lucide="arrow-right" aria-hidden="true"></i></a></div>
                 {% endif %}
             </section>
         </div>

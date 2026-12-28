@@ -4,6 +4,9 @@ from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
 from enum import StrEnum
 
+from i18n.formatting import format_decimal
+from i18n.messages import translate
+
 
 class BillingCycle(StrEnum):
     MONTHLY = "mensal"
@@ -23,7 +26,7 @@ class PlanOffer:
 
     @property
     def period_label(self) -> str:
-        return "1 ano" if self.months == 12 else "1 mês"
+        return translate("1 ano") if self.months == 12 else translate("1 mês")
 
     @property
     def monthly_price_label(self) -> str:
@@ -45,4 +48,4 @@ def add_months(moment: datetime, months: int) -> datetime:
 def format_brl(amount: Decimal) -> str:
     cents = amount.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
-    return f"{cents:.2f}".replace(".", ",")
+    return format_decimal(f"{cents:.2f}")

@@ -73,7 +73,7 @@ CONVERSION_RATE_LIMIT = RateLimitRule(60, 60)
 JOB_PATH_PREFIX = "/conversions/"
 SMALL_REQUEST_BYTES = BYTES_PER_MB
 UPLOAD_OVERHEAD_BYTES = 10 * BYTES_PER_MB
-SESSIONLESS_ENDPOINTS = frozenset({"static", "stylesheet"})
+SESSIONLESS_ENDPOINTS = frozenset({"static", "stylesheet", "languages.browser_messages"})
 
 
 class AssetAwareSessionInterface(SecureCookieSessionInterface):
