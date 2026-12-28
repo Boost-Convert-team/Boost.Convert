@@ -14,6 +14,8 @@ from Blueprints.services.convertions_services.documents.pdf_to_common import (
     open_pdf_with_visible_content,
 )
 from Blueprints.services.convertions_services.documents.pdf_to_tables import PdfTable, read_pdf_content
+from Blueprints.services.convertions_services.naming.name_words import NameWords
+from Blueprints.services.convertions_services.naming.output_names import read_name_words
 
 
 MAX_CELL_CHARACTERS = 32767
@@ -39,20 +41,23 @@ def convert_pdf_xlsx(
     with open_pdf_with_visible_content(input_path) as document:
         content = read_pdf_content(document)
 
+    words = read_name_words(options)
     workbook = Workbook(write_only=True)
 
     for index, table in enumerate(content.tables, start=1):
-        add_sheet(workbook, get_table_title(index, table), table.rows)
+        add_sheet(workbook, get_table_title(index, table, words), table.rows)
 
-    add_sheet(workbook, "Texto", [("pagina", "texto"), *content.text_lines])
+    add_sheet(workbook, words.text, [(words.page, words.text.lower()), *content.text_lines])
     workbook.save(output_path)
 
 
-def get_table_title(index: int, table: PdfTable) -> str:
-    if table.page_number == table.last_page_number:
-        return f"Tabela {index} (pág. {table.page_number})"
+def get_table_title(index: int, table: PdfTable, words: NameWords) -> str:
+    title = f"{words.table} {index} ({words.page_label} {table.page_number}"
 
-    return f"Tabela {index} (pág. {table.page_number}-{table.last_page_number})"
+    if table.page_number == table.last_page_number:
+        return f"{title})"
+
+    return f"{title}-{table.last_page_number})"
 
 
 def add_sheet(workbook: Workbook, title: str, rows: list[TextRow]) -> None:

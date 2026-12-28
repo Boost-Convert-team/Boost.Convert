@@ -1,6 +1,7 @@
 from flask import Blueprint
 from Blueprints.handlers.conversion_handlers import handle_file_collection_conversion
 from Blueprints.services.convertions_services.documents.files_to_zip_service import convert_files_zip
+from i18n.markers import translatable
 
 files_zip_bp = Blueprint("files_zip", __name__, url_prefix="/convert")
 
@@ -11,6 +12,5 @@ def files_zip():
         convert_function=convert_files_zip,
         output_extension="zip",
         tool_name="files_to_zip",
-        output_filename="boost_converter_arquivos.zip",
-        original_label="Arquivos para ZIP",
+        original_label=translatable("Arquivos para ZIP"),
     )

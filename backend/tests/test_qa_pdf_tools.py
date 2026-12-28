@@ -245,7 +245,7 @@ class PdfSplitAndOrganizeTests(PdfTestCase):
         convert_pdf_split(self.input_path, self.output_path, {"page_ranges": "2-3"})
 
         with zipfile.ZipFile(self.output_path) as archive:
-            with pymupdf.open("pdf", archive.read("pdf_1.pdf")) as document:
+            with pymupdf.open("pdf", archive.read("arquivo_parte_01.pdf")) as document:
                 self.assertEqual(["Dois", "Três"], [page.get_text().strip() for page in document])
                 self.assertEqual([[1, "Dois", 1], [1, "Três", 2]], document.get_toc())
 
@@ -276,7 +276,7 @@ class PdfSplitAndOrganizeTests(PdfTestCase):
 
         convert_pdf_split(self.input_path, self.output_path, {"page_ranges": "1,2-3"})
 
-        with zipfile.ZipFile(self.output_path) as archive, pymupdf.open("pdf", archive.read("pdf_1.pdf")) as part:
+        with zipfile.ZipFile(self.output_path) as archive, pymupdf.open("pdf", archive.read("arquivo_parte_01.pdf")) as part:
             page_count = sum(part.xref_get_key(xref, "Type")[1] == "/Page" for xref in range(1, part.xref_length()))
 
             self.assertEqual(1, page_count)
@@ -520,8 +520,8 @@ class ExtractImagesTests(PdfTestCase):
         convert_pdf_extract_images(self.input_path, self.output_path)
 
         with zipfile.ZipFile(self.output_path) as archive:
-            self.assertEqual(["pagina_1_imagem_1.png"], archive.namelist())
-            extracted = Image.open(io.BytesIO(archive.read("pagina_1_imagem_1.png")))
+            self.assertEqual(["arquivo_pagina_01_imagem_01.png"], archive.namelist())
+            extracted = Image.open(io.BytesIO(archive.read("arquivo_pagina_01_imagem_01.png")))
 
         self.assertEqual((0, 255), extracted.getchannel("A").getextrema())
 

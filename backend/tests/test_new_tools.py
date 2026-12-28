@@ -321,7 +321,7 @@ class NewToolRouteTests(unittest.TestCase):
         with self.app.app_context():
             job = ConversionJob.query.one()
 
-        self.assertEqual("logo_convertido.png", job.output_filename)
+        self.assertEqual("logo_comprimida.png", job.output_filename)
 
     def test_image_tool_refuses_mixed_formats(self) -> None:
         jpg_buffer = io.BytesIO()

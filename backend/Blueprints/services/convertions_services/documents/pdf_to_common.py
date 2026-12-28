@@ -19,6 +19,8 @@ from Blueprints.services.convertions_services.documents.pdf_process import (
     get_input_size,
     run_worker,
 )
+from Blueprints.services.convertions_services.naming.name_words import NameWords
+from Blueprints.services.convertions_services.naming.output_names import get_page_filename
 
 
 TEXTLESS_PAGE_NOTICE = (
@@ -148,11 +150,11 @@ def save_page_images(
     output_path: str | os.PathLike[str],
     encode: Callable[[pymupdf.Pixmap], bytes],
     extension: str,
+    document_name: str,
+    words: NameWords,
 ) -> None:
     with open_pdf(input_path) as document:
-        digits = max(3, len(str(document.page_count)))
-
         with zipfile.ZipFile(output_path, "w", compression=zipfile.ZIP_STORED) as archive:
             for page_number, page in enumerate(document, start=1):
-                name = f"page_{page_number:0{digits}}.{extension}"
+                name = get_page_filename(document_name, page_number, document.page_count, extension, words)
                 archive.writestr(name, encode(render_page(page)))

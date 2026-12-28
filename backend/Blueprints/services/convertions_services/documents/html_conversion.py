@@ -121,11 +121,11 @@ def write_docx_without_office(content: str, output_path: PathLike) -> None:
         document.save(output_path)
 
 
-def convert_html_to_pdf(input_path: PathLike, output_path: PathLike) -> None:
+def convert_html_to_pdf(input_path: PathLike, output_path: PathLike, document_name: str) -> None:
     content = read_html_document(input_path)
 
     try:
-        render_html_pdf_with_playwright(content, output_path)
+        render_html_pdf_with_playwright(content, output_path, document_name)
     except HtmlTooLongError:
         raise
     except Exception:
@@ -163,7 +163,11 @@ def ensure_printable_height(page) -> None:
         raise HtmlTooLongError
 
 
-def render_html_pdf_with_playwright(content: str, output_path: PathLike) -> None:
+def ensure_page_title(page, document_name: str) -> None:
+    page.evaluate("name => { document.title = document.title || name }", document_name)
+
+
+def render_html_pdf_with_playwright(content: str, output_path: PathLike, document_name: str) -> None:
     from playwright.sync_api import sync_playwright
 
     html_content = build_printable_html(content)
@@ -177,6 +181,7 @@ def render_html_pdf_with_playwright(content: str, output_path: PathLike) -> None
             page.set_content(html_content, wait_until="load", timeout=PAGE_LOAD_TIMEOUT_MS)
             page.emulate_media(media="print")
             ensure_printable_height(page)
+            ensure_page_title(page, document_name)
             page.pdf(
                 path=os.fspath(output_path),
                 format="A4",

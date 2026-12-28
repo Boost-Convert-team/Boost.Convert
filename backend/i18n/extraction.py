@@ -51,7 +51,7 @@ PLACEHOLDER_PATTERN = re.compile(r"\{\w+\}")
 WORD_PATTERN = re.compile(r"[A-Za-zÀ-ú]+")
 NEUTRAL_WORDS = frozenset(
     """
-    AAC API AVI Android BoostConvert CMO CNPJ CPF CSV DOC DOCX Excel FLAC Free GIF HEIC HTML JPEG JPG JSON
+    AAC API AVI Android BoostConvert CMO CNPJ CPF CSV DOC DOCX Drive Excel FLAC Free GIF Google HEIC HTML JPEG JPG JSON
     MD MKV MOV MP3 MP4 Markdown ODP ODS ODT OGG PDF PNG PPT PPTX PRO PowerPoint R SVG TXT WAV WEBM WEBP
     WMA WebM WebP Word XLS XLSX ZIP Instagram fps kHz kbps px Mbps MB GB Diagonal Original MP a A x h min b
     """.split()

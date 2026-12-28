@@ -227,6 +227,10 @@
     "en": "Files too large for the {0} plan. Limit for {1}: {2} MB.",
     "es": "Archivos demasiado grandes para el plan {0}. Límite para {1}: {2} MB."
   },
+  "Arquivos para ZIP": {
+    "en": "Files to ZIP",
+    "es": "Archivos a ZIP"
+  },
   "Arraste as páginas para a ordem certa": {
     "en": "Drag the pages into the right order",
     "es": "Arrastra las páginas al orden correcto"
@@ -566,6 +570,10 @@
   "Imagem sem conteúdo válido": {
     "en": "Image with no valid content",
     "es": "Imagen sin contenido válido"
+  },
+  "Imagens para PDF": {
+    "en": "Images to PDF",
+    "es": "Imágenes a PDF"
   },
   "Informe a largura, a altura ou as duas.": {
     "en": "Enter the width, the height or both.",

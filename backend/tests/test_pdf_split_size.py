@@ -35,7 +35,7 @@ class PdfSplitSizeTests(unittest.TestCase):
         self.output_path = Path(temporary_directory.name) / "partes.zip"
 
     def split(self, max_size_mb: str | None = None) -> dict[str, bytes]:
-        convert_pdf_split_size(self.input_path, self.output_path, {"max_size_mb": max_size_mb})
+        convert_pdf_split_size(self.input_path, self.output_path, {"max_size_mb": max_size_mb, "document_name": "processo"})
 
         with zipfile.ZipFile(self.output_path) as archive:
             self.assertTrue(all(item.compress_type == zipfile.ZIP_STORED for item in archive.infolist()))
@@ -91,7 +91,7 @@ class PdfSplitSizeTests(unittest.TestCase):
         parts = self.split("0,3")
 
         self.assertGreater(len(parts), 2)
-        self.assertEqual([f"parte_{number:02d}.pdf" for number in range(1, len(parts) + 1)], list(parts))
+        self.assertEqual([f"processo_parte_{number:02d}.pdf" for number in range(1, len(parts) + 1)], list(parts))
         self.assertLessEqual(max(map(len, parts.values())), 300_000)
         self.assertEqual(
             [f"Petição, folha {number}" for number in range(1, len(sides) + 1)],
@@ -130,7 +130,7 @@ class PdfSplitSizeTests(unittest.TestCase):
 
         parts = self.split()
 
-        self.assertEqual({"parte_01.pdf": self.input_path.read_bytes()}, parts)
+        self.assertEqual({"processo_parte_01.pdf": self.input_path.read_bytes()}, parts)
 
     def test_page_bigger_than_the_limit_is_named(self):
         self.write_scanned_pdf([50, 50, 600, 50])

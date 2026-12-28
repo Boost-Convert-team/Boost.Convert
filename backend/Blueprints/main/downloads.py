@@ -5,6 +5,7 @@ import zipfile
 from flask import current_app
 from Blueprints.handlers.conversion_error_pages import render_conversion_error_response
 from Blueprints.main.job_access import is_job_downloadable
+from Blueprints.services.convertions_services.naming.output_names import get_archive_filename
 from Blueprints.services.convertions_services.validation.filenames import get_unique_filename
 from Blueprints.services.privacy.download_stream import stream_private_download
 from Blueprints.services.privacy.file_retention import expire_conversion_job_files, get_conversions_root, is_inside_root
@@ -44,7 +45,7 @@ def send_conversion_batch_zip(jobs):
 
     return stream_private_download(
         zip_path,
-        "boost_converter_arquivos.zip",
+        get_archive_filename([job.output_filename for job in downloadable_jobs]),
         lambda completed: cleanup_batch_download(app, zip_path, job_ids, completed),
     )
 

@@ -319,5 +319,5 @@ def test_page_images_have_sortable_names_and_limited_size(
             assert image.mode == "RGB"
 
     assert names == sorted(names)
-    assert names[0] == f"page_001.{extension}"
+    assert names[0] == f"arquivo_pagina_01.{extension}"
     assert width * height <= 24_100_000

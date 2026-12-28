@@ -102,6 +102,9 @@
             <article><span>{{ _("Arquivos") }}</span><h2 id="privacy-files-title">{{ _("Uso temporário para executar a conversão.") }}</h2></article>
             <article>
                 <p>{{ _("Os arquivos enviados são armazenados temporariamente durante o processamento. Depois do download, a rotina de limpeza remove os arquivos associados; também existe limpeza automática conforme a retenção configurada.") }}</p>
+                {% if drive_picker.enabled %}
+                    <p id="google-drive">{{ _('Quando você escolhe arquivos do Google Drive, o acesso vale só para os arquivos que você selecionar e a permissão fica apenas no seu navegador: não a recebemos nem guardamos. O próprio navegador baixa os arquivos e, quando você pede a conversão, eles seguem o caminho de qualquer envio e são apagados no mesmo prazo. Usamos esses arquivos somente para fazer a conversão que você pediu. O uso que o BoostConvert faz das informações recebidas das APIs do Google segue a <a class="text-link" href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener" target="_blank">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado. Você pode retirar a permissão quando quiser nas <a class="text-link" href="https://myaccount.google.com/connections" rel="noopener" target="_blank">conexões da sua Conta do Google</a>.') }}</p>
+                {% endif %}
                 <p>{{ _('Detalhes operacionais estão reunidos na página <a class="text-link" href="/security">Como protegemos seus arquivos</a>.') }}</p>
             </article>
         </div>

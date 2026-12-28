@@ -28,21 +28,21 @@ def read_json_content(input_path: str | PathLike[str]) -> object:
     raise ValueError("JSON invalido.")
 
 
-def build_json_table(content: object) -> SheetTable:
+def build_json_table(content: object, name: str = DEFAULT_TABLE_NAME) -> SheetTable:
     if isinstance(content, Mapping):
-        return SheetTable(DEFAULT_TABLE_NAME, build_mapping_rows(content))
+        return SheetTable(name, build_mapping_rows(content))
 
     if isinstance(content, list) and content:
-        return SheetTable(DEFAULT_TABLE_NAME, build_list_rows(content))
+        return SheetTable(name, build_list_rows(content))
 
     raise ValueError(INVALID_TABLE_MESSAGE)
 
 
-def build_json_sheets(content: object) -> list[SheetTable]:
+def build_json_sheets(content: object, default_name: str = DEFAULT_TABLE_NAME) -> list[SheetTable]:
     if is_group_of_tables(content):
         return [SheetTable(name, build_list_rows(rows)) for name, rows in content.items()]
 
-    return [build_json_table(content)]
+    return [build_json_table(content, default_name)]
 
 
 def is_group_of_tables(content: object) -> bool:

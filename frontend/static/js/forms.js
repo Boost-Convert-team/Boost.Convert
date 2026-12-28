@@ -36,7 +36,12 @@
             files: Array.from(input.files || []),
             shownFiles: new WeakSet(),
             validationMessage: "",
-            showUpgrade: false
+            showUpgrade: false,
+            isReceiving: false
+        };
+
+        const updateSubmitButton = () => {
+            if (submitButton) submitButton.disabled = state.isReceiving || state.files.length === 0;
         };
 
         const commit = () => {
@@ -44,7 +49,7 @@
             restoreInputAccept(input, defaultAccept);
             renderUploadFiles(zone, list, note, state, actions);
             if (upgradeHint) upgradeHint.hidden = !state.showUpgrade;
-            if (submitButton) submitButton.disabled = state.files.length === 0;
+            updateSubmitButton();
             announceFiles(form, state.files);
         };
 
@@ -72,16 +77,26 @@
             }
         };
 
-        const acceptFiles = (files) => {
+        const reviewFiles = (files) => {
             const usable = getUsableFiles(files, rules.accepted);
             const compatible = rules.sameFormat
                 ? getSameExtensionFiles(state.files, usable.files, input.multiple)
                 : { files: state.files.concat(usable.files), message: "" };
             const withinPlan = applyPlanLimits(compatible.files, limits);
 
-            state.files = withinPlan.files;
-            state.validationMessage = [usable.message, compatible.message, withinPlan.message].filter(Boolean).join(" ");
-            state.showUpgrade = withinPlan.blocked && limits?.plan === "free";
+            return {
+                files: withinPlan.files,
+                message: [usable.message, compatible.message, withinPlan.message].filter(Boolean).join(" "),
+                showUpgrade: withinPlan.blocked && limits?.plan === "free"
+            };
+        };
+
+        const acceptFiles = (files, previousReview = { message: "", showUpgrade: false }) => {
+            const review = reviewFiles(files);
+
+            state.files = review.files;
+            state.validationMessage = [previousReview.message, review.message].filter(Boolean).join(" ");
+            state.showUpgrade = previousReview.showUpgrade || review.showUpgrade;
             commit();
         };
 
@@ -93,7 +108,7 @@
         });
         input.addEventListener("cancel", () => restoreInputAccept(input, defaultAccept));
         renderUploadFiles(zone, list, note, state, actions);
-        if (submitButton) submitButton.disabled = state.files.length === 0;
+        updateSubmitButton();
 
         window.addEventListener("pageshow", () => {
             if (state.files.length) {
@@ -109,6 +124,19 @@
 
         window.BoostFileHandoff.receiveFiles().then((files) => {
             if (files.length) acceptFiles(files);
+        });
+
+        window.BoostDrive?.connect(zone, {
+            getAccepted: () => rules.sameFormat && state.files.length ? [getFileExtension(state.files[0])] : rules.accepted,
+            getFreeSlots: () => limits ? Math.max(1, limits.maxFiles - state.files.length) : Infinity,
+            getNames: () => state.files.map((file) => file.name),
+            review: reviewFiles,
+            receive: acceptFiles,
+            showMessage: (message) => renderUploadNote(note, state.files.length, message),
+            setReceiving(isReceiving) {
+                state.isReceiving = isReceiving;
+                updateSubmitButton();
+            }
         });
 
         const showError = (message) => {
@@ -228,6 +256,17 @@
         if (overTotal) messages.push(translate(texts.overTotal, { ...values, count: overTotal }));
 
         return { files: kept, message: messages.join(" "), blocked: messages.length > 0 };
+    }
+
+    function getWidestLimits(tools) {
+        const limits = tools.map((tool) => tool.limits);
+        const widest = limits.reduce((largest, current) => current.maxBytes > largest.maxBytes ? current : largest);
+
+        return {
+            ...widest,
+            isTotal: false,
+            maxFiles: Math.max(...limits.map(({ maxFiles }) => maxFiles))
+        };
     }
 
     function takeWithinTotal(files, maxBytes) {
@@ -648,6 +687,12 @@
             setMessage(translate("Escolha uma saída para converter agora."));
         };
 
+        const fetchConversions = async (extension) => {
+            const response = await fetch(`/api/conversion-options?extension=${encodeURIComponent(extension)}`);
+            if (!response.ok) throw new Error("Erro ao buscar conversões.");
+            return response.json();
+        };
+
         const loadConversions = async (validationMessage = "") => {
             const file = heroFiles[0];
             resetOptions();
@@ -667,9 +712,7 @@
             setMessage(translate("Buscando conversões disponíveis..."));
 
             try {
-                const response = await fetch(`/api/conversion-options?extension=${encodeURIComponent(extension)}`);
-                if (!response.ok) throw new Error("Erro ao buscar conversões.");
-                const data = await response.json();
+                const data = await fetchConversions(extension);
                 renderOptions(data.tools || [], extension, data.tools_url);
                 if (validationMessage) setMessage(validationMessage);
             } catch {
@@ -727,6 +770,42 @@
                 input.click();
             });
         }
+
+        const reviewDriveFiles = async (files) => {
+            const compatible = getSameExtensionFiles(heroFiles, files, true);
+            const extension = getFileExtension(compatible.files[0]);
+            if (!extension) return { files: [], message: compatible.message };
+
+            const { tools } = await fetchConversions(extension);
+            if (!tools.length) return { files: [], message: translate("Ainda não convertemos .{extension}.", { extension }) };
+
+            const withinPlan = applyPlanLimits(compatible.files, getWidestLimits(tools));
+
+            return {
+                files: withinPlan.files,
+                message: [compatible.message, withinPlan.message].filter(Boolean).join(" ")
+            };
+        };
+
+        window.BoostDrive?.connect(form, {
+            getAccepted: () => heroFiles.length ? [getFileExtension(heroFiles[0])] : [],
+            getFreeSlots: () => Infinity,
+            getNames: () => heroFiles.map((file) => file.name),
+            review: reviewDriveFiles,
+            receive(files, review) {
+                if (!files.length) {
+                    setMessage(review.message);
+                    return;
+                }
+
+                const validationMessage = setHeroFiles(files, true);
+                loadConversions([review.message, validationMessage].filter(Boolean).join(" "));
+            },
+            showMessage: setMessage,
+            setReceiving(isReceiving) {
+                panel.inert = isReceiving;
+            }
+        });
 
         const setSending = (sending) => {
             isSending = sending;

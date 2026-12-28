@@ -3,9 +3,17 @@
     "en": "1 of {total} pages selected",
     "es": "1 página marcada de {total}"
   },
+  "A conexão caiu ao baixar {names}. Verifique sua internet e tente de novo.": {
+    "en": "The connection dropped while downloading {names}. Check your internet and try again.",
+    "es": "Se cortó la conexión al descargar {names}. Revisa tu internet e inténtalo de nuevo."
+  },
   "A conexão caiu durante o envio. Verifique sua internet e tente de novo.": {
     "en": "The connection dropped during the upload. Check your internet and try again.",
     "es": "La conexión se cortó durante la subida. Revisa tu internet e inténtalo de nuevo."
+  },
+  "A janela do Google foi fechada antes de liberar o acesso.": {
+    "en": "The Google window was closed before access was allowed.",
+    "es": "La ventana de Google se cerró antes de permitir el acceso."
   },
   "A mesma página e posição valem para os {count} arquivos.": {
     "en": "The same page and position apply to all {count} files.",
@@ -14,6 +22,10 @@
   "Abrindo a página...": {
     "en": "Opening the page...",
     "es": "Abriendo la página..."
+  },
+  "Abrindo o Google Drive": {
+    "en": "Opening Google Drive",
+    "es": "Abriendo Google Drive"
   },
   "Abrir menu": {
     "en": "Open menu",
@@ -51,9 +63,29 @@
     "en": "Drag your file here",
     "es": "Arrastra tu archivo aquí"
   },
+  "Baixando do Google Drive": {
+    "en": "Downloading from Google Drive",
+    "es": "Descargando de Google Drive"
+  },
+  "Baixando do Google Drive {percent}%": {
+    "en": "Downloading from Google Drive {percent}%",
+    "es": "Descargando de Google Drive {percent}%"
+  },
   "Buscando conversões disponíveis...": {
     "en": "Looking for available conversions...",
     "es": "Buscando conversiones disponibles..."
+  },
+  "Cancelar": {
+    "en": "Cancel",
+    "es": "Cancelar"
+  },
+  "Cancelar o download do Google Drive": {
+    "en": "Cancel the Google Drive download",
+    "es": "Cancelar la descarga de Google Drive"
+  },
+  "Conferindo os arquivos do Google Drive": {
+    "en": "Checking the Google Drive files",
+    "es": "Revisando los archivos de Google Drive"
   },
   "Conversão não encontrada": {
     "en": "Conversion not found",
@@ -91,6 +123,10 @@
     "en": "Choose an output to convert now.",
     "es": "Elige una salida para convertir ahora."
   },
+  "Escolher arquivos do Google Drive": {
+    "en": "Choose files from Google Drive",
+    "es": "Elegir archivos de Google Drive"
+  },
   "Escolher imagem da assinatura": {
     "en": "Choose signature image",
     "es": "Elegir imagen de la firma"
@@ -98,6 +134,10 @@
   "Esta ferramenta aceita {formats}. {count} arquivo(s) ignorado(s).": {
     "en": "This tool accepts {formats}. {count} file(s) skipped.",
     "es": "Esta herramienta acepta {formats}. {count} archivo(s) ignorado(s)."
+  },
+  "Este tipo de arquivo do Google não pode ser usado aqui: {names}.": {
+    "en": "This type of Google file cannot be used here: {names}.",
+    "es": "Este tipo de archivo de Google no se puede usar aquí: {names}."
   },
   "Exclusivo PRO: ver na página": {
     "en": "PRO only: see on the page",
@@ -159,6 +199,14 @@
     "en": "We could not open this image. Try another one in PNG or JPG.",
     "es": "No se pudo abrir esta imagen. Prueba con otra en PNG o JPG."
   },
+  "Não foi possível abrir o Google Drive agora. Tente de novo em instantes.": {
+    "en": "We could not open Google Drive right now. Try again in a moment.",
+    "es": "No se pudo abrir Google Drive ahora. Inténtalo de nuevo en unos instantes."
+  },
+  "Não foi possível baixar {names} do Google Drive.": {
+    "en": "We could not download {names} from Google Drive.",
+    "es": "No se pudo descargar {names} de Google Drive."
+  },
   "Não foi possível carregar as conversões agora.": {
     "en": "We could not load the conversions right now.",
     "es": "No se pudieron cargar las conversiones ahora."
@@ -175,9 +223,37 @@
     "en": "We could not show this PDF here. The signature will go at the bottom of page {page}.",
     "es": "No se pudo mostrar este PDF aquí. La firma quedará en la parte de abajo de la página {page}."
   },
+  "O Google Drive está ocupado e não entregou {names}. Tente de novo em instantes.": {
+    "en": "Google Drive is busy and did not deliver {names}. Try again in a moment.",
+    "es": "Google Drive está ocupado y no entregó {names}. Inténtalo de nuevo en unos instantes."
+  },
+  "O Google Drive não encontrou {names}.": {
+    "en": "Google Drive could not find {names}.",
+    "es": "Google Drive no encontró {names}."
+  },
+  "O Google só exporta documentos de até 10 MB. Baixe pelo Google Drive e envie daqui: {names}.": {
+    "en": "Google only exports documents up to 10 MB. Download it in Google Drive and upload it here: {names}.",
+    "es": "Google solo exporta documentos de hasta 10 MB. Descárgalo desde Google Drive y súbelo aquí: {names}."
+  },
+  "O acesso ao Google Drive expirou. Clique de novo em Google Drive e escolha os arquivos.": {
+    "en": "Access to Google Drive expired. Click Google Drive again and choose the files.",
+    "es": "El acceso a Google Drive venció. Haz clic de nuevo en Google Drive y elige los archivos."
+  },
+  "O dono não permite baixar {names}.": {
+    "en": "The owner does not allow downloading {names}.",
+    "es": "El propietario no permite descargar {names}."
+  },
+  "O download do Google Drive foi cancelado.": {
+    "en": "The Google Drive download was canceled.",
+    "es": "La descarga de Google Drive se canceló."
+  },
   "O envio passou do limite de tamanho aceito.": {
     "en": "The upload is over the size limit.",
     "es": "El envío superó el límite de tamaño permitido."
+  },
+  "O navegador bloqueou a janela do Google. Libere os pop-ups deste site e clique de novo.": {
+    "en": "Your browser blocked the Google window. Allow pop-ups for this site and click again.",
+    "es": "El navegador bloqueó la ventana de Google. Permite las ventanas emergentes de este sitio y haz clic de nuevo."
   },
   "O plano {plan} aceita até {limit} arquivo(s) por envio; {count} ficaram de fora.": {
     "en": "The {plan} plan accepts up to {limit} file(s) per upload; {count} left out.",
@@ -231,6 +307,10 @@
     "en": "Change image",
     "es": "Cambiar imagen"
   },
+  "Tudo pronto. Clique de novo em Google Drive para abrir.": {
+    "en": "All set. Click Google Drive again to open it.",
+    "es": "Todo listo. Haz clic de nuevo en Google Drive para abrirlo."
+  },
   "Use uma imagem PNG ou JPG.": {
     "en": "Use a PNG or JPG image.",
     "es": "Usa una imagen PNG o JPG."
@@ -242,6 +322,10 @@
   "Ver todas as ferramentas": {
     "en": "See all tools",
     "es": "Ver todas las herramientas"
+  },
+  "Você não liberou o acesso ao Google Drive. Para escolher arquivos, clique de novo e permita.": {
+    "en": "You did not allow access to Google Drive. To choose files, click again and allow it.",
+    "es": "No permitiste el acceso a Google Drive. Para elegir archivos, haz clic de nuevo y permítelo."
   },
   "{count} arquivo(s) passam de {size}, o limite do plano {plan}, e ficaram de fora.": {
     "en": "{count} file(s) over {size}, the {plan} plan limit, left out.",
@@ -266,5 +350,9 @@
   "{count} páginas marcadas de {total}": {
     "en": "{count} of {total} pages selected",
     "es": "{count} páginas marcadas de {total}"
+  },
+  "{names} e mais {count}": {
+    "en": "{names} and {count} more",
+    "es": "{names} y {count} más"
   }
 }

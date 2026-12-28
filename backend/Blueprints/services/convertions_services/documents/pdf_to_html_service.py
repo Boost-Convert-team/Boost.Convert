@@ -8,6 +8,7 @@ from Blueprints.services.convertions_services.documents.pdf_to_common import (
     remove_illegal_xml_characters,
 )
 from Blueprints.services.convertions_services.documents.pdf_to_html_page import HtmlPageWriter
+from Blueprints.services.convertions_services.naming.output_names import read_document_name
 
 
 DOCUMENT_START = """<!doctype html>
@@ -41,7 +42,7 @@ def convert_pdf_html(
         writer = HtmlPageWriter(document)
 
         with open(output_path, "w", encoding="utf-8") as file:
-            file.write(DOCUMENT_START.format(title=escape(title or "Documento convertido")))
+            file.write(DOCUMENT_START.format(title=escape(title or read_document_name(options))))
 
             for page in document:
                 file.writelines(f"{line}\n" for line in writer.write_page(page) if line)

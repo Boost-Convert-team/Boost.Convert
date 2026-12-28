@@ -109,6 +109,7 @@ def create_app() -> Flask:
             "default_og_image_url": public_url(LOGO_PATH),
             "default_robots": robots_for_path(request.path),
             "site_schemas": [organization_schema()],
+            "drive_picker": app.config["DRIVE_PICKER"],
         }
 
     @app.before_request
