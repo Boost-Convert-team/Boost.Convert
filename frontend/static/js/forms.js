@@ -96,6 +96,10 @@
             commit();
         });
 
+        window.BoostFileHandoff.receiveFiles().then((files) => {
+            if (files.length) acceptFiles(files);
+        });
+
         const showError = (message) => {
             state.validationMessage = message;
             renderUploadNote(note, state.files.length, message);
@@ -509,6 +513,8 @@
         let selectedTool = null;
         let isSending = false;
 
+        window.BoostFileHandoff.discardExpired();
+
         const setMessage = (text) => {
             if (!message) return;
             message.textContent = text || "";
@@ -579,7 +585,23 @@
             const link = document.createElement("a");
             link.href = tool.page_url;
             link.classList.add("is-page-link");
+            link.addEventListener("click", (event) => {
+                const opensElsewhere = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+                if (opensElsewhere) return;
+
+                event.preventDefault();
+                openToolPage(tool.page_url);
+            });
             return link;
+        };
+
+        const openToolPage = async (pageUrl) => {
+            if (isSending) return;
+
+            setSending(true);
+            setMessage("Levando seu arquivo para a ferramenta");
+            await window.BoostFileHandoff.sendFiles(heroFiles, pageUrl);
+            window.location.assign(pageUrl);
         };
 
         const getOptionHint = (tool) => {
@@ -742,7 +764,7 @@
         });
         onPageRestored(() => {
             setSending(false);
-            if (selectedTool) setMessage("Escolha uma saída para converter agora.");
+            if (!panel.hidden) setMessage("Escolha uma saída para converter agora.");
         });
     }
 

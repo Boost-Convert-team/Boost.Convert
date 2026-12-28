@@ -59,6 +59,15 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector("#pages_to_delete").value = "2";
 }, true);
 """
+COUNT_WAITING_FILES = """
+() => new Promise((resolve) => {
+    const opening = indexedDB.open("boost-file-handoff", 1);
+    opening.onsuccess = () => {
+        const counting = opening.result.transaction("chunks").objectStore("chunks").count();
+        counting.onsuccess = () => resolve(counting.result);
+    };
+})
+"""
 
 
 class SiteTestCase(unittest.TestCase):
@@ -356,6 +365,61 @@ class ToolBrowserTests(SiteTestCase):
         self.page.get_by_label("Remover c.pdf").press("Enter")
 
         self.assertEqual("Remover a.pdf", self.get_focused_label())
+
+    def choose_on_home(self, files: list[Path], route: str) -> None:
+        self.page.goto(self.base_url)
+        self.page.set_input_files("#hero-upload-file", files)
+        self.page.locator(f'.hero-upload-output-option[data-route="{route}"]').click()
+        self.page.wait_for_url("**/tools/*")
+
+    def get_tool_file_names(self) -> list[str]:
+        self.page.locator(".upload-zone.has-files").wait_for()
+
+        return self.page.locator(".upload-zone .file-name").all_text_contents()
+
+    def test_files_chosen_on_home_follow_to_every_tool_with_options(self) -> None:
+        photo = self.folder / "foto.png"
+        photo.write_bytes(pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 8, 8), False).tobytes("png"))
+
+        for file in (self.create_pdf("contrato.pdf"), photo):
+            extension = file.suffix.lstrip(".")
+            tools = self.client.get(f"/api/conversion-options?extension={extension}").get_json()["tools"]
+            routes = [tool["route"] for tool in tools if not tool["submit_directly"]]
+            self.assertTrue(routes)
+
+            for route in routes:
+                with self.subTest(route=route):
+                    self.choose_on_home([file], route)
+
+                    self.assertEqual([file.name], self.get_tool_file_names())
+                    self.assertTrue(self.page.locator(".converter-button").is_enabled())
+
+    def test_every_file_chosen_on_home_is_sent_with_the_password(self) -> None:
+        files = [self.create_pdf("a.pdf"), self.create_pdf("b.pdf")]
+        self.choose_on_home(files, "/convert/pdf-protect")
+
+        self.assertEqual(["a.pdf", "b.pdf"], self.get_tool_file_names())
+
+        self.page.fill("#pdf_password", "segredo123")
+        self.page.locator(".converter-button").click()
+        self.page.wait_for_url("**/conversions/**")
+
+    def test_file_from_home_is_not_kept_for_the_next_visit(self) -> None:
+        self.choose_on_home([self.create_pdf("a.pdf")], "/convert/pdf-protect")
+        self.get_tool_file_names()
+
+        self.assertEqual(0, self.page.evaluate(COUNT_WAITING_FILES))
+
+        self.page.goto(f"{self.base_url}/tools/pdf-protect")
+        self.page.wait_for_load_state("networkidle")
+
+        self.assertEqual(0, self.page.locator(".upload-zone .file-name").count())
+
+    def test_tool_still_opens_when_the_browser_blocks_storage(self) -> None:
+        self.page.add_init_script("IDBFactory.prototype.open = () => { throw new Error('bloqueado'); };")
+        self.choose_on_home([self.create_pdf("a.pdf")], "/convert/pdf-protect")
+
+        self.assertTrue(self.page.locator(".converter-button").is_disabled())
 
 
 def delete_files(paths: list[Path]) -> None:
