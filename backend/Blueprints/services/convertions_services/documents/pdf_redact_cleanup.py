@@ -2,6 +2,7 @@ import re
 
 import pymupdf
 
+from Blueprints.services.convertions_services.documents.pdf_objects import list_objects, read_object
 from Blueprints.services.convertions_services.documents.pdf_redact_terms import SensitiveData
 
 
@@ -65,6 +66,11 @@ HIDDEN_DATA_KEYS = (
     "Alt",
 )
 TAG_PROPERTIES = re.compile(rb"<<(?:[^<>()]|<[0-9A-Fa-f\s]*>|\((?:[^\\()]|\\.)*\)|<<[^<>]*>>)*>>\s*BDC\b", re.DOTALL)
+NAMED_PROPERTIES = re.compile(rb"/(?!OC\s*/)([^\s/<>()\[\]]+)\s*/[^\s/<>()\[\]]+\s+BDC\b")
+REPLACEMENT_TEXT = re.compile(
+    r"/(?:ActualText|Alt|E)\s*(?:\((?:[^\\()]|\\.)*\)|<[0-9A-Fa-f\s]*>)|/(?:ActualText|Alt)\s*\d+ \d+ R",
+    re.DOTALL,
+)
 TEXT_STRING = re.compile(r"<<|>>|\((?P<literal>(?:[^\\()]|\\.)*)\)|<(?P<hexadecimal>[0-9A-Fa-f\s]*)>", re.DOTALL)
 ESCAPE = re.compile(r"\\([0-7]{1,3}|\r\n|.)", re.DOTALL)
 ESCAPED_CHARACTERS = {"n": "\n", "r": "\r", "t": "\t", "b": "\b", "f": "\f", "\n": "", "\r": "", "\r\n": ""}
@@ -89,7 +95,7 @@ def flatten_annotations(document: pymupdf.Document) -> None:
 def reveal_hidden_content(document: pymupdf.Document) -> list[RawValue]:
     changes = [(document.pdf_catalog(), "OCProperties", "null")]
 
-    for xref in range(1, document.xref_length()):
+    for xref in list_objects(document):
         if document.xref_get_key(xref, "Type")[1] == "/OCMD":
             changes.extend([(xref, "P", "null"), (xref, "VE", "null")])
 
@@ -131,7 +137,7 @@ def drop_tag_properties(document: pymupdf.Document, stream_xref: int) -> None:
     if b"BDC" not in contents:
         return
 
-    clean_contents = TAG_PROPERTIES.sub(b" BMC", contents)
+    clean_contents = NAMED_PROPERTIES.sub(rb"/\1 BMC", TAG_PROPERTIES.sub(b" BMC", contents))
 
     if clean_contents != contents:
         document.update_stream(stream_xref, clean_contents)
@@ -178,7 +184,7 @@ def remove_hidden_data(document: pymupdf.Document, data: SensitiveData) -> None:
     for page_index in range(document.page_count):
         keep_only_keys(document, document.page_xref(page_index), KEPT_PAGE_KEYS)
 
-    for xref in range(1, document.xref_length()):
+    for xref in list_objects(document):
         clean_object(document, xref, data)
 
         if document.xref_get_key(xref, "Filter")[1] == "/DCTDecode":
@@ -202,7 +208,7 @@ def clean_object(document: pymupdf.Document, xref: int, data: SensitiveData) -> 
         document.xref_set_key(xref, "A", "null")
 
     source = read_object(document, xref)
-    clean_source = redact_strings(source, data)
+    clean_source = redact_strings(REPLACEMENT_TEXT.sub("", source), data)
 
     if clean_source != source:
         document.update_object(xref, clean_source)
@@ -244,10 +250,6 @@ def has_unsafe_action(document: pymupdf.Document, xref: int) -> bool:
     action = document.xref_get_key(xref, "A/S")[1]
 
     return action not in KEPT_ACTIONS | {"null"} or document.xref_get_key(xref, "A/Next")[0] != "null"
-
-
-def read_object(document: pymupdf.Document, xref: int) -> str:
-    return document.xref_object(xref, compressed=True, ascii=True)
 
 
 def redact_strings(source: str, data: SensitiveData) -> str:
@@ -302,5 +304,5 @@ def decode_text(content: bytes) -> str:
 def has_sensitive_strings(document: pymupdf.Document, data: SensitiveData) -> bool:
     return any(
         redact_strings(source, data) != source
-        for source in (read_object(document, xref) for xref in range(1, document.xref_length()))
+        for source in (read_object(document, xref) for xref in list_objects(document))
     )

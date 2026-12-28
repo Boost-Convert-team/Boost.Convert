@@ -239,6 +239,18 @@ class PdfaConversionTest(TemporaryFolderTestCase):
         self.assertEqual([tuple(page.rect.round()) for page in archived_document], expected_sizes)
         self.assertIn("Recorte", archived_document[1].get_text())
 
+    def test_accepts_pages_with_empty_keys(self) -> None:
+        document = create_petition()
+
+        for key in ("CropBox", "Rotate", "UserUnit"):
+            document.xref_set_key(document[0].xref, key, "null")
+
+        self.write_input(document)
+        convert_pdf_pdfa(self.input_path, self.output_path)
+
+        with pymupdf.open(self.output_path) as archived_document:
+            self.assertIn(TEXT, archived_document[0].get_text())
+
     def test_converts_cmyk_content_to_rgb(self) -> None:
         document = create_petition()
         page = document[0]

@@ -6,6 +6,7 @@ import pymupdf
 
 from Blueprints.services.convertions_services.documents.ghostscript_runner import run_ghostscript
 from Blueprints.services.convertions_services.documents.pdf_document import choose_garbage_level, open_pdf
+from Blueprints.services.convertions_services.documents.pdf_objects import remove_null_keys
 from Blueprints.services.convertions_services.documents.pdf_process import in_own_process
 from Blueprints.services.convertions_services.documents.pdfa_conformance import (
     PdfaLevel,
@@ -80,6 +81,7 @@ def write_prepared_pdf(input_path: str, prepared_path: Path) -> int:
         blend_transparency_in_rgb(document)
         remove_automatic_actions(document)
         rewrite_metadata(document)
+        remove_null_keys(document)
         document.save(prepared_path, garbage=choose_garbage_level(document), encryption=pymupdf.PDF_ENCRYPT_NONE)
 
         return document.page_count

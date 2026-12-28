@@ -14,6 +14,7 @@ from Blueprints.services.convertions_services.documents.pdf_image_compression im
     can_become_jpeg,
     compress_image,
 )
+from Blueprints.services.convertions_services.documents.pdf_objects import remove_null_keys
 from Blueprints.services.convertions_services.documents.pdf_ocr import (
     UNREADABLE_CHARACTER,
     has_invisible_text,
@@ -35,8 +36,14 @@ from Blueprints.services.convertions_services.documents.pdf_redact_terms import 
 from Blueprints.services.convertions_services.documents.pdf_redact_text import (
     TEXT_FLAGS,
     SensitiveRun,
+    SplitData,
+    TextLine,
     build_page_text,
-    find_sensitive_runs,
+    build_runs,
+    find_letter_keys,
+    find_split_data,
+    join_boxes,
+    list_letter_places,
     read_text_lines,
 )
 
@@ -70,6 +77,7 @@ def convert_pdf_redact(input_path, output_path, options=None):
             redact_document(document, data)
             write_values(document, original_values)
             remove_hidden_data(document, data)
+            remove_null_keys(document)
             document.save(redacted_path, garbage=choose_garbage_level(document), deflate=True)
 
         ensure_nothing_left(redacted_path, data)
@@ -167,18 +175,28 @@ def ensure_readable_text(document: pymupdf.Document) -> None:
 def redact_document(document: pymupdf.Document, data: SensitiveData) -> None:
     found_terms: set[str] = set()
     found_anything = False
+    split_before = SplitData()
+    next_lines = read_text_lines(document[0])
 
     for page in document:
-        lines = read_text_lines(page)
+        lines = next_lines
+        next_lines = read_next_lines(document, page.number)
         page_text = build_page_text(lines)
-        runs = find_sensitive_runs(lines, page_text, data)
+        split_after = find_split_data(lines, next_lines, data)
+        letter_keys = find_letter_keys(page_text, data) | split_before.next_keys | split_after.first_keys
+        runs = build_runs(lines, letter_keys)
         redacted_boxes = redact_page(page, runs) if runs else []
 
         remove_unsafe_links(document, page, redacted_boxes, data)
-        found_terms |= data.find_terms(page_text.text)
+        found_terms |= data.find_terms(page_text.text) | split_after.terms
         found_anything = found_anything or bool(runs)
+        split_before = split_after
 
     ensure_everything_found(data, found_terms, found_anything)
+
+
+def read_next_lines(document: pymupdf.Document, page_number: int) -> list[TextLine]:
+    return read_text_lines(document[page_number + 1]) if page_number + 1 < document.page_count else []
 
 
 def ensure_everything_found(data: SensitiveData, found_terms: set[str], found_anything: bool) -> None:
@@ -194,20 +212,16 @@ def ensure_everything_found(data: SensitiveData, found_terms: set[str], found_an
         raise ValueError(NOTHING_FOUND_MESSAGE)
 
 
+# Texto invisível é sempre a leitura de um desenho: imagem ou letras convertidas em curvas.
 def redact_page(page: pymupdf.Page, runs: list[SensitiveRun]) -> list[pymupdf.Rect]:
-    image_boxes = [pymupdf.Rect(info["bbox"]) for info in page.get_image_info()]
-    bars = [bar for run in runs for bar in run.get_bars(image_boxes)]
+    has_drawn_text = has_invisible_text(page)
+    picture_boxes = [page.rect] if has_drawn_text else [pymupdf.Rect(info["bbox"]) for info in page.get_image_info()]
+    bars = [bar for run in runs for bar in run.get_bars(picture_boxes)]
     first_new_xref = page.parent.xref_length()
 
-    for run in runs:
-        for mark in run.get_marks():
-            page.add_redact_annot(mark, fill=False, cross_out=False)
-
-    page.apply_redactions(
-        images=pymupdf.PDF_REDACT_IMAGE_NONE,
-        graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
-        text=pymupdf.PDF_REDACT_TEXT_REMOVE,
-    )
+    erase_letters(page, [mark for run in runs for mark in run.get_marks()])
+    remaining_places = list_letter_places(read_text_lines(page))
+    erase_letters(page, [mark for run in runs if run.is_in(remaining_places) for mark in run.get_baseline_marks()])
 
     for bar in bars:
         page.add_redact_annot(bar, fill=BLACK, cross_out=False)
@@ -219,7 +233,36 @@ def redact_page(page: pymupdf.Page, runs: list[SensitiveRun]) -> list[pymupdf.Re
     )
     compress_new_images(page, first_new_xref)
 
+    if has_drawn_text and has_drawn_letters(page, bars):
+        raise ValueError(LEAK_MESSAGE)
+
     return bars
+
+
+def erase_letters(page: pymupdf.Page, marks: list[pymupdf.Rect]) -> None:
+    if not marks:
+        return
+
+    for mark in marks:
+        page.add_redact_annot(mark, fill=False, cross_out=False)
+
+    page.apply_redactions(
+        images=pymupdf.PDF_REDACT_IMAGE_NONE,
+        graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
+        text=pymupdf.PDF_REDACT_TEXT_REMOVE,
+    )
+
+
+# Letra convertida em desenho não é texto: a tarja só a cobriria, e bastaria apagar a tarja para ler.
+def has_drawn_letters(page: pymupdf.Page, bars: list[pymupdf.Rect]) -> bool:
+    return any(
+        bar.contains(point_box)
+        for drawing in page.get_drawings()
+        for item in drawing["items"]
+        if item[0] == "c"
+        for point_box in [join_boxes([(*point, *point) for point in item[1:]])]
+        for bar in bars
+    )
 
 
 # A tarja grava a imagem sem compressão JPEG, e um escaneado de 1 MB passaria de 20 MB.
@@ -238,5 +281,11 @@ def ensure_nothing_left(path: Path, data: SensitiveData) -> None:
 
         reveal_hidden_content(document)
 
-        if any(data.is_in(build_page_text(read_text_lines(page)).text) for page in document):
-            raise ValueError(LEAK_MESSAGE)
+        next_lines = read_text_lines(document[0])
+
+        for page_number in range(document.page_count):
+            lines = next_lines
+            next_lines = read_next_lines(document, page_number)
+
+            if data.is_in(build_page_text(lines).text) or find_split_data(lines, next_lines, data).first_keys:
+                raise ValueError(LEAK_MESSAGE)

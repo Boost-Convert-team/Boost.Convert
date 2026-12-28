@@ -13,10 +13,11 @@ from PIL import Image
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_ROOT))
 
-from Blueprints.services.convertions_services.documents import pdf_redact_service
+from Blueprints.services.convertions_services.documents import pdf_objects, pdf_redact_service
 from Blueprints.services.convertions_services.documents.pdf_process import BYTES_PER_MB
 from Blueprints.services.convertions_services.documents.pdf_redact_service import convert_pdf_redact
 from Blueprints.services.convertions_services.documents.pdf_redact_terms import PATTERNS_BY_OPTION, SensitiveData
+from Blueprints.services.convertions_services.documents.pdf_redact_text import Letter, SensitiveRun, TextLine
 
 
 NAME = "Maria da Silva"
@@ -103,6 +104,26 @@ class TermSearchTests(unittest.TestCase):
     def test_finds_accented_term_in_plain_text(self) -> None:
         self.assertEqual(find_data("JOSE CONCEICAO", "none", "José Conceição"), ["JOSE CONCEICAO"])
 
+    def test_finds_names_written_another_way(self) -> None:
+        names = {
+            "Joana D'Arc": ("Joana D’Arc", "JOANA D´ARC", "Joana D Arc"),
+            "Joana D’Arc": ("Joana D'Arc",),
+            "Ana Maria Souza": ("Ana-Maria Souza", "Ana–Maria\nSouza"),
+            "Ana-Maria Souza": ("Ana Maria Souza",),
+            "Dr. João": ("Dr João",),
+            "José Conceição": ("Jose\u0301 Conceic¸a˜o", "Jos\ufffd Concei\ufffd\ufffdo"),
+            "ABC1D23": ("ABC-1D23",),
+            "Rua das Flores, 10": ("Rua das Flores 10",),
+        }
+
+        for name, texts in names.items():
+            for text in texts:
+                with self.subTest(f"{name}: {text}"):
+                    self.assertEqual(find_data(f"a ré {text}, casada", "none", name), [text])
+
+    def test_ignores_words_that_cannot_be_read(self) -> None:
+        self.assertEqual(find_data("lista \ufffd\ufffd\ufffd item", "none", "Ana"), [])
+
     def test_keeps_neighbor_words(self) -> None:
         self.assertEqual(find_data("Mariana da Silva e Maria da Silvana", "none", NAME), [])
         self.assertEqual(find_data("vendeu a na rua", "none", "Ana"), [])
@@ -120,12 +141,28 @@ class PatternSearchTests(unittest.TestCase):
             with self.subTest(cpf):
                 self.assertEqual(find_data(f"CPF {cpf}, fim", "cpf_cnpj"), [cpf])
 
+        for cpf in (
+            "123,456,789-09",
+            "123-456-789-09",
+            "123·456·789-09",
+            "123.456.789_09",
+            "123.456.78\n9-09",
+            "0123.456.789-09",
+            "123.456.789\u00ad09",
+        ):
+            with self.subTest(cpf):
+                self.assertEqual(find_data(f"CPF {cpf}, fim", "cpf_cnpj")[0], cpf)
+
         self.assertEqual(find_data("1 2 3 4 5 6 7 8 9 0 9", "cpf_cnpj"), ["1 2 3 4 5 6 7 8 9 0 9"])
 
     def test_finds_old_and_new_cnpj(self) -> None:
         for cnpj in (VALID_CNPJ, "11222333000181", "12.ABC.345/01DE-35", "12ABC34501DE35"):
             with self.subTest(cnpj):
                 self.assertEqual(find_data(f"CNPJ {cnpj}.", "cpf_cnpj"), [cnpj])
+
+        for cnpj in ("11.222.333.0001-81", "11.222.333-0001-81", "11.222.333/0001\u00ad81", "011.222.333/0001-81"):
+            with self.subTest(cnpj):
+                self.assertEqual(max(find_data(f"CNPJ {cnpj}.", "cpf_cnpj"), key=len), cnpj)
 
     def test_keeps_other_numbers(self) -> None:
         text = (
@@ -142,6 +179,40 @@ class PatternSearchTests(unittest.TestCase):
             with self.subTest(contact):
                 self.assertEqual(max(find_data(f"contato {contact}, fim", "all"), key=len), contact)
                 self.assertEqual(find_data(f"contato {contact}, fim", "cpf_cnpj"), [])
+
+    def test_finds_contacts_written_another_way(self) -> None:
+        contacts = (
+            "(24) 3333-4444/3333-5555",
+            "(24) 3333-4444/5555",
+            "(0xx24) 3333-4444",
+            "24/99999-8888",
+            "(24) 9-9999-8888",
+            "(24) 999-998-888",
+            "(24) 99999\u00ad8888",
+            "telefone: 3333 4444",
+            "cel. 99999.8888",
+            "CEP: 27.520.000",
+            "maria.silva@escri\ntorio.adv.br",
+            "maria.silva@gmail\n.com",
+            "maria @ gmail . com",
+            "o'neil@gmail.com",
+        )
+
+        for contact in contacts:
+            with self.subTest(contact):
+                data = find_data(f"em {contact}, fim", "all")
+                left = contact
+
+                for found in sorted(data, key=len, reverse=True):
+                    left = left.replace(found, "")
+
+                self.assertRegex(left, r"\A(?:telefone: |cel\. |CEP: |/)?\Z")
+
+    def test_keeps_sentence_after_an_address(self) -> None:
+        self.assertEqual(find_data("escreva a ana@gmail.com. Com isso", "all"), ["ana@gmail.com"])
+
+    def test_keeps_page_ranges(self) -> None:
+        self.assertEqual(find_data("fls. 2345-2350, págs. 3001-3010 e R$ 45.000 - 100", "all"), [])
 
     def test_keeps_years_and_case_numbers_with_all_patterns(self) -> None:
         text = "biênio 2019-2020, processo 0001234-56.2026.8.19.0066, R$ 1.234.567,89, art. 5º, em 12/03/2026"
@@ -191,6 +262,29 @@ class RedactContentTests(RedactTestCase):
         )
         self.assert_no_leak(VALID_CPF, VALID_CNPJ, "Rua das Flores")
 
+    def test_keeps_an_image_named_like_the_expansion_key(self) -> None:
+        picture = io.BytesIO()
+        Image.new("RGB", (40, 40), "red").save(picture, "PNG")
+
+        with pymupdf.open() as document:
+            document.new_page().insert_text((72, 72), NAME)
+            page = document.new_page()
+            page.insert_text((72, 72), "Outra folha")
+            page.insert_image((72, 300, 172, 400), stream=picture.getvalue())
+            image_name = page.get_images()[0][7]
+            resources_xref = int(document.xref_get_key(page.xref, "Resources")[1].split()[0])
+            document.update_object(resources_xref, document.xref_object(resources_xref).replace(image_name, "E"))
+
+            for xref in page.get_contents():
+                document.update_stream(xref, document.xref_stream(xref).replace(image_name.encode(), b"E"))
+
+            document.save(self.input_path)
+
+        self.redact(**ONLY_NAME)
+
+        with pymupdf.open(self.output_path) as document:
+            self.assertEqual((255, 0, 0), document[1].get_pixmap().pixel(120, 350))
+
     def test_draws_a_black_bar_over_the_data(self) -> None:
         self.write_lines(NAME)
         self.redact(**ONLY_NAME)
@@ -209,6 +303,49 @@ class RedactContentTests(RedactTestCase):
             document.save(self.input_path)
 
         self.assertEqual(self.redact(**ONLY_NAME).split(), ["Autora", "Casada"])
+
+    def test_finds_name_split_between_pages(self) -> None:
+        with pymupdf.open() as document:
+            first_page = document.new_page()
+            first_page.insert_text((72, 60), f"Autora {NAME}")
+            first_page.insert_text((72, 770), "casada com Maria da")
+            first_page.insert_text((300, 820), "Folha 1")
+            second_page = document.new_page()
+            second_page.insert_text((72, 30), "Escritório")
+            second_page.insert_text((72, 72), "Silva, residente")
+            document.save(self.input_path)
+
+        words = self.redact(**ONLY_NAME).replace("\xa0", " ").split()
+        self.assertEqual(words, ["Autora", "casada", "com", "Folha", "1", "Escritório", ",", "residente"])
+
+    def test_finds_name_whose_words_were_saved_out_of_order(self) -> None:
+        with pymupdf.open() as document:
+            page = document.new_page()
+            page.insert_text((72, 60), f"Autora {NAME}")
+
+            for left, word in ((160, "assinou"), (125, "Silva"), (109, "da"), (72, "Maria")):
+                page.insert_text((left, 100), word)
+
+            document.save(self.input_path)
+
+        self.assertEqual(self.redact(**ONLY_NAME).split(), ["Autora", "assinou"])
+
+    def test_tries_the_baseline_when_letters_stay_after_the_first_attempt(self) -> None:
+        self.write_lines(f"Nome {NAME}")
+
+        with patch.object(SensitiveRun, "get_marks", return_value=[pymupdf.Rect(0, 0, 1, 1)]):
+            self.assertEqual(self.redact(**ONLY_NAME).split(), ["Nome"])
+
+    def test_keeps_the_line_below_in_tight_text(self) -> None:
+        with pymupdf.open() as document:
+            page = document.new_page()
+
+            for index, line in enumerate(("Autora", NAME, "casada")):
+                page.insert_text((72, 72 + index * 12), line, fontsize=16)
+
+            document.save(self.input_path)
+
+        self.assertEqual(self.redact(**ONLY_NAME).split(), ["Autora", "casada"])
 
     def test_rotated_and_cropped_pages_keep_their_shape(self) -> None:
         with pymupdf.open() as document:
@@ -301,6 +438,40 @@ class RedactContentTests(RedactTestCase):
 
         self.assertEqual(self.redact(**ONLY_NAME).split(), ["Nome"])
         self.assert_no_leak(NAME)
+
+
+    def test_ignores_replacement_text_and_reads_what_is_shown(self) -> None:
+        with pymupdf.open() as document:
+            page = document.new_page()
+            page.insert_text((72, 72), f"Nome {NAME}")
+            page.insert_text((72, 100), NAME)
+            resources_xref = int(document.xref_get_key(page.xref, "Resources")[1].split()[0])
+            document.xref_set_key(resources_xref, "Properties", "<</MC0<</ActualText(outra coisa)/E(Maria)>>>>")
+            xref = page.get_contents()[0]
+            document.update_stream(xref, b"/Span /MC0 BDC\n" + document.xref_stream(xref) + b"\nEMC")
+            document.save(self.input_path)
+
+        self.assertEqual(self.redact(**ONLY_NAME).split(), ["Nome"])
+        self.assert_no_leak(NAME, "outra coisa", "(Maria)")
+
+    # Com "/CropBox null" o Ghostscript não desenha a página, e o PDF/A recusava todo arquivo tarjado.
+    def test_leaves_no_empty_keys_that_break_other_programs(self) -> None:
+        self.write_lines(f"Nome {NAME}")
+        self.redact(**ONLY_NAME)
+
+        with pymupdf.open(self.output_path) as document:
+            objects = [document.xref_object(xref) for xref in pdf_objects.list_objects(document)]
+
+        self.assertFalse([source for source in objects if re.search(r"\bnull\b", source)])
+
+    def test_accepts_pdf_with_missing_objects(self) -> None:
+        self.write_lines(f"Nome {NAME}")
+
+        with patch.object(pdf_objects, "has_object", side_effect=lambda _document, xref: xref != 1):
+            self.assertEqual(self.redact(**ONLY_NAME).split(), ["Nome"])
+
+        with pymupdf.open(self.input_path) as document:
+            self.assertFalse(pdf_objects.has_object(document, 999))
 
 
 class RedactHiddenPlacesTests(RedactTestCase):
@@ -418,6 +589,33 @@ class RedactScannedPageTests(RedactTestCase):
             pixmap = document[1].get_pixmap(clip=word_box, colorspace=pymupdf.csGRAY)
 
         self.assertLess(max(pixmap.samples), 30)
+
+    def test_bar_over_a_scan_covers_the_tails_of_big_letters(self) -> None:
+        letters = [Letter("g", (100, 170, 115, 200), (100, 200), 30)]
+        upright_line = TextLine((1, 0), (100, 170, 115, 200), letters)
+        sideways_line = TextLine((0, 1), (100, 200, 130, 215), [Letter("g", (100, 200, 130, 215), (100, 200), 30)])
+        page_box = pymupdf.Rect(0, 0, 500, 800)
+
+        upright_bar = SensitiveRun(upright_line, 0, 0).get_bars([page_box])[0]
+        sideways_bar = SensitiveRun(sideways_line, 0, 0).get_bars([page_box])[0]
+
+        self.assertGreater(upright_bar.y1, 208)
+        self.assertLess(sideways_bar.x0, 92)
+
+    def test_refuses_name_converted_into_curves_bigger_than_the_bar(self) -> None:
+        with pymupdf.open() as document:
+            page = document.new_page()
+            page.insert_text((72, 200), f"Autora {NAME}", fontsize=12, render_mode=3)
+            page.draw_bezier((120, 199), (125, 180), (130, 199), (133, 230))
+            page.draw_bezier((120, 199), (125, 192), (130, 199), (133, 195))
+            shape = page.new_shape()
+            shape.draw_bezier((120, 199), (125, 192), (130, 199), (133, 195))
+            shape.draw_line((133, 195), (133, 260))
+            shape.finish()
+            shape.commit()
+            document.save(self.input_path)
+
+        self.assert_refused("não foi entregue", **ONLY_NAME)
 
     def test_erases_author_and_place_saved_inside_a_photo(self) -> None:
         details = Image.Exif()
