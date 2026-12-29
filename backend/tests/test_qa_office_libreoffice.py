@@ -6,7 +6,7 @@ import time
 import unittest
 import zipfile
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pymupdf
 from docx import Document
@@ -21,10 +21,12 @@ from Blueprints.services.convertions_services.documents.office_password import (
     ProtectedOfficeFileError,
     has_office_password,
 )
+from Blueprints.services.convertions_services.documents import office_standby as office_standby_module
 from Blueprints.services.convertions_services.documents.office_profiles import (
     OfficeProfilePool,
     build_profile_settings,
 )
+from Blueprints.services.convertions_services.documents.office_standby import OfficeStandby, prepare_every_slot
 
 
 LOAD_ERROR = b"Error: source file could not be loaded\n"
@@ -122,6 +124,7 @@ class IsolatedProfileTests(unittest.TestCase):
         self.assertEqual(2, office.max_active)
 
     def test_failure_with_a_used_profile_is_retried_with_a_new_one(self) -> None:
+        self.pool = OfficeProfilePool(1)
         first_office = FakeOffice()
         self.convert(first_office)
         profile = Path(self.pool._root) / "profile-0"
@@ -159,6 +162,76 @@ class IsolatedProfileTests(unittest.TestCase):
             "ooInetHTTPSProxyName",
         ):
             self.assertIn(name, settings)
+
+
+class OfficeStandbyTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temp_dir = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(temp_dir.cleanup)
+        self.profile = Path(temp_dir.name) / "profile-0"
+        self.standby = OfficeStandby()
+        self.addCleanup(self.standby.disable)
+
+    def prepare(self, script: str) -> subprocess.Popen:
+        command = [sys.executable, "-c", script]
+
+        with patch.object(office_standby_module, "build_office_command", return_value=command):
+            self.standby.prepare(self.profile)
+
+        return self.standby._processes[self.profile]
+
+    def test_nothing_starts_until_it_is_enabled(self) -> None:
+        with patch.object(office_standby_module, "start_office_process") as start:
+            self.standby.prepare(self.profile)
+
+        start.assert_not_called()
+        self.assertEqual(b"", self.standby.finish(self.profile))
+
+    def test_messages_come_back_and_the_process_is_used_once(self) -> None:
+        self.standby.enable("soffice")
+        self.prepare("import sys; sys.stderr.write('source file could not be loaded')")
+
+        self.assertEqual(b"source file could not be loaded", self.standby.finish(self.profile))
+        self.assertEqual(b"", self.standby.finish(self.profile))
+
+    def test_profile_keeps_the_security_settings(self) -> None:
+        self.standby.enable("soffice")
+        self.prepare("pass")
+
+        self.assertTrue((self.profile / "user" / "registrymodifications.xcu").exists())
+
+    def test_stuck_process_is_killed_and_its_profile_is_discarded(self) -> None:
+        self.standby.enable("soffice")
+        process = self.prepare("import time; time.sleep(60)")
+
+        with patch.object(office_standby_module, "EXIT_SECONDS", 0.2):
+            self.assertEqual(b"", self.standby.finish(self.profile))
+
+        self.assertIsNotNone(process.poll())
+        self.assertFalse(self.profile.exists())
+
+    def test_disable_leaves_no_process_behind(self) -> None:
+        self.standby.enable("soffice")
+        process = self.prepare("import time; time.sleep(60)")
+        self.standby.disable()
+
+        self.assertIsNotNone(process.poll())
+
+    def test_missing_program_does_not_break_the_conversion(self) -> None:
+        self.standby.enable("programa-inexistente")
+
+        with self.assertLogs(office_standby_module.logger, "ERROR"):
+            self.standby.prepare(self.profile)
+
+        self.assertEqual(b"", self.standby.finish(self.profile))
+
+    def test_every_slot_is_prepared(self) -> None:
+        standby = Mock()
+        pool = OfficeProfilePool(3)
+        prepare_every_slot(standby, pool, 3)
+        profiles = {call.args[0].name for call in standby.prepare.call_args_list}
+
+        self.assertEqual({"profile-0", "profile-1", "profile-2"}, profiles)
 
 
 class OfficeProcessTests(unittest.TestCase):

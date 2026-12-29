@@ -5,7 +5,7 @@ import tempfile
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from queue import LifoQueue
+from queue import Queue
 from xml.sax.saxutils import escape
 
 
@@ -38,10 +38,10 @@ PROFILE_SETTINGS = (
 
 class OfficeProfilePool:
     def __init__(self, slots: int) -> None:
-        self._free_slots: LifoQueue[int] = LifoQueue()
+        self._free_slots: Queue[int] = Queue()
         self._root: Path | None = None
 
-        for slot in reversed(range(slots)):
+        for slot in range(slots):
             self._free_slots.put(slot)
 
     @contextmanager

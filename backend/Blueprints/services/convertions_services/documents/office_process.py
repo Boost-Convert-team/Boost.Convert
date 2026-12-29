@@ -26,24 +26,35 @@ INHERITED_VARIABLES = {
 
 
 def run_office_process(command: Sequence[str], timeout: float) -> bytes:
-    with subprocess.Popen(
+    process = start_office_process(command)
+    messages = collect_messages(process, timeout)
+
+    if process.returncode != 0:
+        raise subprocess.CalledProcessError(process.returncode, command, stderr=messages)
+
+    return messages
+
+
+def start_office_process(command: Sequence[str]) -> subprocess.Popen:
+    return subprocess.Popen(
         command,
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
         env=get_office_environment(os.environ),
         start_new_session=True,
-    ) as process:
+    )
+
+
+def collect_messages(process: subprocess.Popen, timeout: float) -> bytes:
+    with process:
         try:
-            _stdout, stderr = process.communicate(timeout=timeout)
+            _stdout, messages = process.communicate(timeout=timeout)
         except BaseException:
             kill_process_tree(process)
             raise
 
-    if process.returncode != 0:
-        raise subprocess.CalledProcessError(process.returncode, command, stderr=stderr)
-
-    return stderr
+    return messages
 
 
 def get_office_environment(environment: Mapping[str, str]) -> dict[str, str]:

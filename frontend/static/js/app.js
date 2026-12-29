@@ -168,7 +168,12 @@ function handleFaqKeyboard(event, buttons) {
     action();
 }
 
-const CONVERSION_POLL_DELAYS_MS = [250, 400, 600, 800, 1000, 1500, 2000, 3000];
+const CONVERSION_POLL_STEPS = [
+    { untilMs: 2000, delayMs: 250 },
+    { untilMs: 10000, delayMs: 500 },
+    { untilMs: 60000, delayMs: 1000 },
+    { untilMs: Infinity, delayMs: 3000 }
+];
 const PENDING_CONVERSION_STATUSES = ["queued", "processing"];
 const MISSING_CONVERSION_CODES = [401, 403, 404];
 
@@ -194,7 +199,7 @@ async function watchConversionStatus(root) {
     const pendingUrls = getConversionStatusUrls(root);
     if (pendingUrls.length === 0) return;
 
-    let checks = 0;
+    const startedAt = performance.now();
 
     while (pendingUrls.length > 0) {
         const status = await fetchConversionStatus(pendingUrls[0]);
@@ -210,18 +215,16 @@ async function watchConversionStatus(root) {
             continue;
         }
 
-        await waitBeforeNextCheck(checks);
-        checks += 1;
+        await waitBeforeNextCheck(performance.now() - startedAt);
     }
 
     window.location.reload();
 }
 
-function waitBeforeNextCheck(checks) {
-    const lastDelay = CONVERSION_POLL_DELAYS_MS.length - 1;
-    const delay = CONVERSION_POLL_DELAYS_MS[Math.min(checks, lastDelay)];
+function waitBeforeNextCheck(elapsedMs) {
+    const { delayMs } = CONVERSION_POLL_STEPS.find(({ untilMs }) => elapsedMs < untilMs);
 
-    return new Promise((resolve) => window.setTimeout(resolve, delay));
+    return new Promise((resolve) => window.setTimeout(resolve, delayMs));
 }
 
 function getConversionStatusUrls(root) {

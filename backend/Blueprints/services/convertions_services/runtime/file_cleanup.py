@@ -5,6 +5,7 @@ from flask import Flask
 
 from extensions import db
 from models import utc_now
+from Blueprints.services.convertions_services.documents.libreoffice_service import warm_up_office
 from Blueprints.services.convertions_services.runtime.isolated_conversion import (
     warm_up_conversion_processes,
 )
@@ -67,6 +68,11 @@ def warm_up_quietly(app: Flask) -> None:
         warm_up_conversion_processes()
     except Exception as error:
         app.logger.error("Processo de conversao nao pre-carregado: %s", type(error).__name__)
+
+    try:
+        warm_up_office()
+    except Exception as error:
+        app.logger.error("LibreOffice nao pre-carregado: %s", type(error).__name__)
 
 
 def run_conversion_file_cleanup(app: Flask) -> None:

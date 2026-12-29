@@ -16,9 +16,15 @@ from Blueprints.services.convertions_services.documents.office_password import (
 from Blueprints.services.convertions_services.documents.office_process import run_office_process
 from Blueprints.services.convertions_services.documents.office_profiles import (
     discard_profile,
+    get_office_slots,
     is_used_profile,
     office_profiles,
     write_profile_settings,
+)
+from Blueprints.services.convertions_services.documents.office_standby import (
+    build_office_command,
+    office_standby,
+    prepare_every_slot,
 )
 
 
@@ -26,14 +32,6 @@ PathLike = Union[str, os.PathLike[str]]
 
 WORK_FILE_STEM = "documento"
 LOAD_ERROR_MESSAGE = b"source file could not be loaded"
-OFFICE_START_FLAGS = (
-    "--headless",
-    "--norestore",
-    "--nologo",
-    "--nodefault",
-    "--nofirststartwizard",
-    "--nolockcheck",
-)
 
 
 class OfficeConversionError(RuntimeError):
@@ -61,7 +59,6 @@ class OfficeJob:
         output_format = ":".join(filter(None, (self.output_extension, self.output_filter)))
 
         return [
-            *OFFICE_START_FLAGS,
             *input_arguments,
             "--convert-to",
             output_format,
@@ -92,6 +89,11 @@ def run_libreoffice_conversion(
         shutil.move(convert_with_isolated_profile(converter, job), output_path)
 
 
+def warm_up_office() -> None:
+    office_standby.enable(find_office_converter())
+    prepare_every_slot(office_standby, office_profiles, get_office_slots())
+
+
 def link_input_file(input_path: PathLike, temp_dir: PathLike) -> str:
     extension = os.path.splitext(os.fspath(input_path))[1].lower()
     work_path = os.path.join(temp_dir, f"{WORK_FILE_STEM}{extension}")
@@ -106,36 +108,50 @@ def link_input_file(input_path: PathLike, temp_dir: PathLike) -> str:
 
 def convert_with_isolated_profile(converter: str, job: OfficeJob) -> str:
     with office_profiles.acquire() as profile:
-        can_retry = is_used_profile(profile)
-
         try:
-            return run_soffice(converter, profile, job)
-        except UnreadableOfficeFileError:
-            if has_office_password(job.source_path):
-                raise ProtectedOfficeFileError from None
+            return convert_with_profile(converter, profile, job)
+        finally:
+            office_standby.prepare(profile)
 
-            raise
-        except subprocess.TimeoutExpired:
-            discard_profile(profile)
-            raise
-        except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
-            discard_profile(profile)
 
-            if not can_retry:
-                raise OfficeConversionError from exc
+def convert_with_profile(converter: str, profile: Path, job: OfficeJob) -> str:
+    can_retry = is_used_profile(profile)
 
-        write_profile_settings(profile)
+    try:
+        return run_soffice(converter, profile, job)
+    except UnreadableOfficeFileError:
+        if has_office_password(job.source_path):
+            raise ProtectedOfficeFileError from None
 
-        try:
-            return run_soffice(converter, profile, job)
-        except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
-            discard_profile(profile)
+        raise
+    except subprocess.TimeoutExpired:
+        discard_profile(profile)
+        raise
+    except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+        discard_profile(profile)
+
+        if not can_retry:
             raise OfficeConversionError from exc
+
+    write_profile_settings(profile)
+
+    try:
+        return run_soffice(converter, profile, job)
+    except (RuntimeError, OSError, subprocess.CalledProcessError) as exc:
+        discard_profile(profile)
+        raise OfficeConversionError from exc
 
 
 def run_soffice(converter: str, profile: Path, job: OfficeJob) -> str:
-    command = [converter, f"-env:UserInstallation={profile.as_uri()}", *job.build_arguments()]
-    messages = run_office_process(command, get_conversion_timeout_seconds())
+    command = [*build_office_command(converter, profile), *job.build_arguments()]
+
+    try:
+        messages = run_office_process(command, get_conversion_timeout_seconds())
+    except BaseException:
+        office_standby.stop(profile)
+        raise
+
+    messages += office_standby.finish(profile)
 
     if LOAD_ERROR_MESSAGE in messages:
         raise UnreadableOfficeFileError
