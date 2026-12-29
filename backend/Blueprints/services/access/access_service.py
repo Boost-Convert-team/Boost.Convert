@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from sqlalchemy import or_, text, update
+from sqlalchemy import func, or_, text, update
 
 from extensions import db
 from i18n.formatting import format_date, format_short_date
@@ -14,8 +14,12 @@ PRO_PLAN = "pro"
 PLANS = (FREE_PLAN, PRO_PLAN)
 
 FREE_DAILY_LIMIT = 10
+FREE_NETWORK_DAILY_LIMIT = 30
 FREE_USAGE_WINDOW = timedelta(hours=24)
 BRAZIL_TIME = timezone(timedelta(hours=-3), "BRT")
+NETWORK_LIMIT_MESSAGE = (
+    "As conversões grátis sem conta desta internet acabaram por hoje. Crie uma conta grátis para continuar agora."
+)
 
 
 class UpgradeRequiredError(PermissionError):
@@ -106,6 +110,10 @@ def lock_usage_identity(usuario: Usuario | None = None, session_id: str | None =
         usuario=usuario,
         session_id=session_id,
     )
+    lock_usage_key(f"usage:{identity_type}:{identity_value}")
+
+
+def lock_usage_key(usage_key: str) -> None:
     bind = db.session.get_bind()
 
     if bind is None or bind.dialect.name != "postgresql":
@@ -113,7 +121,7 @@ def lock_usage_identity(usuario: Usuario | None = None, session_id: str | None =
 
     db.session.execute(
         text("SELECT pg_advisory_xact_lock(hashtext(:usage_key))"),
-        {"usage_key": f"usage:{identity_type}:{identity_value}"},
+        {"usage_key": usage_key},
     )
 
 
@@ -287,6 +295,7 @@ def reserve_tool_usage(
     usuario: Usuario | None = None,
     session_id: str | None = None,
     amount: int = 1,
+    network_key: str | None = None,
 ) -> DailyUsage | None:
 
     if amount < 1:
@@ -296,6 +305,10 @@ def reserve_tool_usage(
         return None
 
     now = utc_now()
+
+    if usuario is None and network_key is not None:
+        lock_usage_key(f"usage:network:{network_key}")
+
     lock_usage_identity(usuario=usuario, session_id=session_id)
     usage = get_or_create_usage_record(
         usuario=usuario,
@@ -308,10 +321,43 @@ def reserve_tool_usage(
     if usage.usage_count + amount > FREE_DAILY_LIMIT:
         raise UpgradeRequiredError(get_limit_message(usage, amount, now))
 
+    if usuario is None and network_key is not None:
+        usage.network_key = network_key
+        ensure_network_has_room(network_key, amount, now)
+
     usage.usage_count += amount
     db.session.flush()
 
     return usage
+
+
+def ensure_network_has_room(network_key: str, amount: int, now: datetime) -> None:
+    db.session.flush()
+
+    if count_network_usage(network_key, now) + amount > FREE_NETWORK_DAILY_LIMIT:
+        raise UpgradeRequiredError(NETWORK_LIMIT_MESSAGE)
+
+
+def count_network_usage(network_key: str, now: datetime) -> int:
+    return (
+        db.session.query(func.coalesce(func.sum(DailyUsage.usage_count), 0))
+        .filter(DailyUsage.network_key == network_key)
+        .filter(DailyUsage.window_started_at > now - FREE_USAGE_WINDOW)
+        .scalar()
+    )
+
+
+def forget_expired_networks(now: datetime | None = None) -> None:
+    cutoff = (now or utc_now()) - FREE_USAGE_WINDOW
+    result = db.session.execute(
+        update(DailyUsage)
+        .where(DailyUsage.network_key.isnot(None), DailyUsage.window_started_at <= cutoff)
+        .values(network_key=None)
+        .execution_options(synchronize_session=False)
+    )
+
+    if result.rowcount:
+        db.session.commit()
 
 
 def refund_tool_usage(

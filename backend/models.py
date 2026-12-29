@@ -79,6 +79,7 @@ class DailyUsage(db.Model):
     )
 
     session_id = db.Column(db.String(255), nullable=True, index=True)
+    network_key = db.Column(db.String(64), nullable=True, index=True)
     usage_date = db.Column(db.Date, nullable=False)
     window_started_at = db.Column(db.DateTime(timezone=True), nullable=True)
     usage_count = db.Column(db.Integer, nullable=False, default=0)

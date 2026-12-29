@@ -11,6 +11,7 @@ sys.path.insert(0, str(BACKEND_ROOT))
 
 from app import create_app
 from Blueprints.auth.authentication import create_local_user
+from Blueprints.services.access.access_service import FREE_USAGE_WINDOW
 from config import Config
 from extensions import db
 from security import clear_rate_limit_state
@@ -114,10 +115,10 @@ class PersistentSessionTests(unittest.TestCase):
 
         self.assertIn(EMAIL, page)
 
-    def test_visitor_session_stays_short(self) -> None:
+    def test_visitor_is_recognized_for_the_whole_free_window(self) -> None:
         lifetime = self.cookie_lifetime(self.client.get("/"))
 
-        self.assertAlmostEqual(2, lifetime / timedelta(hours=1), delta=0.1)
+        self.assertAlmostEqual(FREE_USAGE_WINDOW, lifetime, delta=timedelta(minutes=5))
 
     def test_sign_out_returns_to_the_home_page(self) -> None:
         self.sign_in()

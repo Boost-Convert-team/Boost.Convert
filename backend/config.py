@@ -159,7 +159,7 @@ class Config:
     PERMANENT_SESSION_LIFETIME = timedelta(
         minutes=get_int_env("SESSION_LIFETIME_MINUTES", SIXTY_DAYS_IN_MINUTES)
     )
-    VISITOR_SESSION_LIFETIME = timedelta(hours=2)
+    VISITOR_SESSION_LIFETIME = timedelta(hours=24)
     SESSION_PERMANENT = get_bool_env("SESSION_PERMANENT", True)
     TRUST_PROXY_HEADERS = get_bool_env(
         "TRUST_PROXY_HEADERS", is_production_environment()
