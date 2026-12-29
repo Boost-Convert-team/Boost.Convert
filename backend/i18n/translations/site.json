@@ -163,6 +163,10 @@
     "en": "Add one person",
     "es": "Añadir una persona"
   },
+  "Adicione pessoas depois e pague só o tempo que falta": {
+    "en": "Add people later and pay only for the time left",
+    "es": "Añade personas después y paga solo el tiempo que falta"
+  },
   "Adicione um PDF para escolher onde a assinatura vai ficar.": {
     "en": "Add a PDF to choose where the signature will go.",
     "es": "Agrega un PDF para elegir dónde quedará la firma."
@@ -339,9 +343,17 @@
     "en": "Up to {count} PDFs",
     "es": "Hasta {count} PDF"
   },
+  "Até {count} arquivos por vez": {
+    "en": "Up to {count} files at a time",
+    "es": "Hasta {count} archivos a la vez"
+  },
   "Até {count} imagens": {
     "en": "Up to {count} images",
     "es": "Hasta {count} imágenes"
+  },
+  "Até {count} imagens em um só PDF": {
+    "en": "Up to {count} images in a single PDF",
+    "es": "Hasta {count} imágenes en un solo PDF"
   },
   "Até {free_count} arquivos por envio no Free e {pro_count} no Pro.": {
     "en": "Up to {free_count} files per upload on Free and {pro_count} on Pro.",
@@ -446,6 +458,10 @@
   "Cada pagamento aprovado libera o PRO por 1 mês ou 1 ano, somado ao tempo que ainda restar. No PRO Equipe, vagas extras são cobradas pelos dias que faltam até o vencimento. Não há renovação automática: nada é cobrado de novo sem um novo pagamento.": {
     "en": "Each approved payment unlocks PRO for 1 month or 1 year, added to any time you still have. On PRO Team, extra seats are charged for the days left until the end date. There is no automatic renewal: nothing is charged again without a new payment.",
     "es": "Cada pago aprobado activa PRO por 1 mes o 1 año, sumado al tiempo que todavía te quede. En PRO Equipo, los lugares extra se cobran por los días que faltan hasta el vencimiento. No hay renovación automática: no se cobra nada de nuevo sin un nuevo pago."
+  },
+  "Cada pessoa usa a própria conta": {
+    "en": "Each person uses their own account",
+    "es": "Cada persona usa su propia cuenta"
   },
   "Canais oficiais": {
     "en": "Official channels",
@@ -747,6 +763,10 @@
     "en": "Unlimited conversions",
     "es": "Conversiones ilimitadas"
   },
+  "Conversões ilimitadas, sem esperar 24 horas": {
+    "en": "Unlimited conversions, no 24-hour wait",
+    "es": "Conversiones ilimitadas, sin esperar 24 horas"
+  },
   "Conversões para MP3": {
     "en": "Convert to MP3",
     "es": "Conversiones a MP3"
@@ -866,6 +886,10 @@
   "Convite pendente": {
     "en": "Invitation pending",
     "es": "Invitación pendiente"
+  },
+  "Convites por e-mail": {
+    "en": "Invites by email",
+    "es": "Invitaciones por correo"
   },
   "Copiar link": {
     "en": "Copy link",
@@ -1423,6 +1447,10 @@
     "en": "Largest upload",
     "es": "Subida máxima"
   },
+  "Mais barato por pessoa que o PRO": {
+    "en": "Cheaper per person than PRO",
+    "es": "Más barato por persona que PRO"
+  },
   "Mais procurados": {
     "en": "Most popular",
     "es": "Más buscados"
@@ -1490,6 +1518,10 @@
   "Neste guia": {
     "en": "In this guide",
     "es": "En esta guía"
+  },
+  "No anual, economize {savings}": {
+    "en": "Save {savings} with the yearly plan",
+    "es": "Ahorra {savings} con el plan anual"
   },
   "No meio dessas conversas, começamos a observar um problema muito comum ao nosso redor. Pessoas que trabalhavam diariamente com PDFs, documentos, imagens, escritórios e arquivos importantes sempre enfrentavam as mesmas dificuldades: limites extremamente baixos, conversões lentas, ferramentas travadas, plataformas confusas e assinaturas caras demais.": {
     "en": "Along the way, we noticed a very common problem around us. People who worked every day with PDFs, documents, images, offices and important files kept facing the same difficulties: very low limits, slow conversions, tools that froze, confusing platforms and subscriptions that cost too much.",
@@ -1595,9 +1627,17 @@
     "en": "Processing creates a new result and keeps it separate from the file on your device.",
     "es": "El proceso crea un nuevo resultado y mantiene separado el archivo que queda en tu dispositivo."
   },
+  "O que vem no Free:": {
+    "en": "What Free includes:",
+    "es": "Lo que incluye Free:"
+  },
   "O que você encontra nesta categoria": {
     "en": "What you will find in this category",
     "es": "Lo que encuentras en esta categoría"
+  },
+  "O que você ganha no PRO:": {
+    "en": "What you get with PRO:",
+    "es": "Lo que obtienes con PRO:"
   },
   "O que é o BoostConvert?": {
     "en": "What is BoostConvert?",
@@ -1618,6 +1658,10 @@
   "O tipo de dado depende da ação realizada na plataforma.": {
     "en": "The type of data depends on what you do on the platform.",
     "es": "El tipo de dato depende de la acción realizada en la plataforma."
+  },
+  "OCR: PDF escaneado vira texto editável": {
+    "en": "OCR: scanned PDFs become editable text",
+    "es": "OCR: el PDF escaneado se vuelve texto editable"
   },
   "Opções de conversão": {
     "en": "Conversion options",
@@ -1683,9 +1727,21 @@
     "en": "Paying for PRO",
     "es": "Pago del PRO"
   },
-  "Para 1 pessoa": {
-    "en": "For 1 person",
-    "es": "Para 1 persona"
+  "Pague só o mês que usar": {
+    "en": "Pay only for the month you use",
+    "es": "Paga solo el mes que uses"
+  },
+  "Para escritórios e empresas": {
+    "en": "For offices and companies",
+    "es": "Para oficinas y empresas"
+  },
+  "Para quem trabalha com arquivos": {
+    "en": "For people who work with files",
+    "es": "Para quien trabaja con archivos"
+  },
+  "Para usar de vez em quando": {
+    "en": "For occasional use",
+    "es": "Para usar de vez en cuando"
   },
   "Parte dos arquivos ficou pronta": {
     "en": "Some of the files are ready",
@@ -1714,6 +1770,10 @@
   "Pessoas da equipe": {
     "en": "People on the team",
     "es": "Personas del equipo"
+  },
+  "Pessoas: {count}": {
+    "en": "People: {count}",
+    "es": "Personas: {count}"
   },
   "Pix ou cartão pelo Mercado Pago": {
     "en": "Pix or card through Mercado Pago",
@@ -2099,6 +2159,10 @@
     "en": "Your signature",
     "es": "Tu firma"
   },
+  "Tarja preta para esconder CPF e outros dados": {
+    "en": "Redaction to hide IDs and other data",
+    "es": "Tachado para ocultar documentos y otros datos"
+  },
   "Taxa de sucesso": {
     "en": "Success rate",
     "es": "Tasa de éxito"
@@ -2147,13 +2211,13 @@
     "en": "All tools",
     "es": "Todas las herramientas"
   },
+  "Todas as {total} ferramentas": {
+    "en": "All {total} tools",
+    "es": "Las {total} herramientas"
+  },
   "Todos os guias": {
     "en": "All guides",
     "es": "Todas las guías"
-  },
-  "Todos os limites do PRO para cada pessoa": {
-    "en": "All the PRO limits for each person",
-    "es": "Todos los límites de PRO para cada persona"
   },
   "Total convertido": {
     "en": "Total converted",
@@ -2203,6 +2267,10 @@
     "en": "Everything connected<br>in a single flow.",
     "es": "Todo conectado<br>en un solo flujo."
   },
+  "Tudo do PRO para cada pessoa, e mais:": {
+    "en": "All of PRO for each person, plus:",
+    "es": "Todo lo de PRO para cada persona, y además:"
+  },
   "Tudo para converter, juntar, dividir, proteger ou extrair conteúdo de PDFs.": {
     "en": "Everything to convert, merge, split, protect or extract content from PDFs.",
     "es": "Todo para convertir, unir, dividir, proteger o extraer contenido de PDF."
@@ -2210,6 +2278,10 @@
   "Tutoriais objetivos sobre conversão, compatibilidade e escolha de formatos para tarefas do dia a dia.": {
     "en": "Straightforward tutorials on converting, compatibility and choosing formats for everyday tasks.",
     "es": "Tutoriales directos sobre conversión, compatibilidad y elección de formatos para tareas del día a día."
+  },
+  "Um pagamento só para a equipe toda": {
+    "en": "One payment for the whole team",
+    "es": "Un solo pago para todo el equipo"
   },
   "Upload": {
     "en": "Upload",
@@ -2442,6 +2514,10 @@
   "{count} conversões em 24h": {
     "en": "{count} conversions in 24h",
     "es": "{count} conversiones en 24h"
+  },
+  "{count} das {total} ferramentas": {
+    "en": "{count} of the {total} tools",
+    "es": "{count} de las {total} herramientas"
   },
   "{count} disponível": {
     "en": "{count} available",

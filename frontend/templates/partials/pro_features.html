@@ -1,0 +1,13 @@
+<p class="plan-features-title">{{ _("O que você ganha no PRO:") }}</p>
+<ul class="plan-features">
+    <li>{{ _("Conversões ilimitadas, sem esperar 24 horas") }}</li>
+    <li>{{ _("Todas as {total} ferramentas", total=tool_counts.total) }}</li>
+    <li>{{ _("OCR: PDF escaneado vira texto editável") }}</li>
+    <li>{{ _("Tarja preta para esconder CPF e outros dados") }}</li>
+    <li>{{ _("Até {count} arquivos por vez", count=pro.files_per_upload) }}</li>
+    <li>{{ _("Juntar até {count} PDFs", count=pro.merge_pdf_files) }}</li>
+    <li>{{ _("Até {count} imagens em um só PDF", count=pro.images_to_pdf_files) }}</li>
+    <li>{{ _("Docs até {size}", size=pro.upload_labels.documents) }}</li>
+    <li>{{ _("Vídeos até {size}", size=pro.upload_labels.videos) }}</li>
+    <li>{{ _("No anual, economize {savings}", savings="R$ " ~ annual_savings_label) }}</li>
+</ul>

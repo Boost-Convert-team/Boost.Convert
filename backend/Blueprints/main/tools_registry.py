@@ -319,6 +319,7 @@ def build_tool_counts():
 
     return {
         "total": total,
+        "free": sum(not tool.get("pro_only") for tools in TOOLS.values() for tool in tools),
         "categories": categories,
         "mega_totals": mega_totals,
         "mega_remaining": {

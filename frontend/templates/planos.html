@@ -25,20 +25,24 @@
 
         <div class="plan-cards">
             <article class="plan-card">
-                <h2>Free</h2>
+                {% set title %}<h2>Free</h2>{% endset %}
+                {% with icon = "gift", people = "1" %}{% include "partials/plan_heading.html" %}{% endwith %}
+                <p class="plan-pitch">{{ _("Para usar de vez em quando") }}</p>
                 {{ plan_price("0") }}
                 <p class="plan-detail">{{ _("Sem cadastro") }}</p>
 
                 <a class="button button-secondary plan-button" href="{{ url_for('home.tools') }}">{{ _("Converter grátis") }}</a>
 
-                {% with plan = free, unlimited = false %}{% include "partials/plan_features.html" %}{% endwith %}
+                {% include "partials/free_features.html" %}
             </article>
 
             <article class="plan-card plan-card-pro">
-                <h2>PRO</h2>
+                {% set title %}<h2>PRO</h2>{% endset %}
+                {% with icon = "crown", people = "1" %}{% include "partials/plan_heading.html" %}{% endwith %}
+                <p class="plan-pitch">{{ _("Para quem trabalha com arquivos") }}</p>
                 {{ plan_price(offers.mensal.price_label, cycle="mensal") }}
                 {{ plan_price(offers.anual.monthly_price_label, cycle="anual") }}
-                <p class="plan-detail" data-cycle-view="mensal">{{ _("Para 1 pessoa") }}</p>
+                <p class="plan-detail" data-cycle-view="mensal">{{ _("Pague só o mês que usar") }}</p>
                 <p class="plan-detail" data-cycle-view="anual">{{ _("Total de {total} por ano", total="R$ " ~ offers.anual.price_label) }}</p>
 
                 {% if has_unlimited_pro %}
@@ -58,11 +62,13 @@
                 <a class="button button-primary plan-button" href="{{ url_for('auth.login') }}">{{ _("Assinar PRO") }}</a>
                 {% endif %}
 
-                {% with plan = pro, unlimited = true %}{% include "partials/plan_features.html" %}{% endwith %}
+                {% include "partials/pro_features.html" %}
             </article>
 
-            <article class="plan-card" id="equipe">
-                <h2>{{ _("PRO Equipe") }}</h2>
+            <article class="plan-card plan-card-team" id="equipe">
+                {% set title %}<h2>{{ _("PRO Equipe") }}</h2>{% endset %}
+                {% with icon = "briefcase", people = team_min_seats ~ "–" ~ team_max_seats %}{% include "partials/plan_heading.html" %}{% endwith %}
+                <p class="plan-pitch">{{ _("Para escritórios e empresas") }}</p>
                 {% call plan_price(none, unit=_("/ mês cada")) %}<span data-team-seat-price>{{ team_quote.seat_price_label }}</span>{% endcall %}
                 {% set team_total %}<span data-team-total>R$ {{ team_quote.total_label }}</span>{% endset %}
                 <p class="plan-detail" data-cycle-view="mensal">{{ _("Total de {total} por mês", total=team_total) }}</p>
@@ -91,9 +97,14 @@
                     <small>{{ _("Quanto maior a equipe, menor o preço") }}</small>
                 </div>
 
+                <p class="plan-features-title">{{ _("Tudo do PRO para cada pessoa, e mais:") }}</p>
                 <ul class="plan-features">
-                    <li>{{ _("Todos os limites do PRO para cada pessoa") }}</li>
+                    <li>{{ _("Mais barato por pessoa que o PRO") }}</li>
+                    <li>{{ _("Um pagamento só para a equipe toda") }}</li>
+                    <li>{{ _("Cada pessoa usa a própria conta") }}</li>
+                    <li>{{ _("Convites por e-mail") }}</li>
                     <li>{{ _("Troque quem usa quando quiser") }}</li>
+                    <li>{{ _("Adicione pessoas depois e pague só o tempo que falta") }}</li>
                 </ul>
             </article>
         </div>

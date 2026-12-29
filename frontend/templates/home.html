@@ -449,19 +449,23 @@
 
         <div class="plan-cards reveal">
             <article class="plan-card">
-                <h3>Free</h3>
+                {% set title %}<h3>Free</h3>{% endset %}
+                {% with icon = "gift", people = "1" %}{% include "partials/plan_heading.html" %}{% endwith %}
+                <p class="plan-pitch">{{ _("Para usar de vez em quando") }}</p>
                 <p class="plan-price"><strong>R$ 0</strong> <small>{{ _("/ mês") }}</small></p>
                 <p class="plan-detail">{{ _("Sem cadastro") }}</p>
                 <a class="button button-secondary plan-button" href="{{ url_for('auth.registrar') }}">{{ _("Converter grátis") }}</a>
-                {% with plan = free, unlimited = false %}{% include "partials/plan_features.html" %}{% endwith %}
+                {% include "partials/free_features.html" %}
             </article>
 
             <article class="plan-card plan-card-pro">
-                <h3>PRO</h3>
+                {% set title %}<h3>PRO</h3>{% endset %}
+                {% with icon = "crown", people = "1" %}{% include "partials/plan_heading.html" %}{% endwith %}
+                <p class="plan-pitch">{{ _("Para quem trabalha com arquivos") }}</p>
                 <p class="plan-price"><strong>R$ {{ pro_price }}</strong> <small>{{ _("/ mês") }}</small></p>
-                <p class="plan-detail">{{ _("Para 1 pessoa") }}</p>
+                <p class="plan-detail">{{ _("Pague só o mês que usar") }}</p>
                 <a class="button button-primary plan-button" href="{{ url_for('main.planos') }}">{{ _("Ver planos") }}</a>
-                {% with plan = pro, unlimited = true %}{% include "partials/plan_features.html" %}{% endwith %}
+                {% include "partials/pro_features.html" %}
             </article>
         </div>
     </section>

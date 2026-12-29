@@ -1,7 +1,7 @@
 from flask import Blueprint, current_app, render_template
 from flask_login import current_user
 
-from Blueprints.billing.plans import BillingCycle
+from Blueprints.billing.plans import BillingCycle, format_brl
 from Blueprints.billing.team_plans import (
     MAX_TEAM_SEATS,
     MIN_TEAM_SEATS,
@@ -75,12 +75,15 @@ def build_pricing_context() -> dict[str, object]:
     limits = get_plan_limits()
     settings = current_app.config["MERCADOPAGO"]
     offers = settings.offers()
+    monthly = offers[BillingCycle.MONTHLY.value]
+    annual = offers[BillingCycle.ANNUAL.value]
 
     return {
         "free": limits[FREE_PLAN],
         "pro": limits[PRO_PLAN],
         "offers": offers,
-        "pro_price": offers[BillingCycle.MONTHLY.value].price_label,
+        "pro_price": monthly.price_label,
+        "annual_savings_label": format_brl(monthly.price * annual.months - annual.price),
         "checkout_enabled": settings.enabled,
         "has_personal_pro": has_personal_pro(current_user),
         "has_unlimited_pro": has_unlimited_pro(current_user),

@@ -50,6 +50,19 @@ class PricingTrustTests(unittest.TestCase):
         self.assertIn('data-team-seat-price>19,90<', html)
         self.assertIn("data-team-total>R$ 99,50<", html)
 
+    def test_paid_plans_show_what_the_free_plan_does_not_have(self) -> None:
+        html = self.get_pricing_html(checkout_enabled=True)
+
+        for benefit in (
+            "91 das 95 ferramentas",
+            "Todas as 95 ferramentas",
+            "Conversões ilimitadas, sem esperar 24 horas",
+            "No anual, economize R$ 110,90",
+            "Tudo do PRO para cada pessoa, e mais:",
+        ):
+            with self.subTest(benefit=benefit):
+                self.assertIn(benefit, html)
+
 
 if __name__ == "__main__":
     unittest.main()

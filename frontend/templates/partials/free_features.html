@@ -1,0 +1,9 @@
+<p class="plan-features-title">{{ _("O que vem no Free:") }}</p>
+<ul class="plan-features">
+    <li>{{ _("{count} das {total} ferramentas", count=tool_counts.free, total=tool_counts.total) }}</li>
+    <li>{{ _("{count} conversões em 24h", count=free.daily_conversions) }}</li>
+    <li>{{ _("Até {count} arquivos por vez", count=free.files_per_upload) }}</li>
+    <li>{{ _("Juntar até {count} PDFs", count=free.merge_pdf_files) }}</li>
+    <li>{{ _("Docs até {size}", size=free.upload_labels.documents) }}</li>
+    <li>{{ _("Vídeos até {size}", size=free.upload_labels.videos) }}</li>
+</ul>
