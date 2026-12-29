@@ -36,13 +36,13 @@
                     {{ _("Baixar arquivos") }}
                     <i data-lucide="download" aria-hidden="true"></i>
                 </a>
-                <a class="button button-secondary" href="{{ url_for('home.tools') }}">{{ _("Converter outro arquivo") }}</a>
+                {% with button_style = "button-secondary" %}{% include "partials/continue_converting.html" %}{% endwith %}
             </div>
         {% elif not failed_jobs and not downloadable_job_ids %}
             <h1 id="conversion-batch-title">{{ _("Arquivos indisponíveis") }}</h1>
             <p class="conversion-status-text">{{ _("Esse download expirou. Você pode converter os arquivos novamente.") }}</p>
-            <div class="conversion-status-actions">
-                <a class="button button-primary" href="{{ url_for('home.tools') }}">{{ _("Converter outro arquivo") }}</a>
+            <div class="conversion-status-actions conversion-status-retry-actions">
+                {% with button_style = "button-primary" %}{% include "partials/continue_converting.html" %}{% endwith %}
             </div>
         {% else %}
             <div class="conversion-status-error-icon" aria-hidden="true">
@@ -73,8 +73,8 @@
                 </ul>
             {% endif %}
             <p class="conversion-status-help">{{ _("Abra os arquivos no seu computador, salve novas cópias quando necessário e envie novamente apenas os arquivos compatíveis.") }}</p>
-            <div class="conversion-status-actions">
-                <a class="button button-primary" href="{{ url_for('home.tools') }}">{{ _("Converter outro arquivo") }}</a>
+            <div class="conversion-status-actions conversion-status-retry-actions">
+                {% with button_style = "button-primary" %}{% include "partials/continue_converting.html" %}{% endwith %}
             </div>
         {% endif %}
     </section>

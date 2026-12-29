@@ -18,7 +18,7 @@ sys.path.insert(0, str(BACKEND_ROOT))
 
 from app import create_app
 from Blueprints.converter_routes.registry import SIMPLE_CONVERTER_ROUTES
-from Blueprints.main.home import related_tools_for_job
+from Blueprints.main.home import find_tool_card_for_job, related_tools_for_job
 from Blueprints.main.tools_registry import TOOLS
 from config import Config
 from extensions import db
@@ -275,6 +275,28 @@ class ConversionStatusTests(SiteTestCase):
             for route in SIMPLE_CONVERTER_ROUTES:
                 with self.subTest(tool=route.tool_name):
                     self.assertTrue(related_tools_for_job(ConversionJob(tool_name=route.tool_name)))
+
+    def test_every_tool_can_be_used_again(self) -> None:
+        special_tools = ("files_to_zip", "images_to_pdf", "pdf_merge")
+
+        with self.app.test_request_context("/"):
+            for tool_name in (*special_tools, *(route.tool_name for route in SIMPLE_CONVERTER_ROUTES)):
+                with self.subTest(tool=tool_name):
+                    card = find_tool_card_for_job(ConversionJob(tool_name=tool_name))
+
+                    self.assertEqual(200, self.app.test_client().get(card["page_route"]).status_code)
+
+    def test_result_pages_lead_back_to_the_same_tool(self) -> None:
+        finished = [self.create_job("done", "a", has_output=True), self.create_job("done", "b", has_output=True)]
+        expired = self.create_job("done", "c")
+        failed = self.create_job("failed", "errado")
+
+        for path in (finished[0], expired, failed, f"batch/{','.join(finished)}", f"batch/{finished[0]},{failed}"):
+            with self.subTest(path=path):
+                page = self.get_page(f"/conversions/{path}")
+
+                self.assertIn('href="/tools/json-to-csv">Usar esta ferramenta de novo', page)
+                self.assertIn("Escolher outra ferramenta", page)
 
 
 class ToolBrowserTests(SiteTestCase):

@@ -214,6 +214,12 @@ body:has(.conversion-status-stage--download-ready) .footer {
     width: 100%;
 }
 
+.conversion-status-retry-actions {
+    align-items: center;
+    flex-direction: column;
+    gap: 18px;
+}
+
 .conversion-status-download-actions .button-primary {
     width: min(100%, 420px);
     min-height: 58px;

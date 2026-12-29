@@ -867,10 +867,6 @@
     "en": "Convert for free",
     "es": "Convertir gratis"
   },
-  "Converter outro arquivo": {
-    "en": "Convert another file",
-    "es": "Convertir otro archivo"
-  },
   "Converter {source} para {target} Online": {
     "en": "Convert {source} to {target} Online",
     "es": "Convertir {source} a {target} en línea"
@@ -1150,6 +1146,10 @@
   "Escolher outra conversão": {
     "en": "Choose another conversion",
     "es": "Elegir otra conversión"
+  },
+  "Escolher outra ferramenta": {
+    "en": "Choose another tool",
+    "es": "Elegir otra herramienta"
   },
   "Escritórios e empresas usam o PRO Equipe, com uma vaga para cada pessoa. O responsável pode trocar quem ocupa cada vaga.": {
     "en": "Offices and companies use PRO Team, with one seat for each person. The person in charge can change who has each seat.",
@@ -2318,6 +2318,10 @@
   "Usando o PRO": {
     "en": "Using PRO",
     "es": "Usando PRO"
+  },
+  "Usar esta ferramenta de novo": {
+    "en": "Use this tool again",
+    "es": "Usar esta herramienta de nuevo"
   },
   "Usar ferramenta": {
     "en": "Use tool",

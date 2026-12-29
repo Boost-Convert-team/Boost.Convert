@@ -1,0 +1,6 @@
+{% if used_tool %}
+<a class="button {{ button_style }}" href="{{ used_tool.page_route }}">{{ _("Usar esta ferramenta de novo") }}</a>
+<a class="text-link" href="{{ url_for('home.tools') }}">{{ _("Escolher outra ferramenta") }}</a>
+{% else %}
+<a class="button {{ button_style }}" href="{{ url_for('home.tools') }}">{{ _("Escolher outra ferramenta") }}</a>
+{% endif %}

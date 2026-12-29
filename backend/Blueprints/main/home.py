@@ -131,10 +131,10 @@ def find_tool_by_slug(slug):
     return None
 
 
-def related_tools_for_job(job):
-    """Resolve next-step links from presentation metadata only."""
+def find_tool_slug_for_job(job):
     normalized_name = normalize_tool_name(str(getattr(job, "tool_name", "")))
-    slug = next(
+
+    return next(
         (
             candidate_slug
             for _, candidate_slug, _ in iter_functional_tools()
@@ -142,6 +142,17 @@ def related_tools_for_job(job):
         ),
         None,
     )
+
+
+def find_tool_card_for_job(job):
+    slug = find_tool_slug_for_job(job)
+
+    return resolve_tool_card(slug) if slug else None
+
+
+def related_tools_for_job(job):
+    """Resolve next-step links from presentation metadata only."""
+    slug = find_tool_slug_for_job(job)
 
     if not slug:
         return []
@@ -727,6 +738,7 @@ def conversion_status(job_id):
         "conversion_status.html",
         job=job,
         is_downloadable=is_job_downloadable(job),
+        used_tool=find_tool_card_for_job(job),
         related_tools=related_tools_for_job(job),
     )
 
@@ -748,6 +760,7 @@ def conversion_batch_status(job_ids):
         job_ids=",".join(requested_ids),
         all_jobs_downloadable=bool(jobs) and len(downloadable_job_ids) == len(jobs),
         downloadable_job_ids=downloadable_job_ids,
+        used_tool=find_tool_card_for_job(jobs[0]) if jobs else None,
         related_tools=related_tools_for_job(jobs[0]) if jobs else [],
     )
 
