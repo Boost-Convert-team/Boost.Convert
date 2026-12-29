@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.add("is-ready");
     createIcons();
+    initMotionRegions();
     initHeroHeadlineRotator();
 
     window.BoostNavigation?.initTopbar();
@@ -29,6 +30,19 @@ function createIcons() {
     });
 }
 
+function initMotionRegions() {
+    const regions = document.querySelectorAll("[data-motion-region]");
+    if (!regions.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+            target.classList.toggle("is-motion-paused", !isIntersecting);
+        });
+    });
+
+    regions.forEach((region) => observer.observe(region));
+}
+
 function initHeroHeadlineRotator() {
     const root = document.querySelector("[data-hero-headline-rotator]");
     if (!root) return;
@@ -39,6 +53,8 @@ function initHeroHeadlineRotator() {
 
     let index = 0;
     window.setInterval(() => {
+        if (document.hidden || root.closest(".is-motion-paused")) return;
+
         index = (index + 1) % phrases.length;
         swapHeroHeadlinePhrase(copy, phrases[index]);
     }, 3000);

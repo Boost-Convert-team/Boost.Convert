@@ -10,7 +10,7 @@
 
 {% block content %}
 <main class="home-page">
-    <section class="ab-hero" id="upload">
+    <section class="ab-hero" id="upload" data-motion-region>
         <span class="boost-corner-blob boost-corner-blob-left" aria-hidden="true"></span>
         <span class="boost-corner-blob boost-corner-blob-right" aria-hidden="true"></span>
         <div class="boost-hero-bg-lines" aria-hidden="true">
@@ -104,13 +104,11 @@
                 <label class="hero-upload-dropzone" for="hero-upload-file">
                     <input id="hero-upload-file" class="hero-upload-input" type="file" name="files" multiple required>
                     <span class="hero-upload-icon" aria-hidden="true">
-                        <svg viewBox="0 0 64 64" focusable="false">
-                            <g class="hero-upload-convert-symbol">
-                                <path d="M46 24A16 16 0 0 0 19.8 17.8L16 22" />
-                                <path d="M16 13v9h9" />
-                                <path d="M18 40a16 16 0 0 0 26.2 6.2L48 42" />
-                                <path d="M48 51v-9h-9" />
-                            </g>
+                        <svg class="hero-upload-convert-symbol" viewBox="0 0 64 64" focusable="false">
+                            <path d="M46 24A16 16 0 0 0 19.8 17.8L16 22" />
+                            <path d="M16 13v9h9" />
+                            <path d="M18 40a16 16 0 0 0 26.2 6.2L48 42" />
+                            <path d="M48 51v-9h-9" />
                         </svg>
                         <span class="hero-upload-orbit"></span>
                     </span>
@@ -270,7 +268,7 @@
         </div>
     </section>
 
-    <section class="toolscape simple-flow-section" id="porque-usar" aria-label="{{ _("Fluxo simples de conversão") }}">
+    <section class="toolscape simple-flow-section" id="porque-usar" data-motion-region aria-label="{{ _("Fluxo simples de conversão") }}">
         <div class="simple-flow-header reveal">
             <span class="eyebrow">{{ _("Fluxo simples") }}</span>
             <h2>{{ _("Converta arquivos sem pensar no processo.") }}</h2>
@@ -313,7 +311,7 @@
         </div>
     </section>
 
-    <section class="price-editorial price-pro reveal">
+    <section class="price-editorial price-pro reveal" data-motion-region>
         <div class="price-editorial-copy">
             <span class="price-pro-badge">
                 <i data-lucide="zap" aria-hidden="true"></i>
@@ -346,7 +344,7 @@
         </figure>
     </section>
 
-    <section class="integrations-stage format-ecosystem" aria-label="{{ _("Ecossistema moderno de conversão") }}">
+    <section class="integrations-stage format-ecosystem" data-motion-region aria-label="{{ _("Ecossistema moderno de conversão") }}">
         <div class="format-cloud reveal">
             <div class="ecosystem-center">
                 <span class="eyebrow">{{ _("Ecossistema") }}</span>

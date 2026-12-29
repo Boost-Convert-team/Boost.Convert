@@ -1,0 +1,35 @@
+html.motion-lite body,
+html.motion-lite.reveal-ready .reveal,
+html.motion-lite.reveal-ready .reveal > * {
+    transition:
+        opacity 360ms ease,
+        transform 360ms ease;
+}
+
+html.motion-lite.reveal-ready .reveal {
+    transition-delay: 0ms;
+}
+
+html.motion-lite .auth-container {
+    animation-duration: 360ms;
+}
+
+html.motion-lite .toggle-container {
+    transition: transform 1040ms var(--ease-air);
+}
+
+html.motion-lite :is(
+    .tool-card,
+    .account-card,
+    .button,
+    .mega-tool,
+    .mega-icon,
+    .mega-trigger,
+    .nav-link,
+    .header-login,
+    .profile-trigger,
+    .mobile-menu-toggle,
+    .member-photo img
+) {
+    transition: transform 360ms var(--ease-air);
+}

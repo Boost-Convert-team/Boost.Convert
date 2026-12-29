@@ -19,18 +19,8 @@ body:has(.home-page) {
     background: transparent;
 }
 
-.home-page .ab-hero::before,
-.home-page .ab-hero::after,
-.home-page .toolscape::before,
-.home-page .toolscape::after,
-.home-page .integrations-stage::before,
-.home-page .integrations-stage::after,
 .home-page .suite-section::before,
 .home-page .home-plans::before,
-.home-page .simple-flow-section::before,
-.home-page .simple-flow-section::after,
-.home-page .format-ecosystem::before,
-.home-page .format-ecosystem::after,
 .home-page .format-cloud::before,
 .home-page .format-cloud::after,
 .home-page .simple-flow::before {

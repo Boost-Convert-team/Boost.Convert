@@ -16,8 +16,6 @@
         radial-gradient(ellipse 72% 30% at 18% 34%, rgba(240, 138, 36, .055), rgba(255, 224, 194, .030) 42%, transparent 76%),
         radial-gradient(ellipse 92% 34% at 72% 64%, rgba(255, 184, 106, .072), rgba(255, 244, 232, .040) 46%, transparent 78%),
         radial-gradient(ellipse 82% 34% at 28% 90%, rgba(240, 138, 36, .040), transparent 72%);
-    filter: blur(28px);
-    opacity: 1;
     pointer-events: none;
 }
 

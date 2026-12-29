@@ -214,7 +214,6 @@
     height: auto;
     border-radius: 30px;
     opacity: 1;
-    filter: saturate(.98) contrast(1) brightness(1.01);
     box-shadow:
         0 34px 82px rgba(33, 32, 26, .16),
         0 12px 30px rgba(88, 58, 24, .10);

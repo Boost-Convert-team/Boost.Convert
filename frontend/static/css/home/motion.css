@@ -1,0 +1,33 @@
+.home-page .is-motion-paused :is(
+    .hero-upload-convert-symbol,
+    .flow-card,
+    .format-badge,
+    .converting-icon,
+    .price-editorial-media img
+),
+.home-page .price-pro.is-motion-paused h2 span::after {
+    animation-play-state: paused;
+}
+
+html.motion-lite .home-page :is(
+    .hero-upload-convert-symbol,
+    .flow-card,
+    .format-badge,
+    .converting-icon,
+    .price-editorial-media img
+) {
+    animation: none;
+}
+
+html.motion-lite .home-page .price-pro.is-visible h2 span::after {
+    animation: none;
+    transform: rotate(-.35deg) scaleX(1);
+}
+
+html.motion-lite .home-page :is(.flow-card, .flow-icon, .format-badge, .faq-item) {
+    transition: transform 360ms var(--ease-air);
+}
+
+html.motion-lite .upload-zone.is-dragging {
+    animation: none;
+}

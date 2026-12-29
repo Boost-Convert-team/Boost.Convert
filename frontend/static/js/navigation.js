@@ -143,7 +143,16 @@
         const toolSections = toolsPage ? Array.from(toolsPage.querySelectorAll(".tools-section[id]")) : [];
         if (!toolNavLinks.length || !toolSections.length) return;
 
+        let sectionTops = [];
+        let activeId = "";
+
+        const measureSections = () => {
+            sectionTops = toolSections.map((section) => ({ id: section.id, top: section.offsetTop }));
+        };
+
         const setActiveTool = (id) => {
+            if (id === activeId) return;
+            activeId = id;
             toolNavLinks.forEach((link) => {
                 link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
             });
@@ -151,14 +160,25 @@
 
         const updateActiveTool = () => {
             const checkpoint = window.scrollY + 150;
-            const current = toolSections.reduce((active, section) => {
-                return section.offsetTop <= checkpoint ? section : active;
-            }, toolSections[0]);
-            if (current?.id) setActiveTool(current.id);
+            const current = sectionTops.reduce((active, section) => {
+                return section.top <= checkpoint ? section : active;
+            }, sectionTops[0]);
+            setActiveTool(current.id);
         };
 
-        updateActiveTool();
+        const refreshSections = () => {
+            measureSections();
+            updateActiveTool();
+        };
+
+        refreshSections();
         window.addEventListener("scroll", updateActiveTool, { passive: true });
+
+        if ("ResizeObserver" in window) {
+            new ResizeObserver(refreshSections).observe(toolsPage);
+        } else {
+            window.addEventListener("resize", refreshSections);
+        }
     }
 
     window.BoostNavigation = {

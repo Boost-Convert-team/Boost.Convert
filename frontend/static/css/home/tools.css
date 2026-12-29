@@ -12,32 +12,6 @@
     overflow: hidden;
 }
 
-.toolscape::before,
-.toolscape::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-}
-
-.toolscape::before {
-    inset: 0;
-    background:
-        linear-gradient(90deg, transparent 0 10%, rgba(234, 223, 211, .48) 10.05%, transparent 10.1% 49.9%, rgba(234, 223, 211, .42) 50%, transparent 50.1% 89.9%, rgba(234, 223, 211, .38) 90%, transparent 90.1%),
-        linear-gradient(180deg, transparent 0 16%, rgba(234, 223, 211, .35) 16.05%, transparent 16.12% 82%, rgba(234, 223, 211, .28) 82.05%, transparent 82.12%);
-    opacity: .42;
-}
-
-.toolscape::after {
-    right: 6%;
-    bottom: 4%;
-    width: 520px;
-    height: 240px;
-    background: radial-gradient(ellipse, rgba(240, 138, 36, .16), rgba(255, 184, 106, .08) 38%, transparent 72%);
-    filter: blur(22px);
-    opacity: .68;
-    animation: airyGlow 9s var(--ease-air) infinite;
-}
-
 .simple-flow-section {
     min-height: auto;
     padding: 96px 104px 108px;
@@ -45,20 +19,6 @@
         radial-gradient(ellipse at 50% 70%, rgba(240, 138, 36, .10), transparent 42%),
         radial-gradient(circle at 50% 58%, rgba(240, 138, 36, .032) 1px, transparent 1.5px) 0 0 / 16px 16px,
         linear-gradient(180deg, #fff 0, rgba(252, 248, 243, .76) 100%);
-}
-
-.simple-flow-section::before {
-    opacity: .24;
-}
-
-.simple-flow-section::after {
-    right: 50%;
-    bottom: 10%;
-    width: 680px;
-    height: 210px;
-    background: radial-gradient(ellipse, rgba(240, 138, 36, .14), rgba(255, 184, 106, .06) 42%, transparent 74%);
-    transform: translateX(50%);
-    opacity: .62;
 }
 
 .simple-flow-header {
@@ -128,7 +88,6 @@
         0 24px 70px rgba(88, 58, 24, .045),
         inset 0 1px 0 rgba(255, 255, 255, .76);
     text-align: center;
-    backdrop-filter: blur(16px);
     animation: flowCardBreathe 9s var(--ease-air) infinite;
     transition:
         transform 1000ms var(--ease-air),

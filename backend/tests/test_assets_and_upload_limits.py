@@ -50,6 +50,21 @@ class StylesheetBundleTests(unittest.TestCase):
             with self.subTest(font_url=font_url):
                 self.assertEqual(200, client.get(font_url).status_code)
 
+    def test_weak_device_detection_loads_before_the_stylesheet(self) -> None:
+        Config.SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+        Config.SQLALCHEMY_ENGINE_OPTIONS = {}
+        client = create_app().test_client()
+
+        for path in ("/", "/tools", "/login"):
+            with self.subTest(path=path):
+                page = client.get(path).get_data(as_text=True)
+                script_position = page.find("/static/js/motion_mode.js?v=")
+
+                self.assertGreater(script_position, 0)
+                self.assertLess(script_position, page.index("/assets/app.css?v="))
+
+        self.assertIn("html.motion-lite", bundle_stylesheet(STYLES_ROOT / "app.css"))
+
     def test_pages_do_not_load_google_fonts(self) -> None:
         Config.SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
         Config.SQLALCHEMY_ENGINE_OPTIONS = {}

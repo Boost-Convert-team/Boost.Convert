@@ -46,7 +46,6 @@ body:has(.converter-grid) .page-section::before {
         radial-gradient(ellipse 80% 30% at 78% 8%, rgba(255, 184, 106, .068), rgba(255, 224, 194, .030) 38%, transparent 72%),
         radial-gradient(ellipse 72% 28% at 18% 34%, rgba(240, 138, 36, .034), rgba(255, 224, 194, .018) 42%, transparent 76%),
         radial-gradient(ellipse 86% 32% at 70% 74%, rgba(255, 184, 106, .042), rgba(255, 244, 232, .022) 46%, transparent 78%);
-    filter: blur(30px);
     opacity: .74;
     pointer-events: none;
 }
@@ -121,7 +120,6 @@ body:has(.converter-grid) .section-heading p {
     background: transparent;
     box-shadow: none;
     overflow: visible;
-    backdrop-filter: none;
 }
 
 .converter-grid .upload-zone {
@@ -186,7 +184,7 @@ body:has(.converter-grid) .section-heading p {
 .tools-navigation-block,
 .tools-sidebar {
     border-color: rgba(234, 223, 211, .52);
-    background: rgba(255, 255, 255, .94);
+    background: #fffefe;
 }
 
 .tools-sidebar a::before {
@@ -251,7 +249,6 @@ body:has(.converter-grid) .section-heading p {
     border-color: rgba(234, 223, 211, .62);
     background: rgba(255, 255, 255, .84);
     box-shadow: 0 30px 90px rgba(88, 58, 24, .075);
-    backdrop-filter: blur(18px);
 }
 
 .auth-form {

@@ -21,6 +21,7 @@
 @import url("./thumbnails.css");
 @import url("./signature-pad.css");
 @import url("./drive-button.css");
+@import url("./motion-lite.css");
 
 .home-page .hero-upload-actions {
     display: flex;
@@ -55,7 +56,6 @@
         background-color 620ms var(--ease-air),
         border-color 620ms var(--ease-air),
         color 620ms var(--ease-air);
-    will-change: transform;
 }
 
 .home-page .hero-upload-actions .button.button-primary::before {
@@ -270,7 +270,6 @@
     box-shadow:
         0 12px 30px rgba(88, 58, 24, .06),
         inset 0 1px 0 rgba(255, 255, 255, .78);
-    backdrop-filter: blur(12px);
 }
 
 .home-page .hero-upload-limit > span {

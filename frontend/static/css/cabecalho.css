@@ -8,22 +8,28 @@
     align-items: center;
     min-height: 72px;
     padding: 0 clamp(24px, 3vw, 44px);
-    background: rgba(255, 255, 255, .93);
+    background: #fffefe;
     border-bottom: 0;
-    backdrop-filter: blur(16px);
-    transition:
-        min-height 720ms var(--ease-air),
-        background-color 720ms var(--ease-air),
-        box-shadow 720ms var(--ease-air),
-        border-color 720ms var(--ease-air),
-        backdrop-filter 720ms var(--ease-air);
+}
+
+.topbar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-shadow: 0 10px 32px rgba(88, 58, 24, .045);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 720ms var(--ease-air);
 }
 
 .topbar.is-scrolled {
     min-height: 68px;
-    background: rgba(255, 255, 255, .94);
-    box-shadow: 0 10px 32px rgba(88, 58, 24, .045);
-    backdrop-filter: blur(18px);
+    margin-bottom: 4px;
+}
+
+.topbar.is-scrolled::after {
+    opacity: 1;
 }
 
 .brand {
@@ -42,12 +48,11 @@
     border-radius: 4px;
     object-fit: contain;
     object-position: center;
-    transition: transform 720ms var(--ease-air), filter 720ms var(--ease-air);
+    transition: transform 720ms var(--ease-air);
 }
 
 .brand:hover .brand-logo {
     transform: translateY(-1px);
-    filter: saturate(1.04);
 }
 
 .topnav,
@@ -91,7 +96,6 @@
     letter-spacing: .01em;
     transition:
         color 260ms var(--ease-air),
-        font-weight 260ms var(--ease-air),
         transform 260ms var(--ease-air),
         opacity 260ms var(--ease-air);
 }
@@ -191,7 +195,6 @@
         0 34px 110px rgba(88, 58, 24, .12),
         0 12px 34px rgba(240, 138, 36, .055),
         inset 0 1px 0 rgba(255, 255, 255, .78);
-    backdrop-filter: blur(24px);
     overflow: hidden;
 }
 
@@ -636,7 +639,6 @@
     box-shadow:
         0 30px 76px rgba(42, 50, 58, .14),
         0 10px 26px rgba(240, 138, 36, .055);
-    backdrop-filter: blur(22px);
 }
 
 .profile-panel::before {
@@ -775,7 +777,6 @@
     pointer-events: none;
     transform: translate3d(-50%, -8px, 0) scale(.985);
     transform-origin: top center;
-    backdrop-filter: blur(22px);
     transition:
         opacity 260ms var(--ease-air),
         visibility 260ms var(--ease-air),

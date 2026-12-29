@@ -1360,7 +1360,6 @@ body:has(.home-page) .site-shell {
             0 30px 90px rgba(88, 58, 24, .14),
             0 12px 30px rgba(240, 138, 36, .055);
         overflow-y: auto;
-        backdrop-filter: blur(22px);
     }
 
     .mobile-menu-panel[hidden] {
@@ -1471,6 +1470,10 @@ body:has(.home-page) .site-shell {
     .topbar {
         min-height: 70px;
         padding-inline: 16px;
+    }
+
+    .topbar.is-scrolled {
+        margin-bottom: 2px;
     }
 
     .brand-logo {

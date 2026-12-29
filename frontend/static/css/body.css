@@ -228,7 +228,7 @@ label,
         box-shadow 760ms var(--ease-air),
         border-color 760ms var(--ease-air),
         background-color 760ms var(--ease-air);
-    will-change: transform;
+    isolation: isolate;
 }
 
 .tool-card:hover,
@@ -257,19 +257,15 @@ label,
 
 .reveal-ready .reveal {
     opacity: 0;
-    filter: blur(3px);
     transform: translateY(18px);
     transition:
         opacity 1200ms var(--ease-air),
-        filter 1200ms var(--ease-air),
         transform 1200ms var(--ease-air);
     transition-delay: var(--reveal-delay, 0ms);
-    will-change: opacity, transform, filter;
 }
 
 .reveal-ready .reveal.is-visible {
     opacity: 1;
-    filter: blur(0);
     transform: translateY(0);
 }
 
@@ -287,16 +283,10 @@ label,
     }
 
     .reveal-ready .reveal {
-        filter: none;
         transform: translateY(10px);
         transition:
             opacity 360ms ease,
             transform 360ms ease;
-        will-change: opacity, transform;
-    }
-
-    .reveal-ready .reveal.is-visible {
-        filter: none;
     }
 
     .reveal-ready .reveal > * {
@@ -309,16 +299,5 @@ label,
 @keyframes spin {
     to {
         transform: rotate(360deg);
-    }
-}
-
-@keyframes airyGlow {
-    0%, 100% {
-        opacity: .42;
-        transform: translate3d(-1%, 0, 0);
-    }
-    50% {
-        opacity: .72;
-        transform: translate3d(1.5%, -1.5%, 0);
     }
 }
