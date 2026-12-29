@@ -1,0 +1,6 @@
+<ul class="plan-features">
+    <li>{% if unlimited %}{{ _("Conversões ilimitadas") }}{% else %}{{ _("{count} conversões em 24h", count=plan.daily_conversions) }}{% endif %}</li>
+    <li>{{ _("Juntar até {count} PDFs", count=plan.merge_pdf_files) }}</li>
+    <li>{{ _("Docs até {size}", size=plan.upload_labels.documents) }}</li>
+    <li>{{ _("Vídeos até {size}", size=plan.upload_labels.videos) }}</li>
+</ul>

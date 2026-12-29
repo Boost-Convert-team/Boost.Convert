@@ -159,6 +159,10 @@
     "en": "Add more files",
     "es": "Agregar más archivos"
   },
+  "Adicionar uma pessoa": {
+    "en": "Add one person",
+    "es": "Añadir una persona"
+  },
   "Adicione um PDF para escolher onde a assinatura vai ficar.": {
     "en": "Add a PDF to choose where the signature will go.",
     "es": "Agrega un PDF para elegir dónde quedará la firma."
@@ -190,6 +194,10 @@
   "Antes de enviar": {
     "en": "Before uploading",
     "es": "Antes de subir"
+  },
+  "Anual": {
+    "en": "Yearly",
+    "es": "Anual"
   },
   "Aparelhos": {
     "en": "Devices",
@@ -230,14 +238,6 @@
   "Arquivos -&gt; ZIP": {
     "en": "Files -&gt; ZIP",
     "es": "Archivos -&gt; ZIP"
-  },
-  "Arquivos apagados automaticamente": {
-    "en": "Files deleted automatically",
-    "es": "Archivos eliminados automáticamente"
-  },
-  "Arquivos apagados em até {minutes} min": {
-    "en": "Files deleted within {minutes} min",
-    "es": "Archivos eliminados en hasta {minutes} min"
   },
   "Arquivos e resultados": {
     "en": "Files and results",
@@ -295,6 +295,14 @@
     "en": "Posts will appear here once they are reviewed and ready to read.",
     "es": "Las publicaciones aparecerán aquí cuando estén revisadas y listas para leer."
   },
+  "Assinar PRO": {
+    "en": "Get PRO",
+    "es": "Contratar PRO"
+  },
+  "Assinar PRO Equipe": {
+    "en": "Get PRO Team",
+    "es": "Contratar PRO Equipo"
+  },
   "Assinatura enviada": {
     "en": "Signature uploaded",
     "es": "Firma subida"
@@ -334,10 +342,6 @@
   "Até {count} imagens": {
     "en": "Up to {count} images",
     "es": "Hasta {count} imágenes"
-  },
-  "Até {count} imagens em um PDF": {
-    "en": "Up to {count} images in one PDF",
-    "es": "Hasta {count} imágenes en un PDF"
   },
   "Até {free_count} arquivos por envio no Free e {pro_count} no Pro.": {
     "en": "Up to {free_count} files per upload on Free and {pro_count} on Pro.",
@@ -383,10 +387,6 @@
     "en": "Benefits of this conversion",
     "es": "Beneficios de esta conversión"
   },
-  "Benefícios dos planos": {
-    "en": "Plan benefits",
-    "es": "Beneficios de los planes"
-  },
   "Biblioteca de conversões": {
     "en": "Conversion library",
     "es": "Biblioteca de conversiones"
@@ -414,10 +414,6 @@
   "BoostConvert PRO por 1 mês": {
     "en": "BoostConvert PRO for 1 month",
     "es": "BoostConvert PRO por 1 mes"
-  },
-  "BoostConvert PRO, mais escolhido": {
-    "en": "BoostConvert PRO, most popular",
-    "es": "BoostConvert PRO, el más elegido"
   },
   "BoostConvert | Conversor de arquivos online": {
     "en": "BoostConvert | Online file converter",
@@ -450,10 +446,6 @@
   "Cada pagamento aprovado libera o PRO por 1 mês ou 1 ano, somado ao tempo que ainda restar. No PRO Equipe, vagas extras são cobradas pelos dias que faltam até o vencimento. Não há renovação automática: nada é cobrado de novo sem um novo pagamento.": {
     "en": "Each approved payment unlocks PRO for 1 month or 1 year, added to any time you still have. On PRO Team, extra seats are charged for the days left until the end date. There is no automatic renewal: nothing is charged again without a new payment.",
     "es": "Cada pago aprobado activa PRO por 1 mes o 1 año, sumado al tiempo que todavía te quede. En PRO Equipo, los lugares extra se cobran por los días que faltan hasta el vencimiento. No hay renovación automática: no se cobra nada de nuevo sin un nuevo pago."
-  },
-  "Cada pessoa com a própria conta": {
-    "en": "Each person with their own account",
-    "es": "Cada persona con su propia cuenta"
   },
   "Canais oficiais": {
     "en": "Official channels",
@@ -491,10 +483,6 @@
     "en": "With several files, the choice you make on the first one applies to all.",
     "es": "Con varios archivos, la elección hecha en el primero vale para todos."
   },
-  "Comece sem cadastro": {
-    "en": "Start without signing up",
-    "es": "Empieza sin registrarte"
-  },
   "Começamos melhorando tudo aquilo que incomodava: limites mais inteligentes, menos cliques, interface mais simples, ferramentas bem organizadas e um fluxo moderno. Aos poucos, essa ideia evoluiu até se tornar o BoostConvert.": {
     "en": "We started by improving everything that bothered us: smarter limits, fewer clicks, a simpler interface, well-organized tools and a modern flow. Little by little, the idea grew into BoostConvert.",
     "es": "Empezamos mejorando todo lo que nos molestaba: límites más inteligentes, menos clics, una interfaz más simple, herramientas bien organizadas y un flujo moderno. Poco a poco, esa idea evolucionó hasta convertirse en BoostConvert."
@@ -530,10 +518,6 @@
   "Como usar este conversor": {
     "en": "How to use this converter",
     "es": "Cómo usar este conversor"
-  },
-  "Comparar planos": {
-    "en": "Compare plans",
-    "es": "Comparar planes"
   },
   "Compartilhe sem alterar o layout": {
     "en": "Share without changing the layout",
@@ -763,14 +747,6 @@
     "en": "Unlimited conversions",
     "es": "Conversiones ilimitadas"
   },
-  "Conversões ilimitadas no BoostConvert PRO": {
-    "en": "Unlimited conversions on BoostConvert PRO",
-    "es": "Conversiones ilimitadas en BoostConvert PRO"
-  },
-  "Conversões ilimitadas para 1 pessoa": {
-    "en": "Unlimited conversions for 1 person",
-    "es": "Conversiones ilimitadas para 1 persona"
-  },
   "Conversões para MP3": {
     "en": "Convert to MP3",
     "es": "Conversiones a MP3"
@@ -822,10 +798,6 @@
   "Converta imagens JPG, PNG, WebP, HEIC e SVG online. Compare formatos e escolha a saída adequada para compatibilidade, transparência ou publicação.": {
     "en": "Convert JPG, PNG, WebP, HEIC and SVG images online. Compare formats and choose the right output for compatibility, transparency or publishing.",
     "es": "Convierte imágenes JPG, PNG, WebP, HEIC y SVG en línea. Compara formatos y elige la salida adecuada para compatibilidad, transparencia o publicación."
-  },
-  "Converta no": {
-    "en": "Convert at",
-    "es": "Convierte al"
   },
   "Converta seus arquivos online": {
     "en": "Convert your files online",
@@ -1038,10 +1010,6 @@
   "Entrar no BoostConvert": {
     "en": "Sign in to BoostConvert",
     "es": "Entrar en BoostConvert"
-  },
-  "Entrar para assinar": {
-    "en": "Sign in to subscribe",
-    "es": "Entrar para contratar"
   },
   "Entre em contato": {
     "en": "Get in touch",
@@ -1291,10 +1259,6 @@
     "en": "Photo from your Google account",
     "es": "Foto de tu cuenta de Google"
   },
-  "Free para demandas pontuais. BoostConvert PRO para tirar a trava diária, juntar mais arquivos de uma vez e enviar arquivos maiores.": {
-    "en": "Free for occasional needs. BoostConvert PRO to lift the daily cap, merge more files at once and upload larger files.",
-    "es": "Free para necesidades puntuales. BoostConvert PRO para quitar el tope diario, unir más archivos de una vez y subir archivos más grandes."
-  },
   "Full Stack Developer": {
     "en": "Full Stack Developer",
     "es": "Full Stack Developer"
@@ -1362,10 +1326,6 @@
   "Imagens -&gt; PDF": {
     "en": "Images -&gt; PDF",
     "es": "Imágenes -&gt; PDF"
-  },
-  "Imagens até {size}": {
-    "en": "Images up to {size}",
-    "es": "Imágenes hasta {size}"
   },
   "Inclua contexto, mas preserve dados sensíveis.": {
     "en": "Include context, but keep sensitive data out.",
@@ -1463,10 +1423,6 @@
     "en": "Largest upload",
     "es": "Subida máxima"
   },
-  "Mais escolhido": {
-    "en": "Most popular",
-    "es": "Más elegido"
-  },
   "Mais procurados": {
     "en": "Most popular",
     "es": "Más buscados"
@@ -1479,13 +1435,13 @@
     "en": "Most used",
     "es": "Más usados"
   },
-  "Mais volume para produzir": {
-    "en": "More volume to get things done",
-    "es": "Más volumen para producir"
-  },
   "Marketing e Crescimento": {
     "en": "Marketing and Growth",
     "es": "Marketing y crecimiento"
+  },
+  "Mensal": {
+    "en": "Monthly",
+    "es": "Mensual"
   },
   "Menu da conta": {
     "en": "Account menu",
@@ -1546,10 +1502,6 @@
   "Nova senha": {
     "en": "New password",
     "es": "Nueva contraseña"
-  },
-  "Novas assinaturas abrem em breve.": {
-    "en": "New subscriptions open soon.",
-    "es": "Las nuevas suscripciones abren pronto."
   },
   "Novo": {
     "en": "New",
@@ -1630,10 +1582,6 @@
   "O conteúdo é mantido, mas a ferramenta gera um arquivo novo. Confira o resultado antes de apagar o original.": {
     "en": "The content is kept, but the tool creates a new file. Check the result before deleting the original.",
     "es": "El contenido se mantiene, pero la herramienta genera un archivo nuevo. Revisa el resultado antes de borrar el original."
-  },
-  "O plano Free funciona sem criar conta": {
-    "en": "The Free plan works without an account",
-    "es": "El plan Free funciona sin crear cuenta"
   },
   "O plano da conta (Free ou PRO) e a contagem de uso nas últimas 24 horas são registrados para aplicar os limites de cada plano. Quando você paga o PRO, guardamos o número do pagamento no Mercado Pago, o valor, a data e o período liberado; os dados de cartão ficam só com o Mercado Pago. No PRO Equipe, guardamos os e-mails convidados pelo responsável para enviar o convite e liberar o acesso.": {
     "en": "Your account plan (Free or PRO) and your usage over the last 24 hours are recorded to apply the limits of each plan. When you pay for PRO, we keep the Mercado Pago payment number, the amount, the date and the period unlocked; card details stay only with Mercado Pago. On PRO Team, we keep the emails invited by the person in charge to send the invitation and give access.",
@@ -1735,29 +1683,9 @@
     "en": "Paying for PRO",
     "es": "Pago del PRO"
   },
-  "Pagar": {
-    "en": "Pay",
-    "es": "Pagar"
-  },
-  "Pagar {period}: R$ {price}": {
-    "en": "Pay for {period}: R$ {price}",
-    "es": "Pagar {period}: R$ {price}"
-  },
-  "Para conversões rápidas e pontuais": {
-    "en": "For quick, occasional conversions",
-    "es": "Para conversiones rápidas y puntuales"
-  },
-  "Para escritórios, a partir de {count} pessoas": {
-    "en": "For offices, from {count} people",
-    "es": "Para oficinas, desde {count} personas"
-  },
-  "Para quem converte arquivos todos os dias": {
-    "en": "For people who convert files every day",
-    "es": "Para quien convierte archivos todos los días"
-  },
-  "Para quem converte todos os dias": {
-    "en": "For people who convert every day",
-    "es": "Para quien convierte todos los días"
+  "Para 1 pessoa": {
+    "en": "For 1 person",
+    "es": "Para 1 persona"
   },
   "Parte dos arquivos ficou pronta": {
     "en": "Some of the files are ready",
@@ -1834,18 +1762,6 @@
   "Planos claros, limites visíveis e upgrade quando o seu volume realmente pedir.": {
     "en": "Clear plans, visible limits and an upgrade only when your volume really asks for it.",
     "es": "Planes claros, límites visibles y una mejora de plan cuando tu volumen realmente lo pida."
-  },
-  "Planos com limites claros": {
-    "en": "Plans with clear limits",
-    "es": "Planes con límites claros"
-  },
-  "Planos disponíveis": {
-    "en": "Available plans",
-    "es": "Planes disponibles"
-  },
-  "Planos para converter no": {
-    "en": "Plans to convert at",
-    "es": "Planes para convertir a"
   },
   "Política de Privacidade": {
     "en": "Privacy Policy",
@@ -1947,37 +1863,9 @@
     "en": "Want to know more?",
     "es": "¿Quieres saber más?"
   },
-  "R$ 0 por mês": {
-    "en": "R$ 0 a month",
-    "es": "R$ 0 al mes"
-  },
-  "R$ {price} cada": {
-    "en": "R$ {price} each",
-    "es": "R$ {price} cada uno"
-  },
-  "R$ {price} por mês": {
-    "en": "R$ {price} a month",
-    "es": "R$ {price} al mes"
-  },
-  "R$ {price} por pessoa por mês": {
-    "en": "R$ {price} per person a month",
-    "es": "R$ {price} por persona al mes"
-  },
   "Receba por e-mail um link para criar uma nova senha da sua conta BoostConvert.": {
     "en": "Get a link by email to create a new password for your BoostConvert account.",
     "es": "Recibe por correo un enlace para crear una nueva contraseña de tu cuenta de BoostConvert."
-  },
-  "Recursos do BoostConvert PRO": {
-    "en": "BoostConvert PRO features",
-    "es": "Recursos de BoostConvert PRO"
-  },
-  "Recursos do PRO Equipe": {
-    "en": "PRO Team features",
-    "es": "Recursos de PRO Equipo"
-  },
-  "Recursos do plano Free": {
-    "en": "Free plan features",
-    "es": "Recursos del plan Free"
   },
   "Redes sociais e contato": {
     "en": "Social media and contact",
@@ -2099,6 +1987,10 @@
     "en": "Select an accepted file, start processing and download the result when the conversion finishes.",
     "es": "Selecciona un archivo aceptado, inicia el proceso y descarga el resultado cuando termine la conversión."
   },
+  "Sem cadastro": {
+    "en": "No sign-up",
+    "es": "Sin registro"
+  },
   "Sem limite diário no PRO": {
     "en": "No daily limit on PRO",
     "es": "Sin límite diario en PRO"
@@ -2183,9 +2075,9 @@
     "en": "Drop your files.",
     "es": "Suelta tus archivos."
   },
-  "Somar {period}: R$ {price}": {
-    "en": "Add {period}: R$ {price}",
-    "es": "Sumar {period}: R$ {price}"
+  "Somar {period}": {
+    "en": "Add {period}",
+    "es": "Sumar {period}"
   },
   "Somos desenvolvedores independentes construindo algo grande passo a passo. Cada melhoria, cada interface e cada ferramenta nasce da mesma ideia inicial: resolver problemas reais de forma simples. E isso é só o começo.": {
     "en": "We are independent developers building something big step by step. Every improvement, every screen and every tool comes from the same first idea: solving real problems in a simple way. And this is just the beginning.",
@@ -2235,6 +2127,10 @@
     "en": "Accepted file types",
     "es": "Tipos de archivos aceptados"
   },
+  "Tirar uma pessoa": {
+    "en": "Remove one person",
+    "es": "Quitar una persona"
+  },
   "Tire suas dúvidas": {
     "en": "Get your questions answered",
     "es": "Resuelve tus dudas"
@@ -2262,6 +2158,14 @@
   "Total convertido": {
     "en": "Total converted",
     "es": "Total convertido"
+  },
+  "Total de {total} por ano": {
+    "en": "{total} per year in total",
+    "es": "{total} al año en total"
+  },
+  "Total de {total} por mês": {
+    "en": "{total} per month in total",
+    "es": "{total} al mes en total"
   },
   "Transforme fotos em documentos": {
     "en": "Turn photos into documents",
@@ -2311,10 +2215,6 @@
     "en": "Upload",
     "es": "Subida"
   },
-  "Uploads e resultados saem do servidor em {minutes} minutos": {
-    "en": "Uploads and results leave the server within {minutes} minutes",
-    "es": "Los archivos subidos y los resultados salen del servidor en {minutes} minutos"
-  },
   "Usando o PRO": {
     "en": "Using PRO",
     "es": "Usando PRO"
@@ -2335,10 +2235,6 @@
     "en": "Use the tools only with files you are authorized to process and in line with the applicable law.",
     "es": "Usa las herramientas solo con archivos que tengas autorización para procesar y de acuerdo con la legislación aplicable."
   },
-  "Use o Free para demandas pontuais. O BoostConvert PRO tira a trava diária, junta mais arquivos de uma vez e aceita uploads maiores.": {
-    "en": "Use Free for occasional needs. BoostConvert PRO lifts the daily cap, merges more files at once and accepts larger uploads.",
-    "es": "Usa Free para necesidades puntuales. BoostConvert PRO quita el tope diario, une más archivos de una vez y acepta subidas más grandes."
-  },
   "Use o canal oficial de contato para enviar uma solicitação relacionada à privacidade.": {
     "en": "Use the official contact channel to send a privacy request.",
     "es": "Usa el canal oficial de contacto para enviar una solicitud relacionada con la privacidad."
@@ -2358,10 +2254,6 @@
   "Uso permitido": {
     "en": "Permitted use",
     "es": "Uso permitido"
-  },
-  "Uso pontual.": {
-    "en": "Occasional use.",
-    "es": "Uso puntual."
   },
   "Uso temporário para executar a conversão.": {
     "en": "Used temporarily to run the conversion.",
@@ -2386,10 +2278,6 @@
   "Veja todos os conversores e utilitários de PDF, documentos, imagens, vídeos e áudios disponíveis no BoostConvert.": {
     "en": "See all the converters and utilities for PDF, documents, images, video and audio available on BoostConvert.",
     "es": "Mira todos los conversores y utilidades de PDF, documentos, imágenes, videos y audios disponibles en BoostConvert."
-  },
-  "Ver BoostConvert PRO": {
-    "en": "See BoostConvert PRO",
-    "es": "Ver BoostConvert PRO"
   },
   "Ver ferramentas": {
     "en": "See tools",
@@ -2439,10 +2327,6 @@
     "en": "You were invited to a team",
     "es": "Te invitaron a un equipo"
   },
-  "Você já tem todos os limites do PRO.": {
-    "en": "You already have all the PRO limits.",
-    "es": "Ya tienes todos los límites de PRO."
-  },
   "Você paga só os dias que faltam até {date}.": {
     "en": "You only pay for the days left until {date}.",
     "es": "Pagas solo los días que faltan hasta el {date}."
@@ -2470,10 +2354,6 @@
   "Voltar para o login": {
     "en": "Back to sign in",
     "es": "Volver a iniciar sesión"
-  },
-  "Volume alto. Conversões ilimitadas.": {
-    "en": "High volume. Unlimited conversions.",
-    "es": "Volumen alto. Conversiones ilimitadas."
   },
   "Vídeos": {
     "en": "Videos",
@@ -2531,10 +2411,6 @@
     "en": "online.|without hassle.|with no setup.|in a few clicks.|from anywhere.|securely.",
     "es": "en línea.|sin complicaciones.|sin instalar nada.|con pocos clics.|en cualquier lugar.|con seguridad."
   },
-  "ou R$ {price} por ano (R$ {monthly_price}/mês)": {
-    "en": "or R$ {price} a year (R$ {monthly_price}/month)",
-    "es": "o R$ {price} al año (R$ {monthly_price}/mes)"
-  },
   "ou use seu email e senha": {
     "en": "or use your email and password",
     "es": "o usa tu correo y contraseña"
@@ -2542,14 +2418,6 @@
   "ou use seu email para cadastro": {
     "en": "or use your email to sign up",
     "es": "o usa tu correo para registrarte"
-  },
-  "ritmo do seu trabalho": {
-    "en": "the pace of your work",
-    "es": "ritmo de tu trabajo"
-  },
-  "seu ritmo": {
-    "en": "your own pace",
-    "es": "tu ritmo"
   },
   "{action} Online": {
     "en": "{action} Online",
@@ -2570,10 +2438,6 @@
   "{count} arquivos PDF": {
     "en": "{count} PDF files",
     "es": "{count} archivos PDF"
-  },
-  "{count} arquivos por envio nas outras ferramentas": {
-    "en": "{count} files per upload in the other tools",
-    "es": "{count} archivos por envío en las demás herramientas"
   },
   "{count} conversões em 24h": {
     "en": "{count} conversions in 24h",
@@ -2634,10 +2498,6 @@
   "Áudios": {
     "en": "Audio",
     "es": "Audios"
-  },
-  "Áudios até {size}": {
-    "en": "Audio up to {size}",
-    "es": "Audios hasta {size}"
   },
   "Última atualização:": {
     "en": "Last updated:",

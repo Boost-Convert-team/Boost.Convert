@@ -45,12 +45,6 @@
     transform: translateY(-2px);
 }
 
-.home-plan-card:focus-within,
-.pricing-card:focus-within {
-    border-color: rgba(240, 138, 36, .40);
-    box-shadow: 0 28px 74px rgba(88, 58, 24, .09);
-}
-
 @media (max-width: 420px) {
     .hero-metric-link > div {
         padding-right: 38px;

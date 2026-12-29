@@ -5,11 +5,11 @@ from decimal import ROUND_HALF_UP, Decimal
 from Blueprints.billing.errors import CheckoutNotAllowedError
 from Blueprints.billing.plans import BillingCycle, add_months, format_brl
 from Blueprints.services.access.access_service import brazil_date_label
-from i18n.markers import translatable
 from i18n.messages import translate
 
 MIN_TEAM_SEATS = 3
 MAX_TEAM_SEATS = 300
+SUGGESTED_TEAM_SEATS = 5
 MONTHS_CHARGED_PER_YEAR = 8
 SECONDS_PER_MONTH = 30 * 24 * 60 * 60
 SMALLEST_CHARGE = Decimal("1.00")
@@ -21,18 +21,20 @@ SEATS_MESSAGE = f"O PRO Equipe vale para {MIN_TEAM_SEATS} a {MAX_TEAM_SEATS} pes
 class TeamTier:
     first_seat: int
     monthly_price: Decimal
-    people_label: str
-
-    @property
-    def price_label(self) -> str:
-        return format_brl(self.monthly_price)
 
 
 TEAM_TIERS = (
-    TeamTier(3, Decimal("19.90"), translatable("3 a 10 pessoas")),
-    TeamTier(11, Decimal("15.90"), translatable("11 a 50 pessoas")),
-    TeamTier(51, Decimal("11.90"), translatable("51 pessoas ou mais")),
+    TeamTier(3, Decimal("19.90")),
+    TeamTier(11, Decimal("15.90")),
+    TeamTier(51, Decimal("11.90")),
 )
+
+
+@dataclass(frozen=True)
+class TeamQuote:
+    seats: int
+    seat_price_label: str
+    total_label: str
 
 
 @dataclass(frozen=True)
@@ -50,6 +52,16 @@ def team_pricing_data() -> dict[str, object]:
         "tiers": [[tier.first_seat, float(tier.monthly_price)] for tier in TEAM_TIERS],
         "monthsPerYear": MONTHS_CHARGED_PER_YEAR,
     }
+
+
+def suggested_team_quote() -> TeamQuote:
+    seat_price = monthly_seat_price(SUGGESTED_TEAM_SEATS)
+
+    return TeamQuote(
+        seats=SUGGESTED_TEAM_SEATS,
+        seat_price_label=format_brl(seat_price),
+        total_label=format_brl(seat_price * SUGGESTED_TEAM_SEATS),
+    )
 
 
 def read_seats(value: str | None) -> int:

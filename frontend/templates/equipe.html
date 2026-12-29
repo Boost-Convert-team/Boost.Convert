@@ -63,7 +63,7 @@
                 <button class="button button-secondary" type="submit">{{ _("Comprar vagas") }}</button>
             </form>
             {% endif %}
-            <form class="team-panel" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-team-form data-pricing='{{ team_pricing|tojson }}'>
+            <form class="team-panel" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-team-calculator data-pricing='{{ team_pricing|tojson }}'>
                 {% include "partials/csrf_field.html" %}
                 <label for="renew-seats">{{ _("Renovar") }}</label>
                 {% if active %}

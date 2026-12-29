@@ -2,7 +2,12 @@ from flask import Blueprint, current_app, render_template
 from flask_login import current_user
 
 from Blueprints.billing.plans import BillingCycle
-from Blueprints.billing.team_plans import MAX_TEAM_SEATS, MIN_TEAM_SEATS, TEAM_TIERS, team_pricing_data
+from Blueprints.billing.team_plans import (
+    MAX_TEAM_SEATS,
+    MIN_TEAM_SEATS,
+    suggested_team_quote,
+    team_pricing_data,
+)
 from Blueprints.main.seo_helpers import (
     breadcrumb_schema,
     build_seo,
@@ -79,7 +84,7 @@ def build_pricing_context() -> dict[str, object]:
         "checkout_enabled": settings.enabled,
         "has_personal_pro": has_personal_pro(current_user),
         "has_unlimited_pro": has_unlimited_pro(current_user),
-        "team_tiers": TEAM_TIERS,
+        "team_quote": suggested_team_quote(),
         "team_pricing": team_pricing_data(),
         "team_min_seats": MIN_TEAM_SEATS,
         "team_max_seats": MAX_TEAM_SEATS,

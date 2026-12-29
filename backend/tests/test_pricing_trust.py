@@ -32,7 +32,6 @@ class PricingTrustTests(unittest.TestCase):
             "Pix ou cartão pelo Mercado Pago",
             "Sem renovação automática",
             "7 dias para pedir reembolso (CDC)",
-            "Arquivos apagados em até 15 min",
         ):
             with self.subTest(fact=fact):
                 self.assertIn(fact, html)
@@ -41,7 +40,15 @@ class PricingTrustTests(unittest.TestCase):
         html = self.get_pricing_html(checkout_enabled=False)
 
         self.assertNotIn("plan-trust", html)
-        self.assertIn("Novas assinaturas abrem em breve.", html)
+        self.assertIn("Em breve", html)
+        self.assertNotIn("Assinar PRO", html)
+
+    def test_visitor_can_choose_the_team_size_before_signing_in(self) -> None:
+        html = self.get_pricing_html(checkout_enabled=True)
+
+        self.assertIn('id="team-seats"', html)
+        self.assertIn('data-team-seat-price>19,90<', html)
+        self.assertIn("data-team-total>R$ 99,50<", html)
 
 
 if __name__ == "__main__":

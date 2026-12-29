@@ -373,8 +373,10 @@ class BillingRouteTests(DatabaseTestCase):
 
         html = self.http.get("/planos").get_data(as_text=True)
 
-        self.assertIn("Pagar 1 mês: R$ 25,90", html)
-        self.assertIn("Pagar 1 ano: R$ 199,90", html)
+        self.assertIn('action="/planos/assinar/mensal"', html)
+        self.assertIn('action="/planos/assinar/anual"', html)
+        self.assertIn("R$ 25,90", html)
+        self.assertIn("Total de R$ 199,90 por ano", html)
         self.assertIn("Pix ou cartão pelo Mercado Pago", html)
 
     def test_checkout_redirects_to_mercado_pago(self) -> None:

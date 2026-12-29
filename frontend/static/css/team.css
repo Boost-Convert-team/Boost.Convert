@@ -33,14 +33,12 @@
     padding: 22px;
 }
 
-.team-panel > label,
-.plan-team-form > label {
+.team-panel > label {
     font-weight: 700;
 }
 
 .team-panel textarea,
-.team-panel input[type="number"],
-.plan-team-form input[type="number"] {
+.team-panel input[type="number"] {
     width: 100%;
     min-height: 44px;
     padding: 10px 14px;
@@ -135,38 +133,6 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-}
-
-.plan-team {
-    scroll-margin-top: 90px;
-}
-
-.plan-team-prices {
-    display: grid;
-    gap: 8px;
-    margin: 18px 0 0;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: rgba(255, 244, 232, .78);
-    font-family: var(--font-ui);
-    font-size: 14px;
-}
-
-.plan-team-prices div {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-}
-
-.plan-team-prices dd {
-    margin: 0;
-    font-weight: 700;
-}
-
-.plan-team-form {
-    display: grid;
-    gap: 12px;
-    font-family: var(--font-ui);
 }
 
 .account-session .session-device + .session-device {

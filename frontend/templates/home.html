@@ -445,71 +445,23 @@
     </section>
 
     <section class="home-plans" id="planos">
-        <div class="home-plans-copy reveal">
-            <span class="eyebrow"><i data-lucide="star" aria-hidden="true"></i> {{ _("Planos") }}</span>
-            <h2>{{ _("Planos para converter no") }} <span>{{ _("seu ritmo") }}</span></h2>
-            <p>
-                {{ _("Free para demandas pontuais. BoostConvert PRO para tirar a trava diária, juntar mais arquivos de uma vez e enviar arquivos maiores.") }}
-            </p>
-            <a class="text-link" href="{{ url_for('main.planos') }}">{{ _("Comparar planos") }} <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-        </div>
+        <h2 class="reveal">{{ _("Planos") }}</h2>
 
-        <div class="home-plan-cards reveal">
-            <article class="home-plan-card home-plan-free">
-                <span class="home-plan-icon home-plan-icon-soft"><i data-lucide="send" aria-hidden="true"></i></span>
-
-                <div class="home-plan-head">
-                    <h3>Free</h3>
-                    <p>{{ _("Para conversões rápidas e pontuais") }}</p>
-                </div>
-
-                <div class="home-plan-price" aria-label="{{ _("R$ 0 por mês") }}">
-                    <span>R$</span>
-                    <strong>0</strong>
-                    <small>{{ _("/ mês") }}</small>
-                </div>
-
-                <ul>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("{count} conversões em 24h", count=free.daily_conversions) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Juntar até {count} PDFs", count=free.merge_pdf_files) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Até {count} imagens em um PDF", count=free.images_to_pdf_files) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Docs até {size}", size=free.upload_labels.documents) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Imagens até {size}", size=free.upload_labels.images) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Vídeos até {size}", size=free.upload_labels.videos) }}</li>
-                </ul>
-
-                <a class="button button-secondary home-plan-button" href="{{ url_for('auth.registrar') }}">{{ _("Converter grátis") }}</a>
-                <p class="home-plan-note">{{ _("Uso pontual.") }}</p>
+        <div class="plan-cards reveal">
+            <article class="plan-card">
+                <h3>Free</h3>
+                <p class="plan-price"><strong>R$ 0</strong> <small>{{ _("/ mês") }}</small></p>
+                <p class="plan-detail">{{ _("Sem cadastro") }}</p>
+                <a class="button button-secondary plan-button" href="{{ url_for('auth.registrar') }}">{{ _("Converter grátis") }}</a>
+                {% with plan = free, unlimited = false %}{% include "partials/plan_features.html" %}{% endwith %}
             </article>
 
-            <article class="home-plan-card home-plan-pro">
-                <div class="home-plan-badge"><i data-lucide="star" aria-hidden="true"></i> {{ _("Mais escolhido") }}</div>
-                <span class="home-plan-icon home-plan-icon-strong"><i data-lucide="rocket" aria-hidden="true"></i></span>
-
-                <div class="home-plan-head">
-                    <h3>BoostConvert PRO</h3>
-                    <p>{{ _("Para quem converte arquivos todos os dias") }}</p>
-                </div>
-
-                <div class="home-plan-price" aria-label="{{ _("R$ {price} por mês", price=pro_price) }}">
-                    <div class="home-plan-price-current">
-                        <b>R$</b>
-                        <strong>{{ pro_price }}</strong>
-                        <small>{{ _("/ mês") }}</small>
-                    </div>
-                </div>
-
-                <ul>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Conversões ilimitadas") }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Juntar até {count} PDFs", count=pro.merge_pdf_files) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Até {count} imagens em um PDF", count=pro.images_to_pdf_files) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Docs até {size}", size=pro.upload_labels.documents) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Imagens até {size}", size=pro.upload_labels.images) }}</li>
-                    <li><i data-lucide="check" aria-hidden="true"></i> {{ _("Vídeos até {size}", size=pro.upload_labels.videos) }}</li>
-                </ul>
-
-                <a class="button button-primary home-plan-button" href="{{ url_for('main.planos') }}">{{ _("Ver BoostConvert PRO") }}</a>
-                <p class="home-plan-note"><i data-lucide="zap" aria-hidden="true"></i> {{ _("Volume alto. Conversões ilimitadas.") }}</p>
+            <article class="plan-card plan-card-pro">
+                <h3>PRO</h3>
+                <p class="plan-price"><strong>R$ {{ pro_price }}</strong> <small>{{ _("/ mês") }}</small></p>
+                <p class="plan-detail">{{ _("Para 1 pessoa") }}</p>
+                <a class="button button-primary plan-button" href="{{ url_for('main.planos') }}">{{ _("Ver planos") }}</a>
+                {% with plan = pro, unlimited = true %}{% include "partials/plan_features.html" %}{% endwith %}
             </article>
         </div>
     </section>

@@ -1,16 +1,4 @@
 {
-  "11 a 50 pessoas": {
-    "en": "11 to 50 people",
-    "es": "11 a 50 personas"
-  },
-  "3 a 10 pessoas": {
-    "en": "3 to 10 people",
-    "es": "3 a 10 personas"
-  },
-  "51 pessoas ou mais": {
-    "en": "51 people or more",
-    "es": "51 personas o más"
-  },
   "A animação tem quadros demais para esta conversão. Reduza a duração ou o tamanho e envie novamente.": {
     "en": "The animation has too many frames for this conversion. Reduce the length or the size and upload it again.",
     "es": "La animación tiene demasiados fotogramas para esta conversión. Reduce la duración o el tamaño y súbela de nuevo."
