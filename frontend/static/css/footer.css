@@ -169,6 +169,13 @@
     }
 }
 
+@media (max-width: 1280px) {
+    .footer-grid {
+        grid-template-columns: minmax(240px, 1.35fr) repeat(3, auto);
+        gap: 48px;
+    }
+}
+
 @media (max-width: 980px) {
     .footer-grid {
         grid-template-columns: 1fr 1fr;
