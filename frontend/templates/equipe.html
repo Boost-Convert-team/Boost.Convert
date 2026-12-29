@@ -55,7 +55,7 @@
         {% if checkout_enabled %}
         <div class="team-payments">
             {% if active %}
-            <form class="team-panel" method="post" action="{{ url_for('teams.add_seats') }}">
+            <form class="team-panel" method="post" action="{{ url_for('teams.add_seats') }}" data-checkout-form>
                 {% include "partials/csrf_field.html" %}
                 <label for="extra-seats">{{ _("Vagas extras") }}</label>
                 <input id="extra-seats" name="seats" type="number" min="1" max="{{ max_seats - team.seats }}" value="1" required>
@@ -63,7 +63,7 @@
                 <button class="button button-secondary" type="submit">{{ _("Comprar vagas") }}</button>
             </form>
             {% endif %}
-            <form class="team-panel" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-team-calculator data-pricing='{{ team_pricing|tojson }}'>
+            <form class="team-panel" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-checkout-form data-team-calculator data-pricing='{{ team_pricing|tojson }}'>
                 {% include "partials/csrf_field.html" %}
                 <label for="renew-seats">{{ _("Renovar") }}</label>
                 {% if active %}
@@ -77,9 +77,13 @@
         </div>
         {% endif %}
     </section>
+    {% include "partials/checkout_waiting.html" %}
 </main>
 {% endblock %}
 
 {% block extra_scripts %}
 <script src="{{ url_for('static', filename='js/team.js') }}?v={{ js_version }}"></script>
+{% if checkout_enabled %}
+<script src="{{ url_for('static', filename='js/checkout.js') }}?v={{ js_version }}"></script>
+{% endif %}
 {% endblock %}

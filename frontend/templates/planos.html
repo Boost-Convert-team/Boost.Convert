@@ -51,7 +51,7 @@
                 <button class="button button-primary plan-button" type="button" disabled>{{ _("Em breve") }}</button>
                 {% elif current_user.is_authenticated %}
                 {% for offer in offers.values() %}
-                <form method="post" action="{{ url_for('billing.start_checkout', cycle=offer.cycle.value) }}" data-cycle-view="{{ offer.cycle.value }}">
+                <form method="post" action="{{ url_for('billing.start_checkout', cycle=offer.cycle.value) }}" data-checkout-form data-cycle-view="{{ offer.cycle.value }}">
                     {% include "partials/csrf_field.html" %}
                     <button class="button button-primary plan-button" type="submit">
                         {% if has_personal_pro %}{{ _("Somar {period}", period=offer.period_label) }}{% else %}{{ _("Assinar PRO") }}{% endif %}
@@ -79,7 +79,7 @@
                 {% elif not checkout_enabled %}
                 <button class="button button-secondary plan-button" type="button" disabled>{{ _("Em breve") }}</button>
                 {% elif current_user.is_authenticated %}
-                <form id="team-form" method="post" action="{{ url_for('billing.start_team_checkout') }}">
+                <form id="team-form" method="post" action="{{ url_for('billing.start_team_checkout') }}" data-checkout-form>
                     {% include "partials/csrf_field.html" %}
                     <button class="button button-secondary plan-button" type="submit">{{ _("Assinar PRO Equipe") }}</button>
                 </form>
@@ -117,9 +117,13 @@
         </ul>
         {% endif %}
     </section>
+    {% include "partials/checkout_waiting.html" %}
 </main>
 {% endblock %}
 
 {% block extra_scripts %}
 <script src="{{ url_for('static', filename='js/team.js') }}?v={{ js_version }}"></script>
+{% if checkout_enabled %}
+<script src="{{ url_for('static', filename='js/checkout.js') }}?v={{ js_version }}"></script>
+{% endif %}
 {% endblock %}

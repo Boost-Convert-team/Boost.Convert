@@ -1,4 +1,5 @@
 import logging
+from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from uuid import uuid4
@@ -32,12 +33,24 @@ class PaymentOutcome(StrEnum):
     IGNORED = "ignored"
 
 
+@dataclass(frozen=True)
+class StartedCheckout:
+    id: str
+    url: str
+
+
 class BillingService:
     def __init__(self, settings: MercadoPagoSettings, client: MercadoPagoClient) -> None:
         self._settings = settings
         self._client = client
 
-    def start_checkout(self, user: Usuario, cycle: BillingCycle, now: datetime | None = None) -> str:
+    def start_checkout(
+        self,
+        user: Usuario,
+        cycle: BillingCycle,
+        now: datetime | None = None,
+    ) -> StartedCheckout:
+
         if has_unlimited_pro(user):
             raise CheckoutNotAllowedError("Sua conta já tem o BoostConvert PRO sem prazo.")
 
@@ -54,7 +67,7 @@ class BillingService:
         db.session.add(checkout)
         db.session.commit()
 
-        return checkout_url
+        return StartedCheckout(checkout.id, checkout_url)
 
     def start_team_checkout(
         self,
@@ -62,7 +75,7 @@ class BillingService:
         seats: int,
         cycle: BillingCycle,
         now: datetime | None = None,
-    ) -> str:
+    ) -> StartedCheckout:
 
         now = now or utc_now()
         team = find_owned_team(user)
@@ -75,7 +88,13 @@ class BillingService:
 
         return self._start_team_purchase(user, period_offer(seats, cycle, now), now)
 
-    def start_extra_seats_checkout(self, user: Usuario, extra_seats: int, now: datetime | None = None) -> str:
+    def start_extra_seats_checkout(
+        self,
+        user: Usuario,
+        extra_seats: int,
+        now: datetime | None = None,
+    ) -> StartedCheckout:
+
         now = now or utc_now()
         team = find_owned_team(user)
 
@@ -86,7 +105,7 @@ class BillingService:
 
         return self._start_team_purchase(user, offer, now)
 
-    def _start_team_purchase(self, user: Usuario, offer: TeamOffer, now: datetime) -> str:
+    def _start_team_purchase(self, user: Usuario, offer: TeamOffer, now: datetime) -> StartedCheckout:
         checkout = BillingCheckout(
             id=str(uuid4()),
             user_id=user.id,
@@ -102,7 +121,7 @@ class BillingService:
         db.session.add(checkout)
         db.session.commit()
 
-        return checkout_url
+        return StartedCheckout(checkout.id, checkout_url)
 
     def confirm(self, user: Usuario, payment_id: str) -> PaymentOutcome:
         payment = self._client.fetch_payment(payment_id)
@@ -235,6 +254,19 @@ def find_checkout(checkout_id: str | None) -> BillingCheckout | None:
         return None
 
     return db.session.get(BillingCheckout, checkout_id)
+
+
+def find_own_checkout(user: Usuario, checkout_id: str) -> BillingCheckout | None:
+    checkout = find_checkout(checkout_id)
+
+    if checkout is None or checkout.user_id != user.id:
+        return None
+
+    return checkout
+
+
+def is_paid(checkout: BillingCheckout) -> bool:
+    return db.session.query(BillingPayment.query.filter_by(checkout_id=checkout.id, status=APPROVED).exists()).scalar()
 
 
 def find_payment(provider_payment_id: str, for_update: bool = False) -> BillingPayment | None:

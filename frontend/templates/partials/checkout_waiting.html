@@ -1,0 +1,8 @@
+{% if checkout_enabled and current_user.is_authenticated %}
+<dialog class="checkout-waiting" data-checkout-waiting aria-labelledby="checkout-waiting-title">
+    <h2 id="checkout-waiting-title">{{ _("Esperando o seu pagamento") }}</h2>
+    <p>{{ _("Pague na aba do Mercado Pago que acabou de abrir. Assim que o pagamento for aprovado, você volta para cá automaticamente.") }}</p>
+    <button class="button button-primary" type="button" data-checkout-reopen>{{ _("Abrir o pagamento de novo") }}</button>
+    <button class="button button-secondary" type="button" data-checkout-cancel>{{ _("Cancelar") }}</button>
+</dialog>
+{% endif %}

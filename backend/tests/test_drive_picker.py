@@ -7,11 +7,13 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 import pymupdf
-from playwright.sync_api import Browser, Error as BrowserError, Playwright, Route, expect, sync_playwright
+from playwright.sync_api import Browser, Route, expect, sync_playwright
 from werkzeug.serving import make_server
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_ROOT))
+
+from browser_launcher import launch_available_browser
 
 from app import create_app
 from Blueprints.main.drive_settings import DrivePickerSettings
@@ -494,16 +496,6 @@ class DriveBrowserTests(DriveTestCase):
         self.button.press("Enter")
 
         expect(self.page.locator("[data-hero-selected-file]")).to_contain_text("contrato.pdf")
-
-
-def launch_available_browser(playwright: Playwright) -> Browser | None:
-    for options in ({"args": ["--no-sandbox"]}, {"channel": "msedge"}):
-        try:
-            return playwright.chromium.launch(**options)
-        except BrowserError:
-            continue
-
-    return None
 
 
 def fulfill_drive_error(route: Route, status: int, reason: str) -> None:

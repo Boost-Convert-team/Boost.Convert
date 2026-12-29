@@ -1,9 +1,16 @@
 from collections.abc import Callable
 
-from flask import Blueprint, Flask, abort, current_app, flash, redirect, request, url_for
+from flask import Blueprint, Flask, abort, current_app, flash, jsonify, redirect, request, url_for
 from flask_login import current_user, login_required
 
-from Blueprints.billing.billing_service import BillingService, PaymentOutcome, find_payment
+from Blueprints.billing.billing_service import (
+    BillingService,
+    PaymentOutcome,
+    StartedCheckout,
+    find_own_checkout,
+    find_payment,
+    is_paid,
+)
 from Blueprints.billing.errors import BillingError, PaymentNotFoundError, PaymentUnavailableError
 from Blueprints.billing.mercado_pago_client import WEBHOOK_PATH, MercadoPagoClient
 from Blueprints.billing.plans import BillingCycle
@@ -12,6 +19,7 @@ from Blueprints.billing.settings import MercadoPagoSettings
 from Blueprints.billing.team_plans import read_seats
 from Blueprints.billing.team_time import find_owned_team
 from Blueprints.services.access.access_service import has_team_access
+from models import BillingCheckout
 
 BILLING_FLASH = "billing"
 SETTINGS_KEY = "MERCADOPAGO"
@@ -92,18 +100,67 @@ def start_team_checkout():
     )
 
 
-def redirect_to_checkout(start: Callable[[], str], error_endpoint: str):
+def redirect_to_checkout(start: Callable[[], StartedCheckout], error_endpoint: str):
     if not billing_settings().enabled:
-        flash("O pagamento online ainda não está disponível.", BILLING_FLASH)
-        return redirect(url_for(error_endpoint))
+        return refuse_checkout("O pagamento online ainda não está disponível.", error_endpoint)
 
     try:
-        checkout_url = start()
+        checkout = start()
     except BillingError as error:
-        flash(error.message, BILLING_FLASH)
-        return redirect(url_for(error_endpoint))
+        return refuse_checkout(error.message, error_endpoint)
 
-    return redirect(checkout_url, code=303)
+    if opens_in_new_tab():
+        return jsonify(
+            checkoutUrl=checkout.url,
+            statusUrl=url_for("billing.checkout_status", checkout_id=checkout.id),
+        )
+
+    return redirect(checkout.url, code=303)
+
+
+def refuse_checkout(message: str, error_endpoint: str):
+    if opens_in_new_tab():
+        return "", 409
+
+    flash(message, BILLING_FLASH)
+    return redirect(url_for(error_endpoint))
+
+
+def opens_in_new_tab() -> bool:
+    return request.accept_mimetypes.best == "application/json"
+
+
+@billing_bp.get("/planos/pagamento/<checkout_id>/situacao")
+@login_required
+def checkout_status(checkout_id: str):
+    checkout = find_own_checkout(current_user, checkout_id)
+
+    if checkout is None:
+        abort(404)
+
+    response = jsonify(
+        paid=is_paid(checkout),
+        nextUrl=url_for("billing.checkout_finished", checkout_id=checkout.id),
+    )
+    response.headers["Cache-Control"] = "no-store"
+
+    return response
+
+
+@billing_bp.get("/planos/pagamento/<checkout_id>/concluido")
+@login_required
+def checkout_finished(checkout_id: str):
+    checkout = find_own_checkout(current_user, checkout_id)
+
+    if checkout is None or not is_paid(checkout):
+        return redirect(url_for("main.planos"))
+
+    flash(OUTCOME_MESSAGES[PaymentOutcome.APPROVED], BILLING_FLASH)
+    return redirect(paid_page_url(checkout))
+
+
+def paid_page_url(checkout: BillingCheckout) -> str:
+    return url_for("teams.overview" if checkout.team_seats is not None else "home.conta")
 
 
 @billing_bp.get("/planos/pagamento")

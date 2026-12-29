@@ -68,6 +68,7 @@ ENDPOINT_RATE_LIMITS = {
     "teams.invite": RateLimitRule(20, 300),
     "teams.resend_invite": RateLimitRule(20, 300),
     "billing.payment_return": RateLimitRule(20, 60),
+    "billing.checkout_status": RateLimitRule(120, 60),
     "billing.mercado_pago_webhook": RateLimitRule(120, 60),
 }
 CONVERSION_PATH_PREFIX = "/convert/"

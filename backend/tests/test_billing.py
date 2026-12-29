@@ -10,7 +10,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_ROOT))
 
 from app import create_app
-from Blueprints.billing.billing_service import BillingService, PaymentOutcome
+from Blueprints.billing.billing_service import BillingService, PaymentOutcome, find_own_checkout
 from Blueprints.billing.errors import (
     CheckoutNotAllowedError,
     PaymentNotFoundError,
@@ -258,7 +258,7 @@ class DatabaseTestCase(unittest.TestCase):
 
 class BillingServiceTests(DatabaseTestCase):
     def test_start_checkout_records_who_is_paying(self) -> None:
-        url = self.service.start_checkout(self.user, BillingCycle.ANNUAL, NOW)
+        url = self.service.start_checkout(self.user, BillingCycle.ANNUAL, NOW).url
 
         checkout = BillingCheckout.query.one()
         self.assertEqual(url, CHECKOUT_URL)
@@ -386,6 +386,67 @@ class BillingRouteTests(DatabaseTestCase):
 
         self.assertEqual(response.status_code, 303)
         self.assertEqual(response.headers["Location"], CHECKOUT_URL)
+
+    def start_checkout_in_new_tab(self) -> dict:
+        token = self.login()
+        response = self.http.post(
+            "/planos/assinar/mensal",
+            data={CSRF_FIELD_NAME: token},
+            headers={"Accept": "application/json"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.client_fake.payments["9001"] = mercado_pago_payment(external_reference=BillingCheckout.query.one().id)
+
+        return response.get_json()
+
+    def test_waiting_page_learns_about_the_pix_and_moves_on(self) -> None:
+        checkout = self.start_checkout_in_new_tab()
+
+        self.assertEqual(checkout["checkoutUrl"], CHECKOUT_URL)
+        self.assertFalse(self.http.get(checkout["statusUrl"]).get_json()["paid"])
+
+        self.http.post("/webhooks/mercado-pago?type=payment&data.id=9001")
+        status = self.http.get(checkout["statusUrl"]).get_json()
+
+        self.assertTrue(status["paid"])
+
+        page = self.http.get(status["nextUrl"], follow_redirects=True)
+
+        self.assertEqual(page.request.path, "/dashboard")
+        self.assertIn("Pagamento aprovado!", page.get_data(as_text=True))
+
+    def test_finished_page_says_nothing_before_the_payment(self) -> None:
+        checkout = self.start_checkout_in_new_tab()
+        next_url = self.http.get(checkout["statusUrl"]).get_json()["nextUrl"]
+
+        page = self.http.get(next_url, follow_redirects=True)
+
+        self.assertEqual(page.request.path, "/planos")
+        self.assertNotIn("Pagamento aprovado!", page.get_data(as_text=True))
+
+    def test_nobody_reads_the_status_of_another_account(self) -> None:
+        self.start_checkout_in_new_tab()
+        checkout_id = BillingCheckout.query.one().id
+        other = Usuario(email="outra@example.com")
+        db.session.add(other)
+        db.session.commit()
+
+        self.assertIsNotNone(find_own_checkout(self.user, checkout_id))
+        self.assertIsNone(find_own_checkout(other, checkout_id))
+        self.assertEqual(self.http.get("/planos/pagamento/inexistente/situacao").status_code, 404)
+
+    def test_refused_checkout_leaves_the_message_to_the_normal_page(self) -> None:
+        self.app.config["MERCADOPAGO"] = replace(SETTINGS, enabled=False)
+        token = self.login()
+
+        response = self.http.post(
+            "/planos/assinar/mensal",
+            data={CSRF_FIELD_NAME: token},
+            headers={"Accept": "application/json"},
+        )
+
+        self.assertEqual(response.status_code, 409)
 
     def test_checkout_needs_a_login(self) -> None:
         with self.http.session_transaction() as session:

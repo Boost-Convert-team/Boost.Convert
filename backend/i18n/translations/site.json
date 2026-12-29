@@ -111,6 +111,10 @@
     "en": "Open account menu",
     "es": "Abrir menú de la cuenta"
   },
+  "Abrir o pagamento de novo": {
+    "en": "Open the payment again",
+    "es": "Abrir el pago de nuevo"
+  },
   "Abrir {name}": {
     "en": "Open {name}",
     "es": "Abrir {name}"
@@ -466,6 +470,10 @@
   "Canais oficiais": {
     "en": "Official channels",
     "es": "Canales oficiales"
+  },
+  "Cancelar": {
+    "en": "Cancel",
+    "es": "Cancelar"
   },
   "Categorias": {
     "en": "Categories",
@@ -1147,6 +1155,10 @@
     "en": "Offices and companies use PRO Team, with one seat for each person. The person in charge can change who has each seat.",
     "es": "Las oficinas y empresas usan PRO Equipo, con un lugar para cada persona. El responsable puede cambiar quién ocupa cada lugar."
   },
+  "Esperando o seu pagamento": {
+    "en": "Waiting for your payment",
+    "es": "Esperando tu pago"
+  },
   "Esqueci minha senha": {
     "en": "I forgot my password",
     "es": "Olvidé mi contraseña"
@@ -1615,9 +1627,9 @@
     "en": "The content is kept, but the tool creates a new file. Check the result before deleting the original.",
     "es": "El contenido se mantiene, pero la herramienta genera un archivo nuevo. Revisa el resultado antes de borrar el original."
   },
-  "O plano da conta (Free ou PRO) e a contagem de uso nas últimas 24 horas são registrados para aplicar os limites de cada plano. Quando você paga o PRO, guardamos o número do pagamento no Mercado Pago, o valor, a data e o período liberado; os dados de cartão ficam só com o Mercado Pago. No PRO Equipe, guardamos os e-mails convidados pelo responsável para enviar o convite e liberar o acesso.": {
-    "en": "Your account plan (Free or PRO) and your usage over the last 24 hours are recorded to apply the limits of each plan. When you pay for PRO, we keep the Mercado Pago payment number, the amount, the date and the period unlocked; card details stay only with Mercado Pago. On PRO Team, we keep the emails invited by the person in charge to send the invitation and give access.",
-    "es": "El plan de la cuenta (Free o PRO) y el conteo de uso en las últimas 24 horas se registran para aplicar los límites de cada plan. Cuando pagas PRO, guardamos el número del pago en Mercado Pago, el valor, la fecha y el período activado; los datos de la tarjeta quedan solo con Mercado Pago. En PRO Equipo, guardamos los correos invitados por el responsable para enviar la invitación y dar acceso."
+  "O plano da conta (Free ou PRO) e a contagem de uso nas últimas 24 horas são registrados para aplicar os limites de cada plano. Para quem converte sem conta, guardamos também um código gerado a partir do endereço de internet (IP), sem o endereço em si, e ele é apagado depois de 24 horas. Quando você paga o PRO, guardamos o número do pagamento no Mercado Pago, o valor, a data e o período liberado; os dados de cartão ficam só com o Mercado Pago. No PRO Equipe, guardamos os e-mails convidados pelo responsável para enviar o convite e liberar o acesso.": {
+    "en": "Your account plan (Free or PRO) and your usage over the last 24 hours are recorded to apply the limits of each plan. For people who convert without an account, we also keep a code generated from the internet address (IP), without the address itself, and it is deleted after 24 hours. When you pay for PRO, we keep the Mercado Pago payment number, the amount, the date and the period unlocked; card details stay only with Mercado Pago. On PRO Team, we keep the emails invited by the person in charge to send the invitation and give access.",
+    "es": "El plan de la cuenta (Free o PRO) y el conteo de uso en las últimas 24 horas se registran para aplicar los límites de cada plan. Para quien convierte sin cuenta, guardamos también un código generado a partir de la dirección de internet (IP), sin la dirección en sí, y se elimina después de 24 horas. Cuando pagas PRO, guardamos el número del pago en Mercado Pago, el valor, la fecha y el período activado; los datos de la tarjeta quedan solo con Mercado Pago. En PRO Equipo, guardamos los correos invitados por el responsable para enviar la invitación y dar acceso."
   },
   "O plano gratuito possui alguns limites. O BoostConvert PRO oferece maior capacidade e recursos adicionais.": {
     "en": "The free plan has some limits. BoostConvert PRO offers more capacity and extra features.",
@@ -1726,6 +1738,10 @@
   "Pagamento do PRO": {
     "en": "Paying for PRO",
     "es": "Pago del PRO"
+  },
+  "Pague na aba do Mercado Pago que acabou de abrir. Assim que o pagamento for aprovado, você volta para cá automaticamente.": {
+    "en": "Pay in the Mercado Pago tab that just opened. As soon as the payment is approved, you come back here automatically.",
+    "es": "Paga en la pestaña de Mercado Pago que se acaba de abrir. En cuanto se apruebe el pago, vuelves aquí automáticamente."
   },
   "Pague só o mês que usar": {
     "en": "Pay only for the month you use",
@@ -1903,9 +1919,9 @@
     "en": "Which formats are supported?",
     "es": "¿Qué formatos se admiten?"
   },
-  "Quando esses recursos são usados, dados de acesso e identificadores de sessão podem ser necessários para autenticar e manter a experiência. No login com Google, guardamos o nome, o e-mail e o endereço da foto do seu perfil Google, que aparece no menu da conta. Depois que você entra, um cookie mantém a conta aberta neste navegador por até 60 dias sem uso, ou até você clicar em Sair. Para limitar os aparelhos por conta, guardamos o navegador, o sistema e a data do último uso de cada um.": {
-    "en": "When these features are used, access data and session identifiers may be needed to authenticate you and keep things working. With Google sign-in, we keep the name, email and address of the photo in your Google profile, which appears in the account menu. After you sign in, a cookie keeps the account open in this browser for up to 60 days without use, or until you click Sign out. To limit the devices per account, we keep the browser, the system and the date each one was last used.",
-    "es": "Cuando se usan estos recursos, los datos de acceso y los identificadores de sesión pueden ser necesarios para autenticar y mantener la experiencia. Al entrar con Google, guardamos el nombre, el correo y la dirección de la foto de tu perfil de Google, que aparece en el menú de la cuenta. Después de entrar, una cookie mantiene la cuenta abierta en este navegador por hasta 60 días sin uso, o hasta que hagas clic en Salir. Para limitar los dispositivos por cuenta, guardamos el navegador, el sistema y la fecha del último uso de cada uno."
+  "Quando esses recursos são usados, dados de acesso e identificadores de sessão podem ser necessários para autenticar e manter a experiência. No login com Google, guardamos o nome, o e-mail e o endereço da foto do seu perfil Google, que aparece no menu da conta. Depois que você entra, um cookie mantém a conta aberta neste navegador por até 60 dias sem uso, ou até você clicar em Sair. Para limitar os aparelhos por conta, guardamos o navegador, o sistema e a data do último uso de cada um. Outro cookie guarda só o idioma que você escolheu.": {
+    "en": "When these features are used, access data and session identifiers may be needed to authenticate you and keep things working. With Google sign-in, we keep the name, email and address of the photo in your Google profile, which appears in the account menu. After you sign in, a cookie keeps the account open in this browser for up to 60 days without use, or until you click Sign out. To limit the devices per account, we keep the browser, the system and the date each one was last used. Another cookie keeps only the language you chose.",
+    "es": "Cuando se usan estos recursos, los datos de acceso y los identificadores de sesión pueden ser necesarios para autenticar y mantener la experiencia. Al entrar con Google, guardamos el nombre, el correo y la dirección de la foto de tu perfil de Google, que aparece en el menú de la cuenta. Después de entrar, una cookie mantiene la cuenta abierta en este navegador por hasta 60 días sin uso, o hasta que hagas clic en Salir. Para limitar los dispositivos por cuenta, guardamos el navegador, el sistema y la fecha del último uso de cada uno. Otra cookie guarda solo el idioma que elegiste."
   },
   "Quando você escolhe arquivos do Google Drive, o acesso vale só para os arquivos que você selecionar e a permissão fica apenas no seu navegador: não a recebemos nem guardamos. O próprio navegador baixa os arquivos e, quando você pede a conversão, eles seguem o caminho de qualquer envio e são apagados no mesmo prazo. Usamos esses arquivos somente para fazer a conversão que você pediu. O uso que o BoostConvert faz das informações recebidas das APIs do Google segue a <a class=\"text-link\" href=\"https://developers.google.com/terms/api-services-user-data-policy\" rel=\"noopener\" target=\"_blank\">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado. Você pode retirar a permissão quando quiser nas <a class=\"text-link\" href=\"https://myaccount.google.com/connections\" rel=\"noopener\" target=\"_blank\">conexões da sua Conta do Google</a>.": {
     "en": "When you choose files from Google Drive, access covers only the files you select and the permission stays only in your browser: we do not receive or store it. The browser itself downloads the files and, when you ask for the conversion, they follow the same path as any upload and are deleted within the same period. We use these files only to do the conversion you asked for. BoostConvert's use and transfer to any other app of information received from Google APIs will adhere to the <a class=\"text-link\" href=\"https://developers.google.com/terms/api-services-user-data-policy\" rel=\"noopener\" target=\"_blank\">Google API Services User Data Policy</a>, including the Limited Use requirements. You can remove the permission whenever you want in your <a class=\"text-link\" href=\"https://myaccount.google.com/connections\" rel=\"noopener\" target=\"_blank\">Google Account connections</a>.",

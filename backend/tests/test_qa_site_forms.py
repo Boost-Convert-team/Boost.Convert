@@ -10,11 +10,13 @@ from html import unescape
 from pathlib import Path
 
 import pymupdf
-from playwright.sync_api import Error as BrowserError, Page, sync_playwright
+from playwright.sync_api import Page, sync_playwright
 from werkzeug.serving import make_server
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND_ROOT))
+
+from browser_launcher import launch_available_browser
 
 from app import create_app
 from Blueprints.converter_routes.registry import SIMPLE_CONVERTER_ROUTES
@@ -319,11 +321,10 @@ class ToolBrowserTests(SiteTestCase):
     def open_browser(self) -> Page:
         playwright = sync_playwright().start()
         self.addCleanup(playwright.stop)
+        browser = launch_available_browser(playwright)
 
-        try:
-            browser = playwright.chromium.launch(args=["--no-sandbox"])
-        except BrowserError:
-            self.skipTest("Chromium ausente")
+        if browser is None:
+            self.skipTest("Nenhum Chromium disponível")
 
         self.addCleanup(browser.close)
         page = browser.new_page(locale="pt-BR")
