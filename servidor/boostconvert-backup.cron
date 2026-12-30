@@ -1,1 +1,1 @@
-0 4 * * * root /bin/bash /var/www/boostconvert/servidor/backup-banco.sh >> /root/backups-boostconvert/diario.log 2>&1
+0 4 * * * root /usr/local/sbin/boostconvert-backup >> /root/backups-boostconvert/diario.log 2>&1
