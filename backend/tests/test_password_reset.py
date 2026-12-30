@@ -1,10 +1,15 @@
 import re
 import smtplib
+import threading
 import unittest
 from datetime import timedelta
 from unittest.mock import patch
 
+from browser_launcher import launch_available_browser
+from flask import request
+from playwright.sync_api import Page, expect, sync_playwright
 from qa_seguranca_app import CSRF_TOKEN, QaApp
+from werkzeug.serving import make_server
 
 from Blueprints.auth import account_email, password_reset
 from Blueprints.auth.authentication import create_local_user
@@ -137,6 +142,57 @@ class PasswordResetTests(unittest.TestCase):
 
         self.assertNotIn("/esqueci-senha", self.client.get("/login").get_data(as_text=True))
         self.assertEqual(404, self.client.get("/esqueci-senha").status_code)
+
+
+
+class PasswordResetLanguageTests(unittest.TestCase):
+    TOKEN = "token.de-teste_123"
+
+    def setUp(self) -> None:
+        self.qa = QaApp()
+        self.addCleanup(self.qa.close)
+        self.qa.app.config.update(MAIL=MAIL, SESSION_COOKIE_SECURE=False)
+        self.requested_urls = []
+        self.page = self.open_page()
+
+    def open_page(self) -> Page:
+        server = make_server("127.0.0.1", 0, self.qa.app, threaded=True)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        self.address = f"http://127.0.0.1:{server.server_port}/redefinir-senha"
+
+        playwright = sync_playwright().start()
+        self.addCleanup(playwright.stop)
+        browser = launch_available_browser(playwright)
+
+        if browser is None:
+            self.skipTest("Nenhum Chromium disponível")
+
+        self.addCleanup(browser.close)
+        self.qa.app.before_request(self.remember_url)
+
+        return browser.new_context(locale="pt-BR").new_page()
+
+    def remember_url(self) -> None:
+        self.requested_urls.append(request.url)
+
+    def choose_language(self, code: str, html_tag: str) -> None:
+        self.page.locator(f".language-switcher [value={code}]").click()
+        expect(self.page.locator("html")).to_have_attribute("lang", html_tag)
+
+    def test_changing_the_language_keeps_the_link(self) -> None:
+        token = self.page.locator("[data-reset-token]")
+        self.page.goto(f"{self.address}#{self.TOKEN}")
+
+        for code, html_tag in (("en", "en"), ("es", "es"), ("pt", "pt-BR")):
+            with self.subTest(language=code):
+                self.choose_language(code, html_tag)
+
+                expect(token).to_have_value(self.TOKEN)
+                self.assertEqual(self.address, self.page.url)
+
+        self.assertFalse([url for url in self.requested_urls if self.TOKEN in url])
 
 
 class DeliveryTests(unittest.TestCase):
