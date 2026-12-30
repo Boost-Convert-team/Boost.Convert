@@ -29,6 +29,7 @@ from i18n.messages import localize, translate
 SeoStatus = Literal["draft", "indexable", "noindex", "retired"]
 UPDATED_AT = date(2026, 12, 21)
 NEW_GUIDES_UPDATED_AT = date(2026, 12, 22)
+SEARCH_NAME_UPDATED_AT = date(2026, 12, 30)
 
 
 @dataclass(frozen=True, slots=True)
@@ -256,17 +257,17 @@ _PAGES = {
     "home": PageSeo(
         key="home",
         path="/",
-        title="BoostConvert | Conversores de Arquivos Online",
+        title="Boost Convert | Conversores de Arquivos Online",
         description=(
             "Converta documentos, PDFs, imagens, vídeos e áudios online com as ferramentas "
-            "disponíveis no BoostConvert."
+            "disponíveis no Boost Convert."
         ),
         h1="Converta seus arquivos online",
         intro=(
             "Escolha uma ferramenta, envie um formato compatível e acompanhe o processamento "
             "até o download do resultado."
         ),
-        updated_at=UPDATED_AT,
+        updated_at=SEARCH_NAME_UPDATED_AT,
         status="indexable",
     ),
     "tools": PageSeo(
@@ -314,14 +315,14 @@ _PAGES = {
     "about": PageSeo(
         key="about",
         path="/sobre-nos",
-        title="Sobre o BoostConvert | Nossa História e Missão",
+        title="Sobre o Boost Convert | Nossa História e Missão",
         description=(
-            "Conheça o BoostConvert, sua história, sua equipe e a missão de tornar tarefas "
+            "Conheça o Boost Convert, sua história, sua equipe e a missão de tornar tarefas "
             "com arquivos mais acessíveis."
         ),
-        h1="Sobre o BoostConvert",
-        intro="Conheça a história, as pessoas e os princípios que orientam o BoostConvert.",
-        updated_at=date(2026, 7, 20),
+        h1="Sobre o Boost Convert",
+        intro="Conheça a história, as pessoas e os princípios que orientam o Boost Convert.",
+        updated_at=SEARCH_NAME_UPDATED_AT,
         status="indexable",
     ),
     "security": PageSeo(

@@ -260,7 +260,23 @@ class SeoContractTests(unittest.TestCase):
         self.assertIn("Organization", types)
         self.assertIn("WebSite", types)
         self.assertEqual(["Converta arquivos online."], parsed.h1)
+        self.assertTrue(parsed.title.startswith("Boost Convert |"))
+        self.assertIn("Boost Convert", parsed.meta["description"])
         self.assertNotIn("Converta arquivos em online", response.get_data(as_text=True))
+
+    def test_site_name_is_known_with_and_without_space(self) -> None:
+        _response, parsed = self.assert_indexable_page("/")
+        named_nodes = [
+            node
+            for node in schema_nodes(parsed.json_ld)
+            if node.get("alternateName")
+        ]
+
+        self.assertEqual({"Organization", "WebSite"}, {node["@type"] for node in named_nodes})
+        for node in named_nodes:
+            with self.subTest(schema=node["@type"]):
+                self.assertEqual("Boost Convert", node["name"])
+                self.assertIn("BoostConvert", node["alternateName"])
 
     def test_canonical_is_independent_from_request_host_and_scheme(self) -> None:
         response = self.client.get(

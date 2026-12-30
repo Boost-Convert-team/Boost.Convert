@@ -291,6 +291,10 @@
     "en": "Arthur, CEO, Founder and Backend Developer at BoostConvert",
     "es": "Arthur, CEO, Founder y Backend Developer de BoostConvert"
   },
+  "As ferramentas mais procuradas de todo o Boost Convert.": {
+    "en": "The most popular tools on Boost Convert.",
+    "es": "Las herramientas más buscadas de todo Boost Convert."
+  },
   "As ferramentas mais procuradas de todo o BoostConvert.": {
     "en": "The most popular tools on BoostConvert.",
     "es": "Las herramientas más buscadas de todo BoostConvert."
@@ -415,6 +419,14 @@
     "en": "BoostConvert Blog | Files, Formats and Productivity",
     "es": "Blog de BoostConvert | Archivos, formatos y productividad"
   },
+  "Boost Convert | Conversor de arquivos online gratuito": {
+    "en": "Boost Convert | Free online file converter",
+    "es": "Boost Convert | Conversor de archivos en línea gratis"
+  },
+  "Boost Convert | Conversores de Arquivos Online": {
+    "en": "Boost Convert | Online File Converters",
+    "es": "Boost Convert | Conversores de archivos en línea"
+  },
   "BoostConvert PRO Equipe: +{seats} vagas até {date}": {
     "en": "BoostConvert PRO Team: +{seats} seats until {date}",
     "es": "BoostConvert PRO Equipo: +{seats} lugares hasta el {date}"
@@ -434,14 +446,6 @@
   "BoostConvert | Conversor de arquivos online": {
     "en": "BoostConvert | Online file converter",
     "es": "BoostConvert | Conversor de archivos en línea"
-  },
-  "BoostConvert | Conversor de arquivos online gratuito": {
-    "en": "BoostConvert | Free online file converter",
-    "es": "BoostConvert | Conversor de archivos en línea gratis"
-  },
-  "BoostConvert | Conversores de Arquivos Online": {
-    "en": "BoostConvert | Online File Converters",
-    "es": "BoostConvert | Conversores de archivos en línea"
   },
   "Buscar ferramenta": {
     "en": "Search tool",
@@ -595,13 +599,13 @@
     "en": "See what happens to files",
     "es": "Conocer el ciclo de los archivos"
   },
-  "Conheça a história, as pessoas e os princípios que orientam o BoostConvert.": {
-    "en": "Meet the story, the people and the principles behind BoostConvert.",
-    "es": "Conoce la historia, las personas y los principios que guían a BoostConvert."
+  "Conheça a história, as pessoas e os princípios que orientam o Boost Convert.": {
+    "en": "Meet the story, the people and the principles behind Boost Convert.",
+    "es": "Conoce la historia, las personas y los principios que guían a Boost Convert."
   },
-  "Conheça o BoostConvert, sua história, sua equipe e a missão de tornar tarefas com arquivos mais acessíveis.": {
-    "en": "Get to know BoostConvert, its story, its team and its mission to make working with files easier for everyone.",
-    "es": "Conoce BoostConvert, su historia, su equipo y la misión de hacer más accesibles las tareas con archivos."
+  "Conheça o Boost Convert, sua história, sua equipe e a missão de tornar tarefas com arquivos mais acessíveis.": {
+    "en": "Get to know Boost Convert, its story, its team and its mission to make working with files easier for everyone.",
+    "es": "Conoce Boost Convert, su historia, su equipo y la misión de hacer más accesibles las tareas con archivos."
   },
   "Conheça o fluxo de armazenamento temporário, acesso ao download e remoção dos arquivos usados nas conversões.": {
     "en": "See how files used in conversions are stored for a short time, downloaded and removed.",
@@ -787,9 +791,9 @@
     "en": "Convert PDF to Word, Word to PDF, video to MP3, images to PDF and dozens of other formats right in your browser. All online, simple and with protected files.",
     "es": "Convierte PDF a Word, Word a PDF, videos a MP3, imágenes a PDF y decenas de otros formatos directamente en el navegador. Todo en línea, simple y con archivos protegidos."
   },
-  "Converta PDF, Word, imagens, vídeos e áudios online no BoostConvert. Use dezenas de ferramentas no navegador, sem instalar programas.": {
-    "en": "Convert PDF, Word, images, video and audio online on BoostConvert. Use dozens of tools in your browser, with nothing to install.",
-    "es": "Convierte PDF, Word, imágenes, videos y audios en línea en BoostConvert. Usa decenas de herramientas en el navegador, sin instalar programas."
+  "Converta PDF, Word, imagens, vídeos e áudios online no Boost Convert. Use dezenas de ferramentas no navegador, sem instalar programas.": {
+    "en": "Convert PDF, Word, images, video and audio online on Boost Convert. Use dozens of tools in your browser, with nothing to install.",
+    "es": "Convierte PDF, Word, imágenes, videos y audios en línea en Boost Convert. Usa decenas de herramientas en el navegador, sin instalar programas."
   },
   "Converta PDF, documentos, imagens, vídeos e áudios online no BoostConvert. Use no navegador, sem instalação e com processamento temporário protegido.": {
     "en": "Convert PDF, documents, images, video and audio online on BoostConvert. Use it in your browser, with nothing to install and protected temporary processing.",
@@ -819,9 +823,9 @@
     "en": "Convert Word documents to PDF, text or editable formats.",
     "es": "Convierte documentos de Word a PDF, texto o formatos editables."
   },
-  "Converta documentos, PDFs, imagens, vídeos e áudios online com as ferramentas disponíveis no BoostConvert.": {
-    "en": "Convert documents, PDFs, images, video and audio online with the tools available on BoostConvert.",
-    "es": "Convierte documentos, PDF, imágenes, videos y audios en línea con las herramientas disponibles en BoostConvert."
+  "Converta documentos, PDFs, imagens, vídeos e áudios online com as ferramentas disponíveis no Boost Convert.": {
+    "en": "Convert documents, PDFs, images, video and audio online with the tools available on Boost Convert.",
+    "es": "Convierte documentos, PDF, imágenes, videos y audios en línea con las herramientas disponibles en Boost Convert."
   },
   "Converta imagens JPG, PNG, WebP, HEIC e SVG online. Compare formatos e escolha a saída adequada para compatibilidade, transparência ou publicação.": {
     "en": "Convert JPG, PNG, WebP, HEIC and SVG images online. Compare formats and choose the right output for compatibility, transparency or publishing.",
@@ -1067,9 +1071,9 @@
     "en": "Delivering the result",
     "es": "Entrega del resultado"
   },
-  "Enviar e-mail para o suporte da BoostConvert": {
-    "en": "Send an email to BoostConvert support",
-    "es": "Enviar correo al soporte de BoostConvert"
+  "Enviar e-mail para o suporte da Boost Convert": {
+    "en": "Send an email to Boost Convert support",
+    "es": "Enviar correo al soporte de Boost Convert"
   },
   "Enviar imagem": {
     "en": "Upload image",
@@ -1383,9 +1387,9 @@
     "en": "Start the conversion",
     "es": "Inicia la conversión"
   },
-  "Instagram da BoostConvert": {
-    "en": "BoostConvert on Instagram",
-    "es": "Instagram de BoostConvert"
+  "Instagram da Boost Convert": {
+    "en": "Boost Convert on Instagram",
+    "es": "Instagram de Boost Convert"
   },
   "Início": {
     "en": "Home",
@@ -1487,9 +1491,9 @@
     "en": "Account menu",
     "es": "Menú de la cuenta"
   },
-  "Menu de ferramentas do BoostConvert": {
-    "en": "BoostConvert tools menu",
-    "es": "Menú de herramientas de BoostConvert"
+  "Menu de ferramentas do Boost Convert": {
+    "en": "Boost Convert tools menu",
+    "es": "Menú de herramientas de Boost Convert"
   },
   "Menu principal": {
     "en": "Main menu",
@@ -1539,9 +1543,9 @@
     "en": "Along the way, we noticed a very common problem around us. People who worked every day with PDFs, documents, images, offices and important files kept facing the same difficulties: very low limits, slow conversions, tools that froze, confusing platforms and subscriptions that cost too much.",
     "es": "En medio de esas conversaciones, empezamos a notar un problema muy común a nuestro alrededor. Las personas que trabajaban a diario con PDF, documentos, imágenes, oficinas y archivos importantes enfrentaban siempre las mismas dificultades: límites muy bajos, conversiones lentas, herramientas trabadas, plataformas confusas y suscripciones demasiado caras."
   },
-  "Notebook exibindo a experiência do BoostConvert": {
-    "en": "Laptop showing BoostConvert",
-    "es": "Laptop mostrando la experiencia de BoostConvert"
+  "Notebook exibindo a experiência do Boost Convert": {
+    "en": "Laptop showing Boost Convert",
+    "es": "Laptop mostrando la experiencia de Boost Convert"
   },
   "Nova senha": {
     "en": "New password",
@@ -1591,6 +1595,14 @@
     "en": "No. The platform creates a new result; the copy on your device stays separate.",
     "es": "No. La plataforma crea un nuevo resultado; la copia que está en tu dispositivo queda separada."
   },
+  "O Boost Convert começou de forma simples. Dois jovens apaixonados por tecnologia, programação e internet passavam horas jogando juntos, conversando sobre vida, futuro, liberdade financeira e sobre como poderiam construir algo real usando programação.": {
+    "en": "Boost Convert started out simple. Two young people who loved technology, programming and the internet spent hours playing games together, talking about life, the future, financial freedom and how they could build something real with code.",
+    "es": "Boost Convert empezó de forma simple. Dos jóvenes apasionados por la tecnología, la programación e internet pasaban horas jugando juntos, conversando sobre la vida, el futuro, la libertad financiera y sobre cómo podrían construir algo real programando."
+  },
+  "O Boost Convert reúne diversas ferramentas para converter, editar e organizar arquivos em um único lugar.": {
+    "en": "Boost Convert brings together many tools to convert, edit and organize files in one place.",
+    "es": "Boost Convert reúne diversas herramientas para convertir, editar y organizar archivos en un solo lugar."
+  },
   "O Boost não conseguiu processar este arquivo com segurança.": {
     "en": "BoostConvert could not process this file safely.",
     "es": "BoostConvert no pudo procesar este archivo con seguridad."
@@ -1599,17 +1611,9 @@
     "en": "BoostConvert PRO is paid by Pix or card through Mercado Pago, which processes the payment; BoostConvert does not receive or store card details.",
     "es": "BoostConvert PRO se paga con Pix o tarjeta por Mercado Pago, que procesa el pago; BoostConvert no recibe ni guarda datos de tarjeta."
   },
-  "O BoostConvert começou de forma simples. Dois jovens apaixonados por tecnologia, programação e internet passavam horas jogando juntos, conversando sobre vida, futuro, liberdade financeira e sobre como poderiam construir algo real usando programação.": {
-    "en": "BoostConvert started out simple. Two young people who loved technology, programming and the internet spent hours playing games together, talking about life, the future, financial freedom and how they could build something real with code.",
-    "es": "BoostConvert empezó de forma simple. Dos jóvenes apasionados por la tecnología, la programación e internet pasaban horas jugando juntos, conversando sobre la vida, el futuro, la libertad financiera y sobre cómo podrían construir algo real programando."
-  },
   "O BoostConvert encontrou um problema ao processar seu arquivo. Veja a orientação para tentar novamente com segurança e concluir a conversão online.": {
     "en": "BoostConvert had a problem processing your file. See how to try again safely and finish the conversion online.",
     "es": "BoostConvert encontró un problema al procesar tu archivo. Mira la orientación para intentarlo de nuevo con seguridad y completar la conversión en línea."
-  },
-  "O BoostConvert reúne diversas ferramentas para converter, editar e organizar arquivos em um único lugar.": {
-    "en": "BoostConvert brings together many tools to convert, edit and organize files in one place.",
-    "es": "BoostConvert reúne diversas herramientas para convertir, editar y organizar archivos en un solo lugar."
   },
   "O arquivo percorre somente as etapas necessárias para executar e entregar a conversão solicitada.": {
     "en": "The file only goes through the steps needed to run and deliver the conversion you asked for.",
@@ -1651,9 +1655,9 @@
     "en": "What you get with PRO:",
     "es": "Lo que obtienes con PRO:"
   },
-  "O que é o BoostConvert?": {
-    "en": "What is BoostConvert?",
-    "es": "¿Qué es BoostConvert?"
+  "O que é o Boost Convert?": {
+    "en": "What is Boost Convert?",
+    "es": "¿Qué es Boost Convert?"
   },
   "O resultado deve ser conferido antes de substituir ou descartar o arquivo original.": {
     "en": "Check the result before replacing or deleting the original file.",
@@ -1995,9 +1999,9 @@
     "en": "Retention",
     "es": "Retención"
   },
-  "Reunimos as perguntas mais frequentes sobre a BoostConvert para que você encontre respostas rapidamente. Se ainda precisar de ajuda, nossa equipe está pronta para atender você.": {
-    "en": "We put together the most common questions about BoostConvert so you can find answers quickly. If you still need help, our team is ready to assist you.",
-    "es": "Reunimos las preguntas más frecuentes sobre BoostConvert para que encuentres respuestas rápido. Si todavía necesitas ayuda, nuestro equipo está listo para atenderte."
+  "Reunimos as perguntas mais frequentes sobre a Boost Convert para que você encontre respostas rapidamente. Se ainda precisar de ajuda, nossa equipe está pronta para atender você.": {
+    "en": "We put together the most common questions about Boost Convert so you can find answers quickly. If you still need help, our team is ready to assist you.",
+    "es": "Reunimos las preguntas más frecuentes sobre Boost Convert para que encuentres respuestas rápido. Si todavía necesitas ayuda, nuestro equipo está listo para atenderte."
   },
   "Reúna tarefas comuns com PDF em um só lugar: transformar documentos, gerar imagens, reduzir a estrutura do arquivo, juntar páginas ou separar intervalos. Cada ferramenta informa os formatos e as limitações do processo.": {
     "en": "Do common PDF tasks in one place: convert documents, create images, compact the file, merge pages or separate ranges. Each tool shows its formats and limitations.",
@@ -2139,13 +2143,13 @@
     "en": "About us",
     "es": "Sobre nosotros"
   },
-  "Sobre o BoostConvert": {
-    "en": "About BoostConvert",
-    "es": "Sobre BoostConvert"
+  "Sobre o Boost Convert": {
+    "en": "About Boost Convert",
+    "es": "Sobre Boost Convert"
   },
-  "Sobre o BoostConvert | Nossa História e Missão": {
-    "en": "About BoostConvert | Our Story and Mission",
-    "es": "Sobre BoostConvert | Nuestra historia y misión"
+  "Sobre o Boost Convert | Nossa História e Missão": {
+    "en": "About Boost Convert | Our Story and Mission",
+    "es": "Sobre Boost Convert | Nuestra historia y misión"
   },
   "Solte seus arquivos.": {
     "en": "Drop your files.",
@@ -2419,9 +2423,9 @@
     "en": "You only pay for the days left until {date}.",
     "es": "Pagas solo los días que faltan hasta el {date}."
   },
-  "Você pode entrar em contato através da página de suporte ou pelo e-mail oficial da BoostConvert.": {
-    "en": "You can reach us through the support page or at BoostConvert's official email.",
-    "es": "Puedes comunicarte por la página de soporte o por el correo oficial de BoostConvert."
+  "Você pode entrar em contato através da página de suporte ou pelo e-mail oficial da Boost Convert.": {
+    "en": "You can reach us through the support page or at Boost Convert's official email.",
+    "es": "Puedes comunicarte por la página de soporte o por el correo oficial de Boost Convert."
   },
   "Você pode pedir o reembolso em até 7 dias depois do pagamento (art. 49 do Código de Defesa do Consumidor). O período pago é retirado da conta quando o estorno é confirmado.": {
     "en": "You can ask for a refund within 7 days of the payment (art. 49 of the Brazilian Consumer Protection Code). The paid period is removed from the account when the refund is confirmed.",
@@ -2579,9 +2583,9 @@
     "en": "{used} of {limit} conversions used in 24h",
     "es": "{used} de {limit} conversiones usadas en 24h"
   },
-  "© 2026 BoostConvert. Todos os direitos reservados.": {
-    "en": "© 2026 BoostConvert. All rights reserved.",
-    "es": "© 2026 BoostConvert. Todos los derechos reservados."
+  "© 2026 Boost Convert. Todos os direitos reservados.": {
+    "en": "© 2026 Boost Convert. All rights reserved.",
+    "es": "© 2026 Boost Convert. Todos los derechos reservados."
   },
   "Área para desenhar a assinatura com o mouse ou o dedo. Se preferir, use a aba Enviar imagem.": {
     "en": "Area to draw your signature with a mouse or finger. If you prefer, use the Upload image tab.",

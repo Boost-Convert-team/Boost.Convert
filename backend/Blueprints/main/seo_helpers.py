@@ -11,6 +11,8 @@ from i18n.request_language import current_language
 
 PUBLIC_ORIGIN = "https://boostconvert.com.br"
 SITE_NAME = "BoostConvert"
+SEARCH_NAME = "Boost Convert"
+ALTERNATE_NAMES = (SITE_NAME, "Boost.Convert")
 ORGANIZATION_ID = f"{PUBLIC_ORIGIN}/#organization"
 WEBSITE_ID = f"{PUBLIC_ORIGIN}/#website"
 SUPPORT_EMAIL = "boostconvertsuporte@gmail.com"
@@ -102,7 +104,8 @@ def organization_schema() -> dict[str, Any]:
         "@context": "https://schema.org",
         "@type": "Organization",
         "@id": ORGANIZATION_ID,
-        "name": SITE_NAME,
+        "name": SEARCH_NAME,
+        "alternateName": list(ALTERNATE_NAMES),
         "url": public_url("/"),
         "logo": {
             "@type": "ImageObject",
@@ -126,7 +129,7 @@ def organization_reference() -> dict[str, str]:
     return {
         "@type": "Organization",
         "@id": ORGANIZATION_ID,
-        "name": SITE_NAME,
+        "name": SEARCH_NAME,
         "url": public_url("/"),
     }
 
@@ -136,7 +139,8 @@ def website_schema() -> dict[str, Any]:
         "@context": "https://schema.org",
         "@type": "WebSite",
         "@id": WEBSITE_ID,
-        "name": SITE_NAME,
+        "name": SEARCH_NAME,
+        "alternateName": list(ALTERNATE_NAMES),
         "url": public_url("/"),
         "inLanguage": current_language().html_tag,
         "publisher": organization_reference(),
