@@ -261,7 +261,7 @@ class SeoContractTests(unittest.TestCase):
         self.assertIn("WebSite", types)
         self.assertEqual(["Converta arquivos online."], parsed.h1)
         self.assertTrue(parsed.title.startswith("Boost Convert |"))
-        self.assertIn("Boost Convert", parsed.meta["description"])
+        self.assertIn("BoostConvert", parsed.meta["description"])
         self.assertNotIn("Converta arquivos em online", response.get_data(as_text=True))
 
     def test_site_name_is_known_with_and_without_space(self) -> None:
