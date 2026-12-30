@@ -134,9 +134,19 @@ def get_brazilian_format(value: str) -> str:
     return f"{integer_format}.{'0' * len(decimals)}"
 
 
-def write_csv(output_path: TextPath, rows: Iterable[Sequence[object]]) -> None:
+def write_csv(output_path: TextPath, rows: Iterable[Sequence[object]], separator: str = ",") -> None:
     with open(output_path, "w", newline="", encoding="utf-8-sig") as file:
-        csv.writer(file).writerows([neutralize_formula(value) for value in row] for row in rows)
+        csv.writer(file, delimiter=separator).writerows(
+            [to_csv_value(value, separator) for value in row]
+            for row in rows
+        )
+
+
+def to_csv_value(value: object, separator: str) -> object:
+    if isinstance(value, float) and separator == ";":
+        return str(value).replace(".", ",")
+
+    return neutralize_formula(value)
 
 
 def neutralize_formula(value: object) -> object:

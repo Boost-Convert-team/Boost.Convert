@@ -3,6 +3,7 @@ import os
 import re
 from collections.abc import Iterator
 
+from Blueprints.services.convertions_services.conversion_rules.conversion_option_values import get_csv_separator
 from Blueprints.services.convertions_services.documents.pdf_process import in_own_process
 from Blueprints.services.convertions_services.documents.pdf_to_common import (
     SMALL_PDF_BYTES,
@@ -24,7 +25,7 @@ def convert_pdf_csv(
         content = read_pdf_content(document)
 
     with open(output_path, "w", newline="", encoding="utf-8-sig") as file:
-        csv.writer(file).writerows(
+        csv.writer(file, delimiter=get_csv_separator(options)).writerows(
             [neutralize_formula(cell) for cell in row]
             for row in get_csv_rows(content)
         )

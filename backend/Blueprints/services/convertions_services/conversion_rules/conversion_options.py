@@ -409,6 +409,18 @@ OCR_LANGUAGE_OPTION = select_option(
         choice("eng", "Inglês"),
     ],
 )
+CSV_SEPARATOR_OPTION: Option = {
+    **select_option(
+        "csv_separator",
+        "Separador das colunas",
+        "semicolon",
+        [
+            choice("semicolon", "Ponto e vírgula (Excel)"),
+            choice("comma", "Vírgula (outros programas)"),
+        ],
+    ),
+    "language_defaults": {"en": "comma"},
+}
 
 MP3_ROUTES = {
     "/convert/aac-to-mp3",
@@ -440,6 +452,11 @@ VIDEO_ROUTES = {
     "/convert/webm-to-mp4",
 }
 
+CSV_ROUTES = {
+    "/convert/json-to-csv",
+    "/convert/pdf-to-csv",
+    "/convert/xlsx-to-csv",
+}
 OCR_ROUTES = {
     "/convert/pdf-ocr",
     "/convert/pdf-ocr-docx",
@@ -496,11 +513,18 @@ CONVERSION_OPTIONS_BY_ROUTE = {
         IMAGE_RESIZE_HEIGHT_OPTION,
     ),
     **{route: (OCR_LANGUAGE_OPTION,) for route in OCR_ROUTES},
+    **{route: (CSV_SEPARATOR_OPTION,) for route in CSV_ROUTES},
 }
 
 
 def get_conversion_options(route: str) -> list[Option]:
-    return list(CONVERSION_OPTIONS_BY_ROUTE.get(route, ()))
+    return [use_language_default(option) for option in CONVERSION_OPTIONS_BY_ROUTE.get(route, ())]
+
+
+def use_language_default(option: Option) -> Option:
+    default = option.get("language_defaults", {}).get(current_language().code)
+
+    return option if default is None else {**option, "default": default}
 
 
 def get_displayed_conversion_options(route: str) -> list[Option]:

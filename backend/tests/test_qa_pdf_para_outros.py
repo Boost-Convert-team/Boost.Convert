@@ -207,6 +207,17 @@ def test_csv_extracts_the_table_and_neutralizes_formulas(tmp_path: Path, pdf) ->
     assert len(rows) == 11
 
 
+def test_semicolon_csv_keeps_the_amounts_in_one_column(tmp_path: Path, pdf) -> None:
+    write_statement(pdf, pages=1)
+    target = tmp_path / "saida.csv"
+
+    convert_pdf_csv(save(pdf, tmp_path), target, options={"csv_separator": "semicolon"})
+
+    lines = target.read_text(encoding="utf-8-sig").splitlines()
+    assert lines[0] == "Data;Histórico;Documento;Valor"
+    assert lines[1] == "01/03/2024;'=cmd|calc!A1;0001200;-1.234,00"
+
+
 def test_csv_without_table_lists_the_text(tmp_path: Path, pdf) -> None:
     pdf.new_page().insert_text((72, 72), "Somente texto\x01 corrido")
     target = tmp_path / "saida.csv"

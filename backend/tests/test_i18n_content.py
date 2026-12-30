@@ -137,6 +137,14 @@ class ContentTests(unittest.TestCase):
                         for value in values:
                             self.assertEqual(value, sanitize_conversion_options(route, {name: value})[name])
 
+    def test_csv_separator_follows_the_excel_of_each_language(self) -> None:
+        route = "/convert/xlsx-to-csv"
+
+        for language, separator in {"pt-BR": "semicolon", "es": "semicolon", "en": "comma"}.items():
+            with self.subTest(language=language), self.request_in(language):
+                self.assertEqual(separator, get_displayed_conversion_options(route)[0]["default"])
+                self.assertEqual({"csv_separator": separator}, sanitize_conversion_options(route, {}))
+
     def test_tools_are_found_in_each_language(self) -> None:
         for language, searches in SEARCHES.items():
             with self.request_in(language):

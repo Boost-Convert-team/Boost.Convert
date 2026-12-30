@@ -2551,6 +2551,10 @@
     "en": "Yes, but the digital signature is no longer valid, because the file is rebuilt. Keep the original and sign again after the conversion.",
     "es": "Sí, pero la firma digital pierde validez, porque el archivo se rehace. Guarda el original y firma de nuevo después de la conversión."
   },
+  "Ponto e vírgula (Excel)": {
+    "en": "Semicolon (European Excel)",
+    "es": "Punto y coma (Excel)"
+  },
   "Por que converter HEIC para JPG?": {
     "en": "Why convert HEIC to JPG?",
     "es": "¿Por qué convertir HEIC a JPG?"
@@ -3011,6 +3015,10 @@
     "en": "PDF password",
     "es": "Contraseña del PDF"
   },
+  "Separador das colunas": {
+    "en": "Column separator",
+    "es": "Separador de columnas"
+  },
   "Separe com ponto e vírgula, por exemplo: Maria da Silva; João Souza; Rua das Flores, 10. Escreva cada nome como aparece no documento e inclua também as formas abreviadas.": {
     "en": "Separate them with semicolons, for example: Mary Smith; John Brown; 10 Main Street. Write each name as it appears in the document and include short forms too.",
     "es": "Separa con punto y coma, por ejemplo: María García; Juan Pérez; Calle Flores, 10. Escribe cada nombre como aparece en el documento e incluye también las formas abreviadas."
@@ -3318,6 +3326,10 @@
   "Vídeos MOV do iPhone podem usar HEVC, que alguns programas do Windows não reproduzem.": {
     "en": "MOV videos from an iPhone may use HEVC, which some Windows programs cannot play.",
     "es": "Los videos MOV del iPhone pueden usar HEVC, que algunos programas de Windows no reproducen."
+  },
+  "Vírgula (outros programas)": {
+    "en": "Comma (Excel and others)",
+    "es": "Coma (otros programas)"
   },
   "WAV é o formato preferido para editar áudio, gravar e produzir música.": {
     "en": "WAV is the preferred format for editing audio, recording and producing music.",

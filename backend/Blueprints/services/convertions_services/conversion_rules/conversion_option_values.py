@@ -1,6 +1,13 @@
 import os
 
 
+CSV_SEPARATORS = {"semicolon": ";", "comma": ","}
+
+
+def get_csv_separator(options: dict | None) -> str:
+    return CSV_SEPARATORS[(options or {}).get("csv_separator", "comma")]
+
+
 def get_audio_bitrate(options) -> str:
     return options.get("audio_bitrate", "320k")
 

@@ -150,6 +150,26 @@ class XlsxReadingTests(TemporaryFilesTestCase):
 
         self.assertEqual(["01234567890", "2024-03-01", "1234.5", "'=cmd|' /C calc'!A0"], rows[1])
 
+    def test_semicolon_csv_opens_in_columns_in_brazilian_excel(self) -> None:
+        output = self.root / "a.csv"
+        convert_excel_csv(self.write_workbook(), output, {"csv_separator": "semicolon"})
+
+        lines = output.read_text(encoding="utf-8-sig").splitlines()
+
+        self.assertEqual("CPF;Vencimento;Valor;Obs", lines[0])
+        self.assertEqual("01234567890;2024-03-01;1234,5;'=cmd|' /C calc'!A0", lines[1])
+
+    def test_semicolon_csv_keeps_the_numbers_when_it_goes_back_to_xlsx(self) -> None:
+        source = self.write("a.json", '[{"nome": "Ana; Bia", "valor": 1234.5, "nota": "7.5"}]')
+        csv_path = self.root / "a.csv"
+        convert_json_csv(source, csv_path, {"csv_separator": "semicolon"})
+
+        self.assertEqual('"Ana; Bia";1234,5;7.5', csv_path.read_text(encoding="utf-8-sig").splitlines()[1])
+
+        sheet = openpyxl.load_workbook(self.convert(convert_csv_xlsx, csv_path, "a.xlsx")).active
+
+        self.assertEqual(("Ana; Bia", 1234.5, 7.5), next(sheet.iter_rows(min_row=2, values_only=True)))
+
     def test_json_has_every_visible_sheet(self) -> None:
         output = self.convert(convert_excel_json, self.write_workbook(), "a.json")
         content = json.loads(output.read_text(encoding="utf-8"))

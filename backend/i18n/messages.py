@@ -17,6 +17,7 @@ LITERAL_FIELDS = frozenset(
         "icon",
         "key",
         "language",
+        "language_defaults",
         "max",
         "min",
         "name",
