@@ -20,7 +20,7 @@ LOST_CONTENT_MESSAGE = (
 )
 NOT_PDFA_WARNING = re.compile(r"reverting to normal|cannot be guaranteed|may not conform|aborting conversion")
 LOST_CONTENT_WARNING = re.compile(
-    r"Output may be incorrect|jbig2dec (?:FATAL ERROR decoding image|WARNING failed to decode)"
+    r"Output may be incorrect|error executing PDF token|jbig2dec (?:FATAL ERROR decoding image|WARNING failed to decode)"
 )
 MISSING_GLYPH_ID = 0
 INVISIBLE_TEXT = 3

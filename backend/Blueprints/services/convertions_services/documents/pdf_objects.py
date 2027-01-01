@@ -1,5 +1,3 @@
-import re
-
 import pymupdf
 
 
@@ -24,16 +22,16 @@ def read_object(document: pymupdf.Document, xref: int) -> str:
 # O PyMuPDF apaga uma chave gravando null, e o Ghostscript deixa de desenhar a página com "/CropBox null".
 def remove_null_keys(document: pymupdf.Document) -> None:
     for xref in list_objects(document):
-        source = read_object(document, xref)
-
-        if " null" not in source:
+        if " null" not in read_object(document, xref):
             continue
 
-        clean_source = source
+        null_keys = [key for key in document.xref_get_keys(xref) if document.xref_get_key(xref, key)[0] == "null"]
+        delete_keys(document, xref, null_keys)
 
-        for key in document.xref_get_keys(xref):
-            if document.xref_get_key(xref, key)[0] == "null":
-                clean_source = re.sub(rf"/{re.escape(key)} null(?![^\s/>])", "", clean_source)
 
-        if clean_source != source:
-            document.update_object(xref, clean_source)
+# update_object apaga a imagem ou o texto guardado no objeto, e a página sai em branco.
+def delete_keys(document: pymupdf.Document, xref: int, keys: list[str]) -> None:
+    target = pymupdf.mupdf.pdf_load_object(pymupdf._as_pdf_document(document), xref)
+
+    for key in keys:
+        pymupdf.mupdf.pdf_dict_dels(target, key)
