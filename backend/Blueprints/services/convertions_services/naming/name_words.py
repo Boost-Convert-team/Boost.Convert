@@ -19,6 +19,7 @@ TOOL_SUFFIXES: dict[str, str] = {
     "image_resize": "redimensionada",
     "pdf_compress": "comprimido",
     "pdf_compress_target": "comprimido",
+    "pdf_court_filing": "tribunal",
     "pdf_edit": "editado",
     "pdf_extract_images": "imagens",
     "pdf_extract_pages": "paginas_extraidas",
@@ -38,6 +39,7 @@ TOOL_SUFFIXES: dict[str, str] = {
     "pdf_to_png": "paginas_png",
     "pdf_unlock": "desbloqueado",
     "pdf_watermark": "com_marca_dagua",
+    "saved_routine": "pronto",
 }
 
 ENGLISH_TOOL_SUFFIXES: dict[str, str] = {
@@ -45,6 +47,7 @@ ENGLISH_TOOL_SUFFIXES: dict[str, str] = {
     "image_resize": "resized",
     "pdf_compress": "compressed",
     "pdf_compress_target": "compressed",
+    "pdf_court_filing": "court",
     "pdf_edit": "edited",
     "pdf_extract_images": "images",
     "pdf_extract_pages": "pages_extracted",
@@ -64,6 +67,7 @@ ENGLISH_TOOL_SUFFIXES: dict[str, str] = {
     "pdf_to_png": "pages_png",
     "pdf_unlock": "unlocked",
     "pdf_watermark": "watermarked",
+    "saved_routine": "ready",
 }
 
 SPANISH_TOOL_SUFFIXES: dict[str, str] = {
@@ -71,6 +75,7 @@ SPANISH_TOOL_SUFFIXES: dict[str, str] = {
     "image_resize": "redimensionada",
     "pdf_compress": "comprimido",
     "pdf_compress_target": "comprimido",
+    "pdf_court_filing": "tribunal",
     "pdf_edit": "editado",
     "pdf_extract_images": "imagenes",
     "pdf_extract_pages": "paginas_extraidas",
@@ -90,6 +95,7 @@ SPANISH_TOOL_SUFFIXES: dict[str, str] = {
     "pdf_to_png": "paginas_png",
     "pdf_unlock": "desbloqueado",
     "pdf_watermark": "con_marca_de_agua",
+    "saved_routine": "listo",
 }
 
 PORTUGUESE_WORDS = NameWords(

@@ -4,6 +4,10 @@
     <li>{{ _("Todas as {total} ferramentas", total=tool_counts.total) }}</li>
     <li>{{ _("OCR: PDF escaneado vira texto editável") }}</li>
     <li>{{ _("Tarja preta para esconder CPF e outros dados") }}</li>
+    <li>{{ _("Até {count} documentos por vez para o tribunal", count=pro.court_files) }}</li>
+    <li>{{ _("Até {count} notas fiscais XML em uma planilha", count=pro.invoice_files) }}</li>
+    <li>{{ _("Pedir documentos ao cliente por um link") }}</li>
+    <li>{{ _("Rotinas com OCR, para repetir tudo com um clique") }}</li>
     <li>{{ _("Até {count} arquivos por vez", count=pro.files_per_upload) }}</li>
     <li>{{ _("Juntar até {count} PDFs", count=pro.merge_pdf_files) }}</li>
     <li>{{ _("Até {count} imagens em um só PDF", count=pro.images_to_pdf_files) }}</li>

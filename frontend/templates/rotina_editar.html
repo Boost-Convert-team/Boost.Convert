@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Montar rotina | BoostConvert") }}{% endblock %}
+{% block meta_description %}{{ _("Escolha os passos da sua rotina de PDF e salve para usar de novo.") }}{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    {% include "partials/billing_messages.html" %}
+    <section class="team-page">
+        <header class="team-header">
+            <h1>{% if routine %}{{ _("Editar rotina") }}{% else %}{{ _("Criar rotina") }}{% endif %}</h1>
+            <p>{{ _("Os passos acontecem na ordem da lista, de cima para baixo.") }}</p>
+        </header>
+
+        <form class="team-panel routine-form" method="post" data-routine-form data-max-steps="{{ limits.steps }}" data-steps='{{ (routine.steps if routine else [])|tojson }}'>
+            {% include "partials/csrf_field.html" %}
+            <div class="converter-option-field">
+                <label for="routine-name">{{ _("Nome da rotina") }}</label>
+                <input id="routine-name" type="text" name="name" maxlength="80" value="{{ routine.name if routine else '' }}" placeholder="{{ _("Ex: Documentos do cartório") }}" required>
+            </div>
+
+            <ol class="routine-steps" data-routine-steps aria-label="{{ _("Passos da rotina") }}"></ol>
+
+            <div class="converter-option-field" data-routine-add>
+                <label for="routine-step-picker">{{ _("Adicionar passo") }}</label>
+                <select id="routine-step-picker" data-routine-picker>
+                    <option value="">{{ _("Escolha uma ferramenta") }}</option>
+                    {% for slug, name in step_names.items() %}
+                    <option value="{{ slug }}"{% if slug in pro_steps and not is_pro %} disabled{% endif %}>{{ name }}{% if slug in pro_steps and not is_pro %} (PRO){% endif %}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <p class="routine-limit" data-routine-full hidden>{{ _("Esta rotina já tem {count} passos, o máximo do seu plano.", count=limits.steps) }}</p>
+
+            <button class="button button-primary" type="submit">{{ _("Salvar rotina") }}</button>
+        </form>
+
+        {% for slug, options in step_options.items() %}
+        <template data-routine-template="{{ slug }}">
+            <li class="routine-step">
+                <div class="routine-step-heading">
+                    <strong>{{ step_names[slug] }}</strong>
+                    <div class="team-person-actions">
+                        <button class="team-action" type="button" data-step-up>{{ _("Subir") }}</button>
+                        <button class="team-action" type="button" data-step-down>{{ _("Descer") }}</button>
+                        <button class="team-action" type="button" data-step-remove>{{ _("Remover") }}</button>
+                    </div>
+                </div>
+                {% for option in options %}
+                <div class="converter-option-field">
+                    <label for="{{ option.name }}">{{ option.label }}</label>
+                    {% with field_name = option.name %}{% include "partials/option_field.html" %}{% endwith %}
+                </div>
+                {% endfor %}
+            </li>
+        </template>
+        {% endfor %}
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/routines.js') }}?v={{ js_version }}"></script>
+{% endblock %}

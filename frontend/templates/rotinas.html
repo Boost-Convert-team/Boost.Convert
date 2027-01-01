@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Minhas rotinas | BoostConvert") }}{% endblock %}
+{% block meta_description %}{{ _("Salve uma sequência de ferramentas de PDF e repita tudo com um clique.") }}{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    {% include "partials/billing_messages.html" %}
+    <section class="team-page">
+        <header class="team-header">
+            <h1>{{ _("Minhas rotinas") }}</h1>
+            <p>{{ _("Salve uma sequência de ferramentas de PDF e repita tudo com um clique.") }}</p>
+        </header>
+
+        {% if routines %}
+        <ul class="team-panel routine-list" aria-label="{{ _("Rotinas salvas") }}">
+            {% for routine in routines %}
+            <li>
+                <a class="routine-link" href="{{ url_for('routines.run', routine_id=routine.id) }}">
+                    <strong>{{ routine.name }}</strong>
+                    <small>{% for step in routine.steps %}{{ step_names.get(step.tool, step.tool) }}{% if not loop.last %} → {% endif %}{% endfor %}</small>
+                </a>
+                <div class="team-person-actions">
+                    <a class="team-action routine-edit" href="{{ url_for('routines.edit', routine_id=routine.id) }}">{{ _("Editar") }}</a>
+                    <form method="post" action="{{ url_for('routines.delete', routine_id=routine.id) }}">
+                        {% include "partials/csrf_field.html" %}
+                        <button class="team-action" type="submit">{{ _("Excluir") }}</button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="team-panel routine-empty">
+            <strong>{{ _("Exemplo: reconhecer texto → comprimir → numerar páginas") }}</strong>
+            <small>{{ _("Monte uma vez. Depois é só enviar os arquivos.") }}</small>
+        </div>
+        {% endif %}
+
+        {% if can_create %}
+        <a class="button button-primary" href="{{ url_for('routines.create') }}">{{ _("Criar rotina") }}</a>
+        {% elif not is_pro %}
+        <p class="routine-limit">{{ _('O plano Free guarda {count} rotina. <a href="{url}">No PRO são até 20, com OCR.</a>', count=limits.routines, url=url_for('main.planos')) }}</p>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}

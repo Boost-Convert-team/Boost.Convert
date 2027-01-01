@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Pedido de documentos | BoostConvert") }}{% endblock %}
+{% block meta_description %}{{ _("Peça documentos por link e receba tudo organizado em PDF.") }}{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    {% include "partials/billing_messages.html" %}
+    <section class="team-page">
+        <header class="team-header">
+            <a class="request-back" href="{{ url_for('document_requests.overview') }}">{{ _("Todos os pedidos") }}</a>
+            <h1>{{ document_request.title }}</h1>
+            <p>{% if document_request.submitted_at %}{{ _("Envio terminado. Tudo é apagado em {date}.", date=expires_label) }}{% else %}{{ _("{received} de {total} documentos recebidos. Tudo é apagado em {date}.", received=received, total=document_request["items"]|length, date=expires_label) }}{% endif %}</p>
+        </header>
+
+        {% if document_request.submitted_at %}
+        <form class="team-panel request-share" method="post" action="{{ url_for('document_requests.reopen', request_id=document_request.id) }}" data-loading-form>
+            {% include "partials/csrf_field.html" %}
+            <span>{{ _("Faltou algo? O mesmo link pode voltar a receber arquivos.") }}</span>
+            <button class="button button-secondary" type="submit">{{ _("Reabrir pedido") }}</button>
+        </form>
+        {% else %}
+        <div class="team-panel">
+            <label for="request-link">{{ _("Link para enviar à pessoa") }}</label>
+            <input id="request-link" class="request-link" type="text" value="{{ link }}" readonly>
+            <div class="request-actions">
+                <a class="button button-primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">{{ _("Enviar pelo WhatsApp") }}</a>
+                <button class="button button-secondary" type="button" data-copy-link="{{ link }}">{{ _("Copiar link") }}</button>
+            </div>
+        </div>
+        {% endif %}
+
+        <ul class="team-panel team-people request-documents" aria-label="{{ _("Documentos do pedido") }}">
+            {% for item in document_request["items"] %}
+            <li>
+                <span>
+                    <strong>{{ item.label }}</strong>
+                    {% for file in item.files %}
+                    <small>{{ file.original_filename }} · {{ size_label(file.size_bytes) }}</small>
+                    {% else %}
+                    <small>{{ _("Ainda não chegou") }}</small>
+                    {% endfor %}
+                </span>
+                {% if item.files %}<i class="request-check" data-lucide="check" aria-hidden="true"></i>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="request-actions">
+            {% if received %}
+            <form method="post" action="{{ url_for('document_requests.download', request_id=document_request.id) }}" data-loading-form>
+                {% include "partials/csrf_field.html" %}
+                <button class="button button-primary" type="submit">{{ _("Baixar tudo em PDF") }}</button>
+            </form>
+            {% endif %}
+            <details class="request-delete">
+                <summary>{{ _("Apagar pedido") }}</summary>
+                <form method="post" action="{{ url_for('document_requests.delete', request_id=document_request.id) }}">
+                    {% include "partials/csrf_field.html" %}
+                    <span>{{ _("O link para de funcionar e os arquivos somem agora.") }}</span>
+                    <button class="button button-secondary" type="submit">{{ _("Apagar tudo") }}</button>
+                </form>
+            </details>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/team.js') }}?v={{ js_version }}"></script>
+{% endblock %}

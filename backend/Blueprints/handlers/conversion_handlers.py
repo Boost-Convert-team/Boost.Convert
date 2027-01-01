@@ -3,6 +3,7 @@ from extensions import db
 from Blueprints.auth.devices import current_device_id, ensure_single_device_in_use
 from Blueprints.handlers.conversion_error_pages import render_conversion_error_response
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import (
+    get_plan_name,
     validate_multi_file_count,
 )
 from Blueprints.services.convertions_services.upload_flow.job_factory import create_file_collection_job, create_pdf_collection_job, create_single_conversion_job, discard_job_files
@@ -14,9 +15,10 @@ from Blueprints.services.access.access_service import UpgradeRequiredError, is_p
 
 PRO_ONLY_TOOL_MESSAGE = "Esta ferramenta é exclusiva do plano PRO. Assine o PRO para usar."
 
-def handle_conversion(allowed_extension, convert_function, output_extension, tool_name):
+def handle_conversion(allowed_extension, convert_function, output_extension, tool_name, extra_options=None):
     try:
         context = get_conversion_request_context()
+        context.options.update(extra_options or {})
         files = get_valid_upload_files()
         validate_uploaded_file_count(files, context.usuario, tool_name)
         reserve_usage(context, amount=len(files))
@@ -83,15 +85,27 @@ def handle_pdf_collection_conversion(convert_function, output_extension, tool_na
         return handle_conversion_error(exc, "Colecao PDF recusada: %s", "Erro ao criar job de colecao PDF")
 
 
-def handle_file_collection_conversion(allowed_extensions, convert_function, output_extension, tool_name, original_label=None):
+def handle_file_collection_conversion(
+    allowed_extensions,
+    convert_function,
+    output_extension,
+    tool_name,
+    original_label=None,
+    build_plan_options=None,
+    count_files=len,
+):
     try:
         context = get_conversion_request_context()
+
+        if build_plan_options is not None:
+            context.options.update(build_plan_options(get_plan_name(context.usuario)))
+
         files = get_valid_upload_files()
 
         if len(files) < 1:
             return render_conversion_error_response(ValueError("Envie pelo menos um arquivo."), 400)
 
-        validate_uploaded_file_count(files, context.usuario, tool_name)
+        validate_uploaded_file_count(files, context.usuario, tool_name, count_files)
         reserve_usage(context, amount=1)
 
         job = create_file_collection_job(
@@ -124,8 +138,8 @@ def get_valid_upload_files():
 
     return files
 
-def validate_uploaded_file_count(files, usuario, tool_name):
-    count_valid, count_message = validate_multi_file_count(files, usuario, tool_name)
+def validate_uploaded_file_count(files, usuario, tool_name, count_files=len):
+    count_valid, count_message = validate_multi_file_count(count_files(files), usuario, tool_name)
 
     if count_valid: return
     if not is_pro_user(usuario): raise UpgradeRequiredError(count_message)

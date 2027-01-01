@@ -30,6 +30,7 @@ CONVERSION_CATEGORIES = {
         "txt",
         "xls",
         "xlsx",
+        "xml",
         "zip",
     },
     "images": {"heic", "jpg", "jpeg", "png", "svg", "webp"},
@@ -50,7 +51,11 @@ MULTI_FILE_LIMITS = {FREE_PLAN: 2, PRO_PLAN: 15}
 TOOL_FILE_COUNT_LIMITS = {
     "pdf_merge": {FREE_PLAN: 32, PRO_PLAN: 650},
     "images_to_pdf": {FREE_PLAN: 25, PRO_PLAN: 100},
+    "pdf_court_filing": {FREE_PLAN: 3, PRO_PLAN: 40},
+    "nfe_xml_to_xlsx": {FREE_PLAN: 5, PRO_PLAN: 500},
 }
+
+COURT_SCANNED_PAGE_LIMITS = {FREE_PLAN: 5, PRO_PLAN: 200}
 
 SPECIAL_ROUTE_EXTENSIONS = {
     "/convert/pdf-merge": ("pdf", "pdf"),
@@ -76,6 +81,8 @@ SPECIAL_ROUTE_EXTENSIONS = {
     "/convert/pdf-ocr": ("pdf", "pdf"),
     "/convert/pdf-ocr-docx": ("pdf", "docx"),
     "/convert/pdf-ocr-txt": ("pdf", "txt"),
+    "/convert/pdf-court-filing": ("pdf", "zip"),
+    "/convert/nfe-xml-to-xlsx": ("xml", "xlsx"),
     "/convert/image-compress": ("jpg", "jpg"),
     "/convert/image-resize": ("jpg", "jpg"),
 }
@@ -152,16 +159,16 @@ def get_file_count_limits(tool_name: str | None) -> dict[str, int]:
     return TOOL_FILE_COUNT_LIMITS.get(tool_name, MULTI_FILE_LIMITS)
 
 
-def validate_multi_file_count(files, usuario, tool_name: str | None = None):
+def validate_multi_file_count(file_count: int, usuario, tool_name: str | None = None):
     plan_name = get_plan_name(usuario)
     limit = get_file_count_limits(tool_name)[plan_name]
 
-    if len(files) <= limit:
+    if file_count <= limit:
         return True, None
 
     return (
         False,
-        f"Você enviou {len(files)} arquivos. "
+        f"Você enviou {file_count} arquivos. "
         f"Limite do plano {plan_name}: {limit} arquivos.",
     )
 
@@ -221,6 +228,8 @@ def get_plan_limits() -> dict[str, dict[str, object]]:
             "files_per_upload": MULTI_FILE_LIMITS[plan],
             "merge_pdf_files": TOOL_FILE_COUNT_LIMITS["pdf_merge"][plan],
             "images_to_pdf_files": TOOL_FILE_COUNT_LIMITS["images_to_pdf"][plan],
+            "court_files": TOOL_FILE_COUNT_LIMITS["pdf_court_filing"][plan],
+            "invoice_files": TOOL_FILE_COUNT_LIMITS["nfe_xml_to_xlsx"][plan],
             "upload_labels": {
                 category: format_limit_mb(limit_mb)
                 for category, limit_mb in UPLOAD_LIMITS_MB[plan].items()

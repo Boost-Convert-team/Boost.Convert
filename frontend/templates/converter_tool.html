@@ -26,24 +26,7 @@
             {% endif %}
             <form class="converter-form" action="{{ tool.route }}" method="POST" enctype="multipart/form-data">
                 {% include "partials/csrf_field.html" %}
-                {% set upload_limits = upload_limits_for(tool.route) %}
-                <div class="upload-zone" data-plan="{{ upload_limits.plan }}" data-max-files="{{ upload_limits.max_files }}" data-max-bytes="{{ upload_limits.max_bytes }}" data-max-size-label="{{ upload_limits.max_size_label }}" data-min-files="{{ tool.min_files|default(1) }}"{% if tool.same_format %} data-same-format{% endif %}{% if tool.total_size_limit %} data-total-size-limit{% endif %}>
-                    <input id="files" type="file" name="files" accept="{{ tool.accept }}" multiple required aria-label="{{ _("Selecionar arquivos para converter") }}">
-                    <span class="upload-content">
-                        <span class="mini-icon"><i data-lucide="cloud-upload" aria-hidden="true"></i></span>
-                        <strong>{{ _("Arraste arquivos ou clique para selecionar") }}</strong>
-                        <span class="upload-note" role="status">{% if tool.total_size_limit %}{{ _("Aceita {formats} · até {count} arquivos, {size} no total", formats=tool.accept, count=upload_limits.max_files, size=upload_limits.max_size_label) }}{% elif upload_limits.max_files == 1 %}{{ _("Aceita {formats} · até 1 arquivo de {size}", formats=tool.accept, size=upload_limits.max_size_label) }}{% else %}{{ _("Aceita {formats} · até {count} arquivos de {size}", formats=tool.accept, count=upload_limits.max_files, size=upload_limits.max_size_label) }}{% endif %}</span>
-                    </span>
-                    <div class="upload-actions{{ ' has-drive' if drive_picker.enabled }}">
-                        <button class="upload-add-button" type="button" data-upload-add-button>
-                            <i data-lucide="plus" aria-hidden="true"></i>
-                            <span>{{ _("Adicionar mais arquivos") }}</span>
-                        </button>
-                        {% if drive_picker.enabled %}{% include "partials/drive_button.html" %}{% endif %}
-                    </div>
-                    <ul class="file-preview-list" aria-live="polite"></ul>
-                    <p class="upload-limit-hint" data-upload-upgrade hidden>{{ _('Precisa de mais? <a href="{url}">O PRO aceita arquivos maiores e mais arquivos por envio.</a>', url=url_for('main.planos')) }}</p>
-                </div>
+                {% include "partials/upload_zone.html" %}
 
                 {% if page_picker %}
                     <section class="page-picker" data-page-picker="{{ page_picker.mode }}" data-page-field="{{ page_picker.field }}" aria-label="{{ _("Páginas do PDF") }}" hidden>
@@ -64,21 +47,7 @@
                         {% for option in conversion_options %}
                             <div class="converter-option-field"{% if option.name in option_visibility %} data-visible-when="{{ option_visibility[option.name] }}"{% endif %}>
                                 <label for="{{ option.name }}">{{ option.label }}</label>
-                                {% if option.type == "select" %}
-                                    <select id="{{ option.name }}" name="{{ option.name }}">
-                                        {% for choice in option.choices %}
-                                            <option value="{{ choice.value }}" {% if choice.value == option.default %}selected{% endif %}>
-                                                {{ choice.label }}
-                                            </option>
-                                        {% endfor %}
-                                    </select>
-                                {% elif option.type == "text" %}
-                                    <input id="{{ option.name }}" type="text" name="{{ option.name }}" value="{{ option.default }}" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}{% if option.max_length %} maxlength="{{ option.max_length }}"{% endif %}{% if option.name in required_options %} required{% endif %}>
-                                {% elif option.type == "password" %}
-                                    <input id="{{ option.name }}" type="password" name="{{ option.name }}" autocomplete="off" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}{% if option.name in required_options %} required{% endif %}>
-                                {% elif option.type == "number" %}
-                                    <input id="{{ option.name }}" type="number" name="{{ option.name }}" value="{{ option.default }}" {% if option.min %}min="{{ option.min }}"{% endif %} {% if option.max %}max="{{ option.max }}"{% endif %} {% if option.step %}step="{{ option.step }}"{% endif %}>
-                                {% endif %}
+                                {% with field_name = option.name %}{% include "partials/option_field.html" %}{% endwith %}
                             </div>
                         {% endfor %}
                     </fieldset>

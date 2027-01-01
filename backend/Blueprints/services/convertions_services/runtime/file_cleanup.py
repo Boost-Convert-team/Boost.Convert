@@ -5,6 +5,7 @@ from flask import Flask
 
 from extensions import db
 from models import utc_now
+from Blueprints.document_requests.request_files import clean_expired_document_requests
 from Blueprints.services.access.access_service import forget_expired_networks
 from Blueprints.services.convertions_services.documents.libreoffice_service import warm_up_office
 from Blueprints.services.convertions_services.runtime.isolated_conversion import (
@@ -99,7 +100,15 @@ def is_cleanup_due(app: Flask) -> bool:
 
 
 def clean_conversion_files(app: Flask) -> None:
-    for clean in (recover_pending_jobs, cleanup_expired_conversion_files, clean_temp_dirs, clean_expired_networks):
+    cleaners = (
+        recover_pending_jobs,
+        cleanup_expired_conversion_files,
+        clean_temp_dirs,
+        clean_expired_networks,
+        clean_expired_document_requests,
+    )
+
+    for clean in cleaners:
         try:
             clean(app)
         except Exception as error:

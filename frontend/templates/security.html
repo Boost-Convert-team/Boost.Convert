@@ -40,6 +40,7 @@
             </article>
             <article>
                 <p>{{ _("Após a conclusão da transferência do download, os arquivos vinculados à conversão são removidos pela rotina de limpeza.") }}</p>
+                <p>{{ _("Documentos recebidos por um link de pedido são a exceção: ficam guardados até a data mostrada no pedido, de no máximo 15 dias, ou até serem apagados.") }}</p>
                 {% if retention_minutes_value %}
                     <p>{{ _("Conversões concluídas ou com falha também passam por limpeza automática depois de {minutes} minutos, conforme a configuração de retenção ativa.", minutes=retention_minutes_value) }}</p>
                 {% elif page_data.retention_text|default("", true) %}

@@ -35,7 +35,7 @@ from models import ConversionJob, Usuario
 INVALID_FILE_MESSAGE = "Arquivo invalido"
 ONLY_PDF_MESSAGE = "Todos os arquivos precisam ser PDF."
 INVALID_DIRECTORY_MESSAGE = "Diretorio de processamento invalido."
-ZIP_TOOL_NAME = "files_to_zip"
+TOOLS_THAT_USE_ORIGINAL_NAMES = frozenset({"files_to_zip", "nfe_xml_to_xlsx", "pdf_court_filing"})
 NO_DISK_SPACE_MESSAGE = "O servidor está sem espaço no momento. Tente novamente em alguns minutos."
 MIN_FREE_DISK_BYTES = 1024 * BYTES_PER_MB
 
@@ -138,7 +138,7 @@ def create_file_collection_job(
         options,
     )
 
-    if tool_name == ZIP_TOOL_NAME:
+    if tool_name in TOOLS_THAT_USE_ORIGINAL_NAMES:
         used_filenames: set[str] = set()
         job.runtime_options["archive_filenames"] = {
             saved_file["storage_filename"]: get_unique_filename(

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Pedir documentos | BoostConvert") }}{% endblock %}
+{% block meta_description %}{{ _("Peça documentos por link e receba tudo organizado em PDF.") }}{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    {% include "partials/billing_messages.html" %}
+    <section class="team-page">
+        <header class="team-header">
+            <h1>{{ _("Pedir documentos") }}</h1>
+            <p>{{ _("Mande um link, a pessoa fotografa pelo celular e você baixa tudo em PDF.") }}</p>
+        </header>
+
+        {% if can_create %}
+        <form class="team-panel request-form" method="post" action="{{ url_for('document_requests.create') }}" data-loading-form>
+            {% include "partials/csrf_field.html" %}
+            {% if error_message %}<p class="request-error" role="alert">{{ error_message|translated }}</p>{% endif %}
+
+            <label for="request-title">{{ _("Nome do pedido") }}</label>
+            <input id="request-title" name="title" type="text" maxlength="{{ max_title_length }}" value="{{ form.get('title', '') }}" placeholder="{{ _("Ex: Documentos da Maria") }}" required>
+
+            <label for="request-items">{{ _("Quais documentos? Um por linha") }}</label>
+            <textarea id="request-items" name="items" rows="5" aria-describedby="request-items-note" required>{{ form.get('items', '') }}</textarea>
+            <div class="request-suggestions" data-request-suggestions hidden>
+                {% for suggestion in [_("RG"), _("CPF"), _("CNH"), _("Comprovante de residência"), _("Certidão de casamento"), _("Contracheque")] %}
+                <button type="button" data-suggestion="{{ suggestion }}">+ {{ suggestion }}</button>
+                {% endfor %}
+            </div>
+            <small id="request-items-note">{{ _("Até {count} documentos por pedido.", count=max_items) }}</small>
+
+            <label for="request-message">{{ _("Recado (opcional)") }}</label>
+            <textarea id="request-message" name="message" rows="2" maxlength="{{ max_message_length }}" placeholder="{{ _("Ex: Mande frente e verso do RG") }}">{{ form.get('message', '') }}</textarea>
+
+            <label for="request-validity">{{ _("Apagar tudo em") }}</label>
+            <select id="request-validity" name="validity">
+                {% for days in validity_days %}
+                <option value="{{ days }}"{% if (form.get('validity') or default_validity|string) == days|string %} selected{% endif %}>{{ _("{count} dias", count=days) }}</option>
+                {% endfor %}
+            </select>
+
+            <button class="button button-primary" type="submit">{{ _("Criar link") }}</button>
+        </form>
+        {% else %}
+        <p class="request-note">{{ _('Para criar novos pedidos, <a href="{url}">volte ao PRO</a>.', url=url_for('main.planos')) }}</p>
+        {% endif %}
+
+        {% if requests %}
+        <ul class="team-panel team-people" aria-label="{{ _("Seus pedidos") }}">
+            {% for document_request in requests %}
+            <li>
+                <span>
+                    <strong>{{ document_request.title }}</strong>
+                    <small>{% if document_request.submitted_at %}{{ _("Envio terminado") }}{% else %}{{ _("{received} de {total} recebidos", received=count_received(document_request), total=document_request["items"]|length) }}{% endif %} · {{ _("apaga em {date}", date=date_label(document_request.expires_at)) }}</small>
+                </span>
+                <a class="team-action request-open" href="{{ url_for('document_requests.details', request_id=document_request.id) }}">{{ _("Abrir") }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/document_requests.js') }}?v={{ js_version }}"></script>
+{% endblock %}

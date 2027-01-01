@@ -33,12 +33,15 @@ PRIVATE_PATH_PREFIXES = (
     "/conversions/",
     "/dashboard",
     "/drive/",
+    "/enviar",
     "/equipe",
     "/esqueci-senha",
     "/login",
     "/logout",
+    "/pedidos",
     "/redefinir-senha",
     "/registrar",
+    "/rotinas",
 )
 
 

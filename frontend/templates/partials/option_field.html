@@ -1,0 +1,15 @@
+{% if option.type == "select" %}
+    <select id="{{ field_name }}" name="{{ field_name }}">
+        {% for choice in option.choices %}
+            <option value="{{ choice.value }}" {% if choice.value == option.default %}selected{% endif %}>
+                {{ choice.label }}
+            </option>
+        {% endfor %}
+    </select>
+{% elif option.type == "text" %}
+    <input id="{{ field_name }}" type="text" name="{{ field_name }}" value="{{ option.default }}" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}{% if option.max_length %} maxlength="{{ option.max_length }}"{% endif %}{% if option.name in required_options %} required{% endif %}>
+{% elif option.type == "password" %}
+    <input id="{{ field_name }}" type="password" name="{{ field_name }}" autocomplete="off" {% if option.placeholder %}placeholder="{{ option.placeholder }}"{% endif %}{% if option.name in required_options %} required{% endif %}>
+{% elif option.type == "number" %}
+    <input id="{{ field_name }}" type="number" name="{{ field_name }}" value="{{ option.default }}" {% if option.min %}min="{{ option.min }}"{% endif %} {% if option.max %}max="{{ option.max }}"{% endif %} {% if option.step %}step="{{ option.step }}"{% endif %}>
+{% endif %}

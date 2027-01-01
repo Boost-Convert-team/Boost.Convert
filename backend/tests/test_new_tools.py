@@ -349,7 +349,15 @@ class ProOnlyCatalogTests(unittest.TestCase):
         pro_routes = {route.url_rule for route in SIMPLE_CONVERTER_ROUTES if route.pro_only}
         pro_catalog = {tool["route"] for tools in TOOLS.values() for tool in tools if tool.get("pro_only")}
 
-        self.assertEqual({"/convert/pdf-ocr", "/convert/pdf-ocr-docx", "/convert/pdf-ocr-txt", "/convert/pdf-redact"}, pro_routes)
+        self.assertEqual(
+            {
+                "/convert/pdf-ocr",
+                "/convert/pdf-ocr-docx",
+                "/convert/pdf-ocr-txt",
+                "/convert/pdf-redact",
+            },
+            pro_routes,
+        )
         self.assertEqual(pro_routes, pro_catalog)
 
 

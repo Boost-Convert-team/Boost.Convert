@@ -15,6 +15,7 @@ from flask.sessions import SecureCookieSessionInterface, SessionMixin
 from werkzeug.exceptions import TooManyRequests
 from werkzeug.middleware.proxy_fix import ProxyFix
 
+from Blueprints.document_requests.limits import MAX_REQUEST_BYTES
 from Blueprints.main.seo_helpers import PRIVATE_PATH_PREFIXES
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import (
     BYTES_PER_MB,
@@ -67,6 +68,12 @@ ENDPOINT_RATE_LIMITS = {
     "teams.add_seats": RateLimitRule(10, 60),
     "teams.invite": RateLimitRule(20, 300),
     "teams.resend_invite": RateLimitRule(20, 300),
+    "document_requests.create": RateLimitRule(20, 300),
+    "document_requests.download": RateLimitRule(10, 60),
+    "document_requests.send_page": RateLimitRule(120, 60),
+    "document_requests.receive": RateLimitRule(120, 60),
+    "document_requests.remove": RateLimitRule(120, 60),
+    "document_requests.finish": RateLimitRule(10, 60),
     "billing.payment_return": RateLimitRule(20, 60),
     "billing.checkout_status": RateLimitRule(120, 60),
     "billing.mercado_pago_webhook": RateLimitRule(120, 60),
@@ -75,6 +82,9 @@ CONVERSION_PATH_PREFIX = "/convert/"
 CONVERSION_RATE_LIMIT_KEY = "convert"
 CONVERSION_RATE_LIMIT = RateLimitRule(60, 60)
 JOB_PATH_PREFIX = "/conversions/"
+DOCUMENT_UPLOAD_ENDPOINT = "document_requests.receive"
+SENDER_PATH_PREFIX = "/enviar/"
+PRIVATE_FILE_PATH_PREFIXES = (JOB_PATH_PREFIX, SENDER_PATH_PREFIX, "/pedidos")
 SMALL_REQUEST_BYTES = BYTES_PER_MB
 UPLOAD_OVERHEAD_BYTES = 10 * BYTES_PER_MB
 SESSIONLESS_ENDPOINTS = frozenset({"static", "stylesheet", "languages.browser_messages"})
@@ -163,6 +173,9 @@ def limit_request_size() -> None:
 
 
 def get_request_size_limit() -> int:
+    if request.endpoint == DOCUMENT_UPLOAD_ENDPOINT:
+        return MAX_REQUEST_BYTES + UPLOAD_OVERHEAD_BYTES
+
     if not request.path.startswith(CONVERSION_PATH_PREFIX):
         return SMALL_REQUEST_BYTES
 
@@ -316,12 +329,12 @@ def apply_security_headers(response: Response) -> Response:
     )
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
-    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Referrer-Policy", get_referrer_policy())
     response.headers.setdefault(
         "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
     )
 
-    if request.path.startswith(JOB_PATH_PREFIX):
+    if request.path.startswith(PRIVATE_FILE_PATH_PREFIXES):
         response.headers.setdefault("Cache-Control", "private, no-store")
 
     if should_noindex_response(response):
@@ -331,6 +344,13 @@ def apply_security_headers(response: Response) -> Response:
         response.headers.setdefault("Strict-Transport-Security", build_hsts_header())
 
     return response
+
+
+def get_referrer_policy() -> str:
+    if request.path.startswith(SENDER_PATH_PREFIX):
+        return "same-origin"
+
+    return "strict-origin-when-cross-origin"
 
 
 def should_noindex_response(response: Response) -> bool:

@@ -1,0 +1,99 @@
+.routine-list,
+.routine-steps {
+    margin: 0;
+    list-style: none;
+}
+
+.routine-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.routine-list li + li {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.routine-link {
+    display: grid;
+    flex: 1 1 300px;
+    gap: 4px;
+    min-width: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.routine-link:hover strong {
+    color: var(--orange-deep);
+}
+
+.routine-edit {
+    display: inline-flex;
+    align-items: center;
+}
+
+.routine-limit {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.routine-limit a {
+    color: var(--orange-deep);
+    font-weight: 700;
+}
+
+.routine-form {
+    gap: 20px;
+}
+
+.routine-steps {
+    display: grid;
+    gap: 14px;
+    padding: 0;
+    counter-reset: routine-step;
+}
+
+.routine-steps:empty {
+    display: none;
+}
+
+.routine-step {
+    display: grid;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    counter-increment: routine-step;
+}
+
+.routine-step-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+}
+
+.routine-step-heading strong::before {
+    content: counter(routine-step) ". ";
+    color: var(--orange-deep);
+}
+
+.routine-step .team-action:disabled {
+    opacity: .35;
+    cursor: default;
+    text-decoration: none;
+}
+
+.routine-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    margin: 20px 0 0;
+}

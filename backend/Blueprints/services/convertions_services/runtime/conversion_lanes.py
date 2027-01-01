@@ -31,6 +31,8 @@ LIBREOFFICE_TOOLS = frozenset(
     }
 )
 
+MULTI_STEP_TOOLS = frozenset({"pdf_court_filing", "requested_documents", "saved_routine"})
+
 logger = logging.getLogger(__name__)
 
 
@@ -136,7 +138,7 @@ def get_lane(tool_name: str) -> ConversionLane:
     if tool_name in LIBREOFFICE_TOOLS:
         return OFFICE_LANE
 
-    if tool_name.startswith(OCR_TOOL_PREFIX):
+    if tool_name.startswith(OCR_TOOL_PREFIX) or tool_name in MULTI_STEP_TOOLS:
         return OCR_LANE
 
     if any(part in VIDEO_FORMATS for part in tool_name.split("_to_")):
@@ -146,4 +148,4 @@ def get_lane(tool_name: str) -> ConversionLane:
 
 
 def needs_child_process(tool_name: str) -> bool:
-    return tool_name not in LIBREOFFICE_TOOLS
+    return tool_name not in LIBREOFFICE_TOOLS | MULTI_STEP_TOOLS

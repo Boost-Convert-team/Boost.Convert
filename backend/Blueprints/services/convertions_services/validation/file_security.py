@@ -62,7 +62,7 @@ SIGNATURES = {
 }
 ZIP_ROOTS = {"docx": "word/", "pptx": "ppt/", "xlsx": "xl/"}
 OPEN_DOCUMENT_EXTENSIONS = {"odp", "ods", "odt"}
-TEXT_EXTENSIONS = {"csv", "html", "htm", "json", "md", "rtf", "svg", "txt"}
+TEXT_EXTENSIONS = {"csv", "html", "htm", "json", "md", "rtf", "svg", "txt", "xml"}
 AUDIO_EXTENSIONS = {"aac", "flac", "mp3", "ogg", "wav", "wma"}
 VIDEO_EXTENSIONS = {"avi", "mkv", "mov", "mp4", "webm"}
 IMAGE_EXTENSIONS = {"heic", "jpeg", "jpg", "png", "svg", "webp"}
@@ -126,6 +126,7 @@ ALLOWED_MIME_TYPES = {
     "svg": {"application/xml", "application/svg+xml"},
     "xls": EXCEL_MIME_TYPES,
     "xlsx": {f"{OPEN_XML_MIME_PREFIX}spreadsheetml.sheet", *EXCEL_MIME_TYPES, *ZIP_MIME_TYPES},
+    "xml": {"application/xml", "application/x-xml"},
     "zip": ZIP_MIME_TYPES,
 }
 

@@ -87,6 +87,10 @@
     "en": "Open the files on your computer, save new copies if needed and upload only the compatible files again.",
     "es": "Abre los archivos en tu computadora, guarda nuevas copias cuando haga falta y sube de nuevo solo los archivos compatibles."
   },
+  "Abrir": {
+    "en": "Open",
+    "es": "Abrir"
+  },
   "Abrir conversor de PDF para Word": {
     "en": "Open PDF to Word converter",
     "es": "Abrir conversor de PDF a Word"
@@ -163,6 +167,10 @@
     "en": "Add more files",
     "es": "Agregar más archivos"
   },
+  "Adicionar passo": {
+    "en": "Add step",
+    "es": "Agregar paso"
+  },
   "Adicionar uma pessoa": {
     "en": "Add one person",
     "es": "Añadir una persona"
@@ -187,6 +195,18 @@
     "en": "We are still building.",
     "es": "Todavía estamos construyendo."
   },
+  "Ainda falta 1 documento.": {
+    "en": "1 document is still missing.",
+    "es": "Todavía falta 1 documento."
+  },
+  "Ainda faltam {count} documentos.": {
+    "en": "{count} documents are still missing.",
+    "es": "Todavía faltan {count} documentos."
+  },
+  "Ainda não chegou": {
+    "en": "Not received yet",
+    "es": "Todavía no llegó"
+  },
   "Alguns arquivos não puderam ser processados pelo Boost.": {
     "en": "BoostConvert could not process some of the files.",
     "es": "BoostConvert no pudo procesar algunos archivos."
@@ -206,6 +226,18 @@
   "Anual": {
     "en": "Yearly",
     "es": "Anual"
+  },
+  "Apagar pedido": {
+    "en": "Delete request",
+    "es": "Eliminar pedido"
+  },
+  "Apagar tudo": {
+    "en": "Delete everything",
+    "es": "Eliminar todo"
+  },
+  "Apagar tudo em": {
+    "en": "Delete everything in",
+    "es": "Eliminar todo en"
   },
   "Aparelhos": {
     "en": "Devices",
@@ -238,6 +270,10 @@
   "Arquivo indisponível": {
     "en": "File unavailable",
     "es": "Archivo no disponible"
+  },
+  "Arquivo {number} recebido": {
+    "en": "File {number} received",
+    "es": "Archivo {number} recibido"
   },
   "Arquivos": {
     "en": "Files",
@@ -355,6 +391,14 @@
     "en": "Up to {count} files at a time",
     "es": "Hasta {count} archivos a la vez"
   },
+  "Até {count} documentos por pedido.": {
+    "en": "Up to {count} documents per request.",
+    "es": "Hasta {count} documentos por pedido."
+  },
+  "Até {count} documentos por vez para o tribunal": {
+    "en": "Up to {count} documents at a time for court",
+    "es": "Hasta {count} documentos por vez para el tribunal"
+  },
   "Até {count} imagens": {
     "en": "Up to {count} images",
     "es": "Hasta {count} imágenes"
@@ -362,6 +406,10 @@
   "Até {count} imagens em um só PDF": {
     "en": "Up to {count} images in a single PDF",
     "es": "Hasta {count} imágenes en un solo PDF"
+  },
+  "Até {count} notas fiscais XML em uma planilha": {
+    "en": "Up to {count} invoice XML files in one spreadsheet",
+    "es": "Hasta {count} facturas XML en una hoja de cálculo"
   },
   "Até {free_count} arquivos por envio no Free e {pro_count} no Pro.": {
     "en": "Up to {free_count} files per upload on Free and {pro_count} on Pro.",
@@ -390,6 +438,10 @@
   "Baixar arquivos": {
     "en": "Download files",
     "es": "Descargar archivos"
+  },
+  "Baixar tudo em PDF": {
+    "en": "Download everything as PDF",
+    "es": "Descargar todo en PDF"
   },
   "Baixe e continue.": {
     "en": "Download and carry on.",
@@ -455,6 +507,10 @@
     "en": "CEO & Founder",
     "es": "CEO & Founder"
   },
+  "CNH": {
+    "en": "Driver's license",
+    "es": "Licencia de conducir"
+  },
   "CTO do Boost": {
     "en": "CTO of BoostConvert",
     "es": "CTO de BoostConvert"
@@ -498,6 +554,10 @@
   "Central de guias": {
     "en": "Guides",
     "es": "Centro de guías"
+  },
+  "Certidão de casamento": {
+    "en": "Marriage certificate",
+    "es": "Acta de matrimonio"
   },
   "Colaborador do Boost": {
     "en": "Contributor at BoostConvert",
@@ -570,6 +630,10 @@
   "Compressão estrutural e ferramentas de proteção": {
     "en": "Structural compression and protection tools",
     "es": "Compresión estructural y herramientas de protección"
+  },
+  "Comprovante de residência": {
+    "en": "Proof of address",
+    "es": "Comprobante de domicilio"
   },
   "Condições para uso responsável das ferramentas e dos serviços do BoostConvert.": {
     "en": "Conditions for the responsible use of BoostConvert tools and services.",
@@ -698,6 +762,10 @@
   "Continue trabalhando com seus arquivos": {
     "en": "Keep working on your files",
     "es": "Sigue trabajando con tus archivos"
+  },
+  "Contracheque": {
+    "en": "Pay slip",
+    "es": "Recibo de sueldo"
   },
   "Controle operacional": {
     "en": "Operational control",
@@ -915,6 +983,10 @@
     "en": "Create a BoostConvert account",
     "es": "Crear cuenta en BoostConvert"
   },
+  "Criar link": {
+    "en": "Create link",
+    "es": "Crear enlace"
+  },
   "Criar nova senha": {
     "en": "Create new password",
     "es": "Crear nueva contraseña"
@@ -922,6 +994,10 @@
   "Criar nova senha | BoostConvert": {
     "en": "Create new password | BoostConvert",
     "es": "Crear nueva contraseña | BoostConvert"
+  },
+  "Criar rotina": {
+    "en": "Create routine",
+    "es": "Crear rutina"
   },
   "Criação de GIF a partir de MP4": {
     "en": "Create GIFs from MP4",
@@ -946,6 +1022,10 @@
   "Dados:": {
     "en": "Data:",
     "es": "Datos:"
+  },
+  "Descer": {
+    "en": "Move down",
+    "es": "Bajar"
   },
   "Desconectar": {
     "en": "Sign out",
@@ -979,6 +1059,14 @@
     "en": "Documents",
     "es": "Documentos"
   },
+  "Documentos do pedido": {
+    "en": "Documents in this request",
+    "es": "Documentos del pedido"
+  },
+  "Documentos recebidos por um link de pedido são a exceção: ficam guardados até a data mostrada no pedido, de no máximo 15 dias, ou até serem apagados.": {
+    "en": "Documents received through a request link are the exception: they are kept until the date shown on the request, 15 days at most, or until they are deleted.",
+    "es": "Los documentos recibidos por un enlace de pedido son la excepción: se guardan hasta la fecha que muestra el pedido, de 15 días como máximo, o hasta que se eliminen."
+  },
   "Dúvidas sobre seus dados?": {
     "en": "Questions about your data?",
     "es": "¿Dudas sobre tus datos?"
@@ -998,6 +1086,14 @@
   "Ecossistema moderno de conversão": {
     "en": "A modern conversion ecosystem",
     "es": "Ecosistema moderno de conversión"
+  },
+  "Editar": {
+    "en": "Edit",
+    "es": "Editar"
+  },
+  "Editar rotina": {
+    "en": "Edit routine",
+    "es": "Editar rutina"
   },
   "Edite documentos facilmente": {
     "en": "Edit documents with ease",
@@ -1071,6 +1167,14 @@
     "en": "Delivering the result",
     "es": "Entrega del resultado"
   },
+  "Enviar": {
+    "en": "Send",
+    "es": "Enviar"
+  },
+  "Enviar documentos | BoostConvert": {
+    "en": "Send documents | BoostConvert",
+    "es": "Enviar documentos | BoostConvert"
+  },
   "Enviar e-mail para o suporte da Boost Convert": {
     "en": "Send an email to Boost Convert support",
     "es": "Enviar correo al soporte de Boost Convert"
@@ -1083,9 +1187,25 @@
     "en": "Send link",
     "es": "Enviar enlace"
   },
+  "Enviar mais": {
+    "en": "Send more",
+    "es": "Enviar más"
+  },
   "Enviar mensagem": {
     "en": "Send message",
     "es": "Enviar mensaje"
+  },
+  "Enviar pelo WhatsApp": {
+    "en": "Send by WhatsApp",
+    "es": "Enviar por WhatsApp"
+  },
+  "Envie fotos ou PDFs dos documentos que pediram a você.": {
+    "en": "Send photos or PDFs of the documents you were asked for.",
+    "es": "Envía fotos o PDF de los documentos que te pidieron."
+  },
+  "Envie os arquivos e receba tudo pronto, com os passos que você salvou.": {
+    "en": "Send the files and get everything ready, with the steps you saved.",
+    "es": "Envía los archivos y recibe todo listo, con los pasos que guardaste."
   },
   "Envie seu arquivo e escolha o formato que deseja baixar.": {
     "en": "Upload your file and choose the format you want to download.",
@@ -1099,6 +1219,14 @@
     "en": "Upload and processing",
     "es": "Subida y procesamiento"
   },
+  "Envio terminado": {
+    "en": "Sending finished",
+    "es": "Envío terminado"
+  },
+  "Envio terminado. Tudo é apagado em {date}.": {
+    "en": "Sending finished. Everything is deleted on {date}.",
+    "es": "Envío terminado. Todo se elimina el {date}."
+  },
   "Equipe BoostConvert": {
     "en": "BoostConvert Team",
     "es": "Equipo de BoostConvert"
@@ -1111,9 +1239,17 @@
     "en": "Choose the format.",
     "es": "Elige el formato."
   },
+  "Escolha os passos da sua rotina de PDF e salve para usar de novo.": {
+    "en": "Choose the steps of your PDF routine and save it to use again.",
+    "es": "Elige los pasos de tu rutina de PDF y guárdala para usarla de nuevo."
+  },
   "Escolha um dos formatos aceitos: {formats}.": {
     "en": "Choose one of the accepted formats: {formats}.",
     "es": "Elige uno de los formatos aceptados: {formats}."
+  },
+  "Escolha uma ferramenta": {
+    "en": "Choose a tool",
+    "es": "Elige una herramienta"
   },
   "Escolha uma ferramenta e envie seus arquivos.": {
     "en": "Choose a tool and upload your files.",
@@ -1187,17 +1323,45 @@
     "en": "This tool places the <strong>image</strong> of your signature on the PDF. It is not a digital signature with a certificate (ICP-Brasil) or the gov.br signature.",
     "es": "Esta herramienta coloca la <strong>imagen</strong> de tu firma en el PDF. No es una firma digital con certificado (ICP-Brasil) ni la firma de gov.br."
   },
+  "Esta rotina já tem {count} passos, o máximo do seu plano.": {
+    "en": "This routine already has {count} steps, the maximum for your plan.",
+    "es": "Esta rutina ya tiene {count} pasos, el máximo de tu plan."
+  },
   "Este aparelho": {
     "en": "This device",
     "es": "Este dispositivo"
+  },
+  "Este link não vale mais": {
+    "en": "This link is no longer valid",
+    "es": "Este enlace ya no es válido"
+  },
+  "Ex: Documentos da Maria": {
+    "en": "E.g. Mary's documents",
+    "es": "Ej.: Documentos de María"
+  },
+  "Ex: Documentos do cartório": {
+    "en": "E.g. Notary documents",
+    "es": "Ej.: Documentos de la notaría"
+  },
+  "Ex: Mande frente e verso do RG": {
+    "en": "E.g. Send the front and back of your ID",
+    "es": "Ej.: Manda el frente y el reverso del documento"
   },
   "Excel antigo -> Excel": {
     "en": "Old Excel -> Excel",
     "es": "Excel antiguo -> Excel"
   },
+  "Excluir": {
+    "en": "Delete",
+    "es": "Eliminar"
+  },
   "Executa o processamento diretamente pelo fluxo online da plataforma.": {
     "en": "Runs directly on the platform, online.",
     "es": "Ejecuta el procesamiento directamente en la plataforma en línea."
+  },
+  "Exemplo: reconhecer texto → comprimir → numerar páginas": {
+    "en": "Example: recognize text → compress → number pages",
+    "es": "Ejemplo: reconocer texto → comprimir → numerar páginas"
   },
   "Existe limite para conversões?": {
     "en": "Is there a limit on conversions?",
@@ -1230,6 +1394,10 @@
   "Fale com a equipe": {
     "en": "Talk to the team",
     "es": "Habla con el equipo"
+  },
+  "Faltou algo? O mesmo link pode voltar a receber arquivos.": {
+    "en": "Is something missing? The same link can accept files again.",
+    "es": "¿Faltó algo? El mismo enlace puede volver a recibir archivos."
   },
   "Feito para produtividade <strong>sem ruído.</strong>": {
     "en": "Made for productivity <strong>without the noise.</strong>",
@@ -1298,6 +1466,14 @@
   "Foto da sua conta Google": {
     "en": "Photo from your Google account",
     "es": "Foto de tu cuenta de Google"
+  },
+  "Foto ou PDF de {document}": {
+    "en": "Photo or PDF of {document}",
+    "es": "Foto o PDF de {document}"
+  },
+  "Fotos ou PDF, até {size} MB cada.": {
+    "en": "Photos or PDF, up to {size} MB each.",
+    "es": "Fotos o PDF, hasta {size} MB cada uno."
   },
   "Full Stack Developer": {
     "en": "Full Stack Developer",
@@ -1439,6 +1615,10 @@
     "en": "Clear and draw again",
     "es": "Borrar y dibujar de nuevo"
   },
+  "Link para enviar à pessoa": {
+    "en": "Link to send to the person",
+    "es": "Enlace para enviar a la persona"
+  },
   "Lucas, Full Stack Developer e CTO do Boost": {
     "en": "Lucas, Full Stack Developer and CTO of BoostConvert",
     "es": "Lucas, Full Stack Developer y CTO de BoostConvert"
@@ -1479,6 +1659,10 @@
     "en": "Most used",
     "es": "Más usados"
   },
+  "Mande um link, a pessoa fotografa pelo celular e você baixa tudo em PDF.": {
+    "en": "Send a link, the person takes photos on their phone and you download everything as PDF.",
+    "es": "Manda un enlace, la persona toma las fotos con el celular y tú descargas todo en PDF."
+  },
   "Marketing e Crescimento": {
     "en": "Marketing and Growth",
     "es": "Marketing y crecimiento"
@@ -1515,9 +1699,25 @@
     "en": "My team | BoostConvert",
     "es": "Mi equipo | BoostConvert"
   },
+  "Minhas rotinas": {
+    "en": "My routines",
+    "es": "Mis rutinas"
+  },
+  "Minhas rotinas | BoostConvert": {
+    "en": "My routines | BoostConvert",
+    "es": "Mis rutinas | BoostConvert"
+  },
   "Missão": {
     "en": "Mission",
     "es": "Misión"
+  },
+  "Montar rotina | BoostConvert": {
+    "en": "Build a routine | BoostConvert",
+    "es": "Armar rutina | BoostConvert"
+  },
+  "Monte uma vez. Depois é só enviar os arquivos.": {
+    "en": "Build it once. Then just send the files.",
+    "es": "Ármala una vez. Después solo envía los archivos."
   },
   "Navegação estrutural": {
     "en": "Breadcrumb",
@@ -1543,6 +1743,14 @@
     "en": "Along the way, we noticed a very common problem around us. People who worked every day with PDFs, documents, images, offices and important files kept facing the same difficulties: very low limits, slow conversions, tools that froze, confusing platforms and subscriptions that cost too much.",
     "es": "En medio de esas conversaciones, empezamos a notar un problema muy común a nuestro alrededor. Las personas que trabajaban a diario con PDF, documentos, imágenes, oficinas y archivos importantes enfrentaban siempre las mismas dificultades: límites muy bajos, conversiones lentas, herramientas trabadas, plataformas confusas y suscripciones demasiado caras."
   },
+  "Nome da rotina": {
+    "en": "Routine name",
+    "es": "Nombre de la rutina"
+  },
+  "Nome do pedido": {
+    "en": "Request name",
+    "es": "Nombre del pedido"
+  },
   "Notebook exibindo a experiência do Boost Convert": {
     "en": "Laptop showing Boost Convert",
     "es": "Laptop mostrando la experiencia de Boost Convert"
@@ -1562,6 +1770,10 @@
   "Novos guias serão publicados apenas quando houver conteúdo completo e uma ferramenta relacionada.": {
     "en": "New guides are only published when the content is complete and there is a related tool.",
     "es": "Las nuevas guías se publican solo cuando hay contenido completo y una herramienta relacionada."
+  },
+  "Não conhece? Avise a gente.": {
+    "en": "Don't know them? Tell us.",
+    "es": "¿No la conoces? Avísanos."
   },
   "Não envie senhas, documentos pessoais ou arquivos sensíveis por um canal que não tenha sido indicado especificamente para esse fim.": {
     "en": "Do not send passwords, personal documents or sensitive files through a channel that was not set up for that purpose.",
@@ -1615,6 +1827,10 @@
     "en": "BoostConvert had a problem processing your file. See how to try again safely and finish the conversion online.",
     "es": "BoostConvert encontró un problema al procesar tu archivo. Mira la orientación para intentarlo de nuevo con seguridad y completar la conversión en línea."
   },
+  "O BoostConvert só entrega os arquivos e apaga tudo em {date}.": {
+    "en": "BoostConvert only delivers the files and deletes everything on {date}.",
+    "es": "BoostConvert solo entrega los archivos y elimina todo el {date}."
+  },
   "O arquivo percorre somente as etapas necessárias para executar e entregar a conversão solicitada.": {
     "en": "The file only goes through the steps needed to run and deliver the conversion you asked for.",
     "es": "El archivo pasa solo por las etapas necesarias para hacer y entregar la conversión solicitada."
@@ -1630,6 +1846,14 @@
   "O conteúdo é mantido, mas a ferramenta gera um arquivo novo. Confira o resultado antes de apagar o original.": {
     "en": "The content is kept, but the tool creates a new file. Check the result before deleting the original.",
     "es": "El contenido se mantiene, pero la herramienta genera un archivo nuevo. Revisa el resultado antes de borrar el original."
+  },
+  "O link para de funcionar e os arquivos somem agora.": {
+    "en": "The link stops working and the files are gone right away.",
+    "es": "El enlace deja de funcionar y los archivos desaparecen ahora."
+  },
+  "O plano Free guarda {count} rotina. <a href=\"{url}\">No PRO são até 20, com OCR.</a>": {
+    "en": "The Free plan keeps {count} routine. <a href=\"{url}\">PRO keeps up to 20, with OCR.</a>",
+    "es": "El plan Free guarda {count} rutina. <a href=\"{url}\">En PRO son hasta 20, con OCR.</a>"
   },
   "O plano da conta (Free ou PRO) e a contagem de uso nas últimas 24 horas são registrados para aplicar os limites de cada plano. Para quem converte sem conta, guardamos também um código gerado a partir do endereço de internet (IP), sem o endereço em si, e ele é apagado depois de 24 horas. Quando você paga o PRO, guardamos o número do pagamento no Mercado Pago, o valor, a data e o período liberado; os dados de cartão ficam só com o Mercado Pago. No PRO Equipe, guardamos os e-mails convidados pelo responsável para enviar o convite e liberar o acesso.": {
     "en": "Your account plan (Free or PRO) and your usage over the last 24 hours are recorded to apply the limits of each plan. For people who convert without an account, we also keep a code generated from the internet address (IP), without the address itself, and it is deleted after 24 hours. When you pay for PRO, we keep the Mercado Pago payment number, the amount, the date and the period unlocked; card details stay only with Mercado Pago. On PRO Team, we keep the emails invited by the person in charge to send the invitation and give access.",
@@ -1679,6 +1903,10 @@
     "en": "OCR: scanned PDFs become editable text",
     "es": "OCR: el PDF escaneado se vuelve texto editable"
   },
+  "Olá! Preciso destes documentos: {title}. Envie as fotos por este link: {link}": {
+    "en": "Hi! I need these documents: {title}. Send the photos through this link: {link}",
+    "es": "¡Hola! Necesito estos documentos: {title}. Envía las fotos por este enlace: {link}"
+  },
   "Opções de conversão": {
     "en": "Conversion options",
     "es": "Opciones de conversión"
@@ -1702,6 +1930,10 @@
   "Os arquivos são processados para executar a conversão solicitada e permanecem temporariamente no fluxo. Baixe o resultado dentro do período em que ele estiver disponível.": {
     "en": "Files are processed to run the conversion you asked for and are kept temporarily. Download the result while it is available.",
     "es": "Los archivos se procesan para hacer la conversión solicitada y permanecen de forma temporal. Descarga el resultado dentro del período en que esté disponible."
+  },
+  "Os passos acontecem na ordem da lista, de cima para baixo.": {
+    "en": "The steps run in the order of the list, from top to bottom.",
+    "es": "Los pasos se ejecutan en el orden de la lista, de arriba hacia abajo."
   },
   "Os resultados dependem da estrutura e da integridade do arquivo enviado.": {
     "en": "Results depend on the structure and integrity of the file you upload.",
@@ -1751,6 +1983,10 @@
     "en": "Pay only for the month you use",
     "es": "Paga solo el mes que uses"
   },
+  "Para criar novos pedidos, <a href=\"{url}\">volte ao PRO</a>.": {
+    "en": "To create new requests, <a href=\"{url}\">go back to PRO</a>.",
+    "es": "Para crear nuevos pedidos, <a href=\"{url}\">vuelve a PRO</a>."
+  },
   "Para escritórios e empresas": {
     "en": "For offices and companies",
     "es": "Para oficinas y empresas"
@@ -1770,6 +2006,26 @@
   "Passo a passo": {
     "en": "Step by step",
     "es": "Paso a paso"
+  },
+  "Passos da rotina": {
+    "en": "Routine steps",
+    "es": "Pasos de la rutina"
+  },
+  "Pedido de documentos | BoostConvert": {
+    "en": "Document request | BoostConvert",
+    "es": "Pedido de documentos | BoostConvert"
+  },
+  "Pedir documentos": {
+    "en": "Request documents",
+    "es": "Pedir documentos"
+  },
+  "Pedir documentos ao cliente por um link": {
+    "en": "Ask clients for documents with a link",
+    "es": "Pedir documentos al cliente con un enlace"
+  },
+  "Pedir documentos | BoostConvert": {
+    "en": "Request documents | BoostConvert",
+    "es": "Pedir documentos | BoostConvert"
   },
   "Percebemos que muitos sites pareciam feitos para limitar usuários ao invés de realmente ajudá-los. Então decidimos construir algo diferente: uma experiência mais limpa, rápida e organizada para trabalhar com arquivos.": {
     "en": "We realized that many sites seemed made to limit people instead of really helping them. So we decided to build something different: a cleaner, faster and better organized way to work with files.",
@@ -1794,6 +2050,14 @@
   "Pessoas: {count}": {
     "en": "People: {count}",
     "es": "Personas: {count}"
+  },
+  "Peça documentos por link e receba tudo organizado em PDF.": {
+    "en": "Request documents by link and get everything organized as PDF.",
+    "es": "Pide documentos por enlace y recibe todo organizado en PDF."
+  },
+  "Peça um link novo para quem pediu os documentos.": {
+    "en": "Ask the person who requested the documents for a new link.",
+    "es": "Pide un enlace nuevo a quien te pidió los documentos."
   },
   "Pix ou cartão pelo Mercado Pago": {
     "en": "Pix or card through Mercado Pago",
@@ -1899,6 +2163,10 @@
     "en": "Ready to work on your file?",
     "es": "¿Listo para trabajar con tu archivo?"
   },
+  "Pronto, tudo enviado": {
+    "en": "Done, everything was sent",
+    "es": "Listo, todo enviado"
+  },
   "Próxima página": {
     "en": "Next page",
     "es": "Página siguiente"
@@ -1919,6 +2187,10 @@
     "en": "PDF pages",
     "es": "Páginas del PDF"
   },
+  "Quais documentos? Um por linha": {
+    "en": "Which documents? One per line",
+    "es": "¿Qué documentos? Uno por línea"
+  },
   "Quais formatos são suportados?": {
     "en": "Which formats are supported?",
     "es": "¿Qué formatos se admiten?"
@@ -1926,6 +2198,10 @@
   "Quando esses recursos são usados, dados de acesso e identificadores de sessão podem ser necessários para autenticar e manter a experiência. No login com Google, guardamos o nome, o e-mail e o endereço da foto do seu perfil Google, que aparece no menu da conta. Depois que você entra, um cookie mantém a conta aberta neste navegador por até 60 dias sem uso, ou até você clicar em Sair. Para limitar os aparelhos por conta, guardamos o navegador, o sistema e a data do último uso de cada um. Outro cookie guarda só o idioma que você escolheu.": {
     "en": "When these features are used, access data and session identifiers may be needed to authenticate you and keep things working. With Google sign-in, we keep the name, email and address of the photo in your Google profile, which appears in the account menu. After you sign in, a cookie keeps the account open in this browser for up to 60 days without use, or until you click Sign out. To limit the devices per account, we keep the browser, the system and the date each one was last used. Another cookie keeps only the language you chose.",
     "es": "Cuando se usan estos recursos, los datos de acceso y los identificadores de sesión pueden ser necesarios para autenticar y mantener la experiencia. Al entrar con Google, guardamos el nombre, el correo y la dirección de la foto de tu perfil de Google, que aparece en el menú de la cuenta. Después de entrar, una cookie mantiene la cuenta abierta en este navegador por hasta 60 días sin uso, o hasta que hagas clic en Salir. Para limitar los dispositivos por cuenta, guardamos el navegador, el sistema y la fecha del último uso de cada uno. Otra cookie guarda solo el idioma que elegiste."
+  },
+  "Quando você envia documentos por um link de pedido, eles ficam guardados só para a pessoa que pediu e são apagados automaticamente na data mostrada na página (em até 15 dias) ou antes, se ela apagar o pedido. Quem abre o link não consegue baixar os arquivos.": {
+    "en": "When you send documents through a request link, they are stored only for the person who asked for them and are deleted automatically on the date shown on the page (within 15 days), or earlier if that person deletes the request. People who open the link cannot download the files.",
+    "es": "Cuando envías documentos por un enlace de pedido, se guardan solo para la persona que los pidió y se eliminan automáticamente en la fecha que muestra la página (en un máximo de 15 días), o antes si esa persona elimina el pedido. Quien abre el enlace no puede descargar los archivos."
   },
   "Quando você escolhe arquivos do Google Drive, o acesso vale só para os arquivos que você selecionar e a permissão fica apenas no seu navegador: não a recebemos nem guardamos. O próprio navegador baixa os arquivos e, quando você pede a conversão, eles seguem o caminho de qualquer envio e são apagados no mesmo prazo. Usamos esses arquivos somente para fazer a conversão que você pediu. O uso que o BoostConvert faz das informações recebidas das APIs do Google segue a <a class=\"text-link\" href=\"https://developers.google.com/terms/api-services-user-data-policy\" rel=\"noopener\" target=\"_blank\">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado. Você pode retirar a permissão quando quiser nas <a class=\"text-link\" href=\"https://myaccount.google.com/connections\" rel=\"noopener\" target=\"_blank\">conexões da sua Conta do Google</a>.": {
     "en": "When you choose files from Google Drive, access covers only the files you select and the permission stays only in your browser: we do not receive or store it. The browser itself downloads the files and, when you ask for the conversion, they follow the same path as any upload and are deleted within the same period. We use these files only to do the conversion you asked for. BoostConvert's use and transfer to any other app of information received from Google APIs will adhere to the <a class=\"text-link\" href=\"https://developers.google.com/terms/api-services-user-data-policy\" rel=\"noopener\" target=\"_blank\">Google API Services User Data Policy</a>, including the Limited Use requirements. You can remove the permission whenever you want in your <a class=\"text-link\" href=\"https://myaccount.google.com/connections\" rel=\"noopener\" target=\"_blank\">Google Account connections</a>.",
@@ -1939,9 +2215,25 @@
     "en": "The larger the team, the lower the price",
     "es": "Cuanto más grande el equipo, menor el precio"
   },
+  "Quem pediu:": {
+    "en": "Requested by:",
+    "es": "Quién lo pidió:"
+  },
   "Quer entender mais?": {
     "en": "Want to know more?",
     "es": "¿Quieres saber más?"
+  },
+  "RG": {
+    "en": "ID card",
+    "es": "Documento de identidad"
+  },
+  "Reabrir pedido": {
+    "en": "Reopen request",
+    "es": "Reabrir pedido"
+  },
+  "Recado (opcional)": {
+    "en": "Message (optional)",
+    "es": "Mensaje (opcional)"
   },
   "Receba por e-mail um link para criar uma nova senha da sua conta BoostConvert.": {
     "en": "Get a link by email to create a new password for your BoostConvert account.",
@@ -1966,6 +2258,10 @@
   "Remover": {
     "en": "Remove",
     "es": "Quitar"
+  },
+  "Remover arquivo {number}": {
+    "en": "Remove file {number}",
+    "es": "Quitar archivo {number}"
   },
   "Remoção": {
     "en": "Removal",
@@ -2007,6 +2303,14 @@
     "en": "Do common PDF tasks in one place: convert documents, create images, compact the file, merge pages or separate ranges. Each tool shows its formats and limitations.",
     "es": "Reúne tareas comunes con PDF en un solo lugar: transformar documentos, generar imágenes, reducir la estructura del archivo, unir páginas o separar intervalos. Cada herramienta informa los formatos y las limitaciones del proceso."
   },
+  "Rotinas com OCR, para repetir tudo com um clique": {
+    "en": "Routines with OCR, to repeat everything in one click",
+    "es": "Rutinas con OCR, para repetir todo con un clic"
+  },
+  "Rotinas salvas": {
+    "en": "Saved routines",
+    "es": "Rutinas guardadas"
+  },
   "SVG para PNG": {
     "en": "SVG to PNG",
     "es": "SVG a PNG"
@@ -2023,6 +2327,10 @@
     "en": "Leave team",
     "es": "Salir del equipo"
   },
+  "Salvar rotina": {
+    "en": "Save routine",
+    "es": "Guardar rutina"
+  },
   "Salvar senha": {
     "en": "Save password",
     "es": "Guardar contraseña"
@@ -2030,6 +2338,10 @@
   "Salve seu Word moderno em PDF e confira texto, imagens e layout no resultado.": {
     "en": "Save your Word document as PDF and check text, images and layout in the result.",
     "es": "Guarda tu Word en PDF y revisa texto, imágenes y diseño en el resultado."
+  },
+  "Salve uma sequência de ferramentas de PDF e repita tudo com um clique.": {
+    "en": "Save a sequence of PDF tools and repeat everything in one click.",
+    "es": "Guarda una secuencia de herramientas de PDF y repite todo con un clic."
   },
   "Saídas raster para arquivos SVG": {
     "en": "Image versions of SVG files",
@@ -2127,6 +2439,10 @@
     "en": "Your files are protected",
     "es": "Tus archivos protegidos"
   },
+  "Seus pedidos": {
+    "en": "Your requests",
+    "es": "Tus pedidos"
+  },
   "Simples. Rápido. Inteligente.": {
     "en": "Simple. Fast. Smart.",
     "es": "Simple. Rápido. Inteligente."
@@ -2179,6 +2495,14 @@
     "en": "Your signature",
     "es": "Tu firma"
   },
+  "Subir": {
+    "en": "Move up",
+    "es": "Subir"
+  },
+  "Só envie se você conhece essa pessoa.": {
+    "en": "Only send if you know this person.",
+    "es": "Envía solo si conoces a esta persona."
+  },
   "Tarja preta para esconder CPF e outros dados": {
     "en": "Redaction to hide IDs and other data",
     "es": "Tachado para ocultar documentos y otros datos"
@@ -2186,6 +2510,10 @@
   "Taxa de sucesso": {
     "en": "Success rate",
     "es": "Tasa de éxito"
+  },
+  "Terminei de enviar": {
+    "en": "I finished sending",
+    "es": "Terminé de enviar"
   },
   "Termos de Uso": {
     "en": "Terms of Use",
@@ -2211,6 +2539,10 @@
     "en": "Accepted file types",
     "es": "Tipos de archivos aceptados"
   },
+  "Tirar foto ou escolher arquivo": {
+    "en": "Take a photo or choose a file",
+    "es": "Tomar foto o elegir archivo"
+  },
   "Tirar uma pessoa": {
     "en": "Remove one person",
     "es": "Quitar una persona"
@@ -2235,9 +2567,17 @@
     "en": "All {total} tools",
     "es": "Las {total} herramientas"
   },
+  "Todos os documentos chegaram.": {
+    "en": "All documents have arrived.",
+    "es": "Llegaron todos los documentos."
+  },
   "Todos os guias": {
     "en": "All guides",
     "es": "Todas las guías"
+  },
+  "Todos os pedidos": {
+    "en": "All requests",
+    "es": "Todos los pedidos"
   },
   "Total convertido": {
     "en": "Total converted",
@@ -2318,6 +2658,14 @@
   "Usar ferramenta": {
     "en": "Use tool",
     "es": "Usar herramienta"
+  },
+  "Usar rotina": {
+    "en": "Use routine",
+    "es": "Usar rutina"
+  },
+  "Usar rotina | BoostConvert": {
+    "en": "Use routine | BoostConvert",
+    "es": "Usar rutina | BoostConvert"
   },
   "Use apenas o que precisar.<br>": {
     "en": "Use only what you need.<br>",
@@ -2419,6 +2767,10 @@
     "en": "You were invited to a team",
     "es": "Te invitaron a un equipo"
   },
+  "Você já pode fechar esta página. Os arquivos são apagados em {date}.": {
+    "en": "You can close this page now. The files are deleted on {date}.",
+    "es": "Ya puedes cerrar esta página. Los archivos se eliminan el {date}."
+  },
   "Você paga só os dias que faltam até {date}.": {
     "en": "You only pay for the days left until {date}.",
     "es": "Pagas solo los días que faltan hasta el {date}."
@@ -2478,6 +2830,10 @@
   "ana@escritorio.com.br, joao@escritorio.com.br": {
     "en": "anna@office.com, john@office.com",
     "es": "ana@oficina.com, juan@oficina.com"
+  },
+  "apaga em {date}": {
+    "en": "deleted on {date}",
+    "es": "se elimina el {date}"
   },
   "arquivo": {
     "en": "file",
@@ -2539,6 +2895,10 @@
     "en": "{count} of the {total} tools",
     "es": "{count} de las {total} herramientas"
   },
+  "{count} dias": {
+    "en": "{count} days",
+    "es": "{count} días"
+  },
   "{count} disponível": {
     "en": "{count} available",
     "es": "{count} disponible"
@@ -2574,6 +2934,14 @@
   "{owner} paga o BoostConvert PRO para você. O convite é de <strong>{email}</strong>.": {
     "en": "{owner} pays for your BoostConvert PRO. The invitation is for <strong>{email}</strong>.",
     "es": "{owner} paga BoostConvert PRO por ti. La invitación es para <strong>{email}</strong>."
+  },
+  "{received} de {total} documentos recebidos. Tudo é apagado em {date}.": {
+    "en": "{received} of {total} documents received. Everything is deleted on {date}.",
+    "es": "{received} de {total} documentos recibidos. Todo se elimina el {date}."
+  },
+  "{received} de {total} recebidos": {
+    "en": "{received} of {total} received",
+    "es": "{received} de {total} recibidos"
   },
   "{source} para {target}": {
     "en": "{source} to {target}",

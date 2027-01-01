@@ -43,6 +43,7 @@ from Blueprints.main.upload_requests import is_upload_request
 from Blueprints.services.access.access_service import PRO_PLAN, is_pro_user
 from Blueprints.services.access.upload_limits import upload_limits_for
 from Blueprints.services.convertions_services.conversion_rules.conversion_options import (
+    REQUIRED_OPTIONS,
     get_displayed_conversion_options,
 )
 from Blueprints.services.convertions_services.conversion_rules.conversion_limits import get_tool_limit_info
@@ -51,7 +52,6 @@ from i18n.messages import localize, translate, translate_message
 
 home_bp = Blueprint("home", __name__)
 
-REQUIRED_OPTIONS = frozenset({"pdf_password", "edit_text", "watermark_text", "page_order", "pages_to_delete", "pages_to_extract", "max_size_mb", "target_size_mb"})
 OPTION_VISIBILITY = {
     "resize_percent": "resize_mode=percent",
     "resize_width": "resize_mode=dimensions",

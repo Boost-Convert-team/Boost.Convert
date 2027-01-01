@@ -7,6 +7,18 @@ Choice = dict[str, str]
 DEFAULT_TEXT_LENGTH = 500
 PAGE_LIST_LENGTH = 5000
 SIGNATURE_IMAGE_LENGTH = 400_001
+REQUIRED_OPTIONS = frozenset(
+    {
+        "edit_text",
+        "max_size_mb",
+        "page_order",
+        "pages_to_delete",
+        "pages_to_extract",
+        "pdf_password",
+        "target_size_mb",
+        "watermark_text",
+    }
+)
 
 
 def choice(value: str, label: str, language: str | None = None) -> Choice:
@@ -409,6 +421,40 @@ OCR_LANGUAGE_OPTION = select_option(
         choice("eng", "Inglês"),
     ],
 )
+COURT_MAX_SIZE_OPTION: Option = {
+    "name": "max_size_mb",
+    "label": "Limite de cada arquivo no tribunal (MB)",
+    "type": "text",
+    "default": "5",
+    "placeholder": "Ex: 5 ou 1,5. O limite aparece na tela de envio do tribunal.",
+}
+COURT_OCR_OPTION = select_option(
+    "court_ocr",
+    "Reconhecer o texto das páginas escaneadas",
+    "yes",
+    [
+        choice("yes", "Sim, deixar pesquisável"),
+        choice("no", "Não"),
+    ],
+)
+COURT_PDFA_OPTION = select_option(
+    "court_pdfa",
+    "Formato dos arquivos",
+    "yes",
+    [
+        choice("yes", "PDF/A (recomendado)"),
+        choice("no", "PDF comum"),
+    ],
+)
+COURT_NUMBERING_OPTION = select_option(
+    "court_numbering",
+    "Numerar as folhas em sequência",
+    "no",
+    [
+        choice("no", "Não numerar"),
+        choice("yes", "Sim: Fls. 1, 2, 3..."),
+    ],
+)
 CSV_SEPARATOR_OPTION: Option = {
     **select_option(
         "csv_separator",
@@ -504,6 +550,12 @@ CONVERSION_OPTIONS_BY_ROUTE = {
         WATERMARK_TEXT_OPTION,
         WATERMARK_OPACITY_OPTION,
         WATERMARK_POSITION_OPTION,
+    ),
+    "/convert/pdf-court-filing": (
+        COURT_MAX_SIZE_OPTION,
+        COURT_OCR_OPTION,
+        COURT_PDFA_OPTION,
+        COURT_NUMBERING_OPTION,
     ),
     "/convert/image-compress": (IMAGE_COMPRESSION_OPTION,),
     "/convert/image-resize": (

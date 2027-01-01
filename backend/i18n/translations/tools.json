@@ -91,6 +91,10 @@
     "en": "The tool checks the PDF/A identification, the color profile and the pages before the download is released.",
     "es": "La herramienta revisa la identificación PDF/A, el perfil de color y las páginas antes de habilitar la descarga."
   },
+  "A ferramenta cuida de formato, tamanho e nome, mas não há como garantir o aceite. Abra os arquivos e confira as exigências do sistema antes de protocolar.": {
+    "en": "The tool takes care of format, size and names, but acceptance cannot be guaranteed. Open the files and check the system requirements before filing.",
+    "es": "La herramienta se ocupa del formato, el tamaño y los nombres, pero no se puede garantizar la aceptación. Abre los archivos y revisa los requisitos del sistema antes de presentarlos."
+  },
   "A ferramenta decodifica HEIC e salva a imagem visível como JPEG.": {
     "en": "The tool decodes the HEIC file and saves the visible image as JPEG.",
     "es": "La herramienta decodifica el HEIC y guarda la imagen visible como JPEG."
@@ -98,6 +102,10 @@
   "A ferramenta não apaga números que já existam na página. Se o canto já tiver algo, mude a posição.": {
     "en": "The tool does not erase numbers already on the page. If there is something in that corner, change the position.",
     "es": "La herramienta no borra los números que ya tenga la página. Si esa esquina ya tiene algo, cambia la posición."
+  },
+  "A ferramenta não consulta a SEFAZ: a situação vem só dos arquivos enviados.": {
+    "en": "The tool does not query SEFAZ, the Brazilian tax authority: the status comes only from the files you send.",
+    "es": "La herramienta no consulta a la SEFAZ, la autoridad fiscal de Brasil: la situación sale solo de los archivos enviados."
   },
   "A ferramenta preserva o perfil ICC quando ele está disponível para o processamento.": {
     "en": "The tool keeps the ICC profile when it is available for processing.",
@@ -151,6 +159,10 @@
     "en": "Sharpness depends on the rendering and on the size of the original page.",
     "es": "La nitidez depende del procesamiento y del tamaño de la página original."
   },
+  "A numeração opcional segue em sequência de um documento para o outro, como Fls. 1, 2 e 3.": {
+    "en": "Optional numbering continues from one document to the next, as in Fls. 1, 2 and 3.",
+    "es": "La numeración opcional sigue en secuencia de un documento a otro, como Fls. 1, 2 y 3."
+  },
   "A operação exige pelo menos dois arquivos PDF. O limite total aplicável aparece no fluxo de upload conforme o plano e o tamanho dos arquivos.": {
     "en": "You need at least two PDF files. The total limit appears when you upload and depends on your plan and the file sizes.",
     "es": "Se necesitan al menos dos archivos PDF. El límite total aparece al subirlos y depende del plan y del tamaño de los archivos."
@@ -162,6 +174,10 @@
   "A opção completa procura CPF, CNPJ, e-mail, telefone brasileiro e CEP.": {
     "en": "The full option looks for CPF and CNPJ (Brazilian tax IDs), email addresses, Brazilian phone numbers and CEP (postal codes).",
     "es": "La opción completa busca CPF y CNPJ (documentos brasileños), correos, teléfonos de Brasil y CEP (código postal)."
+  },
+  "A planilha mostra notas canceladas?": {
+    "en": "Does the spreadsheet show cancelled invoices?",
+    "es": "¿La hoja de cálculo muestra facturas canceladas?"
   },
   "A qualidade de saída pode ser configurada entre os bitrates oferecidos pela interface.": {
     "en": "You can set the output quality using the bitrates offered.",
@@ -190,6 +206,10 @@
   "A saída pode ser PDF/A-2b, o padrão da ferramenta, ou PDF/A-1b.": {
     "en": "The output can be PDF/A-2b, the default, or PDF/A-1b.",
     "es": "La salida puede ser PDF/A-2b, la opción predeterminada, o PDF/A-1b."
+  },
+  "A saída é PDF/A-2b, ou PDF comum se você preferir.": {
+    "en": "The output is PDF/A-2b, or a regular PDF if you prefer.",
+    "es": "La salida es PDF/A-2b, o PDF común si lo prefieres."
   },
   "A saída é um arquivo ZIP contendo os PDFs resultantes.": {
     "en": "The output is a ZIP file with the resulting PDFs.",
@@ -223,6 +243,10 @@
     "en": "AVI is an old Windows video container, common in cameras and files downloaded years ago.",
     "es": "AVI es un contenedor de video antiguo de Windows, común en cámaras y archivos descargados hace años."
   },
+  "Abra no Excel e veja as abas Notas, Itens e, se houver, Não lidos.": {
+    "en": "Open it in Excel and see the sheets with the invoices, the items and, if there are any, the unread files.",
+    "es": "Ábrelo en Excel y mira las hojas con las facturas, los productos y, si los hay, los archivos no leídos."
+  },
   "Abra o DOCX no Word ou em outro editor compatível e revise o conteúdo.": {
     "en": "Open the DOCX in Word or another compatible editor and review the content.",
     "es": "Abre el DOCX en Word u otro editor compatible y revisa el contenido."
@@ -230,6 +254,10 @@
   "Abra o PDF para fazer ajustes simples antes de salvar uma nova versão.": {
     "en": "Open the PDF and make simple changes before saving a new version.",
     "es": "Abre el PDF para hacer ajustes simples antes de guardar una nueva versión."
+  },
+  "Abra o ZIP, leia a conferência e revise os arquivos antes de protocolar.": {
+    "en": "Open the ZIP, read the report and review the files before filing.",
+    "es": "Abre el ZIP, lee el informe y revisa los archivos antes de presentarlos."
   },
   "Acha o nome mesmo com maiúsculas, sem acento ou quebrado entre duas linhas.": {
     "en": "Finds the name even in capitals, without accents or split across two lines.",
@@ -403,6 +431,10 @@
     "en": "Digital signatures are no longer valid. Convert first and sign afterwards.",
     "es": "Las firmas digitales pierden validez. Primero convierte y después firma."
   },
+  "Assine os documentos depois de preparar, no sistema do tribunal ou no seu assinador.": {
+    "en": "Sign the documents after preparing them, in the court system or in your signing app.",
+    "es": "Firma los documentos después de prepararlos, en el sistema del tribunal o en tu programa de firma."
+  },
   "Atende páginas e fluxos que aceitam o formato WebP.": {
     "en": "Works for pages and apps that accept WebP.",
     "es": "Sirve para páginas y aplicaciones que aceptan el formato WebP."
@@ -511,6 +543,10 @@
     "en": "CSV is a plain-text table, with values separated by commas or semicolons.",
     "es": "CSV es una tabla en texto simple, con valores separados por comas o punto y coma."
   },
+  "CT-e, NFS-e, MDF-e e CF-e SAT não entram na planilha.": {
+    "en": "CT-e, NFS-e, MDF-e and CF-e SAT documents are not included in the spreadsheet.",
+    "es": "CT-e, NFS-e, MDF-e y CF-e SAT no entran en la hoja de cálculo."
+  },
   "Cada MB é contado como 1.000.000 bytes, a medida menor, para caber também em sistemas que contam assim.": {
     "en": "Each MB counts as 1,000,000 bytes, the smaller measure, so the file also fits systems that count this way.",
     "es": "Cada MB se cuenta como 1.000.000 de bytes, la medida menor, para que también quepa en sistemas que cuentan así."
@@ -526,6 +562,10 @@
   "Cada sistema tem as próprias regras de tipo, tamanho e assinatura, então não há como garantir. Confira as exigências do sistema e abra o arquivo antes de protocolar.": {
     "en": "Each system has its own rules on type, size and signature, so there is no way to guarantee it. Check what the system requires and open the file before submitting it.",
     "es": "Cada sistema tiene sus propias reglas de tipo, tamaño y firma, así que no se puede garantizar. Revisa los requisitos del sistema y abre el archivo antes de presentarlo."
+  },
+  "Cada tribunal tem as próprias regras. Confira o limite e os formatos no sistema em que vai protocolar.": {
+    "en": "Each court has its own rules. Check the limit and the formats in the system you will file with.",
+    "es": "Cada tribunal tiene sus propias reglas. Revisa el límite y los formatos en el sistema donde los vas a presentar."
   },
   "Campos de formulário e comentários visíveis viram parte fixa da página, e os anexos são removidos.": {
     "en": "Form fields and visible comments become a fixed part of the page, and attachments are removed.",
@@ -562,6 +602,10 @@
   "Coloque o número em cada página ou folha do PDF, onde você escolher.": {
     "en": "Put the number on every page of the PDF, wherever you choose.",
     "es": "Pon el número en cada página u hoja del PDF, donde tú elijas."
+  },
+  "Coloque os arquivos na ordem em que vão entrar no processo.": {
+    "en": "Place the files in the order they will enter the case.",
+    "es": "Coloca los archivos en el orden en que entrarán en el proceso."
   },
   "Com vários PDFs no mesmo envio, a mesma página e a mesma posição valem para todos.": {
     "en": "With several PDFs in the same upload, the same page and position apply to all of them.",
@@ -623,6 +667,10 @@
     "en": "Compress a PDF to the size you need, such as 5 MB or 1.5 MB. Enter the limit and download the file with as little quality loss as possible.",
     "es": "Comprime un PDF hasta el tamaño que necesitas, como 5 MB o 1,5 MB. Indica el límite y descarga el archivo con la menor pérdida de calidad posible."
   },
+  "Comprime só quando precisa e divide em partes quando o arquivo ainda passa do limite.": {
+    "en": "Compresses only when needed and splits into parts when the file is still over the limit.",
+    "es": "Comprime solo cuando hace falta y divide en partes cuando el archivo aún supera el límite."
+  },
   "Comprimir Imagem": {
     "en": "Compress Image",
     "es": "Comprimir imagen"
@@ -671,6 +719,10 @@
     "en": "Check the available options and click to convert.",
     "es": "Revisa las opciones disponibles y haz clic para convertir."
   },
+  "Confira e baixe": {
+    "en": "Check and download",
+    "es": "Revisa y descarga"
+  },
   "Confira todas as páginas antes de publicar: nome abreviado, apelido ou escrito de outro jeito não é encontrado.": {
     "en": "Check every page before publishing: a name that is shortened, a nickname or spelled differently will not be found.",
     "es": "Revisa todas las páginas antes de publicar: un nombre abreviado, un apodo o escrito de otra forma no se encuentra."
@@ -678,6 +730,14 @@
   "Consulte o limite no próprio sistema onde vai enviar, pois ele varia. Depois, digite esse valor em MB na ferramenta.": {
     "en": "Look up the limit on the site where you will upload the file, as it varies. Then type that value in MB in the tool.",
     "es": "Consulta el límite en el sistema donde lo vas a subir, porque varía. Después, escribe ese valor en MB en la herramienta."
+  },
+  "Conta uma vez só a nota repetida e mostra quais arquivos não foram lidos.": {
+    "en": "Counts a repeated invoice only once and shows which files could not be read.",
+    "es": "Cuenta una sola vez la factura repetida y muestra qué archivos no se leyeron."
+  },
+  "Converta": {
+    "en": "Convert",
+    "es": "Convierte"
   },
   "Converta AAC para MP3, fácil de tocar em celulares, carros e apps de música.": {
     "en": "Convert AAC to MP3, easy to play on phones, in cars and in music apps.",
@@ -742,6 +802,10 @@
   "Converta WEBP em PNG para usar a imagem com melhor compatibilidade.": {
     "en": "Convert WEBP to PNG to use the image in more places.",
     "es": "Convierte WEBP a PNG para usar la imagen con mejor compatibilidad."
+  },
+  "Converta XML de NF-e e NFC-e para Excel online. Envie várias notas ou um ZIP e baixe uma planilha com notas, produtos e impostos.": {
+    "en": "Convert NF-e and NFC-e XML to Excel online. Send several invoices or a ZIP and download a spreadsheet with invoices, products and taxes.",
+    "es": "Convierte XML de NF-e y NFC-e a Excel online. Envía varias facturas o un ZIP y descarga una hoja de cálculo con facturas, productos e impuestos."
   },
   "Converta apresentações PPTX em PDF para enviar ou imprimir com segurança.": {
     "en": "Convert PPTX presentations to PDF to send or print safely.",
@@ -923,6 +987,14 @@
     "en": "Convert Word to PDF Online Free | BoostConvert",
     "es": "Convertir Word a PDF en línea gratis | BoostConvert"
   },
+  "Converter XML de NF-e para Excel Online | BoostConvert": {
+    "en": "Convert NF-e XML to Excel Online | BoostConvert",
+    "es": "Convertir XML de NF-e a Excel Online | BoostConvert"
+  },
+  "Converter XML de Nota Fiscal para Excel": {
+    "en": "Convert Brazilian Invoice XML to Excel",
+    "es": "Convertir XML de Factura de Brasil a Excel"
+  },
   "Converter ajuda quando o programa ou o site de destino não aceita o formato atual.": {
     "en": "Converting helps when the program or website you need does not accept the current format.",
     "es": "Convertir ayuda cuando el programa o el sitio de destino no acepta el formato actual."
@@ -983,6 +1055,10 @@
     "en": "Deeply nested JSON data has to be flattened to fit in rows and columns.",
     "es": "Los datos JSON muy anidados deben aplanarse para caber en filas y columnas."
   },
+  "Datas e valores saem como data e número, prontos para filtrar e somar.": {
+    "en": "Dates and amounts come out as dates and numbers, ready to filter and add up.",
+    "es": "Las fechas y los valores salen como fecha y número, listos para filtrar y sumar."
+  },
   "Defina as páginas": {
     "en": "Set the pages",
     "es": "Define las páginas"
@@ -1022,6 +1098,10 @@
   "Detalhes perdidos na compressão JPEG não são recuperados.": {
     "en": "Detail lost in JPEG compression does not come back.",
     "es": "Los detalles perdidos en la compresión JPEG no se recuperan."
+  },
+  "Diga o limite em MB": {
+    "en": "Enter the limit in MB",
+    "es": "Indica el límite en MB"
   },
   "Diga o que esconder": {
     "en": "Say what to hide",
@@ -1099,6 +1179,10 @@
     "en": "GIF length",
     "es": "Duración del GIF"
   },
+  "Dá nomes em ordem e sem acentos, como 01_Procuracao.pdf.": {
+    "en": "Names the files in order and without accents, such as 01_Procuracao.pdf.",
+    "es": "Pone nombres en orden y sin acentos, como 01_Procuracao.pdf."
+  },
   "Dá para tirar a tarja e ver o que estava embaixo?": {
     "en": "Can someone remove the black bar and see what was underneath?",
     "es": "¿Se puede quitar la franja y ver lo que había debajo?"
@@ -1106,6 +1190,14 @@
   "Editar PDF": {
     "en": "Edit PDF",
     "es": "Editar PDF"
+  },
+  "Ele entra no ZIP exatamente como foi enviado. Se passar do limite, a conferência avisa.": {
+    "en": "It goes into the ZIP exactly as it was sent. If it is over the limit, the report tells you.",
+    "es": "Entra en el ZIP exactamente como fue enviado. Si supera el límite, el informe avisa."
+  },
+  "Ele pode ser outro documento, como CT-e ou carta de correção, ou estar corrompido. O motivo aparece ao lado do nome.": {
+    "en": "It may be another document, such as a CT-e or a correction letter, or it may be corrupted. The reason appears next to the name.",
+    "es": "Puede ser otro documento, como un CT-e o una carta de corrección, o estar dañado. El motivo aparece al lado del nombre."
   },
   "Em WAVs sem compressão, normalmente fica menor, mas o tamanho exato depende da duração e das características dos dois arquivos.": {
     "en": "For uncompressed WAVs it is usually smaller, but the exact size depends on the length and characteristics of both files.",
@@ -1147,6 +1239,14 @@
     "en": "Delivers all the parts in a single ZIP file.",
     "es": "Entrega todas las partes en un único archivo ZIP."
   },
+  "Envie PDF, Word e fotos e receba tudo pesquisável, em PDF/A e no limite de tamanho.": {
+    "en": "Send PDF, Word and photos and get everything searchable, in PDF/A and within the size limit.",
+    "es": "Envía PDF, Word y fotos y recibe todo con búsqueda, en PDF/A y dentro del límite de tamaño."
+  },
+  "Envie PDF, Word e fotos e receba tudo pronto para protocolar: texto pesquisável, PDF/A, nomes em ordem e cada arquivo dentro do limite de tamanho.": {
+    "en": "Send PDF, Word and photos and get everything ready to file: searchable text, PDF/A, names in order and each file within the size limit.",
+    "es": "Envía PDF, Word y fotos y recibe todo listo para presentar: texto con búsqueda, PDF/A, nombres en orden y cada archivo dentro del límite de tamaño."
+  },
   "Envie dois ou mais arquivos PDF compatíveis.": {
     "en": "Upload two or more compatible PDF files.",
     "es": "Sube dos o más archivos PDF compatibles."
@@ -1154,6 +1254,14 @@
   "Envie o arquivo, digite 5 no tamanho máximo e inicie. O PDF baixado terá 5 MB ou menos. Se isso não for possível, a ferramenta avisa e mostra o menor tamanho a que chegou.": {
     "en": "Upload the file, enter 5 as the maximum size and start. The PDF you download will be 5 MB or less. If that is not possible, the tool tells you and shows the smallest size it reached.",
     "es": "Sube el archivo, escribe 5 en el tamaño máximo e inicia. El PDF descargado tendrá 5 MB o menos. Si no es posible, la herramienta te avisa y muestra el menor tamaño al que llegó."
+  },
+  "Envie os XML das suas notas fiscais, soltos ou em um ZIP, e baixe uma única planilha do Excel. Uma aba traz uma linha por nota e a outra traz uma linha por produto, com NCM, CFOP e impostos.": {
+    "en": "Send the XML files of your invoices, loose or in a ZIP, and download a single Excel spreadsheet. One sheet has a row per invoice and the other has a row per product, with NCM, CFOP and taxes.",
+    "es": "Envía los XML de tus facturas, sueltos o en un ZIP, y descarga una única hoja de cálculo de Excel. Una hoja trae una fila por factura y la otra una fila por producto, con NCM, CFOP e impuestos."
+  },
+  "Envie os documentos": {
+    "en": "Send the documents",
+    "es": "Envía los documentos"
   },
   "Equilibrada": {
     "en": "Balanced",
@@ -1210,6 +1318,10 @@
   "Escolha o tipo": {
     "en": "Choose the type",
     "es": "Elige el tipo"
+  },
+  "Escolha os arquivos XML das notas ou um ZIP com todos eles.": {
+    "en": "Choose the XML files of the invoices or a ZIP with all of them.",
+    "es": "Elige los archivos XML de las facturas o un ZIP con todos ellos."
   },
   "Escolha um arquivo PDF compatível no seu dispositivo.": {
     "en": "Choose a compatible PDF file on your device.",
@@ -1298,6 +1410,10 @@
   "Ex: 5 ou 1,5": {
     "en": "E.g. 5 or 1.5",
     "es": "Ej.: 5 o 1,5"
+  },
+  "Ex: 5 ou 1,5. O limite aparece na tela de envio do tribunal.": {
+    "en": "E.g. 5 or 1.5. The limit appears on the court's upload screen.",
+    "es": "Ej.: 5 o 1,5. El límite aparece en la pantalla de envío del tribunal."
   },
   "Ex: CONFIDENCIAL": {
     "en": "E.g. CONFIDENTIAL",
@@ -1426,6 +1542,10 @@
   "Formato do número": {
     "en": "Number format",
     "es": "Formato del número"
+  },
+  "Formato dos arquivos": {
+    "en": "File format",
+    "es": "Formato de los archivos"
   },
   "Formulários e comentários viram parte fixa da página e não podem mais ser editados.": {
     "en": "Forms and comments become a fixed part of the page and can no longer be edited.",
@@ -1583,6 +1703,10 @@
     "en": "English",
     "es": "Inglés"
   },
+  "Inicie a conversão e aguarde a planilha ficar pronta.": {
+    "en": "Start the conversion and wait for the spreadsheet to be ready.",
+    "es": "Inicia la conversión y espera a que la hoja de cálculo esté lista."
+  },
   "Inicie a conversão, baixe o arquivo e confira antes de enviar.": {
     "en": "Start the conversion, download the file and check it before sending.",
     "es": "Inicia la conversión, descarga el archivo y revísalo antes de enviarlo."
@@ -1695,6 +1819,10 @@
     "en": "JSON is a text data format used by APIs, systems and apps.",
     "es": "JSON es un formato de datos en texto usado por API, sistemas y aplicaciones."
   },
+  "Junta muitas notas em uma planilha só.": {
+    "en": "Combines many invoices in a single spreadsheet.",
+    "es": "Junta muchas facturas en una sola hoja de cálculo."
+  },
   "Junta todas as páginas escolhidas em um único PDF, sem precisar abrir um ZIP.": {
     "en": "Puts all the chosen pages in a single PDF, with no ZIP to open.",
     "es": "Reúne todas las páginas elegidas en un único PDF, sin tener que abrir un ZIP."
@@ -1715,6 +1843,10 @@
     "en": "Putting files together makes it easier to send everything at once by email or message.",
     "es": "Juntar archivos facilita enviar todo de una vez por correo o mensaje."
   },
+  "Junte a petição, a procuração e as provas do jeito que estão: PDF, Word, foto ou escaneado. Diga o limite de tamanho do sistema e baixe um ZIP com os arquivos prontos e em ordem.": {
+    "en": "Bring together the petition, the power of attorney and the evidence as they are: PDF, Word, photo or scan. Enter the system's size limit and download a ZIP with the files ready and in order.",
+    "es": "Junta la demanda, el poder y las pruebas tal como están: PDF, Word, foto o escaneado. Indica el límite de tamaño del sistema y descarga un ZIP con los archivos listos y en orden."
+  },
   "Junte documentos, imagens, áudios e vídeos em um ZIP para baixar tudo junto.": {
     "en": "Put documents, images, audio and video in a ZIP to download everything together.",
     "es": "Junta documentos, imágenes, audios y videos en un ZIP para descargar todo junto."
@@ -1730,6 +1862,10 @@
   "Junte fotos JPG, PNG, WEBP ou HEIC em um PDF organizado.": {
     "en": "Put JPG, PNG, WEBP or HEIC photos together in one tidy PDF.",
     "es": "Junta fotos JPG, PNG, WEBP o HEIC en un PDF organizado."
+  },
+  "Junte os XML das notas fiscais em uma planilha com produtos, valores e impostos.": {
+    "en": "Combine invoice XML files in a spreadsheet with products, amounts and taxes.",
+    "es": "Junta los XML de las facturas en una hoja de cálculo con productos, valores e impuestos."
   },
   "Largura": {
     "en": "Width",
@@ -1767,6 +1903,10 @@
     "en": "Move a CSV table to Excel, with rows and columns in order.",
     "es": "Pasa una tabla CSV a Excel, con filas y columnas organizadas."
   },
+  "Limite de cada arquivo no tribunal (MB)": {
+    "en": "Court limit for each file (MB)",
+    "es": "Límite de cada archivo en el tribunal (MB)"
+  },
   "Limpa também comentários, anexos, marcadores e dados do autor guardados no PDF.": {
     "en": "Also clears comments, attachments, bookmarks and author data stored in the PDF.",
     "es": "También limpia comentarios, adjuntos, marcadores y datos del autor guardados en el PDF."
@@ -1782,6 +1922,14 @@
   "Links que levam a páginas de outra parte deixam de funcionar.": {
     "en": "Links to pages in another part stop working.",
     "es": "Los enlaces que llevan a páginas de otra parte dejan de funcionar."
+  },
+  "Lê NF-e, modelo 55, e NFC-e, modelo 65.": {
+    "en": "Reads NF-e, model 55, and NFC-e, model 65.",
+    "es": "Lee NF-e, modelo 55, y NFC-e, modelo 65."
+  },
+  "Lê o XML, e não o DANFE em PDF.": {
+    "en": "Reads the XML, not the DANFE in PDF.",
+    "es": "Lee el XML, y no el DANFE en PDF."
   },
   "MKV é um contêiner de vídeo flexível, que aceita várias faixas de áudio e legendas no mesmo arquivo.": {
     "en": "MKV is a flexible video container that takes several audio tracks and subtitles in the same file.",
@@ -1879,6 +2027,10 @@
     "en": "Keeps every page, in the original order, with none repeated.",
     "es": "Mantiene todas las páginas, en el orden original, sin repetir ninguna."
   },
+  "Marca como cancelada a nota que veio com o XML de cancelamento.": {
+    "en": "Marks as cancelled any invoice sent along with its cancellation XML.",
+    "es": "Marca como cancelada la factura que vino con el XML de cancelación."
+  },
   "Marca d'Água em PDF": {
     "en": "Add Watermark to PDF",
     "es": "Marca de agua en PDF"
@@ -1963,6 +2115,14 @@
     "en": "At the strong level, photos and scans lose some detail.",
     "es": "En el nivel fuerte, las fotos y los escaneos pierden parte de los detalles."
   },
+  "Nota fiscal XML -> Excel": {
+    "en": "Brazilian invoice XML -> Excel",
+    "es": "Factura XML de Brasil -> Excel"
+  },
+  "Notas canceladas continuam na planilha. Filtre pela coluna Situação antes de somar.": {
+    "en": "Cancelled invoices stay in the spreadsheet. Filter by the Situação column before adding up.",
+    "es": "Las facturas canceladas siguen en la hoja de cálculo. Filtra por la columna Situação antes de sumar."
+  },
   "Nova ordem das páginas": {
     "en": "New page order",
     "es": "Nuevo orden de las páginas"
@@ -1975,6 +2135,10 @@
     "en": "Add Page Numbers to PDF Online Free | BoostConvert",
     "es": "Numerar páginas de PDF en línea gratis | BoostConvert"
   },
+  "Numerar as folhas em sequência": {
+    "en": "Number the sheets in sequence",
+    "es": "Numerar las hojas en secuencia"
+  },
   "Numerar muda o arquivo e invalida assinaturas digitais já feitas. Numere antes de assinar.": {
     "en": "Numbering changes the file and invalidates digital signatures already made. Number it before signing.",
     "es": "Numerar modifica el archivo e invalida las firmas digitales ya hechas. Numera antes de firmar."
@@ -1986,6 +2150,10 @@
   "Numere e baixe": {
     "en": "Number and download",
     "es": "Numera y descarga"
+  },
+  "Não": {
+    "en": "No",
+    "es": "No"
   },
   "Não altera o PDF original que está no seu dispositivo.": {
     "en": "Does not change the original PDF on your device.",
@@ -2042,6 +2210,10 @@
   "Não no arquivo baixado. O texto encontrado é apagado do PDF, e o trecho da imagem que fica sob a tarja também. O tamanho da tarja ainda mostra mais ou menos o comprimento do que foi apagado, e o PDF original no seu dispositivo continua com os dados.": {
     "en": "Not in the file you download. The text found is deleted from the PDF, and so is the part of the image under the black bar. The size of the bar still hints at how long the deleted text was, and the original PDF on your device still has the data.",
     "es": "No en el archivo descargado. El texto encontrado se borra del PDF, y también la parte de la imagen que queda bajo la franja. El tamaño de la franja todavía muestra más o menos el largo de lo borrado, y el PDF original en tu dispositivo sigue teniendo los datos."
+  },
+  "Não numerar": {
+    "en": "Do not number",
+    "es": "No numerar"
   },
   "Não reduz a qualidade das imagens nem altera o PDF original no seu dispositivo.": {
     "en": "Does not lower image quality or change the original PDF on your device.",
@@ -2134,6 +2306,10 @@
   "O MP4 precisa conter uma faixa de áudio compatível.": {
     "en": "The MP4 must have a compatible audio track.",
     "es": "El MP4 debe contener una pista de audio compatible."
+  },
+  "O OCR lê português e só trabalha nas páginas que ainda não têm texto.": {
+    "en": "OCR reads Portuguese and only works on pages that do not have text yet.",
+    "es": "El OCR lee portugués y solo trabaja en las páginas que aún no tienen texto."
   },
   "O PDF inteiro vira uma única imagem?": {
     "en": "Does the whole PDF become a single image?",
@@ -2255,9 +2431,17 @@
     "en": "What happens to WebP transparency?",
     "es": "¿Qué pasa con la transparencia del WebP?"
   },
+  "O que acontece com um PDF que já está assinado?": {
+    "en": "What happens to a PDF that is already signed?",
+    "es": "¿Qué pasa con un PDF que ya está firmado?"
+  },
   "O que acontece se eu não informar páginas?": {
     "en": "What happens if I do not enter any pages?",
     "es": "¿Qué pasa si no indico páginas?"
+  },
+  "O que aparece na tela de envio do sistema. Ele muda de um tribunal para outro e também pelo tipo de documento.": {
+    "en": "The one shown on the system's upload screen. It changes from court to court and also with the type of document.",
+    "es": "El que aparece en la pantalla de envío del sistema. Cambia de un tribunal a otro y también según el tipo de documento."
   },
   "O que fazer se o PDF não couber no limite?": {
     "en": "What if the PDF does not fit the limit?",
@@ -2299,6 +2483,10 @@
     "en": "Will the text still be selectable in the JPG?",
     "es": "¿El texto seguirá siendo seleccionable en el JPG?"
   },
+  "O texto de fotos tremidas ou escritas à mão pode não ser reconhecido.": {
+    "en": "Text in blurry photos or handwriting may not be recognized.",
+    "es": "El texto de fotos movidas o escrito a mano puede no reconocerse."
+  },
   "O texto do PDF continua como texto, que pode ser selecionado e pesquisado.": {
     "en": "The text of the PDF stays as text you can select and search.",
     "es": "El texto del PDF sigue siendo texto, que se puede seleccionar y buscar."
@@ -2314,6 +2502,10 @@
   "O tribunal vai aceitar o arquivo?": {
     "en": "Will the court accept the file?",
     "es": "¿El tribunal aceptará el archivo?"
+  },
+  "O tribunal vai aceitar os arquivos?": {
+    "en": "Will the court accept the files?",
+    "es": "¿El tribunal aceptará los archivos?"
   },
   "O visual dos slides depende das fontes disponíveis em quem abre o arquivo.": {
     "en": "How slides look depends on the fonts available on the computer that opens the file.",
@@ -2411,6 +2603,10 @@
     "en": "Terms are separated by semicolons, such as Mary Smith; 10 Main Street, up to 500 characters.",
     "es": "Los términos se separan con punto y coma, como María García; Calle Flores, 10, hasta 500 caracteres."
   },
+  "PDF comum": {
+    "en": "Regular PDF",
+    "es": "PDF común"
+  },
   "PDF é o formato de documento que mantém o mesmo layout em qualquer computador ou celular.": {
     "en": "PDF is the document format that keeps the same layout on any computer or phone.",
     "es": "PDF es el formato de documento que mantiene el mismo diseño en cualquier computadora o celular."
@@ -2418,6 +2614,10 @@
   "PDF é o formato mais aceito para enviar, imprimir e arquivar documentos oficiais.": {
     "en": "PDF is the most widely accepted format for sending, printing and storing official documents.",
     "es": "PDF es el formato más aceptado para enviar, imprimir y archivar documentos oficiales."
+  },
+  "PDF/A (recomendado)": {
+    "en": "PDF/A (recommended)",
+    "es": "PDF/A (recomendado)"
   },
   "PDF/A é um tipo de PDF feito para arquivamento: as fontes e as cores ficam dentro do próprio arquivo, para ele abrir igual daqui a muitos anos. Envie um PDF comum e baixe a versão em PDF/A.": {
     "en": "PDF/A is a kind of PDF made for archiving: fonts and colors are stored in the file itself, so it opens the same way many years from now. Upload an ordinary PDF and download the PDF/A version.",
@@ -2446,6 +2646,10 @@
   "PDFs escaneados são imagens de páginas, então o texto só vira editável com OCR.": {
     "en": "Scanned PDFs are pictures of pages, so the text only becomes editable with OCR.",
     "es": "Los PDF escaneados son imágenes de páginas, así que el texto solo se vuelve editable con OCR."
+  },
+  "PDFs já assinados digitalmente não são alterados, para a assinatura continuar valendo.": {
+    "en": "PDFs that are already digitally signed are not changed, so the signature stays valid.",
+    "es": "Los PDF ya firmados digitalmente no se modifican, para que la firma siga siendo válida."
   },
   "PDFs protegidos ou danificados podem não ser divididos.": {
     "en": "Protected or damaged PDFs may not be split.",
@@ -2575,6 +2779,10 @@
     "en": "Why do I get a ZIP file?",
     "es": "¿Por qué recibo un archivo ZIP?"
   },
+  "Por que um arquivo apareceu em Não lidos?": {
+    "en": "Why did a file appear among the unread files?",
+    "es": "¿Por qué un archivo apareció entre los no leídos?"
+  },
   "Porcentagem": {
     "en": "Percentage",
     "es": "Porcentaje"
@@ -2631,6 +2839,10 @@
     "en": "Can I convert a PDF that is already digitally signed?",
     "es": "¿Puedo convertir un PDF que ya tiene firma digital?"
   },
+  "Posso enviar um ZIP com as notas do mês?": {
+    "en": "Can I send a ZIP with the month's invoices?",
+    "es": "¿Puedo enviar un ZIP con las facturas del mes?"
+  },
   "Posso escolher apenas algumas páginas do PDF?": {
     "en": "Can I choose only some pages of the PDF?",
     "es": "¿Puedo elegir solo algunas páginas del PDF?"
@@ -2646,6 +2858,18 @@
   "Preciso ter o Microsoft Word instalado?": {
     "en": "Do I need Microsoft Word installed?",
     "es": "¿Necesito tener Microsoft Word instalado?"
+  },
+  "Preparar Documentos para o Tribunal": {
+    "en": "Prepare Documents for Court",
+    "es": "Preparar Documentos para el Tribunal"
+  },
+  "Preparar Documentos para o Tribunal | BoostConvert": {
+    "en": "Prepare Documents for Court | BoostConvert",
+    "es": "Preparar Documentos para el Tribunal | BoostConvert"
+  },
+  "Preparar documentos para o tribunal": {
+    "en": "Prepare documents for court",
+    "es": "Preparar documentos para el tribunal"
   },
   "Preserva o perfil ICC quando ele está disponível para o processamento.": {
     "en": "Keeps the ICC profile when it is available for processing.",
@@ -2735,6 +2959,10 @@
     "en": "Which bitrate gives the smallest file?",
     "es": "¿Qué tasa de bits genera el archivo más pequeño?"
   },
+  "Qual limite de tamanho devo usar?": {
+    "en": "Which size limit should I use?",
+    "es": "¿Qué límite de tamaño debo usar?"
+  },
   "Qual limite devo informar para enviar a um tribunal?": {
     "en": "What limit should I enter to file with a court?",
     "es": "¿Qué límite debo indicar para enviar a un tribunal?"
@@ -2774,6 +3002,10 @@
   "Quatro formatos: 1, 1 de 10, Página 1 e Fls. 1.": {
     "en": "Several formats, such as 1, 1 of 10 and Page 1.",
     "es": "Cuatro formatos: 1, 1 de 10, Página 1 y Fls. 1."
+  },
+  "Reconhecer o texto das páginas escaneadas": {
+    "en": "Recognize text on scanned pages",
+    "es": "Reconocer el texto de las páginas escaneadas"
   },
   "Reconheça o texto de PDFs escaneados e torne o arquivo pesquisável.": {
     "en": "Recognize the text in scanned PDFs and make the file searchable.",
@@ -2987,6 +3219,10 @@
     "en": "Select the PDFs",
     "es": "Selecciona los PDF"
   },
+  "Selecione os XML": {
+    "en": "Select the XML files",
+    "es": "Selecciona los XML"
+  },
   "Selecione um vídeo MP4 que contenha uma faixa de áudio compatível.": {
     "en": "Select an MP4 video with a compatible audio track.",
     "es": "Selecciona un video MP4 que tenga una pista de audio compatible."
@@ -3014,6 +3250,10 @@
   "Senha do PDF": {
     "en": "PDF password",
     "es": "Contraseña del PDF"
+  },
+  "Separa os produtos, com quantidade, valor, NCM, CFOP e impostos.": {
+    "en": "Lists products separately, with quantity, amount, NCM, CFOP and taxes.",
+    "es": "Separa los productos, con cantidad, valor, NCM, CFOP e impuestos."
   },
   "Separador das colunas": {
     "en": "Column separator",
@@ -3063,6 +3303,14 @@
     "en": "Yes, MP3 uses lossy compression. A higher bitrate can make the loss harder to notice, but does not make the process lossless.",
     "es": "Sí, MP3 usa compresión con pérdida. Una tasa de bits mayor puede reducir las pérdidas perceptibles, pero no convierte el proceso en uno sin pérdida."
   },
+  "Sim, deixar pesquisável": {
+    "en": "Yes, make it searchable",
+    "es": "Sí, dejarlo con búsqueda"
+  },
+  "Sim, quando você envia também o XML do cancelamento ou quando o protocolo da nota já indica isso.": {
+    "en": "Yes, when you also send the cancellation XML or when the invoice protocol already shows it.",
+    "es": "Sí, cuando envías también el XML de la cancelación o cuando el protocolo de la factura ya lo indica."
+  },
   "Sim. Assine em um papel branco, tire uma foto bem iluminada e envie em PNG ou JPG. O fundo branco é retirado.": {
     "en": "Yes. Sign on white paper, take a well-lit photo and upload it as PNG or JPG. The white background is removed.",
     "es": "Sí. Firma en un papel blanco, toma una foto bien iluminada y súbela en PNG o JPG. El fondo blanco se quita."
@@ -3071,6 +3319,10 @@
     "en": "Yes. Enter single pages or ranges. For example, 1-3,5 creates one group with pages 1 to 3 and another with page 5.",
     "es": "Sí. Indica páginas individuales o intervalos. Por ejemplo, 1-3,5 crea un grupo con las páginas 1 a 3 y otro con la página 5."
   },
+  "Sim. O ZIP pode ter pastas dentro. Só não coloque um ZIP dentro de outro.": {
+    "en": "Yes. The ZIP can have folders inside. Just do not put a ZIP inside another.",
+    "es": "Sí. El ZIP puede tener carpetas dentro. Solo no pongas un ZIP dentro de otro."
+  },
   "Sim. O número é escrito por cima da página, e o texto que já era selecionável continua assim.": {
     "en": "Yes. The number is written on top of the page, and text that was selectable stays that way.",
     "es": "Sí. El número se escribe encima de la página, y el texto que ya era seleccionable sigue siéndolo."
@@ -3078,6 +3330,10 @@
   "Sim. Preencha o número inicial. Se o arquivo anterior terminou na folha 57, comece este em 58.": {
     "en": "Yes. Fill in the first number. If the previous file ended on page 57, start this one at 58.",
     "es": "Sí. Completa el número inicial. Si el archivo anterior terminó en la hoja 57, empieza este en la 58."
+  },
+  "Sim: Fls. 1, 2, 3...": {
+    "en": "Yes: Fls. 1, 2, 3...",
+    "es": "Sí: Fls. 1, 2, 3..."
   },
   "Suave": {
     "en": "Soft",
@@ -3154,6 +3410,10 @@
   "Topo": {
     "en": "Top",
     "es": "Arriba"
+  },
+  "Transforma Word e fotos em PDF e reconhece o texto das páginas escaneadas.": {
+    "en": "Turns Word files and photos into PDF and recognizes the text on scanned pages.",
+    "es": "Convierte Word y fotos en PDF y reconoce el texto de las páginas escaneadas."
   },
   "Transforme FLAC em MP3 para reduzir tamanho e abrir em mais aparelhos.": {
     "en": "Convert FLAC to MP3 for smaller files that open on more devices.",
@@ -3279,6 +3539,14 @@
     "en": "Transparency is replaced by a white background.",
     "es": "La transparencia se reemplaza por un fondo blanco."
   },
+  "Traz ICMS, ICMS ST, IPI, PIS, COFINS, IBS e CBS quando estão na nota.": {
+    "en": "Includes ICMS, ICMS ST, IPI, PIS, COFINS, IBS and CBS taxes when they are on the invoice.",
+    "es": "Trae ICMS, ICMS ST, IPI, PIS, COFINS, IBS y CBS cuando están en la factura."
+  },
+  "Traz uma conferência com o tamanho de cada arquivo e os avisos.": {
+    "en": "Includes a report with the size of each file and any warnings.",
+    "es": "Trae un informe con el tamaño de cada archivo y los avisos."
+  },
   "Troque JPG por PNG para usar a imagem em edições e fundos mais flexíveis.": {
     "en": "Switch JPG to PNG to use the image in edits and on different backgrounds.",
     "es": "Cambia JPG por PNG para usar la imagen en ediciones y fondos más flexibles."
@@ -3310,6 +3578,10 @@
   "Use PDF/A-2b na maioria dos casos. PDF/A-1b só se pedirem esse tipo.": {
     "en": "Use PDF/A-2b in most cases. PDF/A-1b only if asked for.",
     "es": "Usa PDF/A-2b en la mayoría de los casos. PDF/A-1b solo si te piden ese tipo."
+  },
+  "Use o limite que aparece na tela de envio do tribunal.": {
+    "en": "Use the limit shown on the court's upload screen.",
+    "es": "Usa el límite que aparece en la pantalla de envío del tribunal."
   },
   "Versão do PDF/A": {
     "en": "PDF/A version",
@@ -3390,6 +3662,10 @@
   "XLSX é o melhor formato para planilhas com várias abas, fórmulas e formatação.": {
     "en": "XLSX is the best format for spreadsheets with several sheets, formulas and formatting.",
     "es": "XLSX es el mejor formato para libros con varias hojas, fórmulas y formato."
+  },
+  "XML": {
+    "en": "XML",
+    "es": "XML"
   },
   "ZIP abre nativamente no Windows, no Mac e na maioria dos celulares.": {
     "en": "ZIP opens natively on Windows, Mac and most phones.",

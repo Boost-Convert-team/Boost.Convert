@@ -14,11 +14,11 @@ from Blueprints.services.privacy.file_retention import (
     get_stale_job_cutoff,
     mark_job_as_interrupted,
 )
+from Blueprints.services.convertions_services.upload_flow.job_factory import TOOLS_THAT_USE_ORIGINAL_NAMES
 from extensions import db
 from models import ConversionJob
 
 MAX_ATTEMPTS = 2
-TOOLS_WITH_MEMORY_ONLY_OPTIONS = {"files_to_zip"}
 
 
 def recover_pending_jobs(app: Flask) -> bool:
@@ -64,7 +64,7 @@ def resumable_converter(job: ConversionJob, process_started_at: datetime | None)
     if process_started_at is None or as_utc(job.created_at) >= process_started_at:
         return None
 
-    if (job.attempts or 0) >= MAX_ATTEMPTS or job.tool_name in TOOLS_WITH_MEMORY_ONLY_OPTIONS:
+    if (job.attempts or 0) >= MAX_ATTEMPTS or job.tool_name in TOOLS_THAT_USE_ORIGINAL_NAMES:
         return None
 
     if REDACTED_OPTION_VALUE in (job.options or {}).values():

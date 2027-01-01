@@ -11,6 +11,10 @@
     "en": "The connection dropped during the upload. Check your internet and try again.",
     "es": "La conexión se cortó durante la subida. Revisa tu internet e inténtalo de nuevo."
   },
+  "A internet caiu durante o envio. Tente de novo.": {
+    "en": "The connection dropped while sending. Try again.",
+    "es": "Se cortó la conexión durante el envío. Inténtalo de nuevo."
+  },
   "A mesma página e posição valem para os {count} arquivos.": {
     "en": "The same page and position apply to all {count} files.",
     "es": "La misma página y posición valen para los {count} archivos."
@@ -79,6 +83,10 @@
     "en": "Cancel the Google Drive download",
     "es": "Cancelar la descarga de Google Drive"
   },
+  "Conferindo o arquivo...": {
+    "en": "Checking the file...",
+    "es": "Revisando el archivo..."
+  },
   "Conferindo os arquivos do Google Drive": {
     "en": "Checking the Google Drive files",
     "es": "Revisando los archivos de Google Drive"
@@ -106,6 +114,14 @@
   "Enviando {percent}%": {
     "en": "Uploading {percent}%",
     "es": "Subiendo {percent}%"
+  },
+  "Enviando {position} de {total}: {percent}%": {
+    "en": "Sending {position} of {total}: {percent}%",
+    "es": "Enviando {position} de {total}: {percent}%"
+  },
+  "Enviando...": {
+    "en": "Sending...",
+    "es": "Enviando..."
   },
   "Enviar de novo": {
     "en": "Upload again",
@@ -190,6 +206,10 @@
   "Não consegui identificar o formato do arquivo.": {
     "en": "We could not identify the file format.",
     "es": "No pudimos identificar el formato del archivo."
+  },
+  "Não deu para enviar agora. Tente de novo em instantes.": {
+    "en": "We could not send it now. Try again in a moment.",
+    "es": "No se pudo enviar ahora. Inténtalo de nuevo en un momento."
   },
   "Não encontramos a assinatura nesta imagem. Use uma foto mais nítida, em papel branco.": {
     "en": "We could not find a signature in this image. Use a sharper photo, on white paper.",

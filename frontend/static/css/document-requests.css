@@ -1,0 +1,360 @@
+.request-form input[type="text"],
+.request-form select,
+.request-link {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+}
+
+.request-form > label:not(:first-of-type) {
+    margin-top: 6px;
+}
+
+.request-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.request-suggestions[hidden] {
+    display: none;
+}
+
+.request-suggestions button {
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: #2d403d;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.request-suggestions button:hover {
+    border-color: var(--orange-soft);
+    background: var(--surface);
+}
+
+.request-error,
+.send-status.is-error {
+    margin: 0;
+    color: #b3261e;
+    font-weight: 600;
+}
+
+.request-note {
+    margin: 0;
+    color: var(--muted);
+}
+
+.request-note a {
+    color: var(--orange-deep);
+    font-weight: 700;
+}
+
+.request-open {
+    display: inline-flex;
+    align-items: center;
+}
+
+.request-back {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--orange-deep);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.request-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.request-actions form {
+    margin: 0;
+}
+
+.request-share {
+    justify-items: start;
+}
+
+.team-people.request-documents li {
+    flex-flow: row nowrap;
+    align-items: center;
+}
+
+.request-documents small {
+    overflow-wrap: anywhere;
+}
+
+.request-check {
+    flex: none;
+    color: var(--orange-deep);
+}
+
+.request-delete {
+    margin-left: auto;
+}
+
+.request-delete[open] {
+    width: 100%;
+}
+
+.request-delete summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.request-delete summary::-webkit-details-marker {
+    display: none;
+}
+
+.request-delete form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.site-shell:has(.send-page) .topbar > :not(.brand),
+.site-shell:has(.send-page) .footer-grid {
+    display: none;
+}
+
+.send-page {
+    display: grid;
+    gap: 24px;
+    width: min(620px, calc(100% - 32px));
+    min-height: 60vh;
+    margin: 0 auto;
+    padding: 36px 0 64px;
+    align-content: start;
+    font-family: var(--font-ui);
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.send-page > .pricing-notice {
+    width: 100%;
+    margin: 0;
+}
+
+.send-page h1 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 7vw, 38px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.send-text,
+.send-message {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.send-message {
+    margin-top: 12px;
+    white-space: pre-line;
+}
+
+.send-warning {
+    margin: 0;
+    padding: 16px 18px;
+    border: 1px solid #f3c99b;
+    border-radius: 16px;
+    background: var(--surface);
+    color: #6f3c0c;
+}
+
+.send-warning strong {
+    display: block;
+}
+
+.send-warning a {
+    text-decoration: underline;
+}
+
+.send-list {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.send-item {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    scroll-margin-top: 90px;
+}
+
+.send-item h2 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.send-files {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.send-files li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.send-files svg {
+    width: 20px;
+    height: 20px;
+    color: var(--orange-deep);
+    vertical-align: -4px;
+}
+
+.send-files small {
+    display: block;
+    padding-left: 29px;
+    color: var(--muted);
+}
+
+.send-files button {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 16px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.send-form {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+}
+
+.send-form input[type="file"] {
+    width: 100%;
+    font-size: 16px;
+}
+
+.send-form label.button {
+    display: none;
+}
+
+.send-form .button,
+.send-finish .button {
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    font-size: 17px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.is-automatic .send-form label.button {
+    display: inline-flex;
+}
+
+.is-automatic .send-form input[type="file"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.is-automatic .send-form input[type="file"]:focus-visible + label.button {
+    outline: 3px solid var(--orange-soft);
+    outline-offset: 3px;
+}
+
+.is-automatic .send-form button[type="submit"] {
+    display: none;
+}
+
+.is-sending .send-form,
+.is-sending .send-files button,
+.is-sending .send-finish {
+    opacity: .5;
+    pointer-events: none;
+}
+
+.send-status {
+    margin: 0;
+}
+
+.send-status:empty {
+    display: none;
+}
+
+.send-finish {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+}
+
+.send-finish p,
+.send-note {
+    margin: 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+.send-note {
+    font-size: 15px;
+}
+
+.send-done {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--orange);
+    color: #fff;
+}
+
+@media (max-width: 560px) {
+    .request-actions,
+    .request-actions form,
+    .request-actions .button {
+        width: 100%;
+    }
+
+    .request-delete {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .request-delete summary {
+        justify-content: center;
+    }
+}

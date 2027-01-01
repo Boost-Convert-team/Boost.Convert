@@ -168,3 +168,64 @@ class BillingPayment(db.Model):
     updated_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
 
     checkout = db.relationship("BillingCheckout")
+
+
+class SavedRoutine(db.Model):
+    __tablename__ = "saved_routines"
+
+    id = db.Column(db.String(36), primary_key=True, default=new_public_id)
+    user_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=False, index=True)
+    name = db.Column(db.String(80), nullable=False)
+    steps = db.Column(db.JSON, nullable=False)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+
+
+class DocumentRequest(db.Model):
+    __tablename__ = "document_requests"
+
+    id = db.Column(db.String(36), primary_key=True, default=new_public_id)
+    user_id = db.Column(db.Integer, db.ForeignKey("usuarios.id"), nullable=False, index=True)
+    token = db.Column(db.String(64), nullable=False, unique=True)
+    title = db.Column(db.String(120), nullable=False)
+    message = db.Column(db.String(500), nullable=True)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+    expires_at = db.Column(db.DateTime(timezone=True), nullable=False, index=True)
+    submitted_at = db.Column(db.DateTime(timezone=True), nullable=True)
+
+    user = db.relationship("Usuario")
+    items = db.relationship(
+        "DocumentRequestItem",
+        back_populates="request",
+        cascade="all, delete-orphan",
+        order_by="DocumentRequestItem.position",
+    )
+
+
+class DocumentRequestItem(db.Model):
+    __tablename__ = "document_request_items"
+
+    id = db.Column(db.String(36), primary_key=True, default=new_public_id)
+    request_id = db.Column(db.String(36), db.ForeignKey("document_requests.id"), nullable=False, index=True)
+    label = db.Column(db.String(120), nullable=False)
+    position = db.Column(db.Integer, nullable=False)
+
+    request = db.relationship("DocumentRequest", back_populates="items")
+    files = db.relationship(
+        "DocumentRequestFile",
+        back_populates="item",
+        cascade="all, delete-orphan",
+        order_by="DocumentRequestFile.received_at",
+    )
+
+
+class DocumentRequestFile(db.Model):
+    __tablename__ = "document_request_files"
+
+    id = db.Column(db.String(36), primary_key=True, default=new_public_id)
+    item_id = db.Column(db.String(36), db.ForeignKey("document_request_items.id"), nullable=False, index=True)
+    original_filename = db.Column(db.String(255), nullable=False)
+    storage_filename = db.Column(db.String(80), nullable=False)
+    size_bytes = db.Column(db.BigInteger, nullable=False)
+    received_at = db.Column(db.DateTime(timezone=True), nullable=False, default=utc_now)
+
+    item = db.relationship("DocumentRequestItem", back_populates="files")

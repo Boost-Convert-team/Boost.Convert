@@ -75,6 +75,10 @@
     "en": "Page {0} alone has {1} MB and goes over the {2} MB limit. Use the Compress PDF tool first and try again.",
     "es": "La página {0} por sí sola tiene {1} MB y supera el límite de {2} MB. Usa antes la herramienta Comprimir PDF e inténtalo de nuevo."
   },
+  "A rotina parou no passo {0}. {1}": {
+    "en": "The routine stopped at step {0}. {1}",
+    "es": "La rutina se detuvo en el paso {0}. {1}"
+  },
   "A senha do PDF aceita até {0} caracteres.": {
     "en": "The PDF password accepts up to {0} characters.",
     "es": "La contraseña del PDF acepta hasta {0} caracteres."
@@ -111,6 +115,10 @@
     "en": "Add one more PDF and try to start the conversion again.",
     "es": "Agrega un PDF más e intenta iniciar la conversión de nuevo."
   },
+  "Adicione pelo menos um passo na rotina.": {
+    "en": "Add at least one step to the routine.",
+    "es": "Agrega al menos un paso a la rutina."
+  },
   "Aguarde a conclusão de todos os arquivos antes de baixar o ZIP.": {
     "en": "Wait for all the files to finish before downloading the ZIP.",
     "es": "Espera a que terminen todos los archivos antes de descargar el ZIP."
@@ -122,6 +130,10 @@
   "Aguarde todas as conversoes finalizarem para baixar o lote.": {
     "en": "Wait for all the conversions to finish to download the batch.",
     "es": "Espera a que terminen todas las conversiones para descargar el lote."
+  },
+  "Ainda não chegou nenhum documento neste pedido.": {
+    "en": "No documents have arrived for this request yet.",
+    "es": "Todavía no llegó ningún documento para este pedido."
   },
   "Ainda não existe arquivo finalizado para download neste lote.": {
     "en": "There is no finished file to download in this batch yet.",
@@ -231,6 +243,14 @@
     "en": "The images inside the SVG go over {0} megapixels. Reduce the images and try again.",
     "es": "Las imágenes dentro del SVG superan los {0} megapíxeles. Reduce las imágenes e inténtalo de nuevo."
   },
+  "Cada documento aceita até {0} arquivos.": {
+    "en": "Each document accepts up to {0} files.",
+    "es": "Cada documento acepta hasta {0} archivos."
+  },
+  "Cada pedido aceita até {0} documentos.": {
+    "en": "Each request accepts up to {0} documents.",
+    "es": "Cada pedido acepta hasta {0} documentos."
+  },
   "Clique nas páginas que quer extrair": {
     "en": "Click the pages you want to extract",
     "es": "Haz clic en las páginas que quieres extraer"
@@ -258,6 +278,10 @@
   "Confira o número das páginas no PDF e tente novamente com um intervalo válido.": {
     "en": "Check the page numbers in the PDF and try again with a valid range.",
     "es": "Revisa el número de las páginas en el PDF e inténtalo de nuevo con un intervalo válido."
+  },
+  "Confira os arquivos antes de protocolar. Este arquivo é só para você, não precisa enviar.": {
+    "en": "Check the files before filing. This file is just for you, you do not need to send it.",
+    "es": "Revisa los archivos antes de presentarlos. Este archivo es solo para ti, no hace falta enviarlo."
   },
   "Confira se o arquivo tem nome, extensão e conteúdo válidos antes de enviar novamente.": {
     "en": "Check that the file has a valid name, extension and content before uploading again.",
@@ -379,9 +403,25 @@
     "en": "Invalid processing folder.",
     "es": "Carpeta de procesamiento no válida."
   },
+  "Documentos para o tribunal": {
+    "en": "Court documents",
+    "es": "Documentos para el tribunal"
+  },
+  "Documentos recebidos: {title}": {
+    "en": "Documents received: {title}",
+    "es": "Documentos recibidos: {title}"
+  },
   "Download indisponível": {
     "en": "Download unavailable",
     "es": "Descarga no disponible"
+  },
+  "Dê um nome para a rotina.": {
+    "en": "Give the routine a name.",
+    "es": "Ponle un nombre a la rutina."
+  },
+  "Dê um nome para o pedido.": {
+    "en": "Give the request a name.",
+    "es": "Ponle un nombre al pedido."
   },
   "Entre na conta correta ou volte para as ferramentas disponíveis.": {
     "en": "Sign in to the right account or go back to the available tools.",
@@ -415,6 +455,10 @@
     "en": "Upload at least one file.",
     "es": "Sube al menos un archivo."
   },
+  "Envie pelo menos um documento antes de terminar.": {
+    "en": "Send at least one document before finishing.",
+    "es": "Envía al menos un documento antes de terminar."
+  },
   "Envie pelo menos uma imagem.": {
     "en": "Upload at least one image.",
     "es": "Sube al menos una imagen."
@@ -435,6 +479,10 @@
     "en": "BoostConvert internal error.",
     "es": "Error interno de BoostConvert."
   },
+  "Escolha os passos da lista e tente de novo.": {
+    "en": "Choose the steps from the list and try again.",
+    "es": "Elige los pasos de la lista e inténtalo de nuevo."
+  },
   "Escolha um arquivo antes de iniciar a conversão.": {
     "en": "Choose a file before starting the conversion.",
     "es": "Elige un archivo antes de iniciar la conversión."
@@ -442,6 +490,14 @@
   "Escolha um arquivo compatível ou volte para a lista de ferramentas e selecione outra conversão.": {
     "en": "Choose a compatible file or go back to the list of tools and select another conversion.",
     "es": "Elige un archivo compatible o vuelve a la lista de herramientas y selecciona otra conversión."
+  },
+  "Escolha uma foto ou um PDF para enviar.": {
+    "en": "Choose a photo or a PDF to send.",
+    "es": "Elige una foto o un PDF para enviar."
+  },
+  "Escreva pelo menos um documento, um por linha.": {
+    "en": "Write at least one document, one per line.",
+    "es": "Escribe al menos un documento, uno por línea."
   },
   "Essa ferramenta aceita apenas arquivos PDF.": {
     "en": "This tool only accepts PDF files.",
@@ -458,6 +514,10 @@
   "Esta página é longa demais para virar PDF. Divida o arquivo em partes menores e tente novamente.": {
     "en": "This page is too long to become a PDF. Split the file into smaller parts and try again.",
     "es": "Esta página es demasiado larga para convertirla en PDF. Divide el archivo en partes más pequeñas e inténtalo de nuevo."
+  },
+  "Esta rotina não tem nenhum passo. Edite a rotina e tente de novo.": {
+    "en": "This routine has no steps. Edit the routine and try again.",
+    "es": "Esta rutina no tiene ningún paso. Edita la rutina e inténtalo de nuevo."
   },
   "Este GIF ficaria grande demais. Escolha uma duração, uma largura ou uma quantidade de frames menor.": {
     "en": "This GIF would be too large. Choose a shorter length, a smaller width or fewer frames.",
@@ -507,6 +567,10 @@
     "en": "This email does not look right: {0}",
     "es": "Este correo no parece correcto: {0}"
   },
+  "Este formato de arquivo não pode ser transformado em PDF aqui.": {
+    "en": "This file format cannot be turned into a PDF here.",
+    "es": "Este formato de archivo no se puede convertir en PDF aquí."
+  },
   "Este link venceu ou já foi usado. Peça um novo.": {
     "en": "This link expired or was already used. Ask for a new one.",
     "es": "Este enlace venció o ya se usó. Pide uno nuevo."
@@ -514,6 +578,14 @@
   "Este pagamento foi estornado.": {
     "en": "This payment was refunded.",
     "es": "Este pago fue reembolsado."
+  },
+  "Este pedido chegou ao limite de {0} MB. Remova algum arquivo.": {
+    "en": "This request reached the {0} MB limit. Remove a file.",
+    "es": "Este pedido llegó al límite de {0} MB. Quita algún archivo."
+  },
+  "Este pedido já foi encerrado. Fale com quem pediu os documentos.": {
+    "en": "This request is already closed. Talk to the person who asked for the documents.",
+    "es": "Este pedido ya está cerrado. Habla con quien pidió los documentos."
   },
   "Este vídeo é longo demais para esta conversão. Divida o vídeo em partes menores e tente novamente.": {
     "en": "This video is too long for this conversion. Split the video into smaller parts and try again.",
@@ -675,9 +747,17 @@
     "en": "No file selected",
     "es": "Ningún archivo seleccionado"
   },
+  "Nenhuma nota fiscal foi encontrada nos arquivos. Envie os XML da NF-e ou da NFC-e, ou um ZIP com eles.": {
+    "en": "No invoice was found in the files. Send the NF-e or NFC-e XML files, or a ZIP with them.",
+    "es": "No se encontró ninguna factura en los archivos. Envía los XML de la NF-e o de la NFC-e, o un ZIP con ellos."
+  },
   "Nenhuma página sobraria no PDF. Remova menos páginas.": {
     "en": "No page would be left in the PDF. Remove fewer pages.",
     "es": "No quedaría ninguna página en el PDF. Elimina menos páginas."
+  },
+  "Notas fiscais": {
+    "en": "Invoices",
+    "es": "Facturas"
   },
   "Não consegui acessar o arquivo necessário para concluir a operação.": {
     "en": "We could not access the file needed to finish.",
@@ -694,6 +774,10 @@
   "Não conseguimos confirmar este pagamento. Fale com o suporte.": {
     "en": "We could not confirm this payment. Contact support.",
     "es": "No pudimos confirmar este pago. Habla con soporte."
+  },
+  "Não deu para abrir a foto {0}. Tire outra e envie de novo.": {
+    "en": "We could not open the photo {0}. Take another one and send it again.",
+    "es": "No se pudo abrir la foto {0}. Toma otra y envíala de nuevo."
   },
   "Não dá para conferir {0}: só há imagem, sem texto para buscar. Passe o PDF antes na ferramenta OCR: PDF pesquisável. Se for só foto, separe com Remover páginas do PDF.": {
     "en": "We cannot check {0}: there is only an image, with no text to search. Run the PDF through the OCR: searchable PDF tool first. If it is only a photo, separate it with Remove PDF pages.",
@@ -807,9 +891,13 @@
     "en": "The JSON does not seem to have table data to convert.",
     "es": "El JSON no parece tener datos en forma de tabla para convertir."
   },
-  "O OCR aceita até {0} páginas por arquivo.": {
-    "en": "OCR accepts up to {0} pages per file.",
-    "es": "El OCR acepta hasta {0} páginas por archivo."
+  "O OCR aceita até {0} páginas escaneadas por arquivo.": {
+    "en": "OCR accepts up to {0} scanned pages per file.",
+    "es": "El OCR acepta hasta {0} páginas escaneadas por archivo."
+  },
+  "O OCR em rotinas é exclusivo do plano PRO.": {
+    "en": "OCR in routines is only available on the PRO plan.",
+    "es": "El OCR en rutinas es exclusivo del plan PRO."
   },
   "O PDF está corrompido ou incompleto e não pôde ser lido.": {
     "en": "The PDF is corrupted or incomplete and could not be read.",
@@ -939,6 +1027,18 @@
     "en": "The file has text longer than Excel accepts in a cell (32,767 characters).",
     "es": "El archivo tiene un texto más largo de lo que Excel acepta en una celda (32.767 caracteres)."
   },
+  "O arquivo {0} está vazio. Escolha outro.": {
+    "en": "The file {0} is empty. Choose another one.",
+    "es": "El archivo {0} está vacío. Elige otro."
+  },
+  "O arquivo {0} não é uma foto nem um PDF.": {
+    "en": "The file {0} is not a photo or a PDF.",
+    "es": "El archivo {0} no es una foto ni un PDF."
+  },
+  "O arquivo {0} é grande demais. O limite é {1} MB.": {
+    "en": "The file {0} is too large. The limit is {1} MB.",
+    "es": "El archivo {0} es demasiado grande. El límite es {1} MB."
+  },
   "O conteúdo do arquivo não parece pertencer ao formato informado no nome.": {
     "en": "The content of the file does not seem to match the format in its name.",
     "es": "El contenido del archivo no parece corresponder al formato indicado en el nombre."
@@ -971,6 +1071,10 @@
     "en": "Online payment is not available right now. Try again in a moment.",
     "es": "El pago en línea no está disponible ahora. Inténtalo de nuevo en unos instantes."
   },
+  "O passo {0} desta rotina não existe mais. Edite a rotina e tente de novo.": {
+    "en": "Step {0} of this routine no longer exists. Edit the routine and try again.",
+    "es": "El paso {0} de esta rutina ya no existe. Edita la rutina e inténtalo de nuevo."
+  },
   "O reconhecimento de texto não está disponível no momento.": {
     "en": "Text recognition is not available at the moment.",
     "es": "El reconocimiento de texto no está disponible en este momento."
@@ -982,6 +1086,14 @@
   "O servidor reiniciou durante a conversão. Envie o arquivo novamente.": {
     "en": "The server restarted during the conversion. Upload the file again.",
     "es": "El servidor se reinició durante la conversión. Sube el archivo de nuevo."
+  },
+  "O seu plano aceita até {0} passos por rotina.": {
+    "en": "Your plan accepts up to {0} steps per routine.",
+    "es": "Tu plan acepta hasta {0} pasos por rutina."
+  },
+  "O sistema está sem espaço agora. Tente de novo em alguns minutos.": {
+    "en": "The system is out of space right now. Try again in a few minutes.",
+    "es": "El sistema no tiene espacio ahora. Inténtalo de nuevo en unos minutos."
   },
   "O tamanho precisa ficar entre 0,1 MB e 500 MB.": {
     "en": "The size must be between 0.1 MB and 500 MB.",
@@ -1006,6 +1118,14 @@
   "OCR indisponível": {
     "en": "OCR unavailable",
     "es": "OCR no disponible"
+  },
+  "Os arquivos têm {0} páginas escaneadas e o seu plano aceita {1} por envio. Envie menos arquivos por vez.": {
+    "en": "The files have {0} scanned pages and your plan accepts {1} per upload. Send fewer files at a time.",
+    "es": "Los archivos tienen {0} páginas escaneadas y tu plan acepta {1} por envío. Envía menos archivos por vez."
+  },
+  "Os documentos do pedido \"{title}\" chegaram.\n\nAbra este link para ver e baixar tudo em PDF:\n{link}\n\nOs arquivos são apagados na data do pedido. Baixe antes disso.\n": {
+    "en": "The documents for the request \"{title}\" have arrived.\n\nOpen this link to see them and download everything as PDF:\n{link}\n\nThe files are deleted on the date set in the request. Download them before then.\n",
+    "es": "Llegaron los documentos del pedido \"{title}\".\n\nAbre este enlace para verlos y descargar todo en PDF:\n{link}\n\nLos archivos se eliminan en la fecha del pedido. Descárgalos antes.\n"
   },
   "Os intervalos repetem as mesmas páginas vezes demais. Revise a lista.": {
     "en": "The ranges repeat the same pages too many times. Review the list.",
@@ -1043,6 +1163,18 @@
     "en": "Part of this PDF could not be read and would be left out. Print the file as a new PDF and try again.",
     "es": "No se pudo leer una parte de este PDF y quedaría fuera. Imprime el archivo como un nuevo PDF e inténtalo de nuevo."
   },
+  "Pedido e arquivos apagados.": {
+    "en": "Request and files deleted.",
+    "es": "Pedido y archivos eliminados."
+  },
+  "Pedido reaberto. O mesmo link voltou a receber arquivos.": {
+    "en": "Request reopened. The same link accepts files again.",
+    "es": "Pedido reabierto. El mismo enlace vuelve a recibir archivos."
+  },
+  "Pedir documentos por link é exclusivo do plano PRO. Assine o PRO para usar.": {
+    "en": "Requesting documents by link is only available on the PRO plan. Subscribe to PRO to use it.",
+    "es": "Pedir documentos por enlace es exclusivo del plan PRO. Suscríbete a PRO para usarlo."
+  },
   "Planilha sem dados visiveis.": {
     "en": "Spreadsheet with no visible data.",
     "es": "Hoja de cálculo sin datos visibles."
@@ -1050,6 +1182,10 @@
   "Planos BoostConvert | Free e PRO para converter arquivos": {
     "en": "BoostConvert Pricing | Free and PRO file conversion",
     "es": "Planes de BoostConvert | Free y PRO para convertir archivos"
+  },
+  "Preencha as opções do passo {0}.": {
+    "en": "Fill in the options of step {0}.",
+    "es": "Completa las opciones del paso {0}."
   },
   "Preencha email e senha para continuar.": {
     "en": "Fill in your email and password to continue.",
@@ -1078,6 +1214,10 @@
   "Página não encontrada": {
     "en": "Page not found",
     "es": "Página no encontrada"
+  },
+  "Quem pediu os documentos está sem espaço para receber. Avise essa pessoa.": {
+    "en": "The person who asked for the documents has no space left to receive them. Let them know.",
+    "es": "Quien pidió los documentos no tiene espacio para recibirlos. Avísale."
   },
   "Recebemos um pedido para criar uma nova senha da sua conta no BoostConvert.\n\nAbra este link para escolher a senha:\n{link}\n\nO link funciona uma vez só e vale por {minutes} minutos. Se ele vencer, use \"Esqueci minha senha\" de novo.\nSe não foi você, ignore esta mensagem: sua senha continua a mesma.\n": {
     "en": "We received a request to create a new password for your BoostConvert account.\n\nOpen this link to choose the password:\n{link}\n\nThe link works only once and is valid for {minutes} minutes. If it expires, use \"I forgot my password\" again.\nIf this was not you, ignore this message: your password stays the same.\n",
@@ -1110,6 +1250,10 @@
   "Rotação inválida.": {
     "en": "Invalid rotation.",
     "es": "Rotación no válida."
+  },
+  "Rotina excluída.": {
+    "en": "Routine deleted.",
+    "es": "Rutina eliminada."
   },
   "SVG incompleto": {
     "en": "Incomplete SVG",
@@ -1219,6 +1363,10 @@
     "en": "Everything happens in the browser, with nothing to install.",
     "es": "Todo ocurre en el navegador, sin instalar programas."
   },
+  "Um dos arquivos foi removido agora. Atualize a página e tente de novo.": {
+    "en": "One of the files was just removed. Refresh the page and try again.",
+    "es": "Uno de los archivos se acaba de quitar. Actualiza la página e inténtalo de nuevo."
+  },
   "Use a ferramenta online e gere um novo arquivo a partir de uma entrada compatível.": {
     "en": "Use the tool online and create a new file from a compatible one.",
     "es": "Usa la herramienta en línea y genera un nuevo archivo a partir de uno compatible."
@@ -1243,6 +1391,10 @@
     "en": "You reached the limit of {0} conversions in this 24-hour window. Try again in {1}.",
     "es": "Alcanzaste el límite de {0} conversiones en este período de 24 horas. Inténtalo de nuevo en {1}."
   },
+  "Você chegou ao limite de rotinas do seu plano.": {
+    "en": "You have reached the routine limit of your plan.",
+    "es": "Llegaste al límite de rutinas de tu plan."
+  },
   "Você enviou {0} arquivos. Limite do plano {1}: {2} arquivos.": {
     "en": "You uploaded {0} files. {1} plan limit: {2} files.",
     "es": "Subiste {0} archivos. Límite del plan {1}: {2} archivos."
@@ -1250,6 +1402,10 @@
   "Você já está em outra equipe. Saia dela para aceitar este convite.": {
     "en": "You are already on another team. Leave it to accept this invitation.",
     "es": "Ya estás en otro equipo. Sal de él para aceptar esta invitación."
+  },
+  "Você já tem {0} pedidos abertos. Apague um pedido antigo para criar outro.": {
+    "en": "You already have {0} open requests. Delete an old one to create another.",
+    "es": "Ya tienes {0} pedidos abiertos. Elimina un pedido antiguo para crear otro."
   },
   "Você não tem permissão para acessar este recurso.": {
     "en": "You do not have permission to access this.",

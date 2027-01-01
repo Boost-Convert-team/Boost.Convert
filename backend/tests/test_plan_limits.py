@@ -28,10 +28,6 @@ FREE_USER = SimpleNamespace(plano=FREE_PLAN)
 PRO_USER = SimpleNamespace(plano=PRO_PLAN)
 
 
-def files(count):
-    return [object()] * count
-
-
 class PlanAccessTests(unittest.TestCase):
     def test_pro_comes_from_the_plan_stored_on_the_account(self) -> None:
         self.assertTrue(is_pro_user(PRO_USER))
@@ -54,16 +50,16 @@ class FileCountLimitTests(unittest.TestCase):
             for user, plan in ((FREE_USER, FREE_PLAN), (PRO_USER, PRO_PLAN)):
                 limit = limits[plan]
                 with self.subTest(tool=tool_name, plan=plan):
-                    self.assertTrue(validate_multi_file_count(files(limit), user, tool_name)[0])
-                    valid, message = validate_multi_file_count(files(limit + 1), user, tool_name)
+                    self.assertTrue(validate_multi_file_count(limit, user, tool_name)[0])
+                    valid, message = validate_multi_file_count(limit + 1, user, tool_name)
                     self.assertFalse(valid)
                     self.assertIn(f"{limit} arquivos", message)
 
     def test_other_tools_keep_the_per_upload_limit(self) -> None:
-        self.assertTrue(validate_multi_file_count(files(2), FREE_USER, "files_to_zip")[0])
-        self.assertFalse(validate_multi_file_count(files(3), FREE_USER, "files_to_zip")[0])
-        self.assertTrue(validate_multi_file_count(files(15), PRO_USER, "png_to_jpg")[0])
-        self.assertFalse(validate_multi_file_count(files(16), PRO_USER, "png_to_jpg")[0])
+        self.assertTrue(validate_multi_file_count(2, FREE_USER, "files_to_zip")[0])
+        self.assertFalse(validate_multi_file_count(3, FREE_USER, "files_to_zip")[0])
+        self.assertTrue(validate_multi_file_count(15, PRO_USER, "png_to_jpg")[0])
+        self.assertFalse(validate_multi_file_count(16, PRO_USER, "png_to_jpg")[0])
 
     def test_tool_pages_show_the_limits_of_their_tool(self) -> None:
         merge = get_tool_limit_info({"route": "/convert/pdf-merge"})

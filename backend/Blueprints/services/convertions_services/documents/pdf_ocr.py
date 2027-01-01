@@ -49,8 +49,15 @@ def get_ocr_language(options: dict | None) -> str:
 
 
 def ensure_ocr_page_limit(document: pymupdf.Document) -> None:
-    if document.page_count > MAX_OCR_PAGES:
-        raise ValueError(f"O OCR aceita até {MAX_OCR_PAGES} páginas por arquivo.")
+    if document.page_count <= MAX_OCR_PAGES:
+        return
+
+    if count_pages_to_recognize(document) > MAX_OCR_PAGES:
+        raise ValueError(f"O OCR aceita até {MAX_OCR_PAGES} páginas escaneadas por arquivo.")
+
+
+def count_pages_to_recognize(document: pymupdf.Document) -> int:
+    return sum(page_needs_ocr(page) for page in document)
 
 
 def page_needs_ocr(page: pymupdf.Page) -> bool:

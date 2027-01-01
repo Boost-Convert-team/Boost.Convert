@@ -338,7 +338,7 @@ _PAGES = {
             "Conheça o fluxo de armazenamento temporário, acesso ao download e remoção dos "
             "arquivos usados nas conversões."
         ),
-        updated_at=date(2026, 7, 10),
+        updated_at=date(2027, 1, 1),
         status="indexable",
     ),
     "privacy": PageSeo(
@@ -351,7 +351,7 @@ _PAGES = {
         ),
         h1="Política de Privacidade",
         intro="Informações sobre tratamento de dados, retenção, finalidades e direitos do usuário.",
-        updated_at=date(2026, 12, 25),
+        updated_at=date(2027, 1, 1),
         status="indexable",
     ),
     "contact": PageSeo(
@@ -1426,6 +1426,124 @@ _TOOL_SEO = {
         related_tools=("pdf-split-size", "pdf-compress-target", "pdf-merge", "pdf-ocr", "docx-to-pdf"),
         related_guides=("como-reduzir-pdf", "como-assinar-pdf"),
         updated_at=date(2026, 12, 27),
+        status="indexable",
+    ),
+    "nfe-xml-to-xlsx": ToolSeo(
+        slug="nfe-xml-to-xlsx",
+        category="documents",
+        title="Converter XML de NF-e para Excel Online | BoostConvert",
+        description=(
+            "Converta XML de NF-e e NFC-e para Excel online. Envie várias notas ou um ZIP e baixe uma "
+            "planilha com notas, produtos e impostos."
+        ),
+        h1="Converter XML de Nota Fiscal para Excel",
+        intro=(
+            "Envie os XML das suas notas fiscais, soltos ou em um ZIP, e baixe uma única planilha do Excel. "
+            "Uma aba traz uma linha por nota e a outra traz uma linha por produto, com NCM, CFOP e impostos."
+        ),
+        how_to=(
+            HowToStep(1, "Selecione os XML", "Escolha os arquivos XML das notas ou um ZIP com todos eles."),
+            HowToStep(2, "Converta", "Inicie a conversão e aguarde a planilha ficar pronta."),
+            HowToStep(3, "Confira e baixe", "Abra no Excel e veja as abas Notas, Itens e, se houver, Não lidos."),
+        ),
+        benefits=(
+            "Junta muitas notas em uma planilha só.",
+            "Separa os produtos, com quantidade, valor, NCM, CFOP e impostos.",
+            "Marca como cancelada a nota que veio com o XML de cancelamento.",
+            "Conta uma vez só a nota repetida e mostra quais arquivos não foram lidos.",
+        ),
+        technical_notes=(
+            "Lê NF-e, modelo 55, e NFC-e, modelo 65.",
+            "Traz ICMS, ICMS ST, IPI, PIS, COFINS, IBS e CBS quando estão na nota.",
+            "Datas e valores saem como data e número, prontos para filtrar e somar.",
+        ),
+        accepted_formats=("XML", "ZIP"),
+        output_formats=("XLSX",),
+        limitations=(
+            "CT-e, NFS-e, MDF-e e CF-e SAT não entram na planilha.",
+            "A ferramenta não consulta a SEFAZ: a situação vem só dos arquivos enviados.",
+            "Lê o XML, e não o DANFE em PDF.",
+            "Notas canceladas continuam na planilha. Filtre pela coluna Situação antes de somar.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Posso enviar um ZIP com as notas do mês?",
+                "Sim. O ZIP pode ter pastas dentro. Só não coloque um ZIP dentro de outro.",
+            ),
+            (
+                "A planilha mostra notas canceladas?",
+                "Sim, quando você envia também o XML do cancelamento ou quando o protocolo da nota já indica isso.",
+            ),
+            (
+                "Por que um arquivo apareceu em Não lidos?",
+                "Ele pode ser outro documento, como CT-e ou carta de correção, ou estar corrompido. O motivo "
+                "aparece ao lado do nome.",
+            ),
+        ),
+        related_tools=("xlsx-to-csv", "pdf-to-xlsx", "csv-to-xlsx", "files-to-zip"),
+        related_guides=(),
+        updated_at=date(2027, 1, 1),
+        status="indexable",
+    ),
+    "pdf-court-filing": ToolSeo(
+        slug="pdf-court-filing",
+        category="pdf",
+        title="Preparar Documentos para o Tribunal | BoostConvert",
+        description=(
+            "Envie PDF, Word e fotos e receba tudo pronto para protocolar: texto pesquisável, PDF/A, "
+            "nomes em ordem e cada arquivo dentro do limite de tamanho."
+        ),
+        h1="Preparar Documentos para o Tribunal",
+        intro=(
+            "Junte a petição, a procuração e as provas do jeito que estão: PDF, Word, foto ou escaneado. "
+            "Diga o limite de tamanho do sistema e baixe um ZIP com os arquivos prontos e em ordem."
+        ),
+        how_to=(
+            HowToStep(1, "Envie os documentos", "Coloque os arquivos na ordem em que vão entrar no processo."),
+            HowToStep(2, "Diga o limite em MB", "Use o limite que aparece na tela de envio do tribunal."),
+            HowToStep(3, "Baixe e confira", "Abra o ZIP, leia a conferência e revise os arquivos antes de protocolar."),
+        ),
+        benefits=(
+            "Transforma Word e fotos em PDF e reconhece o texto das páginas escaneadas.",
+            "Comprime só quando precisa e divide em partes quando o arquivo ainda passa do limite.",
+            "Dá nomes em ordem e sem acentos, como 01_Procuracao.pdf.",
+            "Traz uma conferência com o tamanho de cada arquivo e os avisos.",
+        ),
+        technical_notes=(
+            "A saída é PDF/A-2b, ou PDF comum se você preferir.",
+            "O OCR lê português e só trabalha nas páginas que ainda não têm texto.",
+            "A numeração opcional segue em sequência de um documento para o outro, como Fls. 1, 2 e 3.",
+        ),
+        accepted_formats=("PDF", "DOC", "DOCX", "ODT", "JPG", "PNG", "HEIC", "WebP"),
+        output_formats=("ZIP",),
+        limitations=(
+            "Cada tribunal tem as próprias regras. Confira o limite e os formatos no sistema em que vai protocolar.",
+            "PDFs já assinados digitalmente não são alterados, para a assinatura continuar valendo.",
+            "Assine os documentos depois de preparar, no sistema do tribunal ou no seu assinador.",
+            "PDFs com senha para abrir precisam ser desbloqueados antes.",
+            "O texto de fotos tremidas ou escritas à mão pode não ser reconhecido.",
+        ),
+        security=_COMMON_SECURITY,
+        faq=_faq(
+            (
+                "Qual limite de tamanho devo usar?",
+                "O que aparece na tela de envio do sistema. Ele muda de um tribunal para outro e também pelo tipo "
+                "de documento.",
+            ),
+            (
+                "O tribunal vai aceitar os arquivos?",
+                "A ferramenta cuida de formato, tamanho e nome, mas não há como garantir o aceite. Abra os arquivos "
+                "e confira as exigências do sistema antes de protocolar.",
+            ),
+            (
+                "O que acontece com um PDF que já está assinado?",
+                "Ele entra no ZIP exatamente como foi enviado. Se passar do limite, a conferência avisa.",
+            ),
+        ),
+        related_tools=("pdf-to-pdfa", "pdf-split-size", "pdf-compress-target", "pdf-ocr", "pdf-number-pages"),
+        related_guides=("como-reduzir-pdf", "como-assinar-pdf"),
+        updated_at=date(2027, 1, 1),
         status="indexable",
     ),
     "pdf-to-jpg": ToolSeo(

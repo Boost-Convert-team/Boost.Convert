@@ -6,8 +6,10 @@ from Blueprints.billing.routes import init_billing
 from Blueprints.main.tool_intro import register_tool_intro_helpers
 from Blueprints.services.access.upload_limits import register_upload_limit_helpers
 from Blueprints.converter_routes import CONVERTER_BLUEPRINTS
+from Blueprints.document_requests.routes import document_requests_bp
 from Blueprints.main.home import home_bp
 from Blueprints.main.planos import planos_bp
+from Blueprints.routines.routes import routines_bp
 from Blueprints.teams.routes import teams_bp
 
 MAIN_BLUEPRINTS = (
@@ -16,6 +18,8 @@ MAIN_BLUEPRINTS = (
     home_bp,
     planos_bp,
     teams_bp,
+    routines_bp,
+    document_requests_bp,
     admin_bp,
 )
 

@@ -29,6 +29,15 @@ Abra este link e entre com o e-mail {recipient}:
 Você não paga nada. Se não esperava este convite, ignore esta mensagem.
 """)
 
+DOCUMENTS_RECEIVED_SUBJECT = translatable("Documentos recebidos: {title}")
+DOCUMENTS_RECEIVED_TEXT = translatable("""Os documentos do pedido "{title}" chegaram.
+
+Abra este link para ver e baixar tudo em PDF:
+{link}
+
+Os arquivos são apagados na data do pedido. Baixe antes disso.
+""")
+
 logger = logging.getLogger(__name__)
 
 
@@ -65,6 +74,21 @@ def build_team_invite_email(
             link=link,
         )
     )
+
+    return message
+
+
+def build_documents_received_email(
+    settings: MailSettings,
+    recipient: str,
+    title: str,
+    link: str,
+) -> EmailMessage:
+    message = EmailMessage()
+    message["From"] = formataddr((SITE_NAME, settings.username))
+    message["To"] = recipient
+    message["Subject"] = translate(DOCUMENTS_RECEIVED_SUBJECT, title=title)
+    message.set_content(translate(DOCUMENTS_RECEIVED_TEXT, title=title, link=link))
 
     return message
 

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}{{ _("Enviar documentos | BoostConvert") }}{% endblock %}
+{% block meta_description %}{{ _("Envie fotos ou PDFs dos documentos que pediram a você.") }}{% endblock %}
+
+{% block content %}
+{% if not document_request %}
+<main class="send-page">
+    <h1>{{ _("Este link não vale mais") }}</h1>
+    <p class="send-text">{{ _("Peça um link novo para quem pediu os documentos.") }}</p>
+</main>
+{% elif document_request.submitted_at %}
+<main class="send-page">
+    <span class="send-done" aria-hidden="true"><i data-lucide="check"></i></span>
+    <h1>{{ _("Pronto, tudo enviado") }}</h1>
+    <p class="send-text">{{ _("Você já pode fechar esta página. Os arquivos são apagados em {date}.", date=expires_label) }}</p>
+</main>
+{% else %}
+<main class="send-page" data-send-page>
+    {% include "partials/billing_messages.html" %}
+    <header>
+        <h1>{{ document_request.title }}</h1>
+        <p class="send-text">{{ _("Quem pediu:") }} <strong>{{ document_request.user.email }}</strong>{% if document_request.user.nome %} ({{ document_request.user.nome }}){% endif %}</p>
+        {% if document_request.message %}<p class="send-message">{{ document_request.message }}</p>{% endif %}
+    </header>
+
+    <p class="send-warning">
+        <strong>{{ _("Só envie se você conhece essa pessoa.") }}</strong>
+        {{ _("O BoostConvert só entrega os arquivos e apaga tudo em {date}.", date=expires_label) }}
+        <a href="{{ url_for('home.contact_page') }}">{{ _("Não conhece? Avise a gente.") }}</a>
+    </p>
+
+    <ol class="send-list">
+        {% for item in document_request["items"] %}
+        <li class="send-item{{ ' is-received' if item.files }}" id="documento-{{ item.id }}" data-send-item>
+            <h2>{{ item.label }}</h2>
+            {% if item.files %}
+            <ul class="send-files">
+                {% for file in item.files %}
+                <li>
+                    <span><i data-lucide="check" aria-hidden="true"></i> {{ _("Arquivo {number} recebido", number=loop.index) }} <small>{{ size_label(file.size_bytes) }}</small></span>
+                    <form method="post" action="{{ url_for('document_requests.remove', token=document_request.token, file_id=file.id) }}" data-send-remove>
+                        {% include "partials/csrf_field.html" %}
+                        <button type="submit" aria-label="{{ _("Remover arquivo {number}", number=loop.index) }}">{{ _("Remover") }}</button>
+                    </form>
+                </li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% if item.files|length < max_files %}
+            <form class="send-form" method="post" enctype="multipart/form-data" action="{{ url_for('document_requests.receive', token=document_request.token, item_id=item.id) }}" data-send-form>
+                {% include "partials/csrf_field.html" %}
+                <input id="arquivo-{{ item.id }}" type="file" name="files" accept="image/*,application/pdf" multiple required aria-label="{{ _("Foto ou PDF de {document}", document=item.label) }}">
+                <label class="button {{ 'button-secondary' if item.files else 'button-primary' }}" for="arquivo-{{ item.id }}">{{ _("Enviar mais") if item.files else _("Tirar foto ou escolher arquivo") }}</label>
+                <button class="button button-primary" type="submit">{{ _("Enviar") }}</button>
+            </form>
+            {% endif %}
+            <p class="send-status" role="status" data-send-status></p>
+        </li>
+        {% endfor %}
+    </ol>
+
+    <form class="send-finish" method="post" action="{{ url_for('document_requests.finish', token=document_request.token) }}" data-send-finish>
+        {% include "partials/csrf_field.html" %}
+        {% if missing %}<p>{{ _("Ainda falta 1 documento.") if missing == 1 else _("Ainda faltam {count} documentos.", count=missing) }}</p>{% else %}<p>{{ _("Todos os documentos chegaram.") }}</p>{% endif %}
+        {% if missing < document_request["items"]|length %}
+        <button class="button {{ 'button-secondary' if missing else 'button-primary' }}" type="submit">{{ _("Terminei de enviar") }}</button>
+        {% endif %}
+    </form>
+    <p class="send-note">{{ _("Fotos ou PDF, até {size} MB cada.", size=max_file_mb) }}</p>
+</main>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/document_requests.js') }}?v={{ js_version }}"></script>
+{% endblock %}

@@ -54,8 +54,8 @@ class PricingTrustTests(unittest.TestCase):
         html = self.get_pricing_html(checkout_enabled=True)
 
         for benefit in (
-            "91 das 95 ferramentas",
-            "Todas as 95 ferramentas",
+            "93 das 97 ferramentas",
+            "Todas as 97 ferramentas",
             "Conversões ilimitadas, sem esperar 24 horas",
             "No anual, economize R$ 110,90",
             "Tudo do PRO para cada pessoa, e mais:",
